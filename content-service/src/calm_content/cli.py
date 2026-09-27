@@ -8,6 +8,7 @@ import sys
 
 from .contract import ContractError, decode_pack
 from .publication import PublicationError, publish_pack
+from .self_check import check_service
 from .server import ServerConfig, create_server
 from .validation import validate_pack
 
@@ -30,6 +31,10 @@ def build_parser() -> argparse.ArgumentParser:
     serve_command.add_argument("--public-dir", type=Path, required=True)
     serve_command.add_argument("--host", default="127.0.0.1")
     serve_command.add_argument("--port", type=int, default=8080)
+
+    check_command = commands.add_parser("self-check", help="check a live content service")
+    check_command.add_argument("base_url")
+    check_command.add_argument("--timeout", type=float, default=5.0)
     return parser
 
 
@@ -61,6 +66,17 @@ def main(argv: list[str] | None = None) -> int:
                 f"sha256={manifest.sha256}"
             )
             return 0
+
+        if arguments.command == "self-check":
+            report = check_service(arguments.base_url, arguments.timeout)
+            if report.ok:
+                print(
+                    f"ok contentVersion={report.manifest_version} "
+                    f"itemCount={report.item_count}"
+                )
+                return 0
+            print(f"error self_check_failed: {','.join(report.problems)}", file=sys.stderr)
+            return 2
 
         server = create_server(
             ServerConfig(
