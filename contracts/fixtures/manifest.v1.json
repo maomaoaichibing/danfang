@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "2026.09.27.1",
+  "minAppVersion": 1,
+  "packUrl": "https://content.example.invalid/v1/packs/2026.09.27.1.json",
+  "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "publishedAt": "2026-09-27T12:00:00+08:00"
+}
+

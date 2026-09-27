@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "2026.09.27.1",
+  "selectionPolicy": {
+    "typeWeights": {
+      "breathing": 0.5,
+      "reflection": 0.5
+    }
+  },
+  "items": [
+    {
+      "id": "breathing-circle-001",
+      "type": "breathing",
+      "enabled": true,
+      "validFrom": "2026-09-01T00:00:00+08:00",
+      "validUntil": null,
+      "tags": ["settle", "general"],
+      "payload": {
+        "inhaleSeconds": 4,
+        "exhaleSeconds": 6,
+        "inhaleText": "慢慢吸气",
+        "exhaleText": "慢慢呼气",
+        "supportText": "不用追赶它"
+      },
+      "presentation": {
+        "paletteId": "warm-paper-sage"
+      }
+    },
+    {
+      "id": "reflection-nonself-001",
+      "type": "reflection",
+      "enabled": true,
+      "validFrom": "2026-09-01T00:00:00+08:00",
+      "validUntil": null,
+      "tags": ["non-self", "overthinking"],
+      "payload": {
+        "conceptMark": "无",
+        "mainText": "我不是一块石头，更像不断经过的天气。",
+        "groundingText": "此刻的烦乱是真的，但它并不等于全部的你。",
+        "source": {
+          "title": "相应部",
+          "originalText": "一切行无常，一切法无我。",
+          "citation": "《相应部》无常相关章句，巴利文本中译",
+          "rights": "public_domain"
+        }
+      },
+      "presentation": {
+        "paletteId": "warm-paper-ink"
+      }
+    }
+  ]
+}
+

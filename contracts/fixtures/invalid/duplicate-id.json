@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "2026.09.27.2",
+  "selectionPolicy": {
+    "typeWeights": {
+      "breathing": 0.5,
+      "reflection": 0.5
+    }
+  },
+  "items": [
+    {
+      "id": "same-id",
+      "type": "breathing",
+      "enabled": true,
+      "validFrom": "2026-09-01T00:00:00+08:00",
+      "validUntil": null,
+      "tags": [],
+      "payload": {
+        "inhaleSeconds": 4,
+        "exhaleSeconds": 6,
+        "inhaleText": "慢慢吸气",
+        "exhaleText": "慢慢呼气",
+        "supportText": "不用追赶它"
+      },
+      "presentation": {
+        "paletteId": "warm-paper-sage"
+      }
+    },
+    {
+      "id": "same-id",
+      "type": "reflection",
+      "enabled": true,
+      "validFrom": "2026-09-01T00:00:00+08:00",
+      "validUntil": null,
+      "tags": [],
+      "payload": {
+        "conceptMark": "观",
+        "mainText": "先看见念头，再决定要不要跟随。",
+        "groundingText": "把肩膀放松一点。"
+      },
+      "presentation": {
+        "paletteId": "warm-paper-ink"
+      }
+    }
+  ]
+}
+
