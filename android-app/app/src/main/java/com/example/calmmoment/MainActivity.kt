@@ -3,6 +3,7 @@ package com.example.calmmoment
 import android.os.Bundle
 import android.provider.Settings
 import androidx.activity.ComponentActivity
+import androidx.activity.addCallback
 import androidx.activity.compose.setContent
 import androidx.activity.viewModels
 import androidx.compose.runtime.getValue
@@ -19,6 +20,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        onBackPressedDispatcher.addCallback(this) { finish() }
         setContent {
             val state by viewModel.uiState.collectAsStateWithLifecycle()
             val reduceMotion = remember { animationsAreDisabled() }

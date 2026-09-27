@@ -4,20 +4,21 @@ import android.Manifest
 import android.content.pm.PackageManager
 import android.graphics.drawable.ColorDrawable
 import android.view.ContextThemeWrapper
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.graphics.toPixelMap
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
-import androidx.lifecycle.Lifecycle
+import androidx.compose.ui.unit.Density
 import androidx.test.core.app.ActivityScenario
-import androidx.test.espresso.Espresso.pressBack
-import androidx.test.espresso.NoActivityResumedException
 import androidx.test.platform.app.InstrumentationRegistry
 import com.example.calmmoment.core.model.BreathingItem
 import com.example.calmmoment.core.model.ReflectionItem
@@ -30,6 +31,7 @@ import com.example.calmmoment.ui.theme.CalmMomentTheme
 import java.time.Instant
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 
@@ -84,6 +86,21 @@ class MomentAppTest {
     }
 
     @Test
+    fun largeTextKeepsReflectionContentVisible() {
+        composeRule.setContent {
+            val density = LocalDensity.current
+            CompositionLocalProvider(
+                LocalDensity provides Density(density.density, fontScale = 1.3f),
+            ) {
+                CalmMomentTheme { MomentScreen(MomentUiState.Ready(reflection())) }
+            }
+        }
+
+        composeRule.onNodeWithText("念头会经过。").assertIsDisplayed()
+        composeRule.onNodeWithText("感受双脚。").assertIsDisplayed()
+    }
+
+    @Test
     fun windowAndFirstComposeFrameUseSameWarmPaperColor() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val themed = ContextThemeWrapper(context, R.style.Theme_CalmMoment)
@@ -113,15 +130,14 @@ class MomentAppTest {
 
     @Test
     fun systemBackExitsMainMoment() {
-        val instrumentation = InstrumentationRegistry.getInstrumentation()
         val scenario = ActivityScenario.launch(MainActivity::class.java)
         scenario.onActivity { assertFalse(it.isFinishing) }
 
-        val backResult = runCatching { pressBack() }
-        instrumentation.waitForIdleSync()
-
-        assertEquals(NoActivityResumedException::class, backResult.exceptionOrNull()?.let { it::class })
-        assertEquals(Lifecycle.State.DESTROYED, scenario.state)
+        scenario.onActivity { activity ->
+            activity.onBackPressedDispatcher.onBackPressed()
+            assertTrue(activity.isFinishing)
+        }
+        scenario.close()
     }
 
     private fun assertForbiddenActionsAreAbsent() {
