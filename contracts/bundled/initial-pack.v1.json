@@ -1,0 +1,380 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "2026.09.27.1",
+  "selectionPolicy": {
+    "typeWeights": {
+      "breathing": 0.5,
+      "reflection": 0.5
+    }
+  },
+  "items": [
+    {
+      "id": "breathing-quiet-46",
+      "type": "breathing",
+      "enabled": true,
+      "validFrom": "2026-09-01T00:00:00+00:00",
+      "validUntil": null,
+      "tags": ["安定", "基础"],
+      "presentation": {"paletteId": "warm-paper-sage"},
+      "payload": {
+        "inhaleSeconds": 4,
+        "exhaleSeconds": 6,
+        "inhaleText": "慢慢吸气",
+        "exhaleText": "缓缓呼气",
+        "supportText": "跟着圆圈就好"
+      }
+    },
+    {
+      "id": "breathing-soft-46",
+      "type": "breathing",
+      "enabled": true,
+      "validFrom": "2026-09-01T00:00:00+00:00",
+      "validUntil": null,
+      "tags": ["放松", "轻柔"],
+      "presentation": {"paletteId": "warm-paper-mist"},
+      "payload": {
+        "inhaleSeconds": 4,
+        "exhaleSeconds": 6,
+        "inhaleText": "让气息进来",
+        "exhaleText": "把紧绷放下",
+        "supportText": "不必用力"
+      }
+    },
+    {
+      "id": "breathing-steady-56",
+      "type": "breathing",
+      "enabled": true,
+      "validFrom": "2026-09-01T00:00:00+00:00",
+      "validUntil": null,
+      "tags": ["稳定", "舒缓"],
+      "presentation": {"paletteId": "warm-paper-stone"},
+      "payload": {
+        "inhaleSeconds": 5,
+        "exhaleSeconds": 6,
+        "inhaleText": "吸气，慢一点",
+        "exhaleText": "呼气，再松一点",
+        "supportText": "只照顾这一口气"
+      }
+    },
+    {
+      "id": "breathing-long-exhale-47",
+      "type": "breathing",
+      "enabled": true,
+      "validFrom": "2026-09-01T00:00:00+00:00",
+      "validUntil": null,
+      "tags": ["长呼气", "沉静"],
+      "presentation": {"paletteId": "warm-paper-ink"},
+      "payload": {
+        "inhaleSeconds": 4,
+        "exhaleSeconds": 7,
+        "inhaleText": "轻轻吸气",
+        "exhaleText": "把呼气拉长",
+        "supportText": "舒服最重要"
+      }
+    },
+    {
+      "id": "reflection-five-aggregates",
+      "type": "reflection",
+      "enabled": true,
+      "validFrom": "2026-09-01T00:00:00+00:00",
+      "validUntil": null,
+      "tags": ["无我", "观察"],
+      "presentation": {"paletteId": "warm-paper-sage"},
+      "payload": {
+        "conceptMark": "空",
+        "mainText": "此刻的念头与感受，都在经过，不必把它们认作全部的自己。",
+        "groundingText": "感受一下双脚与地面的接触。",
+        "source": {
+          "title": "般若波罗蜜多心经",
+          "originalText": "照见五蕴皆空，度一切苦厄。",
+          "citation": "《般若波罗蜜多心经》玄奘译本",
+          "rights": "public_domain"
+        }
+      }
+    },
+    {
+      "id": "reflection-three-minds",
+      "type": "reflection",
+      "enabled": true,
+      "validFrom": "2026-09-01T00:00:00+00:00",
+      "validUntil": null,
+      "tags": ["当下", "念头"],
+      "presentation": {"paletteId": "warm-paper-ink"},
+      "payload": {
+        "conceptMark": "今",
+        "mainText": "过去已经离开，未来尚未来到；眼前这一刻，才是手中所有。",
+        "groundingText": "看清眼前一个物体的颜色。",
+        "source": {
+          "title": "金刚般若波罗蜜经",
+          "originalText": "过去心不可得，现在心不可得，未来心不可得。",
+          "citation": "《金刚般若波罗蜜经》鸠摩罗什译本",
+          "rights": "public_domain"
+        }
+      }
+    },
+    {
+      "id": "reflection-mind-moving",
+      "type": "reflection",
+      "enabled": true,
+      "validFrom": "2026-09-01T00:00:00+00:00",
+      "validUntil": null,
+      "tags": ["觉察", "分别"],
+      "presentation": {"paletteId": "warm-paper-stone"},
+      "payload": {
+        "conceptMark": "觉",
+        "mainText": "事情在发生，心也在解释；先分清事实与心里的故事。",
+        "groundingText": "默念：我现在看见的是……",
+        "source": {
+          "title": "六祖大师法宝坛经",
+          "originalText": "不是风动，不是幡动，仁者心动。",
+          "citation": "《六祖大师法宝坛经》行由品",
+          "rights": "public_domain"
+        }
+      }
+    },
+    {
+      "id": "reflection-no-picking",
+      "type": "reflection",
+      "enabled": true,
+      "validFrom": "2026-09-01T00:00:00+00:00",
+      "validUntil": null,
+      "tags": ["接纳", "分别"],
+      "presentation": {"paletteId": "warm-paper-mist"},
+      "payload": {
+        "conceptMark": "简",
+        "mainText": "不急着把这一刻判成好或坏，心里会多出一点空间。",
+        "groundingText": "让肩膀自然落下一点。",
+        "source": {
+          "title": "信心铭",
+          "originalText": "至道无难，唯嫌拣择。",
+          "citation": "《信心铭》僧璨",
+          "rights": "public_domain"
+        }
+      }
+    },
+    {
+      "id": "reflection-name-the-wave",
+      "type": "reflection",
+      "enabled": true,
+      "validFrom": "2026-09-01T00:00:00+00:00",
+      "validUntil": null,
+      "tags": ["情绪", "命名"],
+      "presentation": {"paletteId": "warm-paper-sage"},
+      "payload": {
+        "conceptMark": "观",
+        "mainText": "情绪像一阵浪。叫出它的名字，不必立刻跟着它行动。",
+        "groundingText": "轻声说：这里有一点焦虑。"
+      }
+    },
+    {
+      "id": "reflection-one-thing",
+      "type": "reflection",
+      "enabled": true,
+      "validFrom": "2026-09-01T00:00:00+00:00",
+      "validUntil": null,
+      "tags": ["行动", "当下"],
+      "presentation": {"paletteId": "warm-paper-ink"},
+      "payload": {
+        "conceptMark": "一",
+        "mainText": "你不需要现在解决全部，只需要看清下一件很小的事。",
+        "groundingText": "选一个两分钟内能做的动作。"
+      }
+    },
+    {
+      "id": "reflection-not-a-command",
+      "type": "reflection",
+      "enabled": true,
+      "validFrom": "2026-09-01T00:00:00+00:00",
+      "validUntil": null,
+      "tags": ["念头", "选择"],
+      "presentation": {"paletteId": "warm-paper-stone"},
+      "payload": {
+        "conceptMark": "择",
+        "mainText": "一个念头只是一个念头，不是命令。你仍然可以选择下一步。",
+        "groundingText": "停一拍，再决定是否回应。"
+      }
+    },
+    {
+      "id": "reflection-body-arrived",
+      "type": "reflection",
+      "enabled": true,
+      "validFrom": "2026-09-01T00:00:00+00:00",
+      "validUntil": null,
+      "tags": ["身体", "安住"],
+      "presentation": {"paletteId": "warm-paper-mist"},
+      "payload": {
+        "conceptMark": "身",
+        "mainText": "当思绪走得太远，让身体先回到它已经抵达的地方。",
+        "groundingText": "感受手掌的温度与重量。"
+      }
+    },
+    {
+      "id": "reflection-make-room",
+      "type": "reflection",
+      "enabled": true,
+      "validFrom": "2026-09-01T00:00:00+00:00",
+      "validUntil": null,
+      "tags": ["接纳", "情绪"],
+      "presentation": {"paletteId": "warm-paper-sage"},
+      "payload": {
+        "conceptMark": "容",
+        "mainText": "不必赶走此刻的不舒服。给它一点位置，也给自己一点余地。",
+        "groundingText": "松开下颌，缓慢呼出一口气。"
+      }
+    },
+    {
+      "id": "reflection-check-certainty",
+      "type": "reflection",
+      "enabled": true,
+      "validFrom": "2026-09-01T00:00:00+00:00",
+      "validUntil": null,
+      "tags": ["认知", "担忧"],
+      "presentation": {"paletteId": "warm-paper-ink"},
+      "payload": {
+        "conceptMark": "问",
+        "mainText": "心里的最坏结果，是事实，还是担忧替你写下的结局？",
+        "groundingText": "找出一条可以确认的事实。"
+      }
+    },
+    {
+      "id": "reflection-enough-now",
+      "type": "reflection",
+      "enabled": true,
+      "validFrom": "2026-09-01T00:00:00+00:00",
+      "validUntil": null,
+      "tags": ["自我关怀", "休息"],
+      "presentation": {"paletteId": "warm-paper-stone"},
+      "payload": {
+        "conceptMark": "足",
+        "mainText": "这一刻不必证明什么。能够停下来照顾自己，已经足够。",
+        "groundingText": "把注意力放在一次完整呼气上。"
+      }
+    },
+    {
+      "id": "reflection-loosen-grip",
+      "type": "reflection",
+      "enabled": true,
+      "validFrom": "2026-09-01T00:00:00+00:00",
+      "validUntil": null,
+      "tags": ["控制", "放松"],
+      "presentation": {"paletteId": "warm-paper-mist"},
+      "payload": {
+        "conceptMark": "松",
+        "mainText": "并非所有事情都要握紧。松开一点，力量才有地方回来。",
+        "groundingText": "张开握着的手，停留三秒。"
+      }
+    },
+    {
+      "id": "reflection-kind-voice",
+      "type": "reflection",
+      "enabled": true,
+      "validFrom": "2026-09-01T00:00:00+00:00",
+      "validUntil": null,
+      "tags": ["自我关怀", "语言"],
+      "presentation": {"paletteId": "warm-paper-sage"},
+      "payload": {
+        "conceptMark": "慈",
+        "mainText": "如果这是你在乎的人经历这一切，你会怎样对他说话？",
+        "groundingText": "把那句话，也说给自己听。"
+      }
+    },
+    {
+      "id": "reflection-clouds-pass",
+      "type": "reflection",
+      "enabled": true,
+      "validFrom": "2026-09-01T00:00:00+00:00",
+      "validUntil": null,
+      "tags": ["无常", "念头"],
+      "presentation": {"paletteId": "warm-paper-ink"},
+      "payload": {
+        "conceptMark": "过",
+        "mainText": "念头像云，会聚也会散。你可以看见它，而不必成为它。",
+        "groundingText": "看着一个念头来，再看它离开。"
+      }
+    },
+    {
+      "id": "reflection-half-step",
+      "type": "reflection",
+      "enabled": true,
+      "validFrom": "2026-09-01T00:00:00+00:00",
+      "validUntil": null,
+      "tags": ["行动", "压力"],
+      "presentation": {"paletteId": "warm-paper-stone"},
+      "payload": {
+        "conceptMark": "微",
+        "mainText": "此刻走不了很远也没关系。半步仍然改变了你所在的位置。",
+        "groundingText": "把下一步缩小一半。"
+      }
+    },
+    {
+      "id": "reflection-hear-the-room",
+      "type": "reflection",
+      "enabled": true,
+      "validFrom": "2026-09-01T00:00:00+00:00",
+      "validUntil": null,
+      "tags": ["感官", "当下"],
+      "presentation": {"paletteId": "warm-paper-mist"},
+      "payload": {
+        "conceptMark": "听",
+        "mainText": "世界不只存在于思绪里。此刻，房间也在用声音陪着你。",
+        "groundingText": "依次听见远、中、近三种声音。"
+      }
+    },
+    {
+      "id": "reflection-boundary",
+      "type": "reflection",
+      "enabled": true,
+      "validFrom": "2026-09-01T00:00:00+00:00",
+      "validUntil": null,
+      "tags": ["边界", "选择"],
+      "presentation": {"paletteId": "warm-paper-sage"},
+      "payload": {
+        "conceptMark": "界",
+        "mainText": "你可以关心别人的感受，同时不把所有责任都带走。",
+        "groundingText": "分清：什么是我的，什么不是。"
+      }
+    },
+    {
+      "id": "reflection-no-rush",
+      "type": "reflection",
+      "enabled": true,
+      "validFrom": "2026-09-01T00:00:00+00:00",
+      "validUntil": null,
+      "tags": ["节奏", "安定"],
+      "presentation": {"paletteId": "warm-paper-ink"},
+      "payload": {
+        "conceptMark": "缓",
+        "mainText": "着急不会让此刻更快过去。先把自己的节奏找回来。",
+        "groundingText": "用比平时慢一点的速度呼气。"
+      }
+    },
+    {
+      "id": "reflection-unfinished",
+      "type": "reflection",
+      "enabled": true,
+      "validFrom": "2026-09-01T00:00:00+00:00",
+      "validUntil": null,
+      "tags": ["接纳", "未完成"],
+      "presentation": {"paletteId": "warm-paper-stone"},
+      "payload": {
+        "conceptMark": "留",
+        "mainText": "有些问题今天可以先不完整。留白不是失败，是给变化留门。",
+        "groundingText": "允许一件事暂时没有答案。"
+      }
+    },
+    {
+      "id": "reflection-facts-first",
+      "type": "reflection",
+      "enabled": true,
+      "validFrom": "2026-09-01T00:00:00+00:00",
+      "validUntil": null,
+      "tags": ["认知", "清晰"],
+      "presentation": {"paletteId": "warm-paper-mist"},
+      "payload": {
+        "conceptMark": "实",
+        "mainText": "在评价自己之前，先只写下发生了什么，不添加结论。",
+        "groundingText": "用一句不带评价的话描述现状。"
+      }
+    }
+  ]
+}
