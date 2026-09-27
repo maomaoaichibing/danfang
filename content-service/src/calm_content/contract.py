@@ -272,4 +272,3 @@ def _parse_datetime(text: str, path: str) -> datetime:
     if parsed.tzinfo is None:
         raise ContractError("invalid_timestamp", path, "timezone is required")
     return parsed
-
