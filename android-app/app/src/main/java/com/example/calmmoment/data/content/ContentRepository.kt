@@ -22,12 +22,16 @@ class ContentRepositoryFatalException(
     val diagnostics: List<String>,
 ) : IllegalStateException("No valid local content pack: ${diagnostics.joinToString()}")
 
+interface PackRepository {
+    fun loadBestAvailable(now: Instant): LoadedPack
+}
+
 class ContentRepository(
     private val store: CachedPackStore,
     private val bundledSource: BundledContentSource,
     private val appVersion: Int,
-) {
-    fun loadBestAvailable(now: Instant): LoadedPack {
+) : PackRepository {
+    override fun loadBestAvailable(now: Instant): LoadedPack {
         val diagnostics = mutableListOf<String>()
         listOf(
             PackOrigin.ACTIVE to store.loadActive(),

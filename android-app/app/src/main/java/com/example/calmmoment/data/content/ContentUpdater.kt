@@ -15,12 +15,16 @@ sealed interface UpdateResult {
     data class Rejected(val code: String) : UpdateResult
 }
 
+interface ContentUpdateGateway {
+    fun refresh(activeVersion: String, now: Instant): UpdateResult
+}
+
 class ContentUpdater(
     private val manifestClient: ManifestClient,
     private val store: CachedPackStore,
     private val appVersion: Int,
-) {
-    fun refresh(activeVersion: String, now: Instant): UpdateResult {
+) : ContentUpdateGateway {
+    override fun refresh(activeVersion: String, now: Instant): UpdateResult {
         val manifest = try {
             manifestClient.fetch().manifest
         } catch (error: RemoteContentException) {

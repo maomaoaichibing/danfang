@@ -4,7 +4,7 @@ import com.example.calmmoment.core.model.ContentDecoder
 import com.example.calmmoment.core.model.Manifest
 import java.io.ByteArrayOutputStream
 import java.io.IOException
-import java.net.SocketTimeoutException
+import java.io.InterruptedIOException
 import okhttp3.HttpUrl
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import okhttp3.OkHttpClient
@@ -65,7 +65,7 @@ class ManifestClient(
             }
         } catch (error: RemoteContentException) {
             throw error
-        } catch (error: SocketTimeoutException) {
+        } catch (error: InterruptedIOException) {
             throw RemoteContentException("timeout", error)
         } catch (error: IOException) {
             throw RemoteContentException("network_error", error)

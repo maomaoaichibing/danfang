@@ -1,0 +1,209 @@
+package com.example.calmmoment.feature.moment
+
+import com.example.calmmoment.core.model.ContentItem
+import com.example.calmmoment.core.model.ContentPack
+import com.example.calmmoment.core.model.ReflectionItem
+import com.example.calmmoment.core.model.TypeWeights
+import com.example.calmmoment.data.content.BundledContentSource
+import com.example.calmmoment.data.content.ContentRepositoryFatalException
+import com.example.calmmoment.data.content.ContentUpdateGateway
+import com.example.calmmoment.data.content.LoadedPack
+import com.example.calmmoment.data.content.PackOrigin
+import com.example.calmmoment.data.content.PackRepository
+import com.example.calmmoment.data.content.UpdateResult
+import com.example.calmmoment.data.session.SessionStore
+import com.example.calmmoment.domain.selection.ContentSelector
+import com.example.calmmoment.domain.session.SessionSnapshot
+import java.time.Instant
+import kotlinx.coroutines.test.runTest
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
+import org.junit.Test
+
+class MomentCoordinatorTest {
+    private val now = Instant.parse("2026-09-27T04:00:00Z")
+    private val pack = pack("2026.09.27.1", listOf(reflection("r1"), reflection("r2")))
+
+    @Test
+    fun `immediately returns bundled content and persists selection`() = runTest {
+        val store = MemorySessionStore()
+        val coordinator = coordinator(store = store)
+
+        val item = coordinator.open(now)
+
+        assertEquals("r1", item.id)
+        assertEquals("r1", store.snapshot?.itemId)
+        assertEquals(pack.contentVersion, store.snapshot?.packVersion)
+    }
+
+    @Test
+    fun `valid session restores exact item without selecting`() = runTest {
+        val store = MemorySessionStore(snapshot(backgroundedAt = now.minusSeconds(599), itemId = "r2"))
+        val selector = RecordingSelector()
+        val coordinator = coordinator(store = store, selector = selector)
+
+        val item = coordinator.open(now)
+
+        assertEquals("r2", item.id)
+        assertNull(selector.previousItemId)
+    }
+
+    @Test
+    fun `ten minute return selects new and passes previous id`() = runTest {
+        val store = MemorySessionStore(snapshot(backgroundedAt = now.minusSeconds(600), itemId = "r2"))
+        val selector = RecordingSelector()
+        val coordinator = coordinator(store = store, selector = selector)
+
+        val item = coordinator.open(now)
+
+        assertEquals("r1", item.id)
+        assertEquals("r2", selector.previousItemId)
+    }
+
+    @Test
+    fun `missing restored item after pack change selects safely`() = runTest {
+        val store = MemorySessionStore(snapshot(itemId = "removed"))
+        val coordinator = coordinator(store = store)
+
+        val item = coordinator.open(now)
+
+        assertEquals("r1", item.id)
+        assertEquals("r1", store.snapshot?.itemId)
+    }
+
+    @Test
+    fun `background timestamp is persisted for current session`() = runTest {
+        val store = MemorySessionStore()
+        val coordinator = coordinator(store = store)
+        coordinator.open(now)
+
+        coordinator.onBackgrounded(now.plusSeconds(30))
+
+        assertEquals(now.plusSeconds(30), store.snapshot?.backgroundedAt)
+    }
+
+    @Test
+    fun `successful update never replaces current item`() = runTest {
+        val updater = FakeUpdater(UpdateResult.Activated("2026.09.27.2"))
+        val coordinator = coordinator(updater = updater)
+        val opened = coordinator.open(now)
+
+        val result = coordinator.refreshInBackground(now.plusSeconds(1))
+
+        assertEquals(UpdateResult.Activated("2026.09.27.2"), result)
+        assertEquals(opened, coordinator.currentItem)
+    }
+
+    @Test
+    fun `failed update leaves current item unchanged`() = runTest {
+        val updater = FakeUpdater(UpdateResult.Rejected("timeout"))
+        val coordinator = coordinator(updater = updater)
+        val opened = coordinator.open(now)
+
+        val result = coordinator.refreshInBackground(now.plusSeconds(1))
+
+        assertEquals(UpdateResult.Rejected("timeout"), result)
+        assertEquals(opened, coordinator.currentItem)
+    }
+
+    @Test
+    fun `repository fatal condition still uses emergency bundled pack`() = runTest {
+        val repository = object : PackRepository {
+            override fun loadBestAvailable(now: Instant): LoadedPack {
+                throw ContentRepositoryFatalException(listOf("active:invalid", "bundled:invalid"))
+            }
+        }
+        val coordinator = coordinator(repository = repository)
+
+        val item = coordinator.open(now)
+
+        assertNotNull(item)
+        assertEquals("r1", item.id)
+    }
+
+    private fun coordinator(
+        store: MemorySessionStore = MemorySessionStore(),
+        selector: RecordingSelector = RecordingSelector(),
+        updater: FakeUpdater = FakeUpdater(UpdateResult.NoChange),
+        repository: PackRepository = FixedRepository(LoadedPack(pack, PackOrigin.BUNDLED, emptyList())),
+    ) = MomentCoordinator(
+        repository = repository,
+        emergencyBundledSource = BundledContentSource { packBytes() },
+        sessionStore = store,
+        selector = selector,
+        updater = updater,
+    )
+
+    private fun snapshot(
+        itemId: String = "r1",
+        backgroundedAt: Instant? = now.minusSeconds(60),
+    ) = SessionSnapshot(itemId, pack.contentVersion, now.minusSeconds(3_600), backgroundedAt)
+
+    private fun pack(version: String, items: List<ContentItem>) =
+        ContentPack(1, version, TypeWeights(0.0, 1.0), items)
+
+    private fun reflection(id: String) = ReflectionItem(
+        id,
+        true,
+        now.minusSeconds(7_200),
+        null,
+        emptyList(),
+        "warm-paper-ink",
+        null,
+        "只看这一刻。",
+        "感受双脚。",
+        null,
+    )
+
+    private fun packBytes(): ByteArray = """
+        {
+          "schemaVersion":1,
+          "contentVersion":"2026.09.27.1",
+          "selectionPolicy":{"typeWeights":{"breathing":0.0,"reflection":1.0}},
+          "items":[
+            {
+              "id":"r1","type":"reflection","enabled":true,
+              "validFrom":"2026-09-01T00:00:00Z","validUntil":null,"tags":[],
+              "presentation":{"paletteId":"warm-paper-ink"},
+              "payload":{"conceptMark":null,"mainText":"只看这一刻。","groundingText":"感受双脚。"}
+            }
+          ]
+        }
+    """.trimIndent().encodeToByteArray()
+}
+
+private class FixedRepository(private val loadedPack: LoadedPack) : PackRepository {
+    override fun loadBestAvailable(now: Instant): LoadedPack = loadedPack
+}
+
+private class RecordingSelector : ContentSelector {
+    var previousItemId: String? = null
+
+    override fun select(
+        pack: ContentPack,
+        supportedTypes: Set<String>,
+        previousItemId: String?,
+    ): ContentItem {
+        this.previousItemId = previousItemId
+        return pack.items.first { it.id != previousItemId }
+    }
+}
+
+private class MemorySessionStore(
+    var snapshot: SessionSnapshot? = null,
+) : SessionStore {
+    override suspend fun load(): SessionSnapshot? = snapshot
+    override suspend fun save(snapshot: SessionSnapshot) {
+        this.snapshot = snapshot
+    }
+    override suspend fun markBackgrounded(at: Instant) {
+        snapshot = snapshot?.copy(backgroundedAt = at)
+    }
+}
+
+private class FakeUpdater(
+    private val result: UpdateResult,
+) : ContentUpdateGateway {
+    override fun refresh(activeVersion: String, now: Instant): UpdateResult = result
+}
