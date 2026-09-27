@@ -26,7 +26,7 @@
 
 ## APK 记录
 
-- 路径：`android-app/app/build/outputs/apk/debug/app-debug.apk`
+- 交付路径：`outputs/yike-android-mvp-debug.apk`（仓库根目录相对路径）
 - 类型：debug，非发布签名
 - 大小：31 MB（`ls -lh` 显示值）
 - SHA-256：`aa3bb58a98efdb1f9dbfea839792475a6ac8699b84b9b55cf8ae689e64bec58b`
@@ -41,9 +41,9 @@
 | 设备型号 | HUAWEI TAS-AN00 |
 | Android 版本 / API | Android 12 / API 31 |
 | 设备序列号末四位 | 1318 |
-| APK SHA-256 | `7cfe638ddd18ec53a44f6bd698ddd5187651b7830bf224a8c3dd10977e4b9216` |
-| 安装命令 | `adb -s FEC5T19A15021318 install -r app/build/outputs/apk/debug/app-debug.apk`，成功 |
-| 冷启动底色与首屏 | 通过；暖纸底色，呼吸圆，“吸气，慢一点 / 只照顾这一口气”；`TotalTime: 947 ms` |
+| APK SHA-256 | `aa3bb58a98efdb1f9dbfea839792475a6ac8699b84b9b55cf8ae689e64bec58b` |
+| 安装命令 | `adb -s FEC5T19A15021318 install -r outputs/yike-android-mvp-debug.apk`，成功 |
+| 冷启动底色与首屏 | 通过；暖纸底色，呼吸圆，“吸气，慢一点 / 只照顾这一口气”；`TotalTime: 913 ms` |
 | 后台 9:59 返回 | 未执行 |
 | 后台 10:00 返回 | 未执行 |
 | 飞行模式首次启动 | 未执行 |
