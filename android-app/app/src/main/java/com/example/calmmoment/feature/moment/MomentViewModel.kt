@@ -4,6 +4,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.calmmoment.core.model.ContentItem
 import java.time.Instant
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -18,6 +20,7 @@ sealed interface MomentUiState {
 class MomentViewModel(
     private val coordinator: MomentCoordinator,
     private val nowProvider: () -> Instant = Instant::now,
+    private val workDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : ViewModel() {
     private val mutableUiState = MutableStateFlow<MomentUiState>(MomentUiState.Loading)
     val uiState: StateFlow<MomentUiState> = mutableUiState.asStateFlow()
@@ -27,7 +30,7 @@ class MomentViewModel(
     }
 
     fun open() {
-        viewModelScope.launch {
+        viewModelScope.launch(workDispatcher) {
             val item = try {
                 coordinator.open(nowProvider())
             } catch (error: Exception) {
@@ -40,10 +43,10 @@ class MomentViewModel(
     }
 
     fun refreshInBackground() {
-        viewModelScope.launch { coordinator.refreshInBackground(nowProvider()) }
+        viewModelScope.launch(workDispatcher) { coordinator.refreshInBackground(nowProvider()) }
     }
 
     fun onBackgrounded() {
-        viewModelScope.launch { coordinator.onBackgrounded(nowProvider()) }
+        viewModelScope.launch(workDispatcher) { coordinator.onBackgrounded(nowProvider()) }
     }
 }

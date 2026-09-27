@@ -1,0 +1,164 @@
+package com.example.calmmoment
+
+import android.Manifest
+import android.content.pm.PackageManager
+import android.graphics.drawable.ColorDrawable
+import android.view.ContextThemeWrapper
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.graphics.toPixelMap
+import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
+import androidx.lifecycle.Lifecycle
+import androidx.test.core.app.ActivityScenario
+import androidx.test.espresso.Espresso.pressBack
+import androidx.test.espresso.NoActivityResumedException
+import androidx.test.platform.app.InstrumentationRegistry
+import com.example.calmmoment.core.model.BreathingItem
+import com.example.calmmoment.core.model.ReflectionItem
+import com.example.calmmoment.core.model.UnsupportedItem
+import com.example.calmmoment.feature.moment.MomentScreen
+import com.example.calmmoment.feature.moment.MomentUiState
+import com.example.calmmoment.feature.moment.RendererKind
+import com.example.calmmoment.feature.moment.RendererRegistry
+import com.example.calmmoment.ui.theme.CalmMomentTheme
+import java.time.Instant
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Rule
+import org.junit.Test
+
+class MomentAppTest {
+    @get:Rule
+    val composeRule = createComposeRule()
+
+    @Test
+    fun registryAndScreenDispatchBreathing() {
+        val item = breathing()
+        assertEquals(RendererKind.BREATHING, RendererRegistry.rendererFor(item))
+        composeRule.mainClock.autoAdvance = false
+        composeRule.setContent {
+            CalmMomentTheme {
+                MomentScreen(MomentUiState.Ready(item), reduceMotion = false)
+            }
+        }
+
+        composeRule.onNodeWithTag("breathing-practice").assertExists()
+        assertForbiddenActionsAreAbsent()
+    }
+
+    @Test
+    fun registryAndScreenDispatchReflection() {
+        val item = reflection()
+        assertEquals(RendererKind.REFLECTION, RendererRegistry.rendererFor(item))
+        composeRule.setContent {
+            CalmMomentTheme { MomentScreen(MomentUiState.Ready(item)) }
+        }
+
+        composeRule.onNodeWithTag("moment-main").assertExists()
+        assertForbiddenActionsAreAbsent()
+    }
+
+    @Test
+    fun unsupportedItemHasQuietFallbackWithoutReplacementAction() {
+        val item = UnsupportedItem(
+            id = "future",
+            remoteType = "future-format",
+            enabled = true,
+            validFrom = now,
+            validUntil = null,
+            tags = emptyList(),
+        )
+        assertEquals(RendererKind.UNSUPPORTED, RendererRegistry.rendererFor(item))
+        composeRule.setContent {
+            CalmMomentTheme { MomentScreen(MomentUiState.Ready(item)) }
+        }
+
+        composeRule.onNodeWithText("这一刻，先停一下。我们正在准备内容。").assertExists()
+        assertForbiddenActionsAreAbsent()
+    }
+
+    @Test
+    fun windowAndFirstComposeFrameUseSameWarmPaperColor() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val themed = ContextThemeWrapper(context, R.style.Theme_CalmMoment)
+        val attributes = themed.obtainStyledAttributes(intArrayOf(android.R.attr.windowBackground))
+        val windowBackground = attributes.getDrawable(0) as ColorDrawable
+        attributes.recycle()
+
+        composeRule.setContent {
+            CalmMomentTheme { MomentScreen(MomentUiState.Loading) }
+        }
+        val firstPixel = composeRule.onRoot().captureToImage().toPixelMap()[0, 0]
+
+        assertEquals(Color(0xFFF4EFE5).toArgb(), windowBackground.color)
+        assertEquals(Color(0xFFF4EFE5).toArgb(), firstPixel.toArgb())
+    }
+
+    @Test
+    fun installedManifestRequestsOnlyInternet() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val info = context.packageManager.getPackageInfo(
+            context.packageName,
+            PackageManager.GET_PERMISSIONS,
+        )
+
+        assertEquals(listOf(Manifest.permission.INTERNET), info.requestedPermissions?.toList())
+    }
+
+    @Test
+    fun systemBackExitsMainMoment() {
+        val instrumentation = InstrumentationRegistry.getInstrumentation()
+        val scenario = ActivityScenario.launch(MainActivity::class.java)
+        scenario.onActivity { assertFalse(it.isFinishing) }
+
+        val backResult = runCatching { pressBack() }
+        instrumentation.waitForIdleSync()
+
+        assertEquals(NoActivityResumedException::class, backResult.exceptionOrNull()?.let { it::class })
+        assertEquals(Lifecycle.State.DESTROYED, scenario.state)
+    }
+
+    private fun assertForbiddenActionsAreAbsent() {
+        listOf("Next", "Favorite", "Share", "Settings", "换一个", "收藏", "分享", "设置")
+            .forEach { label ->
+                composeRule.onAllNodesWithText(label).assertCountEquals(0)
+            }
+    }
+
+    private fun breathing() = BreathingItem(
+        id = "breathing",
+        enabled = true,
+        validFrom = now,
+        validUntil = null,
+        tags = emptyList(),
+        paletteId = "warm-paper-sage",
+        inhaleSeconds = 4,
+        exhaleSeconds = 6,
+        inhaleText = "吸气",
+        exhaleText = "呼气",
+        supportText = "让这一轮呼吸自然完成。",
+    )
+
+    private fun reflection() = ReflectionItem(
+        id = "reflection",
+        enabled = true,
+        validFrom = now,
+        validUntil = null,
+        tags = emptyList(),
+        paletteId = "warm-paper-ink",
+        conceptMark = "空",
+        mainText = "念头会经过。",
+        groundingText = "感受双脚。",
+        source = null,
+    )
+
+    private companion object {
+        val now: Instant = Instant.parse("2026-09-01T00:00:00Z")
+    }
+}
