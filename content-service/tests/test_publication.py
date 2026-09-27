@@ -1,0 +1,144 @@
+from __future__ import annotations
+
+from datetime import datetime, timezone
+import json
+import os
+from pathlib import Path
+
+import pytest
+
+from calm_content.publication import PublicationError, publish_pack, sha256_bytes
+
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+VALID_PACK = REPO_ROOT / "contracts" / "fixtures" / "pack.v1.json"
+NOW = datetime(2026, 9, 27, 4, 0, tzinfo=timezone.utc)
+
+
+def write_candidate(directory: Path, payload: dict | None = None) -> Path:
+    candidate = directory / "candidate.json"
+    if payload is None:
+        candidate.write_bytes(VALID_PACK.read_bytes())
+    else:
+        candidate.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+    return candidate
+
+
+def fixture_payload() -> dict:
+    return json.loads(VALID_PACK.read_bytes())
+
+
+def test_publish_writes_version_named_pack_then_manifest(tmp_path: Path) -> None:
+    candidate = write_candidate(tmp_path)
+    releases = tmp_path / "public" / "v1" / "packs"
+    public = tmp_path / "public" / "v1"
+
+    manifest = publish_pack(
+        candidate,
+        releases,
+        public,
+        base_url="https://content.example.invalid",
+        min_app_version=1,
+        now=NOW,
+    )
+
+    published_pack = releases / "2026.09.27.1.json"
+    published_manifest = public / "manifest.json"
+    manifest_payload = json.loads(published_manifest.read_bytes())
+    assert published_pack.read_bytes() == VALID_PACK.read_bytes()
+    assert manifest.content_version == "2026.09.27.1"
+    assert manifest.sha256 == sha256_bytes(VALID_PACK.read_bytes())
+    assert manifest_payload["packUrl"] == (
+        "https://content.example.invalid/v1/packs/2026.09.27.1.json"
+    )
+    assert manifest_payload["sha256"] == manifest.sha256
+
+
+def test_invalid_candidate_changes_nothing(tmp_path: Path) -> None:
+    releases = tmp_path / "public" / "v1" / "packs"
+    public = tmp_path / "public" / "v1"
+    public.mkdir(parents=True)
+    old_manifest = b'{"contentVersion":"2026.09.26.1"}'
+    (public / "manifest.json").write_bytes(old_manifest)
+    candidate = tmp_path / "candidate.json"
+    candidate.write_bytes(b"not json")
+
+    with pytest.raises(PublicationError) as caught:
+        publish_pack(
+            candidate,
+            releases,
+            public,
+            base_url="https://content.example.invalid",
+            min_app_version=1,
+            now=NOW,
+        )
+
+    assert caught.value.code == "invalid_candidate"
+    assert (public / "manifest.json").read_bytes() == old_manifest
+    assert not releases.exists()
+
+
+def test_existing_version_is_immutable(tmp_path: Path) -> None:
+    releases = tmp_path / "public" / "v1" / "packs"
+    public = tmp_path / "public" / "v1"
+    publish_pack(
+        write_candidate(tmp_path),
+        releases,
+        public,
+        base_url="https://content.example.invalid",
+        min_app_version=1,
+        now=NOW,
+    )
+    changed_payload = fixture_payload()
+    changed_payload["items"][0]["payload"]["supportText"] = "这是一份不同的内容"
+    changed_candidate = write_candidate(tmp_path, changed_payload)
+
+    with pytest.raises(PublicationError) as caught:
+        publish_pack(
+            changed_candidate,
+            releases,
+            public,
+            base_url="https://content.example.invalid",
+            min_app_version=1,
+            now=NOW,
+        )
+
+    assert caught.value.code == "version_immutable"
+    assert (releases / "2026.09.27.1.json").read_bytes() == VALID_PACK.read_bytes()
+
+
+def test_failure_before_manifest_swap_preserves_previous_manifest(tmp_path: Path) -> None:
+    releases = tmp_path / "public" / "v1" / "packs"
+    public = tmp_path / "public" / "v1"
+    publish_pack(
+        write_candidate(tmp_path),
+        releases,
+        public,
+        base_url="https://content.example.invalid",
+        min_app_version=1,
+        now=NOW,
+    )
+    previous_manifest = (public / "manifest.json").read_bytes()
+    next_payload = fixture_payload()
+    next_payload["contentVersion"] = "2026.09.27.2"
+    next_candidate = write_candidate(tmp_path, next_payload)
+
+    def fail_manifest_swap(source: Path, destination: Path) -> None:
+        if destination.name == "manifest.json":
+            raise OSError("simulated manifest swap failure")
+        os.replace(source, destination)
+
+    with pytest.raises(PublicationError) as caught:
+        publish_pack(
+            next_candidate,
+            releases,
+            public,
+            base_url="https://content.example.invalid",
+            min_app_version=1,
+            now=NOW,
+            replace_file=fail_manifest_swap,
+        )
+
+    assert caught.value.code == "manifest_swap_failed"
+    assert (public / "manifest.json").read_bytes() == previous_manifest
+    assert (releases / "2026.09.27.2.json").exists()
