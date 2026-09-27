@@ -6,17 +6,24 @@ import java.nio.file.Files
 import java.nio.file.Path
 import java.nio.file.StandardCopyOption
 
+interface PackCache {
+    val directory: Path
+    fun loadActive(): ByteArray?
+    fun loadPrevious(): ByteArray?
+    fun promote(candidate: Path)
+}
+
 class CachedPackStore(
-    val directory: Path,
-) {
+    override val directory: Path,
+) : PackCache {
     private val activePath: Path get() = directory.resolve(ACTIVE_FILE)
     private val previousPath: Path get() = directory.resolve(PREVIOUS_FILE)
 
-    fun loadActive(): ByteArray? = readIfPresent(activePath)
+    override fun loadActive(): ByteArray? = readIfPresent(activePath)
 
-    fun loadPrevious(): ByteArray? = readIfPresent(previousPath)
+    override fun loadPrevious(): ByteArray? = readIfPresent(previousPath)
 
-    fun promote(candidate: Path) {
+    override fun promote(candidate: Path) {
         Files.createDirectories(directory)
         require(candidate.parent == directory) { "candidate must be on the cache filesystem" }
         FileOutputStream(candidate.toFile(), true).use { output -> output.fd.sync() }

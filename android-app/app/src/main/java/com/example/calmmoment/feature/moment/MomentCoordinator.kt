@@ -14,6 +14,8 @@ import com.example.calmmoment.domain.session.SessionDecision
 import com.example.calmmoment.domain.session.SessionGate
 import com.example.calmmoment.domain.session.SessionSnapshot
 import java.time.Instant
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 
 class MomentCoordinator(
     private val repository: PackRepository,
@@ -25,14 +27,26 @@ class MomentCoordinator(
     var currentItem: ContentItem? = null
         private set
     private var currentPackVersion: String? = null
+    private var inMemorySnapshot: SessionSnapshot? = null
+    private val operationMutex = Mutex()
 
-    suspend fun open(now: Instant): ContentItem {
+    suspend fun open(now: Instant): ContentItem = operationMutex.withLock {
+        val snapshot = loadSnapshotSafely()
+        val existingItem = currentItem
+        val existingVersion = currentPackVersion
+        if (
+            existingItem != null && existingVersion != null &&
+            SessionGate.canRestore(snapshot, existingItem, existingVersion, now)
+        ) {
+            val restoredSnapshot = snapshot!!.copy(backgroundedAt = null)
+            saveSnapshotSafely(restoredSnapshot)
+            return@withLock existingItem
+        }
         val loaded = try {
             repository.loadBestAvailable(now)
         } catch (_: ContentRepositoryFatalException) {
             LoadedPack(emergencyBundledSource.load(), PackOrigin.BUNDLED, listOf("emergency_bundled"))
         }
-        val snapshot = sessionStore.load()
         val decision = SessionGate.decide(snapshot, loaded.pack, now)
         val item = when (decision) {
             is SessionDecision.Restore ->
@@ -49,26 +63,35 @@ class MomentCoordinator(
         } else {
             now
         }
-        sessionStore.save(
-            SessionSnapshot(
-                itemId = item.id,
-                packVersion = loaded.pack.contentVersion,
-                selectedAt = selectedAt,
-                backgroundedAt = null,
-            ),
+        val updatedSnapshot = SessionSnapshot(
+            itemId = item.id,
+            packVersion = loaded.pack.contentVersion,
+            selectedAt = selectedAt,
+            backgroundedAt = null,
         )
         currentItem = item
         currentPackVersion = loaded.pack.contentVersion
+        saveSnapshotSafely(updatedSnapshot)
         return item
     }
 
-    suspend fun onBackgrounded(at: Instant) {
-        sessionStore.markBackgrounded(at)
+    suspend fun onBackgrounded(at: Instant) = operationMutex.withLock {
+        val snapshot = loadSnapshotSafely() ?: return@withLock
+        inMemorySnapshot = snapshot.copy(backgroundedAt = at)
+        runCatching { sessionStore.markBackgrounded(at) }
     }
 
-    fun refreshInBackground(now: Instant): UpdateResult {
+    suspend fun refreshInBackground(now: Instant): UpdateResult = operationMutex.withLock {
         val activeVersion = currentPackVersion ?: return UpdateResult.Rejected("not_opened")
-        return updater.refresh(activeVersion, now)
+        updater.refresh(activeVersion, now)
+    }
+
+    private suspend fun loadSnapshotSafely(): SessionSnapshot? =
+        runCatching { sessionStore.load() }.getOrNull() ?: inMemorySnapshot
+
+    private suspend fun saveSnapshotSafely(snapshot: SessionSnapshot) {
+        inMemorySnapshot = snapshot
+        runCatching { sessionStore.save(snapshot) }
     }
 
     private companion object {

@@ -70,7 +70,11 @@ class ContentUpdateIntegrationTest {
             assertEquals(24, ContentDecoder.decodePack(store.loadActive()!!).items.size)
 
             coordinator.onBackgrounded(now.plusSeconds(2))
-            val next = coordinator.open(now.plusSeconds(602))
+            val shortReturn = coordinator.open(now.plusSeconds(3))
+            assertEquals(original, shortReturn)
+
+            coordinator.onBackgrounded(now.plusSeconds(4))
+            val next = coordinator.open(now.plusSeconds(604))
 
             assertNotEquals(original.id, next.id)
             assertTrue(decoded.items.any { it.id == next.id })

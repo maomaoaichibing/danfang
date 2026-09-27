@@ -6,11 +6,11 @@ import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.booleanOrNull
 import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.doubleOrNull
 import kotlinx.serialization.json.intOrNull
-import kotlinx.serialization.json.jsonPrimitive
 
 class ContentDecodingException(
     val code: String,
@@ -135,33 +135,45 @@ private fun JsonObject.requiredString(
     path: String,
     allowEmpty: Boolean = false,
 ): String {
-    val value = this[key]?.jsonPrimitive?.contentOrNull
-        ?: invalidType("$path.$key", "must be a string")
+    val primitive = requiredPrimitive(key, path)
+    if (!primitive.isString) invalidType("$path.$key", "must be a string")
+    val value = primitive.contentOrNull ?: invalidType("$path.$key", "must be a string")
     if (!allowEmpty && value.isBlank()) invalidType("$path.$key", "must be non-empty")
     return value
 }
 
 private fun JsonObject.optionalString(key: String, path: String): String? = when (val value = this[key]) {
     null, JsonNull -> null
-    else -> value.jsonPrimitive.contentOrNull
-        ?: invalidType("$path.$key", "must be a string")
+    is JsonPrimitive -> {
+        if (!value.isString) invalidType("$path.$key", "must be a string")
+        value.contentOrNull ?: invalidType("$path.$key", "must be a string")
+    }
+    else -> invalidType("$path.$key", "must be a string")
 }
 
-private fun JsonObject.requiredInt(key: String, path: String): Int =
-    this[key]?.jsonPrimitive?.intOrNull
-        ?: invalidType("$path.$key", "must be an integer")
+private fun JsonObject.requiredInt(key: String, path: String): Int {
+    val primitive = requiredPrimitive(key, path)
+    if (primitive.isString) invalidType("$path.$key", "must be an integer")
+    return primitive.intOrNull ?: invalidType("$path.$key", "must be an integer")
+}
 
-private fun JsonObject.requiredDouble(key: String, path: String): Double =
-    this[key]?.jsonPrimitive?.doubleOrNull
-        ?: invalidType("$path.$key", "must be a number")
+private fun JsonObject.requiredDouble(key: String, path: String): Double {
+    val primitive = requiredPrimitive(key, path)
+    if (primitive.isString) invalidType("$path.$key", "must be a number")
+    return primitive.doubleOrNull ?: invalidType("$path.$key", "must be a number")
+}
 
-private fun JsonObject.requiredBoolean(key: String, path: String): Boolean =
-    this[key]?.jsonPrimitive?.booleanOrNull
-        ?: invalidType("$path.$key", "must be a boolean")
+private fun JsonObject.requiredBoolean(key: String, path: String): Boolean {
+    val primitive = requiredPrimitive(key, path)
+    if (primitive.isString) invalidType("$path.$key", "must be a boolean")
+    return primitive.booleanOrNull ?: invalidType("$path.$key", "must be a boolean")
+}
 
 private fun JsonObject.requiredInstant(key: String, path: String): Instant =
     try {
         Instant.parse(requiredString(key, path))
+    } catch (error: ContentDecodingException) {
+        throw error
     } catch (error: Exception) {
         throw ContentDecodingException("invalid_datetime", "$path.$key", error.message ?: "invalid time")
     }
@@ -174,10 +186,15 @@ private fun JsonObject.optionalInstant(key: String, path: String): Instant? = wh
 private fun JsonObject.requiredStringList(key: String, path: String): List<String> {
     val values = this[key] as? JsonArray ?: invalidType("$path.$key", "must be an array")
     return values.mapIndexed { index, element ->
-        element.jsonPrimitive.contentOrNull
+        val primitive = element as? JsonPrimitive
             ?: invalidType("$path.$key[$index]", "must be a string")
+        if (!primitive.isString) invalidType("$path.$key[$index]", "must be a string")
+        primitive.contentOrNull ?: invalidType("$path.$key[$index]", "must be a string")
     }
 }
+
+private fun JsonObject.requiredPrimitive(key: String, path: String): JsonPrimitive =
+    this[key] as? JsonPrimitive ?: invalidType("$path.$key", "must be a scalar")
 
 private fun invalidType(path: String, detail: String): Nothing =
     throw ContentDecodingException("invalid_type", path, detail)

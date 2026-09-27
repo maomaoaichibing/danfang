@@ -21,10 +21,20 @@ interface ContentUpdateGateway {
 
 class ContentUpdater(
     private val manifestClient: ManifestClient,
-    private val store: CachedPackStore,
+    private val store: PackCache,
     private val appVersion: Int,
 ) : ContentUpdateGateway {
-    override fun refresh(activeVersion: String, now: Instant): UpdateResult {
+    override fun refresh(activeVersion: String, now: Instant): UpdateResult = try {
+        refreshValidated(activeVersion, now)
+    } catch (error: RemoteContentException) {
+        UpdateResult.Rejected(error.code)
+    } catch (error: ContentDecodingException) {
+        UpdateResult.Rejected(error.code)
+    } catch (_: Exception) {
+        UpdateResult.Rejected("update_failed")
+    }
+
+    private fun refreshValidated(activeVersion: String, now: Instant): UpdateResult {
         val manifest = try {
             manifestClient.fetch().manifest
         } catch (error: RemoteContentException) {

@@ -2,6 +2,7 @@ package com.example.calmmoment.core
 
 import com.example.calmmoment.core.model.BreathingItem
 import com.example.calmmoment.core.model.ContentDecoder
+import com.example.calmmoment.core.model.ContentDecodingException
 import com.example.calmmoment.core.model.ReflectionItem
 import com.example.calmmoment.core.model.UnsupportedItem
 import com.example.calmmoment.core.validation.ContentValidator
@@ -10,6 +11,7 @@ import java.io.File
 import java.time.Instant
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -128,6 +130,31 @@ class ContentContractTest {
         )
 
         assertInvalidCode(pack, "no_supported_eligible_items")
+    }
+
+    @Test
+    fun `object where manifest scalar is required is normalized to contract error`() {
+        val error = assertThrows(ContentDecodingException::class.java) {
+            ContentDecoder.decodeManifest(
+                "{\"schemaVersion\":{},\"contentVersion\":\"2026.09.27.1\"}".encodeToByteArray(),
+            )
+        }
+
+        assertEquals("invalid_type", error.code)
+        assertEquals("\$manifest.schemaVersion", error.path)
+    }
+
+    @Test
+    fun `non string scalar is rejected for string contract field`() {
+        val raw = contractFile("fixtures/pack.v1.json").readText()
+            .replaceFirst("\"id\": \"breathing-circle-001\"", "\"id\": 7")
+
+        val error = assertThrows(ContentDecodingException::class.java) {
+            ContentDecoder.decodePack(raw.encodeToByteArray())
+        }
+
+        assertEquals("invalid_type", error.code)
+        assertEquals("\$pack.items[0].id", error.path)
     }
 
     private fun fixturePack() =

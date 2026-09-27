@@ -2,6 +2,7 @@ package com.example.calmmoment.data.content
 
 import java.io.File
 import java.nio.file.Files
+import java.nio.file.attribute.PosixFilePermission
 import java.time.Instant
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
@@ -82,6 +83,43 @@ class ContentRepositoryTest {
         assertArrayEquals(first, store.loadPrevious())
     }
 
+    @Test
+    fun `valid active is used without touching unreadable previous`() {
+        val store = store()
+        val active = store.directory.resolve("active-pack.json")
+        val previous = store.directory.resolve("previous-pack.json")
+        Files.write(active, versionedBundled("2026.09.27.2"))
+        Files.write(previous, bundledBytes)
+        Files.setPosixFilePermissions(previous, emptySet<PosixFilePermission>())
+        try {
+            val loaded = repository(store).loadBestAvailable(now)
+
+            assertEquals(PackOrigin.ACTIVE, loaded.origin)
+            assertEquals("2026.09.27.2", loaded.pack.contentVersion)
+        } finally {
+            makeReadable(previous)
+        }
+    }
+
+    @Test
+    fun `unreadable active falls back to valid previous`() {
+        val store = store()
+        val active = store.directory.resolve("active-pack.json")
+        val previous = store.directory.resolve("previous-pack.json")
+        Files.write(active, versionedBundled("2026.09.27.3"))
+        Files.write(previous, versionedBundled("2026.09.27.2"))
+        Files.setPosixFilePermissions(active, emptySet<PosixFilePermission>())
+        try {
+            val loaded = repository(store).loadBestAvailable(now)
+
+            assertEquals(PackOrigin.PREVIOUS, loaded.origin)
+            assertEquals("2026.09.27.2", loaded.pack.contentVersion)
+            assertTrue(loaded.diagnostics.any { it.startsWith("active:") })
+        } finally {
+            makeReadable(active)
+        }
+    }
+
     private fun repository(store: CachedPackStore) = ContentRepository(
         store = store,
         bundledSource = BundledContentSource { bundledBytes },
@@ -97,6 +135,13 @@ class ContentRepositoryTest {
         bundledBytes.decodeToString()
             .replaceFirst("2026.09.27.1", version)
             .encodeToByteArray()
+
+    private fun makeReadable(path: java.nio.file.Path) {
+        Files.setPosixFilePermissions(
+            path,
+            setOf(PosixFilePermission.OWNER_READ, PosixFilePermission.OWNER_WRITE),
+        )
+    }
 
     private fun contractFile(relativePath: String): File =
         generateSequence(File(requireNotNull(System.getProperty("user.dir")))) { it.parentFile }

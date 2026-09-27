@@ -1,6 +1,7 @@
 package com.example.calmmoment.domain.session
 
 import com.example.calmmoment.core.model.ContentPack
+import com.example.calmmoment.core.model.ContentItem
 import com.example.calmmoment.core.model.UnsupportedItem
 import java.time.Duration
 import java.time.Instant
@@ -27,26 +28,28 @@ object SessionGate {
         now: Instant,
     ): SessionDecision {
         if (snapshot == null) return SessionDecision.SelectNew(null)
-        if (!timestampsArePlausible(snapshot, now)) {
-            return SessionDecision.SelectNew(snapshot.itemId)
-        }
-        if (snapshot.packVersion != activePack.contentVersion) {
-            return SessionDecision.SelectNew(snapshot.itemId)
-        }
         val restored = activePack.items.firstOrNull { item ->
-            item.id == snapshot.itemId && item !is UnsupportedItem && item.enabled &&
-                !item.validFrom.isAfter(now) &&
-                (item.validUntil == null || item.validUntil!!.isAfter(now))
+            item.id == snapshot.itemId
         } ?: return SessionDecision.SelectNew(snapshot.itemId)
-
-        val backgroundedAt = snapshot.backgroundedAt
-            ?: return SessionDecision.Restore(restored.id)
-        val awayFor = Duration.between(backgroundedAt, now)
-        return if (awayFor >= sessionThreshold) {
-            SessionDecision.SelectNew(snapshot.itemId)
-        } else {
+        return if (canRestore(snapshot, restored, activePack.contentVersion, now)) {
             SessionDecision.Restore(restored.id)
+        } else {
+            SessionDecision.SelectNew(snapshot.itemId)
         }
+    }
+
+    fun canRestore(
+        snapshot: SessionSnapshot?,
+        item: ContentItem,
+        packVersion: String,
+        now: Instant,
+    ): Boolean {
+        if (snapshot == null || !timestampsArePlausible(snapshot, now)) return false
+        if (snapshot.itemId != item.id || snapshot.packVersion != packVersion) return false
+        if (item is UnsupportedItem || !item.enabled || item.validFrom.isAfter(now)) return false
+        if (item.validUntil != null && !item.validUntil!!.isAfter(now)) return false
+        val backgroundedAt = snapshot.backgroundedAt ?: return true
+        return Duration.between(backgroundedAt, now) < sessionThreshold
     }
 
     private fun timestampsArePlausible(snapshot: SessionSnapshot, now: Instant): Boolean {

@@ -21,12 +21,17 @@ class RemoteContentException(
 ) : IOException(code, cause)
 
 class ManifestClient(
-    private val client: OkHttpClient,
+    client: OkHttpClient,
     private val manifestUrl: String,
     private val allowedHosts: Set<String>,
     private val allowCleartextForTests: Boolean = false,
     private val maximumResponseBytes: Int = MAXIMUM_RESPONSE_BYTES,
 ) {
+    private val client = client.newBuilder()
+        .followRedirects(false)
+        .followSslRedirects(false)
+        .build()
+
     fun fetch(): ManifestResponse {
         val raw = fetchBytes(manifestUrl, "manifest")
         val manifest = ContentDecoder.decodeManifest(raw)

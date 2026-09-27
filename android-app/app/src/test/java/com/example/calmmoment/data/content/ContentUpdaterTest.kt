@@ -181,6 +181,62 @@ class ContentUpdaterTest {
         assertNull(store.loadActive())
     }
 
+    @Test
+    fun `manifest redirect never contacts a different host`() {
+        val unapproved = MockWebServer()
+        unapproved.start()
+        try {
+            server.enqueue(
+                MockResponse()
+                    .setResponseCode(302)
+                    .setHeader("Location", unapproved.url("/manifest.json")),
+            )
+
+            val result = updater().refresh("2026.09.27.1", now)
+
+            assertEquals(UpdateResult.Rejected("manifest_http_302"), result)
+            assertEquals(0, unapproved.requestCount)
+        } finally {
+            unapproved.shutdown()
+        }
+    }
+
+    @Test
+    fun `pack redirect never contacts a different host`() {
+        val unapproved = MockWebServer()
+        unapproved.start()
+        try {
+            val pack = versionedPack("2026.09.27.2")
+            enqueueManifest(version = "2026.09.27.2", pack = pack)
+            server.enqueue(
+                MockResponse()
+                    .setResponseCode(302)
+                    .setHeader("Location", unapproved.url("/pack.json")),
+            )
+
+            val result = updater().refresh("2026.09.27.1", now)
+
+            assertEquals(UpdateResult.Rejected("pack_http_302"), result)
+            assertEquals(0, unapproved.requestCount)
+        } finally {
+            unapproved.shutdown()
+        }
+    }
+
+    @Test
+    fun `wrong manifest field type is a controlled rejection`() {
+        server.enqueue(
+            MockResponse().setResponseCode(200).setBody(
+                """{"schemaVersion":{},"contentVersion":"2026.09.27.2"}""",
+            ),
+        )
+
+        val result = updater().refresh("2026.09.27.1", now)
+
+        assertEquals(UpdateResult.Rejected("invalid_type"), result)
+        assertNull(store.loadActive())
+    }
+
     private fun updater(timeoutMillis: Long = 2_000): ContentUpdater {
         val client = OkHttpClient.Builder()
             .connectTimeout(timeoutMillis, TimeUnit.MILLISECONDS)

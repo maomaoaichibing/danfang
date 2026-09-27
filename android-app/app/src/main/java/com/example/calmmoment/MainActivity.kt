@@ -7,7 +7,8 @@ import androidx.activity.addCallback
 import androidx.activity.compose.setContent
 import androidx.activity.viewModels
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.calmmoment.feature.moment.MomentScreen
 import com.example.calmmoment.feature.moment.MomentViewModel
@@ -16,6 +17,7 @@ import com.example.calmmoment.ui.theme.CalmMomentTheme
 class MainActivity : ComponentActivity() {
     private val graph by lazy { AppGraph.create(applicationContext) }
     private val viewModel by viewModels<MomentViewModel> { graph.momentViewModelFactory }
+    private val animationScaleState by lazy { AnimationScaleState(::animationScale) }
     private var hasEnteredForeground = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -23,11 +25,15 @@ class MainActivity : ComponentActivity() {
         onBackPressedDispatcher.addCallback(this) { finish() }
         setContent {
             val state by viewModel.uiState.collectAsStateWithLifecycle()
-            val reduceMotion = remember { animationsAreDisabled() }
             CalmMomentTheme {
-                MomentScreen(state = state, reduceMotion = reduceMotion)
+                MomentScreen(state = state, reduceMotion = animationScaleState.reduceMotion)
             }
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        animationScaleState.refresh()
     }
 
     override fun onStart() {
@@ -44,10 +50,21 @@ class MainActivity : ComponentActivity() {
         super.onStop()
     }
 
-    private fun animationsAreDisabled(): Boolean =
+    private fun animationScale(): Float =
         Settings.Global.getFloat(
             contentResolver,
             Settings.Global.ANIMATOR_DURATION_SCALE,
             1f,
-        ) == 0f
+        )
+}
+
+class AnimationScaleState(
+    private val readScale: () -> Float,
+) {
+    var reduceMotion by mutableStateOf(readScale() == 0f)
+        private set
+
+    fun refresh() {
+        reduceMotion = readScale() == 0f
+    }
 }

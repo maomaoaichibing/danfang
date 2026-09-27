@@ -2,7 +2,7 @@ package com.example.calmmoment.feature.reflection
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -23,8 +23,11 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.traversalIndex
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.example.calmmoment.core.model.ReflectionItem
 import com.example.calmmoment.ui.theme.PaletteRegistry
+import com.example.calmmoment.ui.theme.CalmPalette
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 
 @Composable
@@ -35,15 +38,37 @@ fun ReflectionMoment(
     val palette = PaletteRegistry.require(item.paletteId)
     var showSource by remember(item.id) { mutableStateOf(false) }
 
-    Box(
+    BoxWithConstraints(
         modifier = modifier
             .fillMaxSize()
             .background(palette.background)
             .testTag("moment-main"),
         contentAlignment = Alignment.Center,
     ) {
+        val compact = maxHeight < 540.dp || maxWidth < 360.dp
+        val extraCompact = maxHeight < 380.dp
+        val horizontalPadding = if (compact) 20.dp else 34.dp
+        val verticalPadding = if (compact) 12.dp else 40.dp
+        val markGap = if (compact) 12.dp else 28.dp
+        val groundingGap = if (compact) 14.dp else 34.dp
+        val sourceGap = if (compact) 8.dp else 22.dp
+        val mainStyle = when {
+            extraCompact -> MaterialTheme.typography.titleLarge.copy(fontSize = 18.sp, lineHeight = 24.sp)
+            compact -> MaterialTheme.typography.titleLarge.copy(fontSize = 20.sp, lineHeight = 28.sp)
+            else -> MaterialTheme.typography.displaySmall
+        }
+        val markStyle = if (compact) {
+            MaterialTheme.typography.titleLarge.copy(fontSize = 18.sp, lineHeight = 24.sp)
+        } else {
+            MaterialTheme.typography.titleLarge
+        }
+        val groundingStyle = if (compact) {
+            MaterialTheme.typography.labelLarge.copy(fontSize = 13.sp, lineHeight = 18.sp)
+        } else {
+            MaterialTheme.typography.bodyMedium
+        }
         Column(
-            modifier = Modifier.padding(horizontal = 34.dp, vertical = 40.dp),
+            modifier = Modifier.padding(horizontal = horizontalPadding, vertical = verticalPadding),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
         ) {
@@ -51,34 +76,34 @@ fun ReflectionMoment(
                 Text(
                     text = mark,
                     color = palette.accent.copy(alpha = 0.72f),
-                    style = MaterialTheme.typography.titleLarge,
+                    style = markStyle,
                     modifier = Modifier
                         .testTag("concept-mark")
                         .semantics { traversalIndex = 0f },
                 )
-                Spacer(Modifier.height(28.dp))
+                Spacer(Modifier.height(markGap))
             }
             Text(
                 text = item.mainText,
                 color = palette.primaryText,
-                style = MaterialTheme.typography.displaySmall,
+                style = mainStyle,
                 textAlign = TextAlign.Center,
                 modifier = Modifier
                     .testTag("main-text")
                     .semantics { traversalIndex = 1f },
             )
-            Spacer(Modifier.height(34.dp))
+            Spacer(Modifier.height(groundingGap))
             Text(
                 text = item.groundingText,
                 color = palette.secondaryText,
-                style = MaterialTheme.typography.bodyMedium,
+                style = groundingStyle,
                 textAlign = TextAlign.Center,
                 modifier = Modifier
                     .testTag("grounding-text")
                     .semantics { traversalIndex = 2f },
             )
             if (item.source != null) {
-                Spacer(Modifier.height(22.dp))
+                Spacer(Modifier.height(sourceGap))
                 TextButton(
                     onClick = { showSource = true },
                     modifier = Modifier
@@ -88,7 +113,7 @@ fun ReflectionMoment(
                 ) {
                     Text(
                         text = "原文",
-                        color = palette.accent.copy(alpha = 0.66f),
+                        color = sourceActionColor(palette),
                         style = MaterialTheme.typography.labelLarge,
                     )
                 }
@@ -100,3 +125,6 @@ fun ReflectionMoment(
         OriginalTextSheet(source = item.source, onDismiss = { showSource = false })
     }
 }
+
+fun sourceActionColor(palette: CalmPalette): Color =
+    palette.primaryText.copy(alpha = 0.80f)

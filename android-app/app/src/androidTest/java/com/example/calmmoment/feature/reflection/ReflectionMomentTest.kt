@@ -1,10 +1,16 @@
 package com.example.calmmoment.feature.reflection
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.size
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertHasClickAction
 import androidx.compose.ui.test.assertHeightIsAtLeast
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -12,6 +18,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.Density
 import androidx.test.espresso.Espresso.pressBack
 import com.example.calmmoment.core.model.ReflectionItem
 import com.example.calmmoment.core.model.Source
@@ -82,6 +89,33 @@ class ReflectionMomentTest {
         composeRule.onNodeWithTag("main-text").assert(traversalIndex(1f))
         composeRule.onNodeWithTag("grounding-text").assert(traversalIndex(2f))
         composeRule.onNodeWithTag("source-action").assert(traversalIndex(3f))
+    }
+
+    @Test
+    fun maximumContentRemainsVisibleOnSmallScreenWithLargeText() {
+        val main = "念".repeat(48)
+        val grounding = "脚".repeat(28)
+        composeRule.setContent {
+            val density = LocalDensity.current
+            CompositionLocalProvider(
+                LocalDensity provides Density(density.density, fontScale = 1.3f),
+            ) {
+                CalmMomentTheme {
+                    Box(Modifier.size(width = 320.dp, height = 480.dp)) {
+                        ReflectionMoment(
+                            item = item(source = source()).copy(
+                                mainText = main,
+                                groundingText = grounding,
+                            ),
+                        )
+                    }
+                }
+            }
+        }
+
+        composeRule.onNodeWithText(main).assertIsDisplayed()
+        composeRule.onNodeWithText(grounding).assertIsDisplayed()
+        composeRule.onNodeWithTag("source-action").assertIsDisplayed()
     }
 
     private fun traversalIndex(index: Float) =

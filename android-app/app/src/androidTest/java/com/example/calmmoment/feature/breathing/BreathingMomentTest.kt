@@ -1,6 +1,11 @@
 package com.example.calmmoment.feature.breathing
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertContentDescriptionEquals
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -12,6 +17,8 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.LifecycleRegistry
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.dp
 import com.example.calmmoment.core.model.BreathingItem
 import com.example.calmmoment.ui.theme.CalmMomentTheme
 import java.time.Instant
@@ -76,6 +83,27 @@ class BreathingMomentTest {
         composeRule.mainClock.advanceTimeBy(3_200)
 
         composeRule.onNodeWithText("呼气").assertExists()
+    }
+
+    @Test
+    fun compactLandscapeKeepsCircleAndTextVisibleWithLargeText() {
+        composeRule.mainClock.autoAdvance = false
+        composeRule.setContent {
+            val density = LocalDensity.current
+            CompositionLocalProvider(
+                LocalDensity provides Density(density.density, fontScale = 1.3f),
+            ) {
+                CalmMomentTheme {
+                    Box(Modifier.size(width = 640.dp, height = 320.dp)) {
+                        BreathingMoment(item = item(), reduceMotion = true)
+                    }
+                }
+            }
+        }
+
+        composeRule.onNodeWithTag("breathing-circle").assertIsDisplayed()
+        composeRule.onNodeWithTag("breathing-phase").assertIsDisplayed()
+        composeRule.onNodeWithText("让这一轮呼吸自然完成。").assertIsDisplayed()
     }
 
     private fun item() = BreathingItem(

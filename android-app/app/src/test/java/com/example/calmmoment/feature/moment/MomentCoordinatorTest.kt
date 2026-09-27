@@ -96,6 +96,52 @@ class MomentCoordinatorTest {
     }
 
     @Test
+    fun `activated pack waits until ten minute boundary before replacing current item`() = runTest {
+        val oldPack = pack("2026.09.27.1", listOf(reflection("old")))
+        val newPack = pack("2026.09.27.2", listOf(reflection("new")))
+        val repository = SwitchingRepository(LoadedPack(oldPack, PackOrigin.ACTIVE, emptyList()))
+        val store = MemorySessionStore()
+        val coordinator = MomentCoordinator(
+            repository = repository,
+            emergencyBundledSource = BundledContentSource { packBytes() },
+            sessionStore = store,
+            selector = RecordingSelector(),
+            updater = FakeUpdater(UpdateResult.NoChange),
+        )
+        val original = coordinator.open(now)
+        repository.loadedPack = LoadedPack(newPack, PackOrigin.ACTIVE, emptyList())
+
+        coordinator.onBackgrounded(now.plusSeconds(2))
+        val shortReturn = coordinator.open(now.plusSeconds(3))
+
+        assertEquals(original, shortReturn)
+        assertEquals(oldPack.contentVersion, store.snapshot?.packVersion)
+
+        coordinator.onBackgrounded(now.plusSeconds(4))
+        val meaningfulReturn = coordinator.open(now.plusSeconds(604))
+
+        assertEquals("new", meaningfulReturn.id)
+        assertEquals(newPack.contentVersion, store.snapshot?.packVersion)
+    }
+
+    @Test
+    fun `session persistence failure degrades to in memory session`() = runTest {
+        val coordinator = MomentCoordinator(
+            repository = FixedRepository(LoadedPack(pack, PackOrigin.BUNDLED, emptyList())),
+            emergencyBundledSource = BundledContentSource { packBytes() },
+            sessionStore = FailingSessionStore(),
+            selector = RecordingSelector(),
+            updater = FakeUpdater(UpdateResult.NoChange),
+        )
+
+        val original = coordinator.open(now)
+        coordinator.onBackgrounded(now.plusSeconds(30))
+        val restored = coordinator.open(now.plusSeconds(31))
+
+        assertEquals(original, restored)
+    }
+
+    @Test
     fun `failed update leaves current item unchanged`() = runTest {
         val updater = FakeUpdater(UpdateResult.Rejected("timeout"))
         val coordinator = coordinator(updater = updater)
@@ -177,6 +223,10 @@ private class FixedRepository(private val loadedPack: LoadedPack) : PackReposito
     override fun loadBestAvailable(now: Instant): LoadedPack = loadedPack
 }
 
+private class SwitchingRepository(var loadedPack: LoadedPack) : PackRepository {
+    override fun loadBestAvailable(now: Instant): LoadedPack = loadedPack
+}
+
 private class RecordingSelector : ContentSelector {
     var previousItemId: String? = null
 
@@ -206,4 +256,10 @@ private class FakeUpdater(
     private val result: UpdateResult,
 ) : ContentUpdateGateway {
     override fun refresh(activeVersion: String, now: Instant): UpdateResult = result
+}
+
+private class FailingSessionStore : SessionStore {
+    override suspend fun load(): SessionSnapshot? = error("read failed")
+    override suspend fun save(snapshot: SessionSnapshot) = error("write failed")
+    override suspend fun markBackgrounded(at: Instant) = error("write failed")
 }

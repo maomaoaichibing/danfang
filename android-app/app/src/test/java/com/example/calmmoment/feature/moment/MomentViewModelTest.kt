@@ -1,0 +1,157 @@
+package com.example.calmmoment.feature.moment
+
+import com.example.calmmoment.core.model.ContentItem
+import com.example.calmmoment.core.model.ContentPack
+import com.example.calmmoment.core.model.ReflectionItem
+import com.example.calmmoment.core.model.TypeWeights
+import com.example.calmmoment.data.content.BundledContentSource
+import com.example.calmmoment.data.content.ContentUpdateGateway
+import com.example.calmmoment.data.content.LoadedPack
+import com.example.calmmoment.data.content.PackOrigin
+import com.example.calmmoment.data.content.PackRepository
+import com.example.calmmoment.data.content.UpdateResult
+import com.example.calmmoment.data.session.SessionStore
+import com.example.calmmoment.domain.selection.ContentSelector
+import com.example.calmmoment.domain.session.SessionSnapshot
+import java.time.Instant
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.advanceUntilIdle
+import kotlinx.coroutines.test.resetMain
+import kotlinx.coroutines.test.runCurrent
+import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.test.setMain
+import org.junit.Assert.assertEquals
+import org.junit.Test
+
+@OptIn(ExperimentalCoroutinesApi::class)
+class MomentViewModelTest {
+    private val now = Instant.parse("2026-09-27T04:00:00Z")
+
+    @Test
+    fun `background event waits for first open and keeps callback timestamp`() = runTest {
+        val dispatcher = StandardTestDispatcher(testScheduler)
+        Dispatchers.setMain(dispatcher)
+        try {
+            val store = BlockingSessionStore()
+            val viewModel = viewModel(store, CountingUpdater(), dispatcher) {
+                if (store.timeReads++ == 0) now else now.plusSeconds(30)
+            }
+            runCurrent()
+
+            viewModel.onBackgrounded()
+            runCurrent()
+            store.allowLoad.complete(Unit)
+            advanceUntilIdle()
+
+            assertEquals(now.plusSeconds(30), store.snapshot?.backgroundedAt)
+        } finally {
+            Dispatchers.resetMain()
+        }
+    }
+
+    @Test
+    fun `concurrent refresh requests share one in flight update`() = runTest {
+        val dispatcher = StandardTestDispatcher(testScheduler)
+        Dispatchers.setMain(dispatcher)
+        try {
+            val updater = CountingUpdater()
+            val viewModel = viewModel(MemoryStore(), updater, dispatcher) { now }
+            advanceUntilIdle()
+            updater.calls = 0
+
+            viewModel.refreshInBackground()
+            viewModel.refreshInBackground()
+            advanceUntilIdle()
+
+            assertEquals(1, updater.calls)
+        } finally {
+            Dispatchers.resetMain()
+        }
+    }
+
+    private fun viewModel(
+        store: SessionStore,
+        updater: CountingUpdater,
+        dispatcher: CoroutineDispatcher,
+        nowProvider: () -> Instant,
+    ): MomentViewModel {
+        val pack = ContentPack(
+            schemaVersion = 1,
+            contentVersion = "2026.09.27.1",
+            typeWeights = TypeWeights(0.0, 1.0),
+            items = listOf(reflection()),
+        )
+        val coordinator = MomentCoordinator(
+            repository = object : PackRepository {
+                override fun loadBestAvailable(now: Instant) =
+                    LoadedPack(pack, PackOrigin.BUNDLED, emptyList())
+            },
+            emergencyBundledSource = BundledContentSource { error("not needed") },
+            sessionStore = store,
+            selector = object : ContentSelector {
+                override fun select(
+                    pack: ContentPack,
+                    supportedTypes: Set<String>,
+                    previousItemId: String?,
+                ): ContentItem = pack.items.first()
+            },
+            updater = updater,
+        )
+        return MomentViewModel(coordinator, nowProvider, dispatcher)
+    }
+
+    private fun reflection() = ReflectionItem(
+        id = "r1",
+        enabled = true,
+        validFrom = now.minusSeconds(60),
+        validUntil = null,
+        tags = emptyList(),
+        paletteId = "warm-paper-ink",
+        conceptMark = null,
+        mainText = "只看这一刻。",
+        groundingText = "感受双脚。",
+        source = null,
+    )
+}
+
+private class BlockingSessionStore : SessionStore {
+    val allowLoad = CompletableDeferred<Unit>()
+    var snapshot: SessionSnapshot? = null
+    var timeReads = 0
+
+    override suspend fun load(): SessionSnapshot? {
+        allowLoad.await()
+        return snapshot
+    }
+
+    override suspend fun save(snapshot: SessionSnapshot) {
+        this.snapshot = snapshot
+    }
+
+    override suspend fun markBackgrounded(at: Instant) {
+        snapshot = snapshot?.copy(backgroundedAt = at)
+    }
+}
+
+private class MemoryStore : SessionStore {
+    private var snapshot: SessionSnapshot? = null
+    override suspend fun load(): SessionSnapshot? = snapshot
+    override suspend fun save(snapshot: SessionSnapshot) {
+        this.snapshot = snapshot
+    }
+    override suspend fun markBackgrounded(at: Instant) {
+        snapshot = snapshot?.copy(backgroundedAt = at)
+    }
+}
+
+private class CountingUpdater : ContentUpdateGateway {
+    var calls = 0
+    override fun refresh(activeVersion: String, now: Instant): UpdateResult {
+        calls += 1
+        return UpdateResult.NoChange
+    }
+}

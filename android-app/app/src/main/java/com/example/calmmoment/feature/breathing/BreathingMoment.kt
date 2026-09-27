@@ -4,6 +4,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -29,6 +30,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -85,7 +87,7 @@ fun BreathingMoment(
         BreathingPhase.EXHALE -> item.exhaleText
     }
 
-    Box(
+    BoxWithConstraints(
         modifier = modifier
             .fillMaxSize()
             .background(palette.background)
@@ -93,20 +95,45 @@ fun BreathingMoment(
             .semantics { contentDescription = "呼吸练习" },
         contentAlignment = Alignment.Center,
     ) {
+        val compact = maxHeight < 500.dp
+        val extraCompact = maxHeight < 360.dp
+        val circleContainerSize = when {
+            extraCompact -> 118.dp
+            compact -> 150.dp
+            else -> 210.dp
+        }
+        val circleSize = when {
+            extraCompact -> 108.dp
+            compact -> 136.dp
+            else -> 190.dp
+        }
+        val verticalPadding = if (compact) 12.dp else 40.dp
+        val circleGap = if (compact) 14.dp else 30.dp
+        val supportGap = if (compact) 10.dp else 18.dp
+        val phaseStyle = if (compact) {
+            MaterialTheme.typography.titleLarge.copy(fontSize = 20.sp, lineHeight = 28.sp)
+        } else {
+            MaterialTheme.typography.displaySmall
+        }
+        val supportStyle = if (compact) {
+            MaterialTheme.typography.labelLarge.copy(fontSize = 13.sp, lineHeight = 18.sp)
+        } else {
+            MaterialTheme.typography.bodyMedium
+        }
         Column(
-            modifier = Modifier.padding(horizontal = 34.dp, vertical = 40.dp),
+            modifier = Modifier.padding(horizontal = 24.dp, vertical = verticalPadding),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
         ) {
             Box(
                 modifier = Modifier
-                    .size(210.dp)
+                    .size(circleContainerSize)
                     .testTag("breathing-circle"),
                 contentAlignment = Alignment.Center,
             ) {
                 Canvas(
                     modifier = Modifier
-                        .size(190.dp)
+                        .size(circleSize)
                         .then(
                             if (reduceMotion) {
                                 Modifier.testTag("breathing-circle-static")
@@ -120,19 +147,19 @@ fun BreathingMoment(
                     drawCircle(color = palette.circle.copy(alpha = 0.72f))
                 }
             }
-            Spacer(Modifier.height(30.dp))
+            Spacer(Modifier.height(circleGap))
             Text(
                 text = phaseText,
                 color = palette.primaryText,
-                style = MaterialTheme.typography.displaySmall,
+                style = phaseStyle,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.testTag("breathing-phase"),
             )
-            Spacer(Modifier.height(18.dp))
+            Spacer(Modifier.height(supportGap))
             Text(
                 text = item.supportText,
                 color = palette.secondaryText,
-                style = MaterialTheme.typography.bodyMedium,
+                style = supportStyle,
                 textAlign = TextAlign.Center,
             )
         }

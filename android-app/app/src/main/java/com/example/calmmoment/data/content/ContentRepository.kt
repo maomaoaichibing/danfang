@@ -27,16 +27,22 @@ interface PackRepository {
 }
 
 class ContentRepository(
-    private val store: CachedPackStore,
+    private val store: PackCache,
     private val bundledSource: BundledContentSource,
     private val appVersion: Int,
 ) : PackRepository {
     override fun loadBestAvailable(now: Instant): LoadedPack {
         val diagnostics = mutableListOf<String>()
         listOf(
-            PackOrigin.ACTIVE to store.loadActive(),
-            PackOrigin.PREVIOUS to store.loadPrevious(),
-        ).forEach { (origin, bytes) ->
+            PackOrigin.ACTIVE to store::loadActive,
+            PackOrigin.PREVIOUS to store::loadPrevious,
+        ).forEach { (origin, load) ->
+            val bytes = try {
+                load()
+            } catch (error: Exception) {
+                diagnostics += "${origin.name.lowercase()}:${error.diagnosticCode()}"
+                null
+            }
             if (bytes != null) {
                 decodeAndValidate(bytes, now).fold(
                     onSuccess = { return LoadedPack(it, origin, diagnostics.toList()) },
