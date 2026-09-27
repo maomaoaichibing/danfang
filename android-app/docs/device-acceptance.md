@@ -28,7 +28,7 @@
 - 路径：`android-app/app/build/outputs/apk/debug/app-debug.apk`
 - 类型：debug，非发布签名
 - 大小：31 MB（`ls -lh` 显示值）
-- SHA-256：`65bf721c12e77c48210faabd7d546b694c28b38fc4edf8be3a9169d300deaf84`
+- SHA-256：`9994f727ba2eb2af3fdc11d85482bb9f7b441e1d7bbaa8f00ef9eeca69f7ee38`
 - applicationId：`com.example.calmmoment`（占位符）
 
 ## 实体设备检查表（未执行）
