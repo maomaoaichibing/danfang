@@ -19,6 +19,7 @@
 | 1.3 倍大字号 | 通过 | `MomentAppTest.largeTextKeepsReflectionContentVisible` 注入 `fontScale=1.3`，主文与落地提示均保持可见 | Compose 布局证明 |
 | 启动底色连续 | 通过 | 应用级测试比较 window background 与 Compose 首像素，均为 `#F4EFE5`；冷启动静态截图同色 | 未做高速视频逐帧分析 |
 | 本地服务更新 | 通过 | 模拟器经 `10.0.2.2:18088` 拉取 manifest 与 24 条 pack，校验 SHA-256、激活并延迟到下次打开 | debug-only HTTP，本地服务，不是云证明 |
+| Android 12 日期兼容 | 通过 | `ContentDecoderDeviceCompatibilityTest` 在华为 API 31 实机验证内置包的 `+00:00` UTC 时间可解析，24 条内容完整载入 | 单项实体机自动化回归 |
 | 权限 | 通过 | APK 权限转储只有 `android.permission.INTERNET` | 调试 APK |
 
 模拟器验收后已恢复：`font_scale=1.0`、TalkBack 关闭、TalkBack 通知权限撤销、Wi-Fi/移动数据开启。
@@ -28,29 +29,29 @@
 - 路径：`android-app/app/build/outputs/apk/debug/app-debug.apk`
 - 类型：debug，非发布签名
 - 大小：31 MB（`ls -lh` 显示值）
-- SHA-256：`9994f727ba2eb2af3fdc11d85482bb9f7b441e1d7bbaa8f00ef9eeca69f7ee38`
+- SHA-256：`7cfe638ddd18ec53a44f6bd698ddd5187651b7830bf224a8c3dd10977e4b9216`
 - applicationId：`com.example.calmmoment`（占位符）
 
-## 实体设备检查表（未执行）
+## 实体设备检查表（部分执行）
 
-只有在明确选择设备并授权安装后才填写本节。连接设备本身不等于授权安装；当前没有对实体手机安装 APK，也不声称实体设备验收通过。
+用户已明确授权安装到当前连接设备。本节只记录实际完成项；未执行项不推定通过。
 
 | 字段 | 记录 |
 |---|---|
-| 设备型号 | 未执行 |
-| Android 版本 / API | 未执行 |
-| 设备序列号末四位 | 未执行 |
-| APK SHA-256 | 未执行 |
-| 安装命令 | `adb -s <明确设备序列号> install -r app/build/outputs/apk/debug/app-debug.apk` |
-| 冷启动底色与首屏 | 未执行 |
+| 设备型号 | HUAWEI TAS-AN00 |
+| Android 版本 / API | Android 12 / API 31 |
+| 设备序列号末四位 | 1318 |
+| APK SHA-256 | `7cfe638ddd18ec53a44f6bd698ddd5187651b7830bf224a8c3dd10977e4b9216` |
+| 安装命令 | `adb -s FEC5T19A15021318 install -r app/build/outputs/apk/debug/app-debug.apk`，成功 |
+| 冷启动底色与首屏 | 通过；暖纸底色，呼吸圆，“吸气，慢一点 / 只照顾这一口气”；`TotalTime: 947 ms` |
 | 后台 9:59 返回 | 未执行 |
 | 后台 10:00 返回 | 未执行 |
 | 飞行模式首次启动 | 未执行 |
-| 4/6 呼吸节奏体感 | 未执行 |
+| 4/6 呼吸节奏体感 | 视觉已显示；未做人手计时与体感签字 |
 | 原文入口与底部页 | 未执行 |
 | TalkBack 朗读顺序 | 未执行 |
 | 大字号排版 | 未执行 |
-| 最终结果 / 测试人 / 时间 | 未执行 |
+| 最终结果 / 测试人 / 时间 | 部分通过：安装、冷启动、内置内容解析与首屏显示；Codex 辅助验证；2026-09-27 19:31 Asia/Shanghai |
 
 ## 不在本轮证明范围
 

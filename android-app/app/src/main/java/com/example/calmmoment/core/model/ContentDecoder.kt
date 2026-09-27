@@ -171,7 +171,9 @@ private fun JsonObject.requiredBoolean(key: String, path: String): Boolean {
 
 private fun JsonObject.requiredInstant(key: String, path: String): Instant =
     try {
-        Instant.parse(requiredString(key, path))
+        val raw = requiredString(key, path)
+        val normalized = if (raw.endsWith("+00:00")) raw.dropLast(6) + "Z" else raw
+        Instant.parse(normalized)
     } catch (error: ContentDecodingException) {
         throw error
     } catch (error: Exception) {
