@@ -31,6 +31,17 @@ class ContentRepositoryTest {
     }
 
     @Test
+    fun `v1 active pack remains compatible with app version two`() {
+        val store = store()
+        store.promote(candidate(store, versionedBundled("2026.09.27.2")))
+
+        val loaded = repository(store, appVersion = 2).loadBestAvailable(now)
+
+        assertEquals(PackOrigin.ACTIVE, loaded.origin)
+        assertEquals(1, loaded.pack.schemaVersion)
+    }
+
+    @Test
     fun `corrupt active falls back to previous`() {
         val store = store()
         store.promote(candidate(store, versionedBundled("2026.09.27.2")))
@@ -120,10 +131,10 @@ class ContentRepositoryTest {
         }
     }
 
-    private fun repository(store: CachedPackStore) = ContentRepository(
+    private fun repository(store: CachedPackStore, appVersion: Int = 1) = ContentRepository(
         store = store,
         bundledSource = BundledContentSource { bundledBytes },
-        appVersion = 1,
+        appVersion = appVersion,
     )
 
     private fun store() = CachedPackStore(temporaryFolder.newFolder().toPath())

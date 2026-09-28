@@ -1,6 +1,7 @@
 package com.example.calmmoment.data.content
 
 import java.io.File
+import java.nio.file.Files
 import java.security.MessageDigest
 import java.time.Instant
 import java.util.concurrent.TimeUnit
@@ -9,6 +10,7 @@ import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Before
@@ -146,6 +148,23 @@ class ContentUpdaterTest {
     }
 
     @Test
+    fun `semantically invalid v2 candidate preserves active and previous bytes`() {
+        val previous = versionedPack("2026.09.27.2")
+        val active = versionedPack("2026.09.27.3")
+        store.promote(candidate(previous))
+        store.promote(candidate(active))
+        val invalid = contractFile("fixtures/invalid/random-unsafe-only.v2.json").readBytes()
+        enqueueManifest(version = "2026.09.28.1", pack = invalid, minAppVersion = 2)
+        server.enqueue(MockResponse().setResponseCode(200).setBody(invalid.decodeToString()))
+
+        val result = updater(appVersion = 2).refresh("2026.09.27.3", now)
+
+        assertEquals(UpdateResult.Rejected("no_random_safe_items"), result)
+        assertArrayEquals(active, store.loadActive())
+        assertArrayEquals(previous, store.loadPrevious())
+    }
+
+    @Test
     fun `unknown type remains inert when supported content is valid`() {
         val pack = versionedPack("2026.09.27.2").decodeToString().replaceFirst(
             "\"items\": [",
@@ -237,7 +256,7 @@ class ContentUpdaterTest {
         assertNull(store.loadActive())
     }
 
-    private fun updater(timeoutMillis: Long = 2_000): ContentUpdater {
+    private fun updater(timeoutMillis: Long = 2_000, appVersion: Int = 1): ContentUpdater {
         val client = OkHttpClient.Builder()
             .connectTimeout(timeoutMillis, TimeUnit.MILLISECONDS)
             .readTimeout(timeoutMillis, TimeUnit.MILLISECONDS)
@@ -249,8 +268,11 @@ class ContentUpdaterTest {
             allowedHosts = setOf(server.hostName),
             allowCleartextForTests = true,
         )
-        return ContentUpdater(manifestClient, store, appVersion = 1)
+        return ContentUpdater(manifestClient, store, appVersion = appVersion)
     }
+
+    private fun candidate(bytes: ByteArray) =
+        Files.createTempFile(store.directory, "candidate-", ".json").also { Files.write(it, bytes) }
 
     private fun enqueueManifest(
         version: String,
