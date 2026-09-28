@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 2,
+  "contentVersion": "2026.09.28.1",
+  "selectionPolicy": {
+    "methodWeights": {
+      "breathing": 1.0,
+      "sensory_grounding": 0.0,
+      "body_release": 0.0,
+      "emotion_labeling": 0.0,
+      "cognitive_calibration": 0.0,
+      "self_compassion": 0.0,
+      "micro_action_connection": 0.0,
+      "eastern_thought": 0.0
+    }
+  },
+  "items": [
+    {
+      "id": "unknown-template-001",
+      "revision": 1,
+      "template": "remote_script",
+      "method": "breathing",
+      "states": ["tension"],
+      "intensity": "gentle",
+      "durationSeconds": 20,
+      "randomSafe": true,
+      "enabled": true,
+      "validFrom": "2026-09-28T00:00:00Z",
+      "validUntil": null,
+      "content": {"script": "ignored"},
+      "presentation": {
+        "paletteId": "warm-paper-sage",
+        "visualAnchorId": "ignored"
+      },
+      "source": null
+    }
+  ]
+}

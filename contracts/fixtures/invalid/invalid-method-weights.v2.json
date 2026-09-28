@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 2,
+  "contentVersion": "2026.09.28.1",
+  "selectionPolicy": {
+    "methodWeights": {
+      "breathing": 0.9,
+      "sensory_grounding": 0.2,
+      "body_release": 0.0,
+      "emotion_labeling": 0.0,
+      "cognitive_calibration": 0.0,
+      "self_compassion": 0.0,
+      "micro_action_connection": 0.0,
+      "eastern_thought": 0.0
+    }
+  },
+  "items": [
+    {
+      "id": "breathing-weight-001",
+      "revision": 1,
+      "template": "breath_orb",
+      "method": "breathing",
+      "states": ["tension"],
+      "intensity": "gentle",
+      "durationSeconds": 40,
+      "randomSafe": true,
+      "enabled": true,
+      "validFrom": "2026-09-28T00:00:00Z",
+      "validUntil": null,
+      "content": {
+        "mainText": "先让这一口气走完。",
+        "instructionText": "舒服地跟随圆圈。",
+        "supportText": "不舒服时恢复平常呼吸。",
+        "inhaleSeconds": 4,
+        "exhaleSeconds": 6,
+        "inhaleText": "吸气",
+        "exhaleText": "呼气",
+        "cycles": 4
+      },
+      "presentation": {
+        "paletteId": "warm-paper-sage",
+        "visualAnchorId": "breath-orb"
+      },
+      "source": null
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 2,
+  "contentVersion": "2026.09.28.1",
+  "selectionPolicy": {
+    "methodWeights": {
+      "breathing": 0.0,
+      "sensory_grounding": 0.0,
+      "body_release": 0.0,
+      "emotion_labeling": 0.0,
+      "cognitive_calibration": 1.0,
+      "self_compassion": 0.0,
+      "micro_action_connection": 0.0,
+      "eastern_thought": 0.0
+    }
+  },
+  "items": [
+    {
+      "id": "unsafe-context-001",
+      "revision": 1,
+      "template": "reflection",
+      "method": "cognitive_calibration",
+      "states": ["uncertainty"],
+      "intensity": "gentle",
+      "durationSeconds": 25,
+      "randomSafe": false,
+      "enabled": true,
+      "validFrom": "2026-09-28T00:00:00Z",
+      "validUntil": null,
+      "content": {
+        "mainText": "这条内容需要上下文。",
+        "instructionText": "暂不进入随机池。",
+        "supportText": null
+      },
+      "presentation": {
+        "paletteId": "warm-paper-ink",
+        "visualAnchorId": "quiet-line"
+      },
+      "source": null
+    }
+  ]
+}

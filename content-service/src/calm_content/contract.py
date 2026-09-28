@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from datetime import datetime
+from enum import Enum
 import json
 from typing import Any, Mapping
 
@@ -32,53 +33,115 @@ class TypeWeights:
     reflection: float
 
 
+class ContentMethod(str, Enum):
+    BREATHING = "breathing"
+    SENSORY_GROUNDING = "sensory_grounding"
+    BODY_RELEASE = "body_release"
+    EMOTION_LABELING = "emotion_labeling"
+    COGNITIVE_CALIBRATION = "cognitive_calibration"
+    SELF_COMPASSION = "self_compassion"
+    MICRO_ACTION_CONNECTION = "micro_action_connection"
+    EASTERN_THOUGHT = "eastern_thought"
+
+
+class MomentTemplate(str, Enum):
+    BREATH_ORB = "breath_orb"
+    SENSORY_FOCUS = "sensory_focus"
+    BODY_RELEASE = "body_release"
+    REFLECTION = "reflection"
+    WISDOM = "wisdom"
+
+
+MethodWeights = Mapping[ContentMethod, float]
+
+
 @dataclass(frozen=True)
 class Source:
     title: str
     original_text: str
     citation: str
     rights: str
+    modern_note: str | None = None
 
 
 @dataclass(frozen=True)
-class ContentItem:
+class RuntimeContentItem:
     id: str
-    type: str
+    revision: int
+    template: MomentTemplate | str
+    method: ContentMethod
+    states: tuple[str, ...]
+    intensity: str
+    duration_seconds: int
+    random_safe: bool
     enabled: bool
     valid_from: datetime
     valid_until: datetime | None
-    tags: tuple[str, ...]
     palette_id: str
+    visual_anchor_id: str
+
+    @property
+    def type(self) -> str:
+        if isinstance(self, RuntimeBreathingItem):
+            return "breathing"
+        if isinstance(self, UnsupportedItem):
+            return self.remote_type
+        return "reflection"
+
+    @property
+    def tags(self) -> tuple[str, ...]:
+        return self.states
 
 
 @dataclass(frozen=True)
-class BreathingItem(ContentItem):
+class RuntimeBreathingItem(RuntimeContentItem):
+    main_text: str
+    instruction_text: str
+    support_text: str | None
     inhale_seconds: int
     exhale_seconds: int
     inhale_text: str
     exhale_text: str
-    support_text: str
+    cycles: int
 
 
 @dataclass(frozen=True)
-class ReflectionItem(ContentItem):
-    concept_mark: str | None
+class RuntimeGuidedItem(RuntimeContentItem):
     main_text: str
-    grounding_text: str
+    instruction_text: str
+    support_text: str | None
     source: Source | None
+    concept_mark: str | None
+
+    @property
+    def grounding_text(self) -> str:
+        return self.instruction_text
 
 
 @dataclass(frozen=True)
-class UnsupportedItem(ContentItem):
+class UnsupportedItem(RuntimeContentItem):
     remote_type: str
+
+
+ContentItem = RuntimeContentItem
+BreathingItem = RuntimeBreathingItem
+ReflectionItem = RuntimeGuidedItem
 
 
 @dataclass(frozen=True)
 class ContentPack:
     schema_version: int
     content_version: str
-    type_weights: TypeWeights
-    items: tuple[ContentItem, ...]
+    method_weights: MethodWeights
+    items: tuple[RuntimeContentItem, ...]
+    legacy_type_weights: TypeWeights | None = None
+
+    @property
+    def type_weights(self) -> TypeWeights:
+        if self.legacy_type_weights is not None:
+            return self.legacy_type_weights
+        breathing = self.method_weights.get(ContentMethod.BREATHING, 0.0)
+        return TypeWeights(breathing=breathing, reflection=1.0 - breathing)
 
 
 def decode_manifest(raw: bytes) -> Manifest:
@@ -95,24 +158,37 @@ def decode_manifest(raw: bytes) -> Manifest:
 
 def decode_pack(raw: bytes) -> ContentPack:
     root = _decode_object(raw, "$pack")
+    schema_version = _require_int(root, "schemaVersion", "$pack")
+    if schema_version == 1:
+        return _decode_v1_pack(root)
+    if schema_version == 2:
+        return _decode_v2_pack(root)
+    raise ContractError("unsupported_schema", "$pack.schemaVersion", "must be 1 or 2")
+
+
+def _decode_v1_pack(root: Mapping[str, Any]) -> ContentPack:
     policy = _require_object(root, "selectionPolicy", "$pack")
     weights = _require_object(policy, "typeWeights", "$pack.selectionPolicy")
     raw_items = root.get("items")
     if not isinstance(raw_items, list):
         raise ContractError("invalid_type", "$pack.items", "must be an array")
-
+    legacy_weights = TypeWeights(
+        breathing=_require_number(weights, "breathing", "$pack.selectionPolicy.typeWeights"),
+        reflection=_require_number(weights, "reflection", "$pack.selectionPolicy.typeWeights"),
+    )
     return ContentPack(
-        schema_version=_require_int(root, "schemaVersion", "$pack"),
+        schema_version=1,
         content_version=_require_string(root, "contentVersion", "$pack"),
-        type_weights=TypeWeights(
-            breathing=_require_number(weights, "breathing", "$pack.selectionPolicy.typeWeights"),
-            reflection=_require_number(weights, "reflection", "$pack.selectionPolicy.typeWeights"),
-        ),
-        items=tuple(_decode_item(value, index) for index, value in enumerate(raw_items)),
+        method_weights={
+            ContentMethod.BREATHING: legacy_weights.breathing,
+            ContentMethod.COGNITIVE_CALIBRATION: legacy_weights.reflection,
+        },
+        items=tuple(_decode_v1_item(value, index) for index, value in enumerate(raw_items)),
+        legacy_type_weights=legacy_weights,
     )
 
 
-def _decode_item(value: Any, index: int) -> ContentItem:
+def _decode_v1_item(value: Any, index: int) -> RuntimeContentItem:
     path = f"$pack.items[{index}]"
     if not isinstance(value, Mapping):
         raise ContractError("invalid_type", path, "must be an object")
@@ -127,12 +203,18 @@ def _decode_item(value: Any, index: int) -> ContentItem:
     if remote_type not in {"breathing", "reflection"}:
         return UnsupportedItem(
             id=item_id,
-            type=remote_type,
+            revision=1,
+            template=remote_type,
+            method=ContentMethod.COGNITIVE_CALIBRATION,
+            states=tags,
+            intensity="gentle",
+            duration_seconds=20,
+            random_safe=False,
             enabled=enabled,
             valid_from=valid_from,
             valid_until=valid_until,
-            tags=tags,
             palette_id="",
+            visual_anchor_id="",
             remote_type=remote_type,
         )
 
@@ -142,53 +224,148 @@ def _decode_item(value: Any, index: int) -> ContentItem:
 
     common = {
         "id": item_id,
-        "type": remote_type,
+        "revision": 1,
+        "template": (
+            MomentTemplate.BREATH_ORB if remote_type == "breathing" else MomentTemplate.REFLECTION
+        ),
+        "method": (
+            ContentMethod.BREATHING
+            if remote_type == "breathing"
+            else ContentMethod.COGNITIVE_CALIBRATION
+        ),
+        "states": tags,
+        "intensity": "gentle",
+        "duration_seconds": 20,
+        "random_safe": True,
         "enabled": enabled,
         "valid_from": valid_from,
         "valid_until": valid_until,
-        "tags": tags,
         "palette_id": palette_id,
+        "visual_anchor_id": "breath-orb" if remote_type == "breathing" else "quiet-line",
     }
     if remote_type == "breathing":
-        return BreathingItem(
+        inhale_seconds = _require_int(payload, "inhaleSeconds", f"{path}.payload")
+        exhale_seconds = _require_int(payload, "exhaleSeconds", f"{path}.payload")
+        support_text = _require_string(payload, "supportText", f"{path}.payload")
+        return RuntimeBreathingItem(
             **common,
-            inhale_seconds=_require_int(payload, "inhaleSeconds", f"{path}.payload"),
-            exhale_seconds=_require_int(payload, "exhaleSeconds", f"{path}.payload"),
+            main_text=support_text,
+            instruction_text=support_text,
+            support_text=support_text,
+            inhale_seconds=inhale_seconds,
+            exhale_seconds=exhale_seconds,
             inhale_text=_require_string(payload, "inhaleText", f"{path}.payload"),
             exhale_text=_require_string(payload, "exhaleText", f"{path}.payload"),
-            support_text=_require_string(payload, "supportText", f"{path}.payload"),
+            cycles=4,
         )
 
-    source_value = payload.get("source")
-    source = None
-    if source_value is not None:
-        if not isinstance(source_value, Mapping):
-            raise ContractError("invalid_type", f"{path}.payload.source", "must be an object")
-        source = Source(
-            title=_require_string(source_value, "title", f"{path}.payload.source", allow_empty=True),
-            original_text=_require_string(
-                source_value,
-                "originalText",
-                f"{path}.payload.source",
-                allow_empty=True,
-            ),
-            citation=_require_string(
-                source_value,
-                "citation",
-                f"{path}.payload.source",
-                allow_empty=True,
-            ),
-            rights=_require_string(source_value, "rights", f"{path}.payload.source", allow_empty=True),
-        )
+    source = _decode_source(payload.get("source"), f"{path}.payload.source")
     concept_mark = payload.get("conceptMark")
     if concept_mark is not None and not isinstance(concept_mark, str):
         raise ContractError("invalid_type", f"{path}.payload.conceptMark", "must be a string")
-    return ReflectionItem(
+    return RuntimeGuidedItem(
         **common,
-        concept_mark=concept_mark,
         main_text=_require_string(payload, "mainText", f"{path}.payload"),
-        grounding_text=_require_string(payload, "groundingText", f"{path}.payload"),
+        instruction_text=_require_string(payload, "groundingText", f"{path}.payload"),
+        support_text=None,
         source=source,
+        concept_mark=concept_mark,
+    )
+
+
+def _decode_v2_pack(root: Mapping[str, Any]) -> ContentPack:
+    policy = _require_object(root, "selectionPolicy", "$pack")
+    raw_weights = _require_object(policy, "methodWeights", "$pack.selectionPolicy")
+    raw_items = root.get("items")
+    if not isinstance(raw_items, list):
+        raise ContractError("invalid_type", "$pack.items", "must be an array")
+    return ContentPack(
+        schema_version=2,
+        content_version=_require_string(root, "contentVersion", "$pack"),
+        method_weights={
+            method: _require_number(
+                raw_weights,
+                method.value,
+                "$pack.selectionPolicy.methodWeights",
+            )
+            for method in ContentMethod
+        },
+        items=tuple(_decode_v2_item(value, index) for index, value in enumerate(raw_items)),
+    )
+
+
+def _decode_v2_item(value: Any, index: int) -> RuntimeContentItem:
+    path = f"$pack.items[{index}]"
+    if not isinstance(value, Mapping):
+        raise ContractError("invalid_type", path, "must be an object")
+    method_text = _require_string(value, "method", path)
+    try:
+        method = ContentMethod(method_text)
+    except ValueError as error:
+        raise ContractError("unsupported_method", f"{path}.method", method_text) from error
+    template_text = _require_string(value, "template", path)
+    try:
+        template: MomentTemplate | str = MomentTemplate(template_text)
+    except ValueError:
+        template = template_text
+    presentation = _require_object(value, "presentation", path)
+    common = {
+        "id": _require_string(value, "id", path),
+        "revision": _require_int(value, "revision", path),
+        "template": template,
+        "method": method,
+        "states": _require_string_array(value, "states", path),
+        "intensity": _require_string(value, "intensity", path),
+        "duration_seconds": _require_int(value, "durationSeconds", path),
+        "random_safe": _require_bool(value, "randomSafe", path),
+        "enabled": _require_bool(value, "enabled", path),
+        "valid_from": _require_datetime(value, "validFrom", path),
+        "valid_until": _optional_datetime(value, "validUntil", path),
+        "palette_id": _require_string(presentation, "paletteId", f"{path}.presentation"),
+        "visual_anchor_id": _require_string(
+            presentation,
+            "visualAnchorId",
+            f"{path}.presentation",
+        ),
+    }
+    if not isinstance(template, MomentTemplate):
+        return UnsupportedItem(**common, remote_type=template)
+    content = _require_object(value, "content", path)
+    source = _decode_source(value.get("source"), f"{path}.source")
+    text_fields = {
+        "main_text": _require_string(content, "mainText", f"{path}.content"),
+        "instruction_text": _require_string(content, "instructionText", f"{path}.content"),
+        "support_text": _optional_string(content, "supportText", f"{path}.content"),
+    }
+    if template is MomentTemplate.BREATH_ORB:
+        return RuntimeBreathingItem(
+            **common,
+            **text_fields,
+            inhale_seconds=_require_int(content, "inhaleSeconds", f"{path}.content"),
+            exhale_seconds=_require_int(content, "exhaleSeconds", f"{path}.content"),
+            inhale_text=_require_string(content, "inhaleText", f"{path}.content"),
+            exhale_text=_require_string(content, "exhaleText", f"{path}.content"),
+            cycles=_require_int(content, "cycles", f"{path}.content"),
+        )
+    return RuntimeGuidedItem(
+        **common,
+        **text_fields,
+        source=source,
+        concept_mark=None,
+    )
+
+
+def _decode_source(value: Any, path: str) -> Source | None:
+    if value is None:
+        return None
+    if not isinstance(value, Mapping):
+        raise ContractError("invalid_type", path, "must be an object")
+    return Source(
+        title=_require_string(value, "title", path, allow_empty=True),
+        original_text=_require_string(value, "originalText", path, allow_empty=True),
+        citation=_require_string(value, "citation", path, allow_empty=True),
+        rights=_require_string(value, "rights", path, allow_empty=True),
+        modern_note=_optional_string(value, "modernNote", path),
     )
 
 
@@ -219,6 +396,15 @@ def _require_string(
     result = value.get(key)
     if not isinstance(result, str) or (not allow_empty and not result.strip()):
         raise ContractError("invalid_type", f"{path}.{key}", "must be a non-empty string")
+    return result
+
+
+def _optional_string(value: Mapping[str, Any], key: str, path: str) -> str | None:
+    result = value.get(key)
+    if result is None:
+        return None
+    if not isinstance(result, str):
+        raise ContractError("invalid_type", f"{path}.{key}", "must be a string or null")
     return result
 
 

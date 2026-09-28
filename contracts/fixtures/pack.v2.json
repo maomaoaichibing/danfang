@@ -1,0 +1,213 @@
+{
+  "schemaVersion": 2,
+  "contentVersion": "2026.09.28.1",
+  "selectionPolicy": {
+    "methodWeights": {
+      "breathing": 0.2,
+      "sensory_grounding": 0.2,
+      "body_release": 0.1,
+      "emotion_labeling": 0.1,
+      "cognitive_calibration": 0.1,
+      "self_compassion": 0.1,
+      "micro_action_connection": 0.1,
+      "eastern_thought": 0.1
+    }
+  },
+  "items": [
+    {
+      "id": "breathing-soft-001",
+      "revision": 1,
+      "template": "breath_orb",
+      "method": "breathing",
+      "states": ["tension"],
+      "intensity": "gentle",
+      "durationSeconds": 40,
+      "randomSafe": true,
+      "enabled": true,
+      "validFrom": "2026-09-28T00:00:00+00:00",
+      "validUntil": null,
+      "content": {
+        "mainText": "不用把自己调好，先让这一口气走完。",
+        "instructionText": "跟着圆圈，舒服地呼吸四轮。",
+        "supportText": "不舒服时，回到平常呼吸。",
+        "inhaleSeconds": 4,
+        "exhaleSeconds": 6,
+        "inhaleText": "轻轻吸气",
+        "exhaleText": "自然呼气",
+        "cycles": 4
+      },
+      "presentation": {
+        "paletteId": "warm-paper-sage",
+        "visualAnchorId": "breath-orb"
+      },
+      "source": null
+    },
+    {
+      "id": "grounding-colors-001",
+      "revision": 1,
+      "template": "sensory_focus",
+      "method": "sensory_grounding",
+      "states": ["rumination", "loss_of_control"],
+      "intensity": "gentle",
+      "durationSeconds": 25,
+      "randomSafe": true,
+      "enabled": true,
+      "validFrom": "2026-09-28T00:00:00+00:00",
+      "validUntil": null,
+      "content": {
+        "mainText": "此刻，先回到你所在的地方。",
+        "instructionText": "慢慢找出视野里三种不同的颜色。",
+        "supportText": null
+      },
+      "presentation": {
+        "paletteId": "warm-paper-sage",
+        "visualAnchorId": "three-soft-dots"
+      },
+      "source": null
+    },
+    {
+      "id": "body-jaw-001",
+      "revision": 1,
+      "template": "body_release",
+      "method": "body_release",
+      "states": ["tension", "fatigue"],
+      "intensity": "gentle",
+      "durationSeconds": 20,
+      "randomSafe": true,
+      "enabled": true,
+      "validFrom": "2026-09-28T00:00:00+00:00",
+      "validUntil": null,
+      "content": {
+        "mainText": "身体可能还在替你用力。",
+        "instructionText": "让舌尖离开上颚，停留十秒。",
+        "supportText": null
+      },
+      "presentation": {
+        "paletteId": "warm-paper-stone",
+        "visualAnchorId": "soft-jaw-line"
+      },
+      "source": null
+    },
+    {
+      "id": "emotion-name-001",
+      "revision": 1,
+      "template": "reflection",
+      "method": "emotion_labeling",
+      "states": ["uncertainty"],
+      "intensity": "gentle",
+      "durationSeconds": 25,
+      "randomSafe": true,
+      "enabled": true,
+      "validFrom": "2026-09-28T00:00:00+00:00",
+      "validUntil": null,
+      "content": {
+        "mainText": "有一份不安正在这里，但它不是全部。",
+        "instructionText": "在心里补完：我注意到，现在有一些……",
+        "supportText": null
+      },
+      "presentation": {
+        "paletteId": "warm-paper-mist",
+        "visualAnchorId": "soft-cloud"
+      },
+      "source": null
+    },
+    {
+      "id": "cognitive-fact-001",
+      "revision": 1,
+      "template": "reflection",
+      "method": "cognitive_calibration",
+      "states": ["rumination", "uncertainty"],
+      "intensity": "gentle",
+      "durationSeconds": 30,
+      "randomSafe": true,
+      "enabled": true,
+      "validFrom": "2026-09-28T00:00:00+00:00",
+      "validUntil": null,
+      "content": {
+        "mainText": "先把事实和猜测分开。",
+        "instructionText": "只问：哪一部分是我确定知道的？",
+        "supportText": null
+      },
+      "presentation": {
+        "paletteId": "warm-paper-ink",
+        "visualAnchorId": "split-lines"
+      },
+      "source": null
+    },
+    {
+      "id": "compassion-friend-001",
+      "revision": 1,
+      "template": "reflection",
+      "method": "self_compassion",
+      "states": ["self_criticism", "fatigue"],
+      "intensity": "gentle",
+      "durationSeconds": 30,
+      "randomSafe": true,
+      "enabled": true,
+      "validFrom": "2026-09-28T00:00:00+00:00",
+      "validUntil": null,
+      "content": {
+        "mainText": "你不必在难受的时候，同时责怪自己。",
+        "instructionText": "把那句话改成你会对疲惫朋友说的版本。",
+        "supportText": null
+      },
+      "presentation": {
+        "paletteId": "warm-paper-sage",
+        "visualAnchorId": "warm-glow"
+      },
+      "source": null
+    },
+    {
+      "id": "action-palm-001",
+      "revision": 1,
+      "template": "sensory_focus",
+      "method": "micro_action_connection",
+      "states": ["loss_of_control", "fatigue"],
+      "intensity": "gentle",
+      "durationSeconds": 40,
+      "randomSafe": true,
+      "enabled": true,
+      "validFrom": "2026-09-28T00:00:00+00:00",
+      "validUntil": null,
+      "content": {
+        "mainText": "现在不用解决整件事。",
+        "instructionText": "只整理眼前一个手掌大小的地方，然后停下。",
+        "supportText": null
+      },
+      "presentation": {
+        "paletteId": "warm-paper-stone",
+        "visualAnchorId": "small-clear-space"
+      },
+      "source": null
+    },
+    {
+      "id": "wisdom-unheld-001",
+      "revision": 1,
+      "template": "wisdom",
+      "method": "eastern_thought",
+      "states": ["rumination", "uncertainty"],
+      "intensity": "gentle",
+      "durationSeconds": 25,
+      "randomSafe": true,
+      "enabled": true,
+      "validFrom": "2026-09-28T00:00:00+00:00",
+      "validUntil": null,
+      "content": {
+        "mainText": "不必让心停在一个结论里。",
+        "instructionText": "留意眼前一件小事，让注意力停十秒。",
+        "supportText": null
+      },
+      "presentation": {
+        "paletteId": "warm-paper-ink",
+        "visualAnchorId": "soft-ripple"
+      },
+      "source": {
+        "title": "金刚般若波罗蜜经",
+        "originalText": "应无所住，而生其心。",
+        "citation": "《金刚般若波罗蜜经》核对版",
+        "rights": "public_domain",
+        "modernNote": "不必被眼前的一个念头困住。"
+      }
+    }
+  ]
+}
