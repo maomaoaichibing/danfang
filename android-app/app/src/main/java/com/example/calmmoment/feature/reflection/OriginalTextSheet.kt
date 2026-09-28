@@ -52,7 +52,9 @@ fun OriginalTextSheet(
                     text = source.title,
                     style = MaterialTheme.typography.titleLarge,
                     color = MaterialTheme.colorScheme.onSurface,
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier
+                        .weight(1f)
+                        .testTag("source-title"),
                 )
                 IconButton(
                     onClick = onDismiss,
@@ -67,13 +69,31 @@ fun OriginalTextSheet(
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurface,
                 textAlign = TextAlign.Start,
+                modifier = Modifier.testTag("source-original"),
             )
             Spacer(Modifier.height(24.dp))
             Text(
                 text = source.citation,
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.62f),
+                modifier = Modifier.testTag("source-citation"),
             )
+            source.modernNote?.takeIf(String::isNotBlank)?.let { modernNote ->
+                Spacer(Modifier.height(28.dp))
+                Text(
+                    text = "现代解释",
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.62f),
+                    modifier = Modifier.testTag("source-modern-label"),
+                )
+                Spacer(Modifier.height(10.dp))
+                Text(
+                    text = modernNote,
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    modifier = Modifier.testTag("source-modern-note"),
+                )
+            }
         }
     }
 }

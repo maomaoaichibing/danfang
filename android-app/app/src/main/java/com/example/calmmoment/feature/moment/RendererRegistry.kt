@@ -11,6 +11,7 @@ enum class RendererKind {
     SENSORY_FOCUS,
     BODY_RELEASE,
     REFLECTION,
+    WISDOM,
     UNSUPPORTED,
 }
 
@@ -24,7 +25,8 @@ object RendererRegistry {
         is GuidedItem -> when (item.template) {
             MomentTemplate.SENSORY_FOCUS -> RendererKind.SENSORY_FOCUS
             MomentTemplate.BODY_RELEASE -> RendererKind.BODY_RELEASE
-            MomentTemplate.REFLECTION, MomentTemplate.WISDOM -> RendererKind.REFLECTION
+            MomentTemplate.REFLECTION -> RendererKind.REFLECTION
+            MomentTemplate.WISDOM -> RendererKind.WISDOM
             MomentTemplate.BREATH_ORB -> RendererKind.UNSUPPORTED
         }
         is UnsupportedItem -> RendererKind.UNSUPPORTED

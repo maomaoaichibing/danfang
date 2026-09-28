@@ -8,18 +8,12 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
-import androidx.compose.ui.test.assertHasClickAction
-import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.junit4.createComposeRule
-import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.performClick
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.Density
-import androidx.test.espresso.Espresso.pressBack
+import androidx.compose.ui.unit.dp
 import com.example.calmmoment.core.model.ReflectionItem
 import com.example.calmmoment.core.model.Source
 import com.example.calmmoment.ui.theme.CalmMomentTheme
@@ -32,80 +26,43 @@ class ReflectionMomentTest {
     val composeRule = createComposeRule()
 
     @Test
-    fun rendersMainAndGroundingTextWithoutSourceAction() {
+    fun reflectionRendersMainAndInstructionWithoutSourceAction() {
         composeRule.setContent {
-            CalmMomentTheme { ReflectionMoment(item = item(source = null)) }
+            CalmMomentTheme { ReflectionMoment(item = item(source = source())) }
         }
 
         composeRule.onNodeWithText("此刻的念头正在经过，不必把它认作全部的自己。").assertExists()
         composeRule.onNodeWithText("感受一下双脚与地面的接触。").assertExists()
-        composeRule.onNodeWithText("原文").assertDoesNotExist()
-        composeRule.onNodeWithTag("moment-main").assert(SemanticsMatcher.keyNotDefined(SemanticsProperties.VerticalScrollAxisRange))
+        composeRule.onNodeWithText("查看原文").assertDoesNotExist()
+        composeRule.onNodeWithTag("moment-main")
+            .assert(SemanticsMatcher.keyNotDefined(SemanticsProperties.VerticalScrollAxisRange))
     }
 
     @Test
-    fun sourceActionIsAccessibleAndOpensThenDismissesSheet() {
-        val item = item(source = source())
+    fun talkBackTraversalKeepsConceptThenMainThenInstruction() {
         composeRule.setContent {
-            CalmMomentTheme { ReflectionMoment(item = item) }
-        }
-
-        composeRule.onNodeWithText("原文")
-            .assertExists()
-            .assertHasClickAction()
-            .assertHeightIsAtLeast(48.dp)
-            .performClick()
-        composeRule.onNodeWithText("般若波罗蜜多心经").assertExists()
-        composeRule.onNodeWithText("照见五蕴皆空，度一切苦厄。").assertExists()
-        composeRule.onNodeWithText("《般若波罗蜜多心经》玄奘译本").assertExists()
-        composeRule.onNodeWithTag("original-sheet-scroll").assert(hasScrollAction())
-
-        composeRule.onNodeWithContentDescription("关闭原文").performClick()
-        composeRule.onNodeWithText("照见五蕴皆空，度一切苦厄。").assertDoesNotExist()
-        composeRule.onNodeWithText(item.mainText).assertExists()
-    }
-
-    @Test
-    fun systemBackDismissesSheetWithoutChangingMoment() {
-        val item = item(source = source())
-        composeRule.setContent {
-            CalmMomentTheme { ReflectionMoment(item = item) }
-        }
-        composeRule.onNodeWithText("原文").performClick()
-
-        pressBack()
-
-        composeRule.onNodeWithText(source().originalText).assertDoesNotExist()
-        composeRule.onNodeWithText(item.mainText).assertExists()
-    }
-
-    @Test
-    fun talkBackTraversalKeepsConceptThenMainThenGroundingThenSource() {
-        composeRule.setContent {
-            CalmMomentTheme { ReflectionMoment(item = item(source = source())) }
+            CalmMomentTheme { ReflectionMoment(item = item(source = null)) }
         }
 
         composeRule.onNodeWithTag("concept-mark").assert(traversalIndex(0f))
         composeRule.onNodeWithTag("main-text").assert(traversalIndex(1f))
         composeRule.onNodeWithTag("grounding-text").assert(traversalIndex(2f))
-        composeRule.onNodeWithTag("source-action").assert(traversalIndex(3f))
     }
 
     @Test
     fun maximumContentRemainsVisibleOnSmallScreenWithLargeText() {
         val main = "念".repeat(48)
-        val grounding = "脚".repeat(28)
+        val instruction = "脚".repeat(28)
         composeRule.setContent {
             val density = LocalDensity.current
-            CompositionLocalProvider(
-                LocalDensity provides Density(density.density, fontScale = 1.3f),
-            ) {
+            CompositionLocalProvider(LocalDensity provides Density(density.density, 1.3f)) {
                 CalmMomentTheme {
                     Box(Modifier.size(width = 320.dp, height = 480.dp)) {
                         ReflectionMoment(
-                            item = item(source = source()).copy(
+                            item = item(source = null).copy(
                                 mainText = main,
-                                groundingText = grounding,
+                                groundingText = instruction,
+                                instructionText = instruction,
                             ),
                         )
                     }
@@ -114,8 +71,7 @@ class ReflectionMomentTest {
         }
 
         composeRule.onNodeWithText(main).assertIsDisplayed()
-        composeRule.onNodeWithText(grounding).assertIsDisplayed()
-        composeRule.onNodeWithTag("source-action").assertIsDisplayed()
+        composeRule.onNodeWithText(instruction).assertIsDisplayed()
     }
 
     private fun traversalIndex(index: Float) =
@@ -139,5 +95,6 @@ class ReflectionMomentTest {
         originalText = "照见五蕴皆空，度一切苦厄。",
         citation = "《般若波罗蜜多心经》玄奘译本",
         rights = "public_domain",
+        modernNote = "这不是要否定感受，而是先松开把感受当成全部的那一刻。",
     )
 }

@@ -19,6 +19,7 @@ import com.example.calmmoment.feature.body.BodyReleaseMoment
 import com.example.calmmoment.feature.breathing.BreathingMoment
 import com.example.calmmoment.feature.grounding.SensoryFocusMoment
 import com.example.calmmoment.feature.reflection.ReflectionMoment
+import com.example.calmmoment.feature.wisdom.WisdomMoment
 
 @Composable
 fun MomentScreen(
@@ -59,6 +60,9 @@ fun MomentScreen(
                             reduceMotion = reduceMotion,
                         )
                         RendererKind.REFLECTION -> ReflectionMoment(
+                            item = state.item as ReflectionItem,
+                        )
+                        RendererKind.WISDOM -> WisdomMoment(
                             item = state.item as ReflectionItem,
                         )
                         RendererKind.UNSUPPORTED -> Unit
