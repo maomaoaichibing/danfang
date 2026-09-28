@@ -26,6 +26,10 @@ ANDROID_HOME="$HOME/Library/Android/sdk" ./gradlew :app:testDebugUnitTest :app:l
 
 调试 APK 输出到 `app/build/outputs/apk/debug/app-debug.apk`。应用标识 `com.example.calmmoment` 仍是调试占位符，正式发布前必须确定包名、签名与生产内容域名。
 
+### Debug 内容审阅模式
+
+Debug 构建会按 `initial-pack.v2.json` 中的原始顺序加载全部 60 条内容：向上滑看下一条，向下滑看上一条，首尾停止且不循环；右上角以轻量 `N / 60` 标记当前位置。此模式仅用于逐条审阅内容，Release 构建仍保持每次有意义的打开只随机呈现一件事，也没有“换一个”入口。
+
 ## 本地内容服务联调
 
 下面的 HTTP 配置只存在于 `debug` source set，且仅允许 Android 模拟器访问宿主机地址 `10.0.2.2`。release 构建仍由 `ManifestClient` 强制 HTTPS 与主机白名单。

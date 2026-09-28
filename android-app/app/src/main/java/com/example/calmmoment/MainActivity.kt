@@ -10,6 +10,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.calmmoment.core.model.ContentDecoder
+import com.example.calmmoment.feature.moment.ContentReviewScreen
 import com.example.calmmoment.feature.moment.MomentScreen
 import com.example.calmmoment.feature.moment.MomentViewModel
 import com.example.calmmoment.ui.theme.CalmMomentTheme
@@ -18,15 +20,29 @@ class MainActivity : ComponentActivity() {
     private val graph by lazy { AppGraph.create(applicationContext) }
     private val viewModel by viewModels<MomentViewModel> { graph.momentViewModelFactory }
     private val animationScaleState by lazy { AnimationScaleState(::animationScale) }
+    private val debugReviewItems by lazy {
+        runCatching {
+            assets.open("initial-pack.v2.json").use { stream ->
+                ContentDecoder.decodePack(stream.readBytes()).items
+            }
+        }.getOrDefault(emptyList())
+    }
     private var hasEnteredForeground = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         onBackPressedDispatcher.addCallback(this) { finish() }
         setContent {
-            val state by viewModel.uiState.collectAsStateWithLifecycle()
             CalmMomentTheme {
-                MomentScreen(state = state, reduceMotion = animationScaleState.reduceMotion)
+                if (BuildConfig.DEBUG) {
+                    ContentReviewScreen(
+                        items = debugReviewItems,
+                        reduceMotion = animationScaleState.reduceMotion,
+                    )
+                } else {
+                    val state by viewModel.uiState.collectAsStateWithLifecycle()
+                    MomentScreen(state = state, reduceMotion = animationScaleState.reduceMotion)
+                }
             }
         }
     }
@@ -38,6 +54,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onStart() {
         super.onStart()
+        if (BuildConfig.DEBUG) return
         if (hasEnteredForeground) {
             viewModel.open()
         } else {
@@ -46,7 +63,9 @@ class MainActivity : ComponentActivity() {
     }
 
     override fun onStop() {
-        viewModel.onBackgrounded()
+        if (!BuildConfig.DEBUG) {
+            viewModel.onBackgrounded()
+        }
         super.onStop()
     }
 
