@@ -23,7 +23,9 @@ class BrandingTest {
         assertNotEquals("launcher icon must be declared", 0, applicationInfo.icon)
         assertNotEquals("round launcher icon resource must exist", 0, roundIconResource)
 
-        val launcherIcon = packageManager.getApplicationIcon(applicationInfo)
+        // Some OEM package managers rasterize or wrap the launcher-facing drawable.
+        // Resolve the declared resource directly so this test verifies our APK, not launcher rendering.
+        val launcherIcon = context.getDrawable(applicationInfo.icon)
         val roundIcon = context.getDrawable(roundIconResource)
         assertTrue("launcher icon must be adaptive", launcherIcon is AdaptiveIconDrawable)
         assertTrue("round launcher icon must be adaptive", roundIcon is AdaptiveIconDrawable)

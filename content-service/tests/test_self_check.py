@@ -73,7 +73,7 @@ def test_self_check_accepts_valid_v2_launch_pair(tmp_path: Path) -> None:
         report = check_service(base_url)
 
     assert report.ok is True
-    assert report.manifest_version == "2026.09.28.1"
+    assert report.manifest_version == "2026.09.28.2"
     assert report.item_count == 60
     assert report.problems == ()
 

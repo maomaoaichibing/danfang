@@ -37,13 +37,15 @@ class DebugContentReviewTest {
     fun debugReviewMovesSequentiallyThroughBundledContent() {
         composeRule.onNodeWithTag("content-review-progress")
             .assertTextEquals("1 / 60")
-        composeRule.onNodeWithText("身体可能还在替你用力。").assertIsDisplayed()
+        composeRule.onNodeWithText("你想固定的不是现实，而是现实给你的确定感。")
+            .assertIsDisplayed()
 
         composeRule.onNodeWithTag("content-review-pager").performTouchInput { swipeUp() }
         composeRule.waitUntil(timeoutMillis = 5_000) {
             composeRule.onAllNodesWithText("2 / 60").fetchSemanticsNodes().isNotEmpty()
         }
-        composeRule.onNodeWithText("肩膀也许还提着一件事。").assertIsDisplayed()
+        composeRule.onNodeWithText("痛苦被当作永恒时，才获得第二层重量。")
+            .assertIsDisplayed()
 
         composeRule.onNodeWithTag("content-review-pager").performTouchInput { swipeDown() }
         composeRule.onNodeWithTag("content-review-progress")

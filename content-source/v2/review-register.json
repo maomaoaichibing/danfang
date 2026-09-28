@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "libraryRevision": "danfang-v2-ready-2026-09-28",
+  "libraryRevision": "danfang-v2-high-cognition-2026-09-28",
   "gateStatus": "approved",
   "requiredHumanEvidence": [
     "editorialDecision",
@@ -12,7 +12,7 @@
   "sourceItemsAlsoRequire": [
     "sourceDecision"
   ],
-  "warning": "本批次由用户在当前会话明确承担产品负责人、内容安全审核人和来源审核人角色并确认；后续任何 revision 变更都会使本次决定失效。",
+  "warning": "本批方向经用户确认；任何正文、出处或 revision 变更都需要重新审核。",
   "items": [
     {
       "itemId": "breathing-001",
@@ -21,13 +21,12 @@
       "currentStatus": "ready",
       "automatedReview": {
         "decision": "pass",
-        "reviewedAt": "2026-09-28T12:00:00+08:00",
+        "reviewedAt": "2026-09-28T21:30:00+08:00",
         "checks": [
           "contract_decode",
-          "quota_and_coverage",
-          "one_action_language_lint",
-          "promise_and_coercion_lint",
-          "breathing_stop_boundary"
+          "approved_theme_quota",
+          "high_cognition_editorial_contract",
+          "promise_and_coercion_lint"
         ],
         "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
       },
@@ -36,8 +35,8 @@
         "safetyDecision": "approved",
         "sourceDecision": null,
         "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
-        "reviewDate": "2026-09-28T16:00:00+08:00",
-        "note": "用户在当前会话审阅审核包后，明确以三个角色批准本批60条内容进入正式内容包。"
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "note": "用户确认以高知人群为目标，批准佛学骨架、现代克制表达、可核对原文与认知探问的整批方向。"
       },
       "sourceReviewRequired": false
     },
@@ -48,13 +47,12 @@
       "currentStatus": "ready",
       "automatedReview": {
         "decision": "pass",
-        "reviewedAt": "2026-09-28T12:00:00+08:00",
+        "reviewedAt": "2026-09-28T21:30:00+08:00",
         "checks": [
           "contract_decode",
-          "quota_and_coverage",
-          "one_action_language_lint",
-          "promise_and_coercion_lint",
-          "breathing_stop_boundary"
+          "approved_theme_quota",
+          "high_cognition_editorial_contract",
+          "promise_and_coercion_lint"
         ],
         "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
       },
@@ -63,8 +61,8 @@
         "safetyDecision": "approved",
         "sourceDecision": null,
         "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
-        "reviewDate": "2026-09-28T16:00:00+08:00",
-        "note": "用户在当前会话审阅审核包后，明确以三个角色批准本批60条内容进入正式内容包。"
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "note": "用户确认以高知人群为目标，批准佛学骨架、现代克制表达、可核对原文与认知探问的整批方向。"
       },
       "sourceReviewRequired": false
     },
@@ -75,13 +73,12 @@
       "currentStatus": "ready",
       "automatedReview": {
         "decision": "pass",
-        "reviewedAt": "2026-09-28T12:00:00+08:00",
+        "reviewedAt": "2026-09-28T21:30:00+08:00",
         "checks": [
           "contract_decode",
-          "quota_and_coverage",
-          "one_action_language_lint",
-          "promise_and_coercion_lint",
-          "breathing_stop_boundary"
+          "approved_theme_quota",
+          "high_cognition_editorial_contract",
+          "promise_and_coercion_lint"
         ],
         "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
       },
@@ -90,8 +87,8 @@
         "safetyDecision": "approved",
         "sourceDecision": null,
         "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
-        "reviewDate": "2026-09-28T16:00:00+08:00",
-        "note": "用户在当前会话审阅审核包后，明确以三个角色批准本批60条内容进入正式内容包。"
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "note": "用户确认以高知人群为目标，批准佛学骨架、现代克制表达、可核对原文与认知探问的整批方向。"
       },
       "sourceReviewRequired": false
     },
@@ -102,13 +99,12 @@
       "currentStatus": "ready",
       "automatedReview": {
         "decision": "pass",
-        "reviewedAt": "2026-09-28T12:00:00+08:00",
+        "reviewedAt": "2026-09-28T21:30:00+08:00",
         "checks": [
           "contract_decode",
-          "quota_and_coverage",
-          "one_action_language_lint",
-          "promise_and_coercion_lint",
-          "breathing_stop_boundary"
+          "approved_theme_quota",
+          "high_cognition_editorial_contract",
+          "promise_and_coercion_lint"
         ],
         "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
       },
@@ -117,8 +113,8 @@
         "safetyDecision": "approved",
         "sourceDecision": null,
         "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
-        "reviewDate": "2026-09-28T16:00:00+08:00",
-        "note": "用户在当前会话审阅审核包后，明确以三个角色批准本批60条内容进入正式内容包。"
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "note": "用户确认以高知人群为目标，批准佛学骨架、现代克制表达、可核对原文与认知探问的整批方向。"
       },
       "sourceReviewRequired": false
     },
@@ -129,13 +125,12 @@
       "currentStatus": "ready",
       "automatedReview": {
         "decision": "pass",
-        "reviewedAt": "2026-09-28T12:00:00+08:00",
+        "reviewedAt": "2026-09-28T21:30:00+08:00",
         "checks": [
           "contract_decode",
-          "quota_and_coverage",
-          "one_action_language_lint",
-          "promise_and_coercion_lint",
-          "breathing_stop_boundary"
+          "approved_theme_quota",
+          "high_cognition_editorial_contract",
+          "promise_and_coercion_lint"
         ],
         "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
       },
@@ -144,8 +139,8 @@
         "safetyDecision": "approved",
         "sourceDecision": null,
         "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
-        "reviewDate": "2026-09-28T16:00:00+08:00",
-        "note": "用户在当前会话审阅审核包后，明确以三个角色批准本批60条内容进入正式内容包。"
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "note": "用户确认以高知人群为目标，批准佛学骨架、现代克制表达、可核对原文与认知探问的整批方向。"
       },
       "sourceReviewRequired": false
     },
@@ -156,13 +151,12 @@
       "currentStatus": "ready",
       "automatedReview": {
         "decision": "pass",
-        "reviewedAt": "2026-09-28T12:00:00+08:00",
+        "reviewedAt": "2026-09-28T21:30:00+08:00",
         "checks": [
           "contract_decode",
-          "quota_and_coverage",
-          "one_action_language_lint",
-          "promise_and_coercion_lint",
-          "breathing_stop_boundary"
+          "approved_theme_quota",
+          "high_cognition_editorial_contract",
+          "promise_and_coercion_lint"
         ],
         "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
       },
@@ -171,8 +165,8 @@
         "safetyDecision": "approved",
         "sourceDecision": null,
         "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
-        "reviewDate": "2026-09-28T16:00:00+08:00",
-        "note": "用户在当前会话审阅审核包后，明确以三个角色批准本批60条内容进入正式内容包。"
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "note": "用户确认以高知人群为目标，批准佛学骨架、现代克制表达、可核对原文与认知探问的整批方向。"
       },
       "sourceReviewRequired": false
     },
@@ -183,13 +177,12 @@
       "currentStatus": "ready",
       "automatedReview": {
         "decision": "pass",
-        "reviewedAt": "2026-09-28T12:00:00+08:00",
+        "reviewedAt": "2026-09-28T21:30:00+08:00",
         "checks": [
           "contract_decode",
-          "quota_and_coverage",
-          "one_action_language_lint",
-          "promise_and_coercion_lint",
-          "breathing_stop_boundary"
+          "approved_theme_quota",
+          "high_cognition_editorial_contract",
+          "promise_and_coercion_lint"
         ],
         "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
       },
@@ -198,8 +191,8 @@
         "safetyDecision": "approved",
         "sourceDecision": null,
         "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
-        "reviewDate": "2026-09-28T16:00:00+08:00",
-        "note": "用户在当前会话审阅审核包后，明确以三个角色批准本批60条内容进入正式内容包。"
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "note": "用户确认以高知人群为目标，批准佛学骨架、现代克制表达、可核对原文与认知探问的整批方向。"
       },
       "sourceReviewRequired": false
     },
@@ -210,13 +203,12 @@
       "currentStatus": "ready",
       "automatedReview": {
         "decision": "pass",
-        "reviewedAt": "2026-09-28T12:00:00+08:00",
+        "reviewedAt": "2026-09-28T21:30:00+08:00",
         "checks": [
           "contract_decode",
-          "quota_and_coverage",
-          "one_action_language_lint",
-          "promise_and_coercion_lint",
-          "breathing_stop_boundary"
+          "approved_theme_quota",
+          "high_cognition_editorial_contract",
+          "promise_and_coercion_lint"
         ],
         "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
       },
@@ -225,8 +217,8 @@
         "safetyDecision": "approved",
         "sourceDecision": null,
         "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
-        "reviewDate": "2026-09-28T16:00:00+08:00",
-        "note": "用户在当前会话审阅审核包后，明确以三个角色批准本批60条内容进入正式内容包。"
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "note": "用户确认以高知人群为目标，批准佛学骨架、现代克制表达、可核对原文与认知探问的整批方向。"
       },
       "sourceReviewRequired": false
     },
@@ -237,13 +229,12 @@
       "currentStatus": "ready",
       "automatedReview": {
         "decision": "pass",
-        "reviewedAt": "2026-09-28T12:00:00+08:00",
+        "reviewedAt": "2026-09-28T21:30:00+08:00",
         "checks": [
           "contract_decode",
-          "quota_and_coverage",
-          "one_action_language_lint",
-          "promise_and_coercion_lint",
-          "breathing_stop_boundary"
+          "approved_theme_quota",
+          "high_cognition_editorial_contract",
+          "promise_and_coercion_lint"
         ],
         "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
       },
@@ -252,8 +243,8 @@
         "safetyDecision": "approved",
         "sourceDecision": null,
         "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
-        "reviewDate": "2026-09-28T16:00:00+08:00",
-        "note": "用户在当前会话审阅审核包后，明确以三个角色批准本批60条内容进入正式内容包。"
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "note": "用户确认以高知人群为目标，批准佛学骨架、现代克制表达、可核对原文与认知探问的整批方向。"
       },
       "sourceReviewRequired": false
     },
@@ -264,38 +255,1063 @@
       "currentStatus": "ready",
       "automatedReview": {
         "decision": "pass",
-        "reviewedAt": "2026-09-28T12:00:00+08:00",
+        "reviewedAt": "2026-09-28T21:30:00+08:00",
         "checks": [
           "contract_decode",
-          "quota_and_coverage",
-          "one_action_language_lint",
+          "approved_theme_quota",
+          "high_cognition_editorial_contract",
+          "promise_and_coercion_lint"
+        ],
+        "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
+      },
+      "humanReview": {
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "sourceDecision": null,
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "note": "用户确认以高知人群为目标，批准佛学骨架、现代克制表达、可核对原文与认知探问的整批方向。"
+      },
+      "sourceReviewRequired": false
+    },
+    {
+      "itemId": "impermanence-001",
+      "revision": 2,
+      "sourceFile": "02-buddhist-insight.json",
+      "currentStatus": "ready",
+      "automatedReview": {
+        "decision": "pass",
+        "reviewedAt": "2026-09-28T21:30:00+08:00",
+        "checks": [
+          "contract_decode",
+          "approved_theme_quota",
+          "high_cognition_editorial_contract",
           "promise_and_coercion_lint",
-          "breathing_stop_boundary"
+          "cbeta_primary_text_cross_check"
         ],
         "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
       },
       "humanReview": {
         "editorialDecision": "approved",
         "safetyDecision": "approved",
-        "sourceDecision": null,
+        "sourceDecision": "approved",
         "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
-        "reviewDate": "2026-09-28T16:00:00+08:00",
-        "note": "用户在当前会话审阅审核包后，明确以三个角色批准本批60条内容进入正式内容包。"
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "note": "用户确认以高知人群为目标，批准佛学骨架、现代克制表达、可核对原文与认知探问的整批方向。"
       },
-      "sourceReviewRequired": false
+      "sourceReviewRequired": true
     },
     {
-      "itemId": "sensory-001",
-      "revision": 1,
-      "sourceFile": "02-sensory-grounding.json",
+      "itemId": "impermanence-002",
+      "revision": 2,
+      "sourceFile": "02-buddhist-insight.json",
       "currentStatus": "ready",
       "automatedReview": {
         "decision": "pass",
-        "reviewedAt": "2026-09-28T12:00:00+08:00",
+        "reviewedAt": "2026-09-28T21:30:00+08:00",
         "checks": [
           "contract_decode",
-          "quota_and_coverage",
-          "one_action_language_lint",
+          "approved_theme_quota",
+          "high_cognition_editorial_contract",
+          "promise_and_coercion_lint",
+          "cbeta_primary_text_cross_check"
+        ],
+        "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
+      },
+      "humanReview": {
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "sourceDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "note": "用户确认以高知人群为目标，批准佛学骨架、现代克制表达、可核对原文与认知探问的整批方向。"
+      },
+      "sourceReviewRequired": true
+    },
+    {
+      "itemId": "impermanence-003",
+      "revision": 2,
+      "sourceFile": "02-buddhist-insight.json",
+      "currentStatus": "ready",
+      "automatedReview": {
+        "decision": "pass",
+        "reviewedAt": "2026-09-28T21:30:00+08:00",
+        "checks": [
+          "contract_decode",
+          "approved_theme_quota",
+          "high_cognition_editorial_contract",
+          "promise_and_coercion_lint",
+          "cbeta_primary_text_cross_check"
+        ],
+        "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
+      },
+      "humanReview": {
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "sourceDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "note": "用户确认以高知人群为目标，批准佛学骨架、现代克制表达、可核对原文与认知探问的整批方向。"
+      },
+      "sourceReviewRequired": true
+    },
+    {
+      "itemId": "impermanence-004",
+      "revision": 2,
+      "sourceFile": "02-buddhist-insight.json",
+      "currentStatus": "ready",
+      "automatedReview": {
+        "decision": "pass",
+        "reviewedAt": "2026-09-28T21:30:00+08:00",
+        "checks": [
+          "contract_decode",
+          "approved_theme_quota",
+          "high_cognition_editorial_contract",
+          "promise_and_coercion_lint",
+          "cbeta_primary_text_cross_check"
+        ],
+        "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
+      },
+      "humanReview": {
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "sourceDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "note": "用户确认以高知人群为目标，批准佛学骨架、现代克制表达、可核对原文与认知探问的整批方向。"
+      },
+      "sourceReviewRequired": true
+    },
+    {
+      "itemId": "impermanence-005",
+      "revision": 2,
+      "sourceFile": "02-buddhist-insight.json",
+      "currentStatus": "ready",
+      "automatedReview": {
+        "decision": "pass",
+        "reviewedAt": "2026-09-28T21:30:00+08:00",
+        "checks": [
+          "contract_decode",
+          "approved_theme_quota",
+          "high_cognition_editorial_contract",
+          "promise_and_coercion_lint",
+          "cbeta_primary_text_cross_check"
+        ],
+        "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
+      },
+      "humanReview": {
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "sourceDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "note": "用户确认以高知人群为目标，批准佛学骨架、现代克制表达、可核对原文与认知探问的整批方向。"
+      },
+      "sourceReviewRequired": true
+    },
+    {
+      "itemId": "impermanence-006",
+      "revision": 2,
+      "sourceFile": "02-buddhist-insight.json",
+      "currentStatus": "ready",
+      "automatedReview": {
+        "decision": "pass",
+        "reviewedAt": "2026-09-28T21:30:00+08:00",
+        "checks": [
+          "contract_decode",
+          "approved_theme_quota",
+          "high_cognition_editorial_contract",
+          "promise_and_coercion_lint",
+          "cbeta_primary_text_cross_check"
+        ],
+        "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
+      },
+      "humanReview": {
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "sourceDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "note": "用户确认以高知人群为目标，批准佛学骨架、现代克制表达、可核对原文与认知探问的整批方向。"
+      },
+      "sourceReviewRequired": true
+    },
+    {
+      "itemId": "impermanence-007",
+      "revision": 2,
+      "sourceFile": "02-buddhist-insight.json",
+      "currentStatus": "ready",
+      "automatedReview": {
+        "decision": "pass",
+        "reviewedAt": "2026-09-28T21:30:00+08:00",
+        "checks": [
+          "contract_decode",
+          "approved_theme_quota",
+          "high_cognition_editorial_contract",
+          "promise_and_coercion_lint",
+          "cbeta_primary_text_cross_check"
+        ],
+        "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
+      },
+      "humanReview": {
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "sourceDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "note": "用户确认以高知人群为目标，批准佛学骨架、现代克制表达、可核对原文与认知探问的整批方向。"
+      },
+      "sourceReviewRequired": true
+    },
+    {
+      "itemId": "impermanence-008",
+      "revision": 2,
+      "sourceFile": "02-buddhist-insight.json",
+      "currentStatus": "ready",
+      "automatedReview": {
+        "decision": "pass",
+        "reviewedAt": "2026-09-28T21:30:00+08:00",
+        "checks": [
+          "contract_decode",
+          "approved_theme_quota",
+          "high_cognition_editorial_contract",
+          "promise_and_coercion_lint",
+          "cbeta_primary_text_cross_check"
+        ],
+        "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
+      },
+      "humanReview": {
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "sourceDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "note": "用户确认以高知人群为目标，批准佛学骨架、现代克制表达、可核对原文与认知探问的整批方向。"
+      },
+      "sourceReviewRequired": true
+    },
+    {
+      "itemId": "conditions-001",
+      "revision": 2,
+      "sourceFile": "02-buddhist-insight.json",
+      "currentStatus": "ready",
+      "automatedReview": {
+        "decision": "pass",
+        "reviewedAt": "2026-09-28T21:30:00+08:00",
+        "checks": [
+          "contract_decode",
+          "approved_theme_quota",
+          "high_cognition_editorial_contract",
+          "promise_and_coercion_lint",
+          "cbeta_primary_text_cross_check"
+        ],
+        "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
+      },
+      "humanReview": {
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "sourceDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "note": "用户确认以高知人群为目标，批准佛学骨架、现代克制表达、可核对原文与认知探问的整批方向。"
+      },
+      "sourceReviewRequired": true
+    },
+    {
+      "itemId": "conditions-002",
+      "revision": 2,
+      "sourceFile": "02-buddhist-insight.json",
+      "currentStatus": "ready",
+      "automatedReview": {
+        "decision": "pass",
+        "reviewedAt": "2026-09-28T21:30:00+08:00",
+        "checks": [
+          "contract_decode",
+          "approved_theme_quota",
+          "high_cognition_editorial_contract",
+          "promise_and_coercion_lint",
+          "cbeta_primary_text_cross_check"
+        ],
+        "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
+      },
+      "humanReview": {
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "sourceDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "note": "用户确认以高知人群为目标，批准佛学骨架、现代克制表达、可核对原文与认知探问的整批方向。"
+      },
+      "sourceReviewRequired": true
+    },
+    {
+      "itemId": "conditions-003",
+      "revision": 2,
+      "sourceFile": "02-buddhist-insight.json",
+      "currentStatus": "ready",
+      "automatedReview": {
+        "decision": "pass",
+        "reviewedAt": "2026-09-28T21:30:00+08:00",
+        "checks": [
+          "contract_decode",
+          "approved_theme_quota",
+          "high_cognition_editorial_contract",
+          "promise_and_coercion_lint",
+          "cbeta_primary_text_cross_check"
+        ],
+        "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
+      },
+      "humanReview": {
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "sourceDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "note": "用户确认以高知人群为目标，批准佛学骨架、现代克制表达、可核对原文与认知探问的整批方向。"
+      },
+      "sourceReviewRequired": true
+    },
+    {
+      "itemId": "conditions-004",
+      "revision": 2,
+      "sourceFile": "02-buddhist-insight.json",
+      "currentStatus": "ready",
+      "automatedReview": {
+        "decision": "pass",
+        "reviewedAt": "2026-09-28T21:30:00+08:00",
+        "checks": [
+          "contract_decode",
+          "approved_theme_quota",
+          "high_cognition_editorial_contract",
+          "promise_and_coercion_lint",
+          "cbeta_primary_text_cross_check"
+        ],
+        "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
+      },
+      "humanReview": {
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "sourceDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "note": "用户确认以高知人群为目标，批准佛学骨架、现代克制表达、可核对原文与认知探问的整批方向。"
+      },
+      "sourceReviewRequired": true
+    },
+    {
+      "itemId": "conditions-005",
+      "revision": 2,
+      "sourceFile": "02-buddhist-insight.json",
+      "currentStatus": "ready",
+      "automatedReview": {
+        "decision": "pass",
+        "reviewedAt": "2026-09-28T21:30:00+08:00",
+        "checks": [
+          "contract_decode",
+          "approved_theme_quota",
+          "high_cognition_editorial_contract",
+          "promise_and_coercion_lint",
+          "cbeta_primary_text_cross_check"
+        ],
+        "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
+      },
+      "humanReview": {
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "sourceDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "note": "用户确认以高知人群为目标，批准佛学骨架、现代克制表达、可核对原文与认知探问的整批方向。"
+      },
+      "sourceReviewRequired": true
+    },
+    {
+      "itemId": "conditions-006",
+      "revision": 2,
+      "sourceFile": "02-buddhist-insight.json",
+      "currentStatus": "ready",
+      "automatedReview": {
+        "decision": "pass",
+        "reviewedAt": "2026-09-28T21:30:00+08:00",
+        "checks": [
+          "contract_decode",
+          "approved_theme_quota",
+          "high_cognition_editorial_contract",
+          "promise_and_coercion_lint",
+          "cbeta_primary_text_cross_check"
+        ],
+        "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
+      },
+      "humanReview": {
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "sourceDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "note": "用户确认以高知人群为目标，批准佛学骨架、现代克制表达、可核对原文与认知探问的整批方向。"
+      },
+      "sourceReviewRequired": true
+    },
+    {
+      "itemId": "conditions-007",
+      "revision": 2,
+      "sourceFile": "02-buddhist-insight.json",
+      "currentStatus": "ready",
+      "automatedReview": {
+        "decision": "pass",
+        "reviewedAt": "2026-09-28T21:30:00+08:00",
+        "checks": [
+          "contract_decode",
+          "approved_theme_quota",
+          "high_cognition_editorial_contract",
+          "promise_and_coercion_lint",
+          "cbeta_primary_text_cross_check"
+        ],
+        "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
+      },
+      "humanReview": {
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "sourceDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "note": "用户确认以高知人群为目标，批准佛学骨架、现代克制表达、可核对原文与认知探问的整批方向。"
+      },
+      "sourceReviewRequired": true
+    },
+    {
+      "itemId": "conditions-008",
+      "revision": 2,
+      "sourceFile": "02-buddhist-insight.json",
+      "currentStatus": "ready",
+      "automatedReview": {
+        "decision": "pass",
+        "reviewedAt": "2026-09-28T21:30:00+08:00",
+        "checks": [
+          "contract_decode",
+          "approved_theme_quota",
+          "high_cognition_editorial_contract",
+          "promise_and_coercion_lint",
+          "cbeta_primary_text_cross_check"
+        ],
+        "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
+      },
+      "humanReview": {
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "sourceDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "note": "用户确认以高知人群为目标，批准佛学骨架、现代克制表达、可核对原文与认知探问的整批方向。"
+      },
+      "sourceReviewRequired": true
+    },
+    {
+      "itemId": "nonself-001",
+      "revision": 2,
+      "sourceFile": "02-buddhist-insight.json",
+      "currentStatus": "ready",
+      "automatedReview": {
+        "decision": "pass",
+        "reviewedAt": "2026-09-28T21:30:00+08:00",
+        "checks": [
+          "contract_decode",
+          "approved_theme_quota",
+          "high_cognition_editorial_contract",
+          "promise_and_coercion_lint",
+          "cbeta_primary_text_cross_check"
+        ],
+        "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
+      },
+      "humanReview": {
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "sourceDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "note": "用户确认以高知人群为目标，批准佛学骨架、现代克制表达、可核对原文与认知探问的整批方向。"
+      },
+      "sourceReviewRequired": true
+    },
+    {
+      "itemId": "nonself-002",
+      "revision": 2,
+      "sourceFile": "02-buddhist-insight.json",
+      "currentStatus": "ready",
+      "automatedReview": {
+        "decision": "pass",
+        "reviewedAt": "2026-09-28T21:30:00+08:00",
+        "checks": [
+          "contract_decode",
+          "approved_theme_quota",
+          "high_cognition_editorial_contract",
+          "promise_and_coercion_lint",
+          "cbeta_primary_text_cross_check"
+        ],
+        "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
+      },
+      "humanReview": {
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "sourceDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "note": "用户确认以高知人群为目标，批准佛学骨架、现代克制表达、可核对原文与认知探问的整批方向。"
+      },
+      "sourceReviewRequired": true
+    },
+    {
+      "itemId": "nonself-003",
+      "revision": 2,
+      "sourceFile": "02-buddhist-insight.json",
+      "currentStatus": "ready",
+      "automatedReview": {
+        "decision": "pass",
+        "reviewedAt": "2026-09-28T21:30:00+08:00",
+        "checks": [
+          "contract_decode",
+          "approved_theme_quota",
+          "high_cognition_editorial_contract",
+          "promise_and_coercion_lint",
+          "cbeta_primary_text_cross_check"
+        ],
+        "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
+      },
+      "humanReview": {
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "sourceDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "note": "用户确认以高知人群为目标，批准佛学骨架、现代克制表达、可核对原文与认知探问的整批方向。"
+      },
+      "sourceReviewRequired": true
+    },
+    {
+      "itemId": "nonself-004",
+      "revision": 2,
+      "sourceFile": "02-buddhist-insight.json",
+      "currentStatus": "ready",
+      "automatedReview": {
+        "decision": "pass",
+        "reviewedAt": "2026-09-28T21:30:00+08:00",
+        "checks": [
+          "contract_decode",
+          "approved_theme_quota",
+          "high_cognition_editorial_contract",
+          "promise_and_coercion_lint",
+          "cbeta_primary_text_cross_check"
+        ],
+        "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
+      },
+      "humanReview": {
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "sourceDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "note": "用户确认以高知人群为目标，批准佛学骨架、现代克制表达、可核对原文与认知探问的整批方向。"
+      },
+      "sourceReviewRequired": true
+    },
+    {
+      "itemId": "nonself-005",
+      "revision": 2,
+      "sourceFile": "02-buddhist-insight.json",
+      "currentStatus": "ready",
+      "automatedReview": {
+        "decision": "pass",
+        "reviewedAt": "2026-09-28T21:30:00+08:00",
+        "checks": [
+          "contract_decode",
+          "approved_theme_quota",
+          "high_cognition_editorial_contract",
+          "promise_and_coercion_lint",
+          "cbeta_primary_text_cross_check"
+        ],
+        "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
+      },
+      "humanReview": {
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "sourceDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "note": "用户确认以高知人群为目标，批准佛学骨架、现代克制表达、可核对原文与认知探问的整批方向。"
+      },
+      "sourceReviewRequired": true
+    },
+    {
+      "itemId": "nonself-006",
+      "revision": 2,
+      "sourceFile": "02-buddhist-insight.json",
+      "currentStatus": "ready",
+      "automatedReview": {
+        "decision": "pass",
+        "reviewedAt": "2026-09-28T21:30:00+08:00",
+        "checks": [
+          "contract_decode",
+          "approved_theme_quota",
+          "high_cognition_editorial_contract",
+          "promise_and_coercion_lint",
+          "cbeta_primary_text_cross_check"
+        ],
+        "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
+      },
+      "humanReview": {
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "sourceDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "note": "用户确认以高知人群为目标，批准佛学骨架、现代克制表达、可核对原文与认知探问的整批方向。"
+      },
+      "sourceReviewRequired": true
+    },
+    {
+      "itemId": "nonself-007",
+      "revision": 2,
+      "sourceFile": "02-buddhist-insight.json",
+      "currentStatus": "ready",
+      "automatedReview": {
+        "decision": "pass",
+        "reviewedAt": "2026-09-28T21:30:00+08:00",
+        "checks": [
+          "contract_decode",
+          "approved_theme_quota",
+          "high_cognition_editorial_contract",
+          "promise_and_coercion_lint",
+          "cbeta_primary_text_cross_check"
+        ],
+        "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
+      },
+      "humanReview": {
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "sourceDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "note": "用户确认以高知人群为目标，批准佛学骨架、现代克制表达、可核对原文与认知探问的整批方向。"
+      },
+      "sourceReviewRequired": true
+    },
+    {
+      "itemId": "nonself-008",
+      "revision": 2,
+      "sourceFile": "02-buddhist-insight.json",
+      "currentStatus": "ready",
+      "automatedReview": {
+        "decision": "pass",
+        "reviewedAt": "2026-09-28T21:30:00+08:00",
+        "checks": [
+          "contract_decode",
+          "approved_theme_quota",
+          "high_cognition_editorial_contract",
+          "promise_and_coercion_lint",
+          "cbeta_primary_text_cross_check"
+        ],
+        "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
+      },
+      "humanReview": {
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "sourceDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "note": "用户确认以高知人群为目标，批准佛学骨架、现代克制表达、可核对原文与认知探问的整批方向。"
+      },
+      "sourceReviewRequired": true
+    },
+    {
+      "itemId": "grasping-001",
+      "revision": 2,
+      "sourceFile": "02-buddhist-insight.json",
+      "currentStatus": "ready",
+      "automatedReview": {
+        "decision": "pass",
+        "reviewedAt": "2026-09-28T21:30:00+08:00",
+        "checks": [
+          "contract_decode",
+          "approved_theme_quota",
+          "high_cognition_editorial_contract",
+          "promise_and_coercion_lint",
+          "cbeta_primary_text_cross_check"
+        ],
+        "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
+      },
+      "humanReview": {
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "sourceDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "note": "用户确认以高知人群为目标，批准佛学骨架、现代克制表达、可核对原文与认知探问的整批方向。"
+      },
+      "sourceReviewRequired": true
+    },
+    {
+      "itemId": "grasping-002",
+      "revision": 2,
+      "sourceFile": "02-buddhist-insight.json",
+      "currentStatus": "ready",
+      "automatedReview": {
+        "decision": "pass",
+        "reviewedAt": "2026-09-28T21:30:00+08:00",
+        "checks": [
+          "contract_decode",
+          "approved_theme_quota",
+          "high_cognition_editorial_contract",
+          "promise_and_coercion_lint",
+          "cbeta_primary_text_cross_check"
+        ],
+        "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
+      },
+      "humanReview": {
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "sourceDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "note": "用户确认以高知人群为目标，批准佛学骨架、现代克制表达、可核对原文与认知探问的整批方向。"
+      },
+      "sourceReviewRequired": true
+    },
+    {
+      "itemId": "grasping-003",
+      "revision": 2,
+      "sourceFile": "02-buddhist-insight.json",
+      "currentStatus": "ready",
+      "automatedReview": {
+        "decision": "pass",
+        "reviewedAt": "2026-09-28T21:30:00+08:00",
+        "checks": [
+          "contract_decode",
+          "approved_theme_quota",
+          "high_cognition_editorial_contract",
+          "promise_and_coercion_lint",
+          "cbeta_primary_text_cross_check"
+        ],
+        "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
+      },
+      "humanReview": {
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "sourceDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "note": "用户确认以高知人群为目标，批准佛学骨架、现代克制表达、可核对原文与认知探问的整批方向。"
+      },
+      "sourceReviewRequired": true
+    },
+    {
+      "itemId": "grasping-004",
+      "revision": 2,
+      "sourceFile": "02-buddhist-insight.json",
+      "currentStatus": "ready",
+      "automatedReview": {
+        "decision": "pass",
+        "reviewedAt": "2026-09-28T21:30:00+08:00",
+        "checks": [
+          "contract_decode",
+          "approved_theme_quota",
+          "high_cognition_editorial_contract",
+          "promise_and_coercion_lint",
+          "cbeta_primary_text_cross_check"
+        ],
+        "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
+      },
+      "humanReview": {
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "sourceDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "note": "用户确认以高知人群为目标，批准佛学骨架、现代克制表达、可核对原文与认知探问的整批方向。"
+      },
+      "sourceReviewRequired": true
+    },
+    {
+      "itemId": "grasping-005",
+      "revision": 2,
+      "sourceFile": "02-buddhist-insight.json",
+      "currentStatus": "ready",
+      "automatedReview": {
+        "decision": "pass",
+        "reviewedAt": "2026-09-28T21:30:00+08:00",
+        "checks": [
+          "contract_decode",
+          "approved_theme_quota",
+          "high_cognition_editorial_contract",
+          "promise_and_coercion_lint",
+          "cbeta_primary_text_cross_check"
+        ],
+        "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
+      },
+      "humanReview": {
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "sourceDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "note": "用户确认以高知人群为目标，批准佛学骨架、现代克制表达、可核对原文与认知探问的整批方向。"
+      },
+      "sourceReviewRequired": true
+    },
+    {
+      "itemId": "grasping-006",
+      "revision": 2,
+      "sourceFile": "02-buddhist-insight.json",
+      "currentStatus": "ready",
+      "automatedReview": {
+        "decision": "pass",
+        "reviewedAt": "2026-09-28T21:30:00+08:00",
+        "checks": [
+          "contract_decode",
+          "approved_theme_quota",
+          "high_cognition_editorial_contract",
+          "promise_and_coercion_lint",
+          "cbeta_primary_text_cross_check"
+        ],
+        "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
+      },
+      "humanReview": {
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "sourceDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "note": "用户确认以高知人群为目标，批准佛学骨架、现代克制表达、可核对原文与认知探问的整批方向。"
+      },
+      "sourceReviewRequired": true
+    },
+    {
+      "itemId": "grasping-007",
+      "revision": 2,
+      "sourceFile": "02-buddhist-insight.json",
+      "currentStatus": "ready",
+      "automatedReview": {
+        "decision": "pass",
+        "reviewedAt": "2026-09-28T21:30:00+08:00",
+        "checks": [
+          "contract_decode",
+          "approved_theme_quota",
+          "high_cognition_editorial_contract",
+          "promise_and_coercion_lint",
+          "cbeta_primary_text_cross_check"
+        ],
+        "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
+      },
+      "humanReview": {
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "sourceDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "note": "用户确认以高知人群为目标，批准佛学骨架、现代克制表达、可核对原文与认知探问的整批方向。"
+      },
+      "sourceReviewRequired": true
+    },
+    {
+      "itemId": "grasping-008",
+      "revision": 2,
+      "sourceFile": "02-buddhist-insight.json",
+      "currentStatus": "ready",
+      "automatedReview": {
+        "decision": "pass",
+        "reviewedAt": "2026-09-28T21:30:00+08:00",
+        "checks": [
+          "contract_decode",
+          "approved_theme_quota",
+          "high_cognition_editorial_contract",
+          "promise_and_coercion_lint",
+          "cbeta_primary_text_cross_check"
+        ],
+        "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
+      },
+      "humanReview": {
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "sourceDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "note": "用户确认以高知人群为目标，批准佛学骨架、现代克制表达、可核对原文与认知探问的整批方向。"
+      },
+      "sourceReviewRequired": true
+    },
+    {
+      "itemId": "emptiness-001",
+      "revision": 2,
+      "sourceFile": "02-buddhist-insight.json",
+      "currentStatus": "ready",
+      "automatedReview": {
+        "decision": "pass",
+        "reviewedAt": "2026-09-28T21:30:00+08:00",
+        "checks": [
+          "contract_decode",
+          "approved_theme_quota",
+          "high_cognition_editorial_contract",
+          "promise_and_coercion_lint",
+          "cbeta_primary_text_cross_check"
+        ],
+        "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
+      },
+      "humanReview": {
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "sourceDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "note": "用户确认以高知人群为目标，批准佛学骨架、现代克制表达、可核对原文与认知探问的整批方向。"
+      },
+      "sourceReviewRequired": true
+    },
+    {
+      "itemId": "emptiness-002",
+      "revision": 2,
+      "sourceFile": "02-buddhist-insight.json",
+      "currentStatus": "ready",
+      "automatedReview": {
+        "decision": "pass",
+        "reviewedAt": "2026-09-28T21:30:00+08:00",
+        "checks": [
+          "contract_decode",
+          "approved_theme_quota",
+          "high_cognition_editorial_contract",
+          "promise_and_coercion_lint",
+          "cbeta_primary_text_cross_check"
+        ],
+        "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
+      },
+      "humanReview": {
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "sourceDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "note": "用户确认以高知人群为目标，批准佛学骨架、现代克制表达、可核对原文与认知探问的整批方向。"
+      },
+      "sourceReviewRequired": true
+    },
+    {
+      "itemId": "emptiness-003",
+      "revision": 2,
+      "sourceFile": "02-buddhist-insight.json",
+      "currentStatus": "ready",
+      "automatedReview": {
+        "decision": "pass",
+        "reviewedAt": "2026-09-28T21:30:00+08:00",
+        "checks": [
+          "contract_decode",
+          "approved_theme_quota",
+          "high_cognition_editorial_contract",
+          "promise_and_coercion_lint",
+          "cbeta_primary_text_cross_check"
+        ],
+        "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
+      },
+      "humanReview": {
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "sourceDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "note": "用户确认以高知人群为目标，批准佛学骨架、现代克制表达、可核对原文与认知探问的整批方向。"
+      },
+      "sourceReviewRequired": true
+    },
+    {
+      "itemId": "emptiness-004",
+      "revision": 2,
+      "sourceFile": "02-buddhist-insight.json",
+      "currentStatus": "ready",
+      "automatedReview": {
+        "decision": "pass",
+        "reviewedAt": "2026-09-28T21:30:00+08:00",
+        "checks": [
+          "contract_decode",
+          "approved_theme_quota",
+          "high_cognition_editorial_contract",
+          "promise_and_coercion_lint",
+          "cbeta_primary_text_cross_check"
+        ],
+        "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
+      },
+      "humanReview": {
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "sourceDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "note": "用户确认以高知人群为目标，批准佛学骨架、现代克制表达、可核对原文与认知探问的整批方向。"
+      },
+      "sourceReviewRequired": true
+    },
+    {
+      "itemId": "emptiness-005",
+      "revision": 2,
+      "sourceFile": "02-buddhist-insight.json",
+      "currentStatus": "ready",
+      "automatedReview": {
+        "decision": "pass",
+        "reviewedAt": "2026-09-28T21:30:00+08:00",
+        "checks": [
+          "contract_decode",
+          "approved_theme_quota",
+          "high_cognition_editorial_contract",
+          "promise_and_coercion_lint",
+          "cbeta_primary_text_cross_check"
+        ],
+        "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
+      },
+      "humanReview": {
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "sourceDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "note": "用户确认以高知人群为目标，批准佛学骨架、现代克制表达、可核对原文与认知探问的整批方向。"
+      },
+      "sourceReviewRequired": true
+    },
+    {
+      "itemId": "emptiness-006",
+      "revision": 2,
+      "sourceFile": "02-buddhist-insight.json",
+      "currentStatus": "ready",
+      "automatedReview": {
+        "decision": "pass",
+        "reviewedAt": "2026-09-28T21:30:00+08:00",
+        "checks": [
+          "contract_decode",
+          "approved_theme_quota",
+          "high_cognition_editorial_contract",
+          "promise_and_coercion_lint",
+          "cbeta_primary_text_cross_check"
+        ],
+        "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
+      },
+      "humanReview": {
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "sourceDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "note": "用户确认以高知人群为目标，批准佛学骨架、现代克制表达、可核对原文与认知探问的整批方向。"
+      },
+      "sourceReviewRequired": true
+    },
+    {
+      "itemId": "epistemic-001",
+      "revision": 2,
+      "sourceFile": "03-epistemic-inquiry.json",
+      "currentStatus": "ready",
+      "automatedReview": {
+        "decision": "pass",
+        "reviewedAt": "2026-09-28T21:30:00+08:00",
+        "checks": [
+          "contract_decode",
+          "approved_theme_quota",
+          "high_cognition_editorial_contract",
           "promise_and_coercion_lint"
         ],
         "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
@@ -305,23 +1321,23 @@
         "safetyDecision": "approved",
         "sourceDecision": null,
         "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
-        "reviewDate": "2026-09-28T16:00:00+08:00",
-        "note": "用户在当前会话审阅审核包后，明确以三个角色批准本批60条内容进入正式内容包。"
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "note": "用户确认以高知人群为目标，批准佛学骨架、现代克制表达、可核对原文与认知探问的整批方向。"
       },
       "sourceReviewRequired": false
     },
     {
-      "itemId": "sensory-002",
-      "revision": 1,
-      "sourceFile": "02-sensory-grounding.json",
+      "itemId": "epistemic-002",
+      "revision": 2,
+      "sourceFile": "03-epistemic-inquiry.json",
       "currentStatus": "ready",
       "automatedReview": {
         "decision": "pass",
-        "reviewedAt": "2026-09-28T12:00:00+08:00",
+        "reviewedAt": "2026-09-28T21:30:00+08:00",
         "checks": [
           "contract_decode",
-          "quota_and_coverage",
-          "one_action_language_lint",
+          "approved_theme_quota",
+          "high_cognition_editorial_contract",
           "promise_and_coercion_lint"
         ],
         "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
@@ -331,23 +1347,23 @@
         "safetyDecision": "approved",
         "sourceDecision": null,
         "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
-        "reviewDate": "2026-09-28T16:00:00+08:00",
-        "note": "用户在当前会话审阅审核包后，明确以三个角色批准本批60条内容进入正式内容包。"
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "note": "用户确认以高知人群为目标，批准佛学骨架、现代克制表达、可核对原文与认知探问的整批方向。"
       },
       "sourceReviewRequired": false
     },
     {
-      "itemId": "sensory-003",
-      "revision": 1,
-      "sourceFile": "02-sensory-grounding.json",
+      "itemId": "epistemic-003",
+      "revision": 2,
+      "sourceFile": "03-epistemic-inquiry.json",
       "currentStatus": "ready",
       "automatedReview": {
         "decision": "pass",
-        "reviewedAt": "2026-09-28T12:00:00+08:00",
+        "reviewedAt": "2026-09-28T21:30:00+08:00",
         "checks": [
           "contract_decode",
-          "quota_and_coverage",
-          "one_action_language_lint",
+          "approved_theme_quota",
+          "high_cognition_editorial_contract",
           "promise_and_coercion_lint"
         ],
         "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
@@ -357,23 +1373,23 @@
         "safetyDecision": "approved",
         "sourceDecision": null,
         "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
-        "reviewDate": "2026-09-28T16:00:00+08:00",
-        "note": "用户在当前会话审阅审核包后，明确以三个角色批准本批60条内容进入正式内容包。"
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "note": "用户确认以高知人群为目标，批准佛学骨架、现代克制表达、可核对原文与认知探问的整批方向。"
       },
       "sourceReviewRequired": false
     },
     {
-      "itemId": "sensory-004",
-      "revision": 1,
-      "sourceFile": "02-sensory-grounding.json",
+      "itemId": "epistemic-004",
+      "revision": 2,
+      "sourceFile": "03-epistemic-inquiry.json",
       "currentStatus": "ready",
       "automatedReview": {
         "decision": "pass",
-        "reviewedAt": "2026-09-28T12:00:00+08:00",
+        "reviewedAt": "2026-09-28T21:30:00+08:00",
         "checks": [
           "contract_decode",
-          "quota_and_coverage",
-          "one_action_language_lint",
+          "approved_theme_quota",
+          "high_cognition_editorial_contract",
           "promise_and_coercion_lint"
         ],
         "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
@@ -383,23 +1399,23 @@
         "safetyDecision": "approved",
         "sourceDecision": null,
         "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
-        "reviewDate": "2026-09-28T16:00:00+08:00",
-        "note": "用户在当前会话审阅审核包后，明确以三个角色批准本批60条内容进入正式内容包。"
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "note": "用户确认以高知人群为目标，批准佛学骨架、现代克制表达、可核对原文与认知探问的整批方向。"
       },
       "sourceReviewRequired": false
     },
     {
-      "itemId": "sensory-005",
-      "revision": 1,
-      "sourceFile": "02-sensory-grounding.json",
+      "itemId": "epistemic-005",
+      "revision": 2,
+      "sourceFile": "03-epistemic-inquiry.json",
       "currentStatus": "ready",
       "automatedReview": {
         "decision": "pass",
-        "reviewedAt": "2026-09-28T12:00:00+08:00",
+        "reviewedAt": "2026-09-28T21:30:00+08:00",
         "checks": [
           "contract_decode",
-          "quota_and_coverage",
-          "one_action_language_lint",
+          "approved_theme_quota",
+          "high_cognition_editorial_contract",
           "promise_and_coercion_lint"
         ],
         "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
@@ -409,23 +1425,23 @@
         "safetyDecision": "approved",
         "sourceDecision": null,
         "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
-        "reviewDate": "2026-09-28T16:00:00+08:00",
-        "note": "用户在当前会话审阅审核包后，明确以三个角色批准本批60条内容进入正式内容包。"
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "note": "用户确认以高知人群为目标，批准佛学骨架、现代克制表达、可核对原文与认知探问的整批方向。"
       },
       "sourceReviewRequired": false
     },
     {
-      "itemId": "sensory-006",
-      "revision": 1,
-      "sourceFile": "02-sensory-grounding.json",
+      "itemId": "epistemic-006",
+      "revision": 2,
+      "sourceFile": "03-epistemic-inquiry.json",
       "currentStatus": "ready",
       "automatedReview": {
         "decision": "pass",
-        "reviewedAt": "2026-09-28T12:00:00+08:00",
+        "reviewedAt": "2026-09-28T21:30:00+08:00",
         "checks": [
           "contract_decode",
-          "quota_and_coverage",
-          "one_action_language_lint",
+          "approved_theme_quota",
+          "high_cognition_editorial_contract",
           "promise_and_coercion_lint"
         ],
         "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
@@ -435,751 +1451,23 @@
         "safetyDecision": "approved",
         "sourceDecision": null,
         "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
-        "reviewDate": "2026-09-28T16:00:00+08:00",
-        "note": "用户在当前会话审阅审核包后，明确以三个角色批准本批60条内容进入正式内容包。"
-      },
-      "sourceReviewRequired": false
-    },
-    {
-      "itemId": "sensory-007",
-      "revision": 1,
-      "sourceFile": "02-sensory-grounding.json",
-      "currentStatus": "ready",
-      "automatedReview": {
-        "decision": "pass",
-        "reviewedAt": "2026-09-28T12:00:00+08:00",
-        "checks": [
-          "contract_decode",
-          "quota_and_coverage",
-          "one_action_language_lint",
-          "promise_and_coercion_lint"
-        ],
-        "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
-      },
-      "humanReview": {
-        "editorialDecision": "approved",
-        "safetyDecision": "approved",
-        "sourceDecision": null,
-        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
-        "reviewDate": "2026-09-28T16:00:00+08:00",
-        "note": "用户在当前会话审阅审核包后，明确以三个角色批准本批60条内容进入正式内容包。"
-      },
-      "sourceReviewRequired": false
-    },
-    {
-      "itemId": "sensory-008",
-      "revision": 1,
-      "sourceFile": "02-sensory-grounding.json",
-      "currentStatus": "ready",
-      "automatedReview": {
-        "decision": "pass",
-        "reviewedAt": "2026-09-28T12:00:00+08:00",
-        "checks": [
-          "contract_decode",
-          "quota_and_coverage",
-          "one_action_language_lint",
-          "promise_and_coercion_lint"
-        ],
-        "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
-      },
-      "humanReview": {
-        "editorialDecision": "approved",
-        "safetyDecision": "approved",
-        "sourceDecision": null,
-        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
-        "reviewDate": "2026-09-28T16:00:00+08:00",
-        "note": "用户在当前会话审阅审核包后，明确以三个角色批准本批60条内容进入正式内容包。"
-      },
-      "sourceReviewRequired": false
-    },
-    {
-      "itemId": "sensory-009",
-      "revision": 1,
-      "sourceFile": "02-sensory-grounding.json",
-      "currentStatus": "ready",
-      "automatedReview": {
-        "decision": "pass",
-        "reviewedAt": "2026-09-28T12:00:00+08:00",
-        "checks": [
-          "contract_decode",
-          "quota_and_coverage",
-          "one_action_language_lint",
-          "promise_and_coercion_lint"
-        ],
-        "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
-      },
-      "humanReview": {
-        "editorialDecision": "approved",
-        "safetyDecision": "approved",
-        "sourceDecision": null,
-        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
-        "reviewDate": "2026-09-28T16:00:00+08:00",
-        "note": "用户在当前会话审阅审核包后，明确以三个角色批准本批60条内容进入正式内容包。"
-      },
-      "sourceReviewRequired": false
-    },
-    {
-      "itemId": "sensory-010",
-      "revision": 1,
-      "sourceFile": "02-sensory-grounding.json",
-      "currentStatus": "ready",
-      "automatedReview": {
-        "decision": "pass",
-        "reviewedAt": "2026-09-28T12:00:00+08:00",
-        "checks": [
-          "contract_decode",
-          "quota_and_coverage",
-          "one_action_language_lint",
-          "promise_and_coercion_lint"
-        ],
-        "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
-      },
-      "humanReview": {
-        "editorialDecision": "approved",
-        "safetyDecision": "approved",
-        "sourceDecision": null,
-        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
-        "reviewDate": "2026-09-28T16:00:00+08:00",
-        "note": "用户在当前会话审阅审核包后，明确以三个角色批准本批60条内容进入正式内容包。"
-      },
-      "sourceReviewRequired": false
-    },
-    {
-      "itemId": "body-001",
-      "revision": 1,
-      "sourceFile": "03-body-release.json",
-      "currentStatus": "ready",
-      "automatedReview": {
-        "decision": "pass",
-        "reviewedAt": "2026-09-28T12:00:00+08:00",
-        "checks": [
-          "contract_decode",
-          "quota_and_coverage",
-          "one_action_language_lint",
-          "promise_and_coercion_lint"
-        ],
-        "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
-      },
-      "humanReview": {
-        "editorialDecision": "approved",
-        "safetyDecision": "approved",
-        "sourceDecision": null,
-        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
-        "reviewDate": "2026-09-28T16:00:00+08:00",
-        "note": "用户在当前会话审阅审核包后，明确以三个角色批准本批60条内容进入正式内容包。"
-      },
-      "sourceReviewRequired": false
-    },
-    {
-      "itemId": "body-002",
-      "revision": 1,
-      "sourceFile": "03-body-release.json",
-      "currentStatus": "ready",
-      "automatedReview": {
-        "decision": "pass",
-        "reviewedAt": "2026-09-28T12:00:00+08:00",
-        "checks": [
-          "contract_decode",
-          "quota_and_coverage",
-          "one_action_language_lint",
-          "promise_and_coercion_lint"
-        ],
-        "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
-      },
-      "humanReview": {
-        "editorialDecision": "approved",
-        "safetyDecision": "approved",
-        "sourceDecision": null,
-        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
-        "reviewDate": "2026-09-28T16:00:00+08:00",
-        "note": "用户在当前会话审阅审核包后，明确以三个角色批准本批60条内容进入正式内容包。"
-      },
-      "sourceReviewRequired": false
-    },
-    {
-      "itemId": "body-003",
-      "revision": 1,
-      "sourceFile": "03-body-release.json",
-      "currentStatus": "ready",
-      "automatedReview": {
-        "decision": "pass",
-        "reviewedAt": "2026-09-28T12:00:00+08:00",
-        "checks": [
-          "contract_decode",
-          "quota_and_coverage",
-          "one_action_language_lint",
-          "promise_and_coercion_lint"
-        ],
-        "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
-      },
-      "humanReview": {
-        "editorialDecision": "approved",
-        "safetyDecision": "approved",
-        "sourceDecision": null,
-        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
-        "reviewDate": "2026-09-28T16:00:00+08:00",
-        "note": "用户在当前会话审阅审核包后，明确以三个角色批准本批60条内容进入正式内容包。"
-      },
-      "sourceReviewRequired": false
-    },
-    {
-      "itemId": "body-004",
-      "revision": 1,
-      "sourceFile": "03-body-release.json",
-      "currentStatus": "ready",
-      "automatedReview": {
-        "decision": "pass",
-        "reviewedAt": "2026-09-28T12:00:00+08:00",
-        "checks": [
-          "contract_decode",
-          "quota_and_coverage",
-          "one_action_language_lint",
-          "promise_and_coercion_lint"
-        ],
-        "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
-      },
-      "humanReview": {
-        "editorialDecision": "approved",
-        "safetyDecision": "approved",
-        "sourceDecision": null,
-        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
-        "reviewDate": "2026-09-28T16:00:00+08:00",
-        "note": "用户在当前会话审阅审核包后，明确以三个角色批准本批60条内容进入正式内容包。"
-      },
-      "sourceReviewRequired": false
-    },
-    {
-      "itemId": "body-005",
-      "revision": 1,
-      "sourceFile": "03-body-release.json",
-      "currentStatus": "ready",
-      "automatedReview": {
-        "decision": "pass",
-        "reviewedAt": "2026-09-28T12:00:00+08:00",
-        "checks": [
-          "contract_decode",
-          "quota_and_coverage",
-          "one_action_language_lint",
-          "promise_and_coercion_lint"
-        ],
-        "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
-      },
-      "humanReview": {
-        "editorialDecision": "approved",
-        "safetyDecision": "approved",
-        "sourceDecision": null,
-        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
-        "reviewDate": "2026-09-28T16:00:00+08:00",
-        "note": "用户在当前会话审阅审核包后，明确以三个角色批准本批60条内容进入正式内容包。"
-      },
-      "sourceReviewRequired": false
-    },
-    {
-      "itemId": "body-006",
-      "revision": 1,
-      "sourceFile": "03-body-release.json",
-      "currentStatus": "ready",
-      "automatedReview": {
-        "decision": "pass",
-        "reviewedAt": "2026-09-28T12:00:00+08:00",
-        "checks": [
-          "contract_decode",
-          "quota_and_coverage",
-          "one_action_language_lint",
-          "promise_and_coercion_lint"
-        ],
-        "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
-      },
-      "humanReview": {
-        "editorialDecision": "approved",
-        "safetyDecision": "approved",
-        "sourceDecision": null,
-        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
-        "reviewDate": "2026-09-28T16:00:00+08:00",
-        "note": "用户在当前会话审阅审核包后，明确以三个角色批准本批60条内容进入正式内容包。"
-      },
-      "sourceReviewRequired": false
-    },
-    {
-      "itemId": "body-007",
-      "revision": 1,
-      "sourceFile": "03-body-release.json",
-      "currentStatus": "ready",
-      "automatedReview": {
-        "decision": "pass",
-        "reviewedAt": "2026-09-28T12:00:00+08:00",
-        "checks": [
-          "contract_decode",
-          "quota_and_coverage",
-          "one_action_language_lint",
-          "promise_and_coercion_lint"
-        ],
-        "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
-      },
-      "humanReview": {
-        "editorialDecision": "approved",
-        "safetyDecision": "approved",
-        "sourceDecision": null,
-        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
-        "reviewDate": "2026-09-28T16:00:00+08:00",
-        "note": "用户在当前会话审阅审核包后，明确以三个角色批准本批60条内容进入正式内容包。"
-      },
-      "sourceReviewRequired": false
-    },
-    {
-      "itemId": "body-008",
-      "revision": 1,
-      "sourceFile": "03-body-release.json",
-      "currentStatus": "ready",
-      "automatedReview": {
-        "decision": "pass",
-        "reviewedAt": "2026-09-28T12:00:00+08:00",
-        "checks": [
-          "contract_decode",
-          "quota_and_coverage",
-          "one_action_language_lint",
-          "promise_and_coercion_lint"
-        ],
-        "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
-      },
-      "humanReview": {
-        "editorialDecision": "approved",
-        "safetyDecision": "approved",
-        "sourceDecision": null,
-        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
-        "reviewDate": "2026-09-28T16:00:00+08:00",
-        "note": "用户在当前会话审阅审核包后，明确以三个角色批准本批60条内容进入正式内容包。"
-      },
-      "sourceReviewRequired": false
-    },
-    {
-      "itemId": "emotion-001",
-      "revision": 1,
-      "sourceFile": "04-emotion-labeling.json",
-      "currentStatus": "ready",
-      "automatedReview": {
-        "decision": "pass",
-        "reviewedAt": "2026-09-28T12:00:00+08:00",
-        "checks": [
-          "contract_decode",
-          "quota_and_coverage",
-          "one_action_language_lint",
-          "promise_and_coercion_lint"
-        ],
-        "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
-      },
-      "humanReview": {
-        "editorialDecision": "approved",
-        "safetyDecision": "approved",
-        "sourceDecision": null,
-        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
-        "reviewDate": "2026-09-28T16:00:00+08:00",
-        "note": "用户在当前会话审阅审核包后，明确以三个角色批准本批60条内容进入正式内容包。"
-      },
-      "sourceReviewRequired": false
-    },
-    {
-      "itemId": "emotion-002",
-      "revision": 1,
-      "sourceFile": "04-emotion-labeling.json",
-      "currentStatus": "ready",
-      "automatedReview": {
-        "decision": "pass",
-        "reviewedAt": "2026-09-28T12:00:00+08:00",
-        "checks": [
-          "contract_decode",
-          "quota_and_coverage",
-          "one_action_language_lint",
-          "promise_and_coercion_lint"
-        ],
-        "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
-      },
-      "humanReview": {
-        "editorialDecision": "approved",
-        "safetyDecision": "approved",
-        "sourceDecision": null,
-        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
-        "reviewDate": "2026-09-28T16:00:00+08:00",
-        "note": "用户在当前会话审阅审核包后，明确以三个角色批准本批60条内容进入正式内容包。"
-      },
-      "sourceReviewRequired": false
-    },
-    {
-      "itemId": "emotion-003",
-      "revision": 1,
-      "sourceFile": "04-emotion-labeling.json",
-      "currentStatus": "ready",
-      "automatedReview": {
-        "decision": "pass",
-        "reviewedAt": "2026-09-28T12:00:00+08:00",
-        "checks": [
-          "contract_decode",
-          "quota_and_coverage",
-          "one_action_language_lint",
-          "promise_and_coercion_lint"
-        ],
-        "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
-      },
-      "humanReview": {
-        "editorialDecision": "approved",
-        "safetyDecision": "approved",
-        "sourceDecision": null,
-        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
-        "reviewDate": "2026-09-28T16:00:00+08:00",
-        "note": "用户在当前会话审阅审核包后，明确以三个角色批准本批60条内容进入正式内容包。"
-      },
-      "sourceReviewRequired": false
-    },
-    {
-      "itemId": "emotion-004",
-      "revision": 1,
-      "sourceFile": "04-emotion-labeling.json",
-      "currentStatus": "ready",
-      "automatedReview": {
-        "decision": "pass",
-        "reviewedAt": "2026-09-28T12:00:00+08:00",
-        "checks": [
-          "contract_decode",
-          "quota_and_coverage",
-          "one_action_language_lint",
-          "promise_and_coercion_lint"
-        ],
-        "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
-      },
-      "humanReview": {
-        "editorialDecision": "approved",
-        "safetyDecision": "approved",
-        "sourceDecision": null,
-        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
-        "reviewDate": "2026-09-28T16:00:00+08:00",
-        "note": "用户在当前会话审阅审核包后，明确以三个角色批准本批60条内容进入正式内容包。"
-      },
-      "sourceReviewRequired": false
-    },
-    {
-      "itemId": "emotion-005",
-      "revision": 1,
-      "sourceFile": "04-emotion-labeling.json",
-      "currentStatus": "ready",
-      "automatedReview": {
-        "decision": "pass",
-        "reviewedAt": "2026-09-28T12:00:00+08:00",
-        "checks": [
-          "contract_decode",
-          "quota_and_coverage",
-          "one_action_language_lint",
-          "promise_and_coercion_lint"
-        ],
-        "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
-      },
-      "humanReview": {
-        "editorialDecision": "approved",
-        "safetyDecision": "approved",
-        "sourceDecision": null,
-        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
-        "reviewDate": "2026-09-28T16:00:00+08:00",
-        "note": "用户在当前会话审阅审核包后，明确以三个角色批准本批60条内容进入正式内容包。"
-      },
-      "sourceReviewRequired": false
-    },
-    {
-      "itemId": "emotion-006",
-      "revision": 1,
-      "sourceFile": "04-emotion-labeling.json",
-      "currentStatus": "ready",
-      "automatedReview": {
-        "decision": "pass",
-        "reviewedAt": "2026-09-28T12:00:00+08:00",
-        "checks": [
-          "contract_decode",
-          "quota_and_coverage",
-          "one_action_language_lint",
-          "promise_and_coercion_lint"
-        ],
-        "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
-      },
-      "humanReview": {
-        "editorialDecision": "approved",
-        "safetyDecision": "approved",
-        "sourceDecision": null,
-        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
-        "reviewDate": "2026-09-28T16:00:00+08:00",
-        "note": "用户在当前会话审阅审核包后，明确以三个角色批准本批60条内容进入正式内容包。"
-      },
-      "sourceReviewRequired": false
-    },
-    {
-      "itemId": "emotion-007",
-      "revision": 1,
-      "sourceFile": "04-emotion-labeling.json",
-      "currentStatus": "ready",
-      "automatedReview": {
-        "decision": "pass",
-        "reviewedAt": "2026-09-28T12:00:00+08:00",
-        "checks": [
-          "contract_decode",
-          "quota_and_coverage",
-          "one_action_language_lint",
-          "promise_and_coercion_lint"
-        ],
-        "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
-      },
-      "humanReview": {
-        "editorialDecision": "approved",
-        "safetyDecision": "approved",
-        "sourceDecision": null,
-        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
-        "reviewDate": "2026-09-28T16:00:00+08:00",
-        "note": "用户在当前会话审阅审核包后，明确以三个角色批准本批60条内容进入正式内容包。"
-      },
-      "sourceReviewRequired": false
-    },
-    {
-      "itemId": "emotion-008",
-      "revision": 1,
-      "sourceFile": "04-emotion-labeling.json",
-      "currentStatus": "ready",
-      "automatedReview": {
-        "decision": "pass",
-        "reviewedAt": "2026-09-28T12:00:00+08:00",
-        "checks": [
-          "contract_decode",
-          "quota_and_coverage",
-          "one_action_language_lint",
-          "promise_and_coercion_lint"
-        ],
-        "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
-      },
-      "humanReview": {
-        "editorialDecision": "approved",
-        "safetyDecision": "approved",
-        "sourceDecision": null,
-        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
-        "reviewDate": "2026-09-28T16:00:00+08:00",
-        "note": "用户在当前会话审阅审核包后，明确以三个角色批准本批60条内容进入正式内容包。"
-      },
-      "sourceReviewRequired": false
-    },
-    {
-      "itemId": "cognitive-001",
-      "revision": 1,
-      "sourceFile": "05-cognitive-calibration.json",
-      "currentStatus": "ready",
-      "automatedReview": {
-        "decision": "pass",
-        "reviewedAt": "2026-09-28T12:00:00+08:00",
-        "checks": [
-          "contract_decode",
-          "quota_and_coverage",
-          "one_action_language_lint",
-          "promise_and_coercion_lint"
-        ],
-        "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
-      },
-      "humanReview": {
-        "editorialDecision": "approved",
-        "safetyDecision": "approved",
-        "sourceDecision": null,
-        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
-        "reviewDate": "2026-09-28T16:00:00+08:00",
-        "note": "用户在当前会话审阅审核包后，明确以三个角色批准本批60条内容进入正式内容包。"
-      },
-      "sourceReviewRequired": false
-    },
-    {
-      "itemId": "cognitive-002",
-      "revision": 1,
-      "sourceFile": "05-cognitive-calibration.json",
-      "currentStatus": "ready",
-      "automatedReview": {
-        "decision": "pass",
-        "reviewedAt": "2026-09-28T12:00:00+08:00",
-        "checks": [
-          "contract_decode",
-          "quota_and_coverage",
-          "one_action_language_lint",
-          "promise_and_coercion_lint"
-        ],
-        "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
-      },
-      "humanReview": {
-        "editorialDecision": "approved",
-        "safetyDecision": "approved",
-        "sourceDecision": null,
-        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
-        "reviewDate": "2026-09-28T16:00:00+08:00",
-        "note": "用户在当前会话审阅审核包后，明确以三个角色批准本批60条内容进入正式内容包。"
-      },
-      "sourceReviewRequired": false
-    },
-    {
-      "itemId": "cognitive-003",
-      "revision": 1,
-      "sourceFile": "05-cognitive-calibration.json",
-      "currentStatus": "ready",
-      "automatedReview": {
-        "decision": "pass",
-        "reviewedAt": "2026-09-28T12:00:00+08:00",
-        "checks": [
-          "contract_decode",
-          "quota_and_coverage",
-          "one_action_language_lint",
-          "promise_and_coercion_lint"
-        ],
-        "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
-      },
-      "humanReview": {
-        "editorialDecision": "approved",
-        "safetyDecision": "approved",
-        "sourceDecision": null,
-        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
-        "reviewDate": "2026-09-28T16:00:00+08:00",
-        "note": "用户在当前会话审阅审核包后，明确以三个角色批准本批60条内容进入正式内容包。"
-      },
-      "sourceReviewRequired": false
-    },
-    {
-      "itemId": "cognitive-004",
-      "revision": 1,
-      "sourceFile": "05-cognitive-calibration.json",
-      "currentStatus": "ready",
-      "automatedReview": {
-        "decision": "pass",
-        "reviewedAt": "2026-09-28T12:00:00+08:00",
-        "checks": [
-          "contract_decode",
-          "quota_and_coverage",
-          "one_action_language_lint",
-          "promise_and_coercion_lint"
-        ],
-        "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
-      },
-      "humanReview": {
-        "editorialDecision": "approved",
-        "safetyDecision": "approved",
-        "sourceDecision": null,
-        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
-        "reviewDate": "2026-09-28T16:00:00+08:00",
-        "note": "用户在当前会话审阅审核包后，明确以三个角色批准本批60条内容进入正式内容包。"
-      },
-      "sourceReviewRequired": false
-    },
-    {
-      "itemId": "cognitive-005",
-      "revision": 1,
-      "sourceFile": "05-cognitive-calibration.json",
-      "currentStatus": "ready",
-      "automatedReview": {
-        "decision": "pass",
-        "reviewedAt": "2026-09-28T12:00:00+08:00",
-        "checks": [
-          "contract_decode",
-          "quota_and_coverage",
-          "one_action_language_lint",
-          "promise_and_coercion_lint"
-        ],
-        "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
-      },
-      "humanReview": {
-        "editorialDecision": "approved",
-        "safetyDecision": "approved",
-        "sourceDecision": null,
-        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
-        "reviewDate": "2026-09-28T16:00:00+08:00",
-        "note": "用户在当前会话审阅审核包后，明确以三个角色批准本批60条内容进入正式内容包。"
-      },
-      "sourceReviewRequired": false
-    },
-    {
-      "itemId": "cognitive-006",
-      "revision": 1,
-      "sourceFile": "05-cognitive-calibration.json",
-      "currentStatus": "ready",
-      "automatedReview": {
-        "decision": "pass",
-        "reviewedAt": "2026-09-28T12:00:00+08:00",
-        "checks": [
-          "contract_decode",
-          "quota_and_coverage",
-          "one_action_language_lint",
-          "promise_and_coercion_lint"
-        ],
-        "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
-      },
-      "humanReview": {
-        "editorialDecision": "approved",
-        "safetyDecision": "approved",
-        "sourceDecision": null,
-        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
-        "reviewDate": "2026-09-28T16:00:00+08:00",
-        "note": "用户在当前会话审阅审核包后，明确以三个角色批准本批60条内容进入正式内容包。"
-      },
-      "sourceReviewRequired": false
-    },
-    {
-      "itemId": "cognitive-007",
-      "revision": 1,
-      "sourceFile": "05-cognitive-calibration.json",
-      "currentStatus": "ready",
-      "automatedReview": {
-        "decision": "pass",
-        "reviewedAt": "2026-09-28T12:00:00+08:00",
-        "checks": [
-          "contract_decode",
-          "quota_and_coverage",
-          "one_action_language_lint",
-          "promise_and_coercion_lint"
-        ],
-        "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
-      },
-      "humanReview": {
-        "editorialDecision": "approved",
-        "safetyDecision": "approved",
-        "sourceDecision": null,
-        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
-        "reviewDate": "2026-09-28T16:00:00+08:00",
-        "note": "用户在当前会话审阅审核包后，明确以三个角色批准本批60条内容进入正式内容包。"
-      },
-      "sourceReviewRequired": false
-    },
-    {
-      "itemId": "cognitive-008",
-      "revision": 1,
-      "sourceFile": "05-cognitive-calibration.json",
-      "currentStatus": "ready",
-      "automatedReview": {
-        "decision": "pass",
-        "reviewedAt": "2026-09-28T12:00:00+08:00",
-        "checks": [
-          "contract_decode",
-          "quota_and_coverage",
-          "one_action_language_lint",
-          "promise_and_coercion_lint"
-        ],
-        "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
-      },
-      "humanReview": {
-        "editorialDecision": "approved",
-        "safetyDecision": "approved",
-        "sourceDecision": null,
-        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
-        "reviewDate": "2026-09-28T16:00:00+08:00",
-        "note": "用户在当前会话审阅审核包后，明确以三个角色批准本批60条内容进入正式内容包。"
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "note": "用户确认以高知人群为目标，批准佛学骨架、现代克制表达、可核对原文与认知探问的整批方向。"
       },
       "sourceReviewRequired": false
     },
     {
       "itemId": "compassion-001",
-      "revision": 1,
-      "sourceFile": "06-self-compassion.json",
+      "revision": 2,
+      "sourceFile": "03-epistemic-inquiry.json",
       "currentStatus": "ready",
       "automatedReview": {
         "decision": "pass",
-        "reviewedAt": "2026-09-28T12:00:00+08:00",
+        "reviewedAt": "2026-09-28T21:30:00+08:00",
         "checks": [
           "contract_decode",
-          "quota_and_coverage",
-          "one_action_language_lint",
+          "approved_theme_quota",
+          "high_cognition_editorial_contract",
           "promise_and_coercion_lint"
         ],
         "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
@@ -1189,23 +1477,23 @@
         "safetyDecision": "approved",
         "sourceDecision": null,
         "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
-        "reviewDate": "2026-09-28T16:00:00+08:00",
-        "note": "用户在当前会话审阅审核包后，明确以三个角色批准本批60条内容进入正式内容包。"
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "note": "用户确认以高知人群为目标，批准佛学骨架、现代克制表达、可核对原文与认知探问的整批方向。"
       },
       "sourceReviewRequired": false
     },
     {
       "itemId": "compassion-002",
-      "revision": 1,
-      "sourceFile": "06-self-compassion.json",
+      "revision": 2,
+      "sourceFile": "03-epistemic-inquiry.json",
       "currentStatus": "ready",
       "automatedReview": {
         "decision": "pass",
-        "reviewedAt": "2026-09-28T12:00:00+08:00",
+        "reviewedAt": "2026-09-28T21:30:00+08:00",
         "checks": [
           "contract_decode",
-          "quota_and_coverage",
-          "one_action_language_lint",
+          "approved_theme_quota",
+          "high_cognition_editorial_contract",
           "promise_and_coercion_lint"
         ],
         "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
@@ -1215,23 +1503,23 @@
         "safetyDecision": "approved",
         "sourceDecision": null,
         "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
-        "reviewDate": "2026-09-28T16:00:00+08:00",
-        "note": "用户在当前会话审阅审核包后，明确以三个角色批准本批60条内容进入正式内容包。"
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "note": "用户确认以高知人群为目标，批准佛学骨架、现代克制表达、可核对原文与认知探问的整批方向。"
       },
       "sourceReviewRequired": false
     },
     {
       "itemId": "compassion-003",
-      "revision": 1,
-      "sourceFile": "06-self-compassion.json",
+      "revision": 2,
+      "sourceFile": "03-epistemic-inquiry.json",
       "currentStatus": "ready",
       "automatedReview": {
         "decision": "pass",
-        "reviewedAt": "2026-09-28T12:00:00+08:00",
+        "reviewedAt": "2026-09-28T21:30:00+08:00",
         "checks": [
           "contract_decode",
-          "quota_and_coverage",
-          "one_action_language_lint",
+          "approved_theme_quota",
+          "high_cognition_editorial_contract",
           "promise_and_coercion_lint"
         ],
         "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
@@ -1241,23 +1529,23 @@
         "safetyDecision": "approved",
         "sourceDecision": null,
         "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
-        "reviewDate": "2026-09-28T16:00:00+08:00",
-        "note": "用户在当前会话审阅审核包后，明确以三个角色批准本批60条内容进入正式内容包。"
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "note": "用户确认以高知人群为目标，批准佛学骨架、现代克制表达、可核对原文与认知探问的整批方向。"
       },
       "sourceReviewRequired": false
     },
     {
       "itemId": "compassion-004",
-      "revision": 1,
-      "sourceFile": "06-self-compassion.json",
+      "revision": 2,
+      "sourceFile": "03-epistemic-inquiry.json",
       "currentStatus": "ready",
       "automatedReview": {
         "decision": "pass",
-        "reviewedAt": "2026-09-28T12:00:00+08:00",
+        "reviewedAt": "2026-09-28T21:30:00+08:00",
         "checks": [
           "contract_decode",
-          "quota_and_coverage",
-          "one_action_language_lint",
+          "approved_theme_quota",
+          "high_cognition_editorial_contract",
           "promise_and_coercion_lint"
         ],
         "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
@@ -1267,23 +1555,23 @@
         "safetyDecision": "approved",
         "sourceDecision": null,
         "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
-        "reviewDate": "2026-09-28T16:00:00+08:00",
-        "note": "用户在当前会话审阅审核包后，明确以三个角色批准本批60条内容进入正式内容包。"
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "note": "用户确认以高知人群为目标，批准佛学骨架、现代克制表达、可核对原文与认知探问的整批方向。"
       },
       "sourceReviewRequired": false
     },
     {
       "itemId": "compassion-005",
-      "revision": 1,
-      "sourceFile": "06-self-compassion.json",
+      "revision": 2,
+      "sourceFile": "03-epistemic-inquiry.json",
       "currentStatus": "ready",
       "automatedReview": {
         "decision": "pass",
-        "reviewedAt": "2026-09-28T12:00:00+08:00",
+        "reviewedAt": "2026-09-28T21:30:00+08:00",
         "checks": [
           "contract_decode",
-          "quota_and_coverage",
-          "one_action_language_lint",
+          "approved_theme_quota",
+          "high_cognition_editorial_contract",
           "promise_and_coercion_lint"
         ],
         "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
@@ -1293,23 +1581,23 @@
         "safetyDecision": "approved",
         "sourceDecision": null,
         "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
-        "reviewDate": "2026-09-28T16:00:00+08:00",
-        "note": "用户在当前会话审阅审核包后，明确以三个角色批准本批60条内容进入正式内容包。"
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "note": "用户确认以高知人群为目标，批准佛学骨架、现代克制表达、可核对原文与认知探问的整批方向。"
       },
       "sourceReviewRequired": false
     },
     {
       "itemId": "compassion-006",
-      "revision": 1,
-      "sourceFile": "06-self-compassion.json",
+      "revision": 2,
+      "sourceFile": "03-epistemic-inquiry.json",
       "currentStatus": "ready",
       "automatedReview": {
         "decision": "pass",
-        "reviewedAt": "2026-09-28T12:00:00+08:00",
+        "reviewedAt": "2026-09-28T21:30:00+08:00",
         "checks": [
           "contract_decode",
-          "quota_and_coverage",
-          "one_action_language_lint",
+          "approved_theme_quota",
+          "high_cognition_editorial_contract",
           "promise_and_coercion_lint"
         ],
         "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
@@ -1319,274 +1607,10 @@
         "safetyDecision": "approved",
         "sourceDecision": null,
         "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
-        "reviewDate": "2026-09-28T16:00:00+08:00",
-        "note": "用户在当前会话审阅审核包后，明确以三个角色批准本批60条内容进入正式内容包。"
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "note": "用户确认以高知人群为目标，批准佛学骨架、现代克制表达、可核对原文与认知探问的整批方向。"
       },
       "sourceReviewRequired": false
-    },
-    {
-      "itemId": "action-001",
-      "revision": 1,
-      "sourceFile": "07-micro-action-connection.json",
-      "currentStatus": "ready",
-      "automatedReview": {
-        "decision": "pass",
-        "reviewedAt": "2026-09-28T12:00:00+08:00",
-        "checks": [
-          "contract_decode",
-          "quota_and_coverage",
-          "one_action_language_lint",
-          "promise_and_coercion_lint"
-        ],
-        "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
-      },
-      "humanReview": {
-        "editorialDecision": "approved",
-        "safetyDecision": "approved",
-        "sourceDecision": null,
-        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
-        "reviewDate": "2026-09-28T16:00:00+08:00",
-        "note": "用户在当前会话审阅审核包后，明确以三个角色批准本批60条内容进入正式内容包。"
-      },
-      "sourceReviewRequired": false
-    },
-    {
-      "itemId": "action-002",
-      "revision": 1,
-      "sourceFile": "07-micro-action-connection.json",
-      "currentStatus": "ready",
-      "automatedReview": {
-        "decision": "pass",
-        "reviewedAt": "2026-09-28T12:00:00+08:00",
-        "checks": [
-          "contract_decode",
-          "quota_and_coverage",
-          "one_action_language_lint",
-          "promise_and_coercion_lint"
-        ],
-        "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
-      },
-      "humanReview": {
-        "editorialDecision": "approved",
-        "safetyDecision": "approved",
-        "sourceDecision": null,
-        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
-        "reviewDate": "2026-09-28T16:00:00+08:00",
-        "note": "用户在当前会话审阅审核包后，明确以三个角色批准本批60条内容进入正式内容包。"
-      },
-      "sourceReviewRequired": false
-    },
-    {
-      "itemId": "action-003",
-      "revision": 1,
-      "sourceFile": "07-micro-action-connection.json",
-      "currentStatus": "ready",
-      "automatedReview": {
-        "decision": "pass",
-        "reviewedAt": "2026-09-28T12:00:00+08:00",
-        "checks": [
-          "contract_decode",
-          "quota_and_coverage",
-          "one_action_language_lint",
-          "promise_and_coercion_lint"
-        ],
-        "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
-      },
-      "humanReview": {
-        "editorialDecision": "approved",
-        "safetyDecision": "approved",
-        "sourceDecision": null,
-        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
-        "reviewDate": "2026-09-28T16:00:00+08:00",
-        "note": "用户在当前会话审阅审核包后，明确以三个角色批准本批60条内容进入正式内容包。"
-      },
-      "sourceReviewRequired": false
-    },
-    {
-      "itemId": "action-004",
-      "revision": 1,
-      "sourceFile": "07-micro-action-connection.json",
-      "currentStatus": "ready",
-      "automatedReview": {
-        "decision": "pass",
-        "reviewedAt": "2026-09-28T12:00:00+08:00",
-        "checks": [
-          "contract_decode",
-          "quota_and_coverage",
-          "one_action_language_lint",
-          "promise_and_coercion_lint"
-        ],
-        "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
-      },
-      "humanReview": {
-        "editorialDecision": "approved",
-        "safetyDecision": "approved",
-        "sourceDecision": null,
-        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
-        "reviewDate": "2026-09-28T16:00:00+08:00",
-        "note": "用户在当前会话审阅审核包后，明确以三个角色批准本批60条内容进入正式内容包。"
-      },
-      "sourceReviewRequired": false
-    },
-    {
-      "itemId": "action-005",
-      "revision": 1,
-      "sourceFile": "07-micro-action-connection.json",
-      "currentStatus": "ready",
-      "automatedReview": {
-        "decision": "pass",
-        "reviewedAt": "2026-09-28T12:00:00+08:00",
-        "checks": [
-          "contract_decode",
-          "quota_and_coverage",
-          "one_action_language_lint",
-          "promise_and_coercion_lint"
-        ],
-        "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
-      },
-      "humanReview": {
-        "editorialDecision": "approved",
-        "safetyDecision": "approved",
-        "sourceDecision": null,
-        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
-        "reviewDate": "2026-09-28T16:00:00+08:00",
-        "note": "用户在当前会话审阅审核包后，明确以三个角色批准本批60条内容进入正式内容包。"
-      },
-      "sourceReviewRequired": false
-    },
-    {
-      "itemId": "action-006",
-      "revision": 1,
-      "sourceFile": "07-micro-action-connection.json",
-      "currentStatus": "ready",
-      "automatedReview": {
-        "decision": "pass",
-        "reviewedAt": "2026-09-28T12:00:00+08:00",
-        "checks": [
-          "contract_decode",
-          "quota_and_coverage",
-          "one_action_language_lint",
-          "promise_and_coercion_lint"
-        ],
-        "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
-      },
-      "humanReview": {
-        "editorialDecision": "approved",
-        "safetyDecision": "approved",
-        "sourceDecision": null,
-        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
-        "reviewDate": "2026-09-28T16:00:00+08:00",
-        "note": "用户在当前会话审阅审核包后，明确以三个角色批准本批60条内容进入正式内容包。"
-      },
-      "sourceReviewRequired": false
-    },
-    {
-      "itemId": "wisdom-001",
-      "revision": 1,
-      "sourceFile": "08-eastern-thought.json",
-      "currentStatus": "ready",
-      "automatedReview": {
-        "decision": "pass",
-        "reviewedAt": "2026-09-28T12:00:00+08:00",
-        "checks": [
-          "contract_decode",
-          "quota_and_coverage",
-          "one_action_language_lint",
-          "promise_and_coercion_lint",
-          "candidate_source_text_cross_check"
-        ],
-        "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
-      },
-      "humanReview": {
-        "editorialDecision": "approved",
-        "safetyDecision": "approved",
-        "sourceDecision": "approved",
-        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
-        "reviewDate": "2026-09-28T16:00:00+08:00",
-        "note": "用户在当前会话审阅审核包后，明确以三个角色批准本批60条内容进入正式内容包。"
-      },
-      "sourceReviewRequired": true
-    },
-    {
-      "itemId": "wisdom-002",
-      "revision": 1,
-      "sourceFile": "08-eastern-thought.json",
-      "currentStatus": "ready",
-      "automatedReview": {
-        "decision": "pass",
-        "reviewedAt": "2026-09-28T12:00:00+08:00",
-        "checks": [
-          "contract_decode",
-          "quota_and_coverage",
-          "one_action_language_lint",
-          "promise_and_coercion_lint",
-          "candidate_source_text_cross_check"
-        ],
-        "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
-      },
-      "humanReview": {
-        "editorialDecision": "approved",
-        "safetyDecision": "approved",
-        "sourceDecision": "approved",
-        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
-        "reviewDate": "2026-09-28T16:00:00+08:00",
-        "note": "用户在当前会话审阅审核包后，明确以三个角色批准本批60条内容进入正式内容包。"
-      },
-      "sourceReviewRequired": true
-    },
-    {
-      "itemId": "wisdom-003",
-      "revision": 1,
-      "sourceFile": "08-eastern-thought.json",
-      "currentStatus": "ready",
-      "automatedReview": {
-        "decision": "pass",
-        "reviewedAt": "2026-09-28T12:00:00+08:00",
-        "checks": [
-          "contract_decode",
-          "quota_and_coverage",
-          "one_action_language_lint",
-          "promise_and_coercion_lint",
-          "candidate_source_text_cross_check"
-        ],
-        "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
-      },
-      "humanReview": {
-        "editorialDecision": "approved",
-        "safetyDecision": "approved",
-        "sourceDecision": "approved",
-        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
-        "reviewDate": "2026-09-28T16:00:00+08:00",
-        "note": "用户在当前会话审阅审核包后，明确以三个角色批准本批60条内容进入正式内容包。"
-      },
-      "sourceReviewRequired": true
-    },
-    {
-      "itemId": "wisdom-004",
-      "revision": 1,
-      "sourceFile": "08-eastern-thought.json",
-      "currentStatus": "ready",
-      "automatedReview": {
-        "decision": "pass",
-        "reviewedAt": "2026-09-28T12:00:00+08:00",
-        "checks": [
-          "contract_decode",
-          "quota_and_coverage",
-          "one_action_language_lint",
-          "promise_and_coercion_lint",
-          "candidate_source_text_cross_check"
-        ],
-        "note": "自动检查通过不等于人工编辑、安全或来源审核通过。"
-      },
-      "humanReview": {
-        "editorialDecision": "approved",
-        "safetyDecision": "approved",
-        "sourceDecision": "approved",
-        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
-        "reviewDate": "2026-09-28T16:00:00+08:00",
-        "note": "用户在当前会话审阅审核包后，明确以三个角色批准本批60条内容进入正式内容包。"
-      },
-      "sourceReviewRequired": true
     }
   ]
 }

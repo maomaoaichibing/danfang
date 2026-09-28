@@ -16,23 +16,28 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 SOURCE_DIR = REPO_ROOT / "content-source" / "v2"
 SOURCE_FILES = [
     SOURCE_DIR / "01-breathing.json",
-    SOURCE_DIR / "02-sensory-grounding.json",
-    SOURCE_DIR / "03-body-release.json",
-    SOURCE_DIR / "04-emotion-labeling.json",
-    SOURCE_DIR / "05-cognitive-calibration.json",
-    SOURCE_DIR / "06-self-compassion.json",
-    SOURCE_DIR / "07-micro-action-connection.json",
-    SOURCE_DIR / "08-eastern-thought.json",
+    SOURCE_DIR / "02-buddhist-insight.json",
+    SOURCE_DIR / "03-epistemic-inquiry.json",
 ]
 APPROVED_COUNTS = {
     ContentMethod.BREATHING: 10,
-    ContentMethod.SENSORY_GROUNDING: 10,
-    ContentMethod.BODY_RELEASE: 8,
-    ContentMethod.EMOTION_LABELING: 8,
-    ContentMethod.COGNITIVE_CALIBRATION: 8,
-    ContentMethod.SELF_COMPASSION: 6,
-    ContentMethod.MICRO_ACTION_CONNECTION: 6,
-    ContentMethod.EASTERN_THOUGHT: 4,
+    ContentMethod.SENSORY_GROUNDING: 0,
+    ContentMethod.BODY_RELEASE: 0,
+    ContentMethod.EMOTION_LABELING: 0,
+    ContentMethod.COGNITIVE_CALIBRATION: 12,
+    ContentMethod.SELF_COMPASSION: 0,
+    ContentMethod.MICRO_ACTION_CONNECTION: 0,
+    ContentMethod.EASTERN_THOUGHT: 38,
+}
+
+APPROVED_THEME_QUOTAS = {
+    "impermanence": 8,
+    "conditions": 8,
+    "nonself": 8,
+    "grasping": 8,
+    "emptiness": 6,
+    "epistemic": 6,
+    "compassion": 6,
 }
 
 
@@ -40,10 +45,14 @@ def test_editorial_library_has_exact_approved_quota_and_coverage() -> None:
     records = load_editorial_files(SOURCE_FILES)
 
     assert len(records) == 60
-    assert Counter(record.item.method for record in records) == APPROVED_COUNTS
+    assert Counter(record.item.method for record in records) == Counter(APPROVED_COUNTS)
     assert all(1 <= len(record.item.states) <= 3 for record in records)
     assert {state for record in records for state in record.item.states} == ALLOWED_STATES
-    assert {record.item.template for record in records} == set(MomentTemplate)
+    assert {record.item.template for record in records} == {
+        MomentTemplate.BREATH_ORB,
+        MomentTemplate.REFLECTION,
+        MomentTemplate.WISDOM,
+    }
     assert {record.item.palette_id for record in records} <= ALLOWED_PALETTES
     assert {record.item.visual_anchor_id for record in records} <= ALLOWED_VISUAL_ANCHORS
     assert len({record.item.id for record in records}) == 60
@@ -53,11 +62,45 @@ def test_editorial_library_has_exact_approved_quota_and_coverage() -> None:
     assert all(lint_record(record) == () for record in records)
 
 
+def test_non_breathing_library_implements_the_approved_high_cognition_contract() -> None:
+    records = load_editorial_files(SOURCE_FILES)
+    non_breathing = [record for record in records if record.item.method is not ContentMethod.BREATHING]
+
+    assert Counter(record.item.id.rsplit("-", 1)[0] for record in non_breathing) == APPROVED_THEME_QUOTAS
+    assert all(record.item.revision >= 2 for record in non_breathing)
+    assert all("？" in record.item.instruction_text for record in non_breathing)
+    assert all(record.item.support_text for record in non_breathing)
+    assert not any(
+        phrase in "".join(
+            (
+                record.item.main_text,
+                record.item.instruction_text,
+                record.item.support_text or "",
+            )
+        )
+        for record in non_breathing
+        for phrase in ("想开", "接纳自己", "你已经很不容易", "一切都会好起来")
+    )
+
+    buddhist = [record for record in non_breathing if record.item.method is ContentMethod.EASTERN_THOUGHT]
+    assert len(buddhist) == 38
+    assert all(record.item.template is MomentTemplate.WISDOM for record in buddhist)
+    assert all(record.item.source is not None for record in buddhist)
+    assert all(record.item.source.rights == "public_domain" for record in buddhist if record.item.source)
+
+    inquiries = [
+        record for record in non_breathing if record.item.method is ContentMethod.COGNITIVE_CALIBRATION
+    ]
+    assert len(inquiries) == 12
+    assert all(record.item.template is MomentTemplate.REFLECTION for record in inquiries)
+    assert all(record.item.source is None for record in inquiries)
+
+
 def test_reviewed_library_compiles_deterministically_without_editorial_metadata() -> None:
     records = load_editorial_files(SOURCE_FILES)
 
-    first = compile_ready(records, "2026.09.28.1", DEFAULT_METHOD_WEIGHTS)
-    second = compile_ready(records, "2026.09.28.1", DEFAULT_METHOD_WEIGHTS)
+    first = compile_ready(records, "2026.09.28.2", DEFAULT_METHOD_WEIGHTS)
+    second = compile_ready(records, "2026.09.28.2", DEFAULT_METHOD_WEIGHTS)
     pack = decode_pack(first)
 
     assert first == second

@@ -28,7 +28,7 @@ work/content-public/
 └── v1/
     ├── manifest.json
     └── packs/
-        └── 2026.09.28.1.json
+        └── 2026.09.28.2.json
 ```
 
 The manifest is replaced only after the immutable, version-named pack exists. `/v1/manifest.json` uses `Cache-Control: no-store`; versioned packs use `public, max-age=31536000, immutable`.

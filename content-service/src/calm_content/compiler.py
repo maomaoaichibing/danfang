@@ -20,13 +20,13 @@ from .validation import validate_method_weights, validate_pack
 
 DEFAULT_METHOD_WEIGHTS: dict[ContentMethod, float] = {
     ContentMethod.BREATHING: 10 / 60,
-    ContentMethod.SENSORY_GROUNDING: 10 / 60,
-    ContentMethod.BODY_RELEASE: 8 / 60,
-    ContentMethod.EMOTION_LABELING: 8 / 60,
-    ContentMethod.COGNITIVE_CALIBRATION: 8 / 60,
-    ContentMethod.SELF_COMPASSION: 6 / 60,
-    ContentMethod.MICRO_ACTION_CONNECTION: 6 / 60,
-    ContentMethod.EASTERN_THOUGHT: 4 / 60,
+    ContentMethod.SENSORY_GROUNDING: 0,
+    ContentMethod.BODY_RELEASE: 0,
+    ContentMethod.EMOTION_LABELING: 0,
+    ContentMethod.COGNITIVE_CALIBRATION: 12 / 60,
+    ContentMethod.SELF_COMPASSION: 0,
+    ContentMethod.MICRO_ACTION_CONNECTION: 0,
+    ContentMethod.EASTERN_THOUGHT: 38 / 60,
 }
 
 

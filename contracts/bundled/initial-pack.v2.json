@@ -1,211 +1,6 @@
 {
-  "contentVersion": "2026.09.28.1",
+  "contentVersion": "2026.09.28.2",
   "items": [
-    {
-      "content": {
-        "instructionText": "呼气时，让下颌少咬紧一点。",
-        "mainText": "身体可能还在替你用力。",
-        "supportText": "只减少一点，不需要完全放松。"
-      },
-      "durationSeconds": 25,
-      "enabled": true,
-      "id": "body-001",
-      "intensity": "gentle",
-      "method": "body_release",
-      "presentation": {
-        "paletteId": "warm-paper-stone",
-        "visualAnchorId": "soft-jaw-line"
-      },
-      "randomSafe": true,
-      "revision": 1,
-      "source": null,
-      "states": [
-        "tension"
-      ],
-      "template": "body_release",
-      "validFrom": "2026-09-28T00:00:00+08:00",
-      "validUntil": null
-    },
-    {
-      "content": {
-        "instructionText": "让双肩向下回落一点点。",
-        "mainText": "肩膀也许还提着一件事。",
-        "supportText": "不舒服就保持原样。"
-      },
-      "durationSeconds": 25,
-      "enabled": true,
-      "id": "body-002",
-      "intensity": "gentle",
-      "method": "body_release",
-      "presentation": {
-        "paletteId": "warm-paper-sage",
-        "visualAnchorId": "quiet-line"
-      },
-      "randomSafe": true,
-      "revision": 1,
-      "source": null,
-      "states": [
-        "tension",
-        "loss_of_control"
-      ],
-      "template": "body_release",
-      "validFrom": "2026-09-28T00:00:00+08:00",
-      "validUntil": null
-    },
-    {
-      "content": {
-        "instructionText": "把手指从用力中松开一点。",
-        "mainText": "手不必一直准备着。",
-        "supportText": null
-      },
-      "durationSeconds": 20,
-      "enabled": true,
-      "id": "body-003",
-      "intensity": "gentle",
-      "method": "body_release",
-      "presentation": {
-        "paletteId": "warm-paper-mist",
-        "visualAnchorId": "small-clear-space"
-      },
-      "randomSafe": true,
-      "revision": 1,
-      "source": null,
-      "states": [
-        "self_criticism"
-      ],
-      "template": "body_release",
-      "validFrom": "2026-09-28T00:00:00+08:00",
-      "validUntil": null
-    },
-    {
-      "content": {
-        "instructionText": "留意眉心，再减少一点皱紧。",
-        "mainText": "额头可以少承担一点。",
-        "supportText": null
-      },
-      "durationSeconds": 25,
-      "enabled": true,
-      "id": "body-004",
-      "intensity": "gentle",
-      "method": "body_release",
-      "presentation": {
-        "paletteId": "warm-paper-ink",
-        "visualAnchorId": "soft-cloud"
-      },
-      "randomSafe": true,
-      "revision": 1,
-      "source": null,
-      "states": [
-        "rumination",
-        "tension"
-      ],
-      "template": "body_release",
-      "validFrom": "2026-09-28T00:00:00+08:00",
-      "validUntil": null
-    },
-    {
-      "content": {
-        "instructionText": "让舌头轻轻离开上颚。",
-        "mainText": "舌头也可能悄悄用着力。",
-        "supportText": "不用改变呼吸。"
-      },
-      "durationSeconds": 20,
-      "enabled": true,
-      "id": "body-005",
-      "intensity": "gentle",
-      "method": "body_release",
-      "presentation": {
-        "paletteId": "warm-paper-stone",
-        "visualAnchorId": "soft-jaw-line"
-      },
-      "randomSafe": true,
-      "revision": 1,
-      "source": null,
-      "states": [
-        "fatigue"
-      ],
-      "template": "body_release",
-      "validFrom": "2026-09-28T00:00:00+08:00",
-      "validUntil": null
-    },
-    {
-      "content": {
-        "instructionText": "呼气时，让腹部少收紧一点。",
-        "mainText": "腹部不用替此刻守得那么紧。",
-        "supportText": "只在舒服时尝试。"
-      },
-      "durationSeconds": 25,
-      "enabled": true,
-      "id": "body-006",
-      "intensity": "gentle",
-      "method": "body_release",
-      "presentation": {
-        "paletteId": "warm-paper-sage",
-        "visualAnchorId": "warm-glow"
-      },
-      "randomSafe": true,
-      "revision": 1,
-      "source": null,
-      "states": [
-        "uncertainty",
-        "tension"
-      ],
-      "template": "body_release",
-      "validFrom": "2026-09-28T00:00:00+08:00",
-      "validUntil": null
-    },
-    {
-      "content": {
-        "instructionText": "感觉身体与椅背或床面的接触。",
-        "mainText": "背后也可以有一点支撑。",
-        "supportText": null
-      },
-      "durationSeconds": 25,
-      "enabled": true,
-      "id": "body-007",
-      "intensity": "gentle",
-      "method": "body_release",
-      "presentation": {
-        "paletteId": "warm-paper-mist",
-        "visualAnchorId": "quiet-line"
-      },
-      "randomSafe": true,
-      "revision": 1,
-      "source": null,
-      "states": [
-        "loneliness",
-        "fatigue"
-      ],
-      "template": "body_release",
-      "validFrom": "2026-09-28T00:00:00+08:00",
-      "validUntil": null
-    },
-    {
-      "content": {
-        "instructionText": "选一处绷紧的位置，少用一点力。",
-        "mainText": "先放下一小处多余的力。",
-        "supportText": "不需要找到原因。"
-      },
-      "durationSeconds": 25,
-      "enabled": true,
-      "id": "body-008",
-      "intensity": "gentle",
-      "method": "body_release",
-      "presentation": {
-        "paletteId": "warm-paper-ink",
-        "visualAnchorId": "split-lines"
-      },
-      "randomSafe": true,
-      "revision": 1,
-      "source": null,
-      "states": [
-        "loss_of_control",
-        "fatigue"
-      ],
-      "template": "body_release",
-      "validFrom": "2026-09-28T00:00:00+08:00",
-      "validUntil": null
-    },
     {
       "content": {
         "cycles": 4,
@@ -503,21 +298,46 @@
     },
     {
       "content": {
-        "instructionText": "只找出一件此刻已经确定的事。",
-        "mainText": "先把事实和猜测分开。",
-        "supportText": null
+        "instructionText": "删去人格羞辱后，这项反馈还要求你具体修正什么？",
+        "mainText": "慈悲不是降低标准，而是减少无效的自我攻击。",
+        "supportText": "停止攻击自己，不等于降低质量。"
       },
       "durationSeconds": 30,
       "enabled": true,
-      "id": "cognitive-001",
+      "id": "compassion-001",
       "intensity": "gentle",
       "method": "cognitive_calibration",
       "presentation": {
-        "paletteId": "warm-paper-ink",
-        "visualAnchorId": "split-lines"
+        "paletteId": "warm-paper-mist",
+        "visualAnchorId": "small-clear-space"
       },
       "randomSafe": true,
-      "revision": 1,
+      "revision": 2,
+      "source": null,
+      "states": [
+        "uncertainty"
+      ],
+      "template": "reflection",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "当前句子是在指定行动，还是在给整个人定性？",
+        "mainText": "责任回答“下一步做什么”，羞耻回答“我是什么人”。",
+        "supportText": "区分责任与羞耻，不等于免除责任。"
+      },
+      "durationSeconds": 30,
+      "enabled": true,
+      "id": "compassion-002",
+      "intensity": "gentle",
+      "method": "cognitive_calibration",
+      "presentation": {
+        "paletteId": "warm-paper-sage",
+        "visualAnchorId": "warm-glow"
+      },
+      "randomSafe": true,
+      "revision": 2,
       "source": null,
       "states": [
         "rumination",
@@ -529,88 +349,13 @@
     },
     {
       "content": {
-        "instructionText": "辨认一件可以稍后再想的事。",
-        "mainText": "事情很多，不等于每件都要现在处理。",
-        "supportText": null
+        "instructionText": "造成结果的条件中，哪一项由你负责且能够调整？",
+        "mainText": "理解条件不是推卸责任，而是寻找真正可改变的环节。",
+        "supportText": "条件分析不能被用来转嫁伤害。"
       },
       "durationSeconds": 30,
       "enabled": true,
-      "id": "cognitive-002",
-      "intensity": "gentle",
-      "method": "cognitive_calibration",
-      "presentation": {
-        "paletteId": "warm-paper-stone",
-        "visualAnchorId": "small-clear-space"
-      },
-      "randomSafe": true,
-      "revision": 1,
-      "source": null,
-      "states": [
-        "loss_of_control"
-      ],
-      "template": "reflection",
-      "validFrom": "2026-09-28T00:00:00+08:00",
-      "validUntil": null
-    },
-    {
-      "content": {
-        "instructionText": "把“总是”换成“这一次”。",
-        "mainText": "一次没做好，不等于你一直做不好。",
-        "supportText": null
-      },
-      "durationSeconds": 25,
-      "enabled": true,
-      "id": "cognitive-003",
-      "intensity": "gentle",
-      "method": "cognitive_calibration",
-      "presentation": {
-        "paletteId": "warm-paper-sage",
-        "visualAnchorId": "quiet-line"
-      },
-      "randomSafe": true,
-      "revision": 1,
-      "source": null,
-      "states": [
-        "self_criticism"
-      ],
-      "template": "reflection",
-      "validFrom": "2026-09-28T00:00:00+08:00",
-      "validUntil": null
-    },
-    {
-      "content": {
-        "instructionText": "只确认此刻还不知道的那一部分。",
-        "mainText": "不知道答案，也是一种真实状态。",
-        "supportText": null
-      },
-      "durationSeconds": 25,
-      "enabled": true,
-      "id": "cognitive-004",
-      "intensity": "gentle",
-      "method": "cognitive_calibration",
-      "presentation": {
-        "paletteId": "warm-paper-mist",
-        "visualAnchorId": "soft-cloud"
-      },
-      "randomSafe": true,
-      "revision": 1,
-      "source": null,
-      "states": [
-        "uncertainty"
-      ],
-      "template": "reflection",
-      "validFrom": "2026-09-28T00:00:00+08:00",
-      "validUntil": null
-    },
-    {
-      "content": {
-        "instructionText": "问自己：刚才有没有出现新的事实？",
-        "mainText": "反复想，并不会自动增加新信息。",
-        "supportText": null
-      },
-      "durationSeconds": 30,
-      "enabled": true,
-      "id": "cognitive-005",
+      "id": "compassion-003",
       "intensity": "gentle",
       "method": "cognitive_calibration",
       "presentation": {
@@ -618,390 +363,10 @@
         "visualAnchorId": "soft-ripple"
       },
       "randomSafe": true,
-      "revision": 1,
+      "revision": 2,
       "source": null,
-      "states": [
-        "rumination"
-      ],
-      "template": "reflection",
-      "validFrom": "2026-09-28T00:00:00+08:00",
-      "validUntil": null
-    },
-    {
-      "content": {
-        "instructionText": "找出眼前唯一能由你决定的部分。",
-        "mainText": "先不处理全部，只看可控的一小块。",
-        "supportText": null
-      },
-      "durationSeconds": 30,
-      "enabled": true,
-      "id": "cognitive-006",
-      "intensity": "gentle",
-      "method": "cognitive_calibration",
-      "presentation": {
-        "paletteId": "warm-paper-stone",
-        "visualAnchorId": "split-lines"
-      },
-      "randomSafe": true,
-      "revision": 1,
-      "source": null,
-      "states": [
-        "tension",
-        "loss_of_control"
-      ],
-      "template": "reflection",
-      "validFrom": "2026-09-28T00:00:00+08:00",
-      "validUntil": null
-    },
-    {
-      "content": {
-        "instructionText": "为眼前的沉默保留另一种解释。",
-        "mainText": "沉默不一定等于拒绝。",
-        "supportText": null
-      },
-      "durationSeconds": 30,
-      "enabled": true,
-      "id": "cognitive-007",
-      "intensity": "gentle",
-      "method": "cognitive_calibration",
-      "presentation": {
-        "paletteId": "warm-paper-sage",
-        "visualAnchorId": "warm-glow"
-      },
-      "randomSafe": true,
-      "revision": 1,
-      "source": null,
-      "states": [
-        "loneliness",
-        "self_criticism"
-      ],
-      "template": "reflection",
-      "validFrom": "2026-09-28T00:00:00+08:00",
-      "validUntil": null
-    },
-    {
-      "content": {
-        "instructionText": "把现在的结论暂时称作“疲惫中的想法”。",
-        "mainText": "疲惫时的结论，未必需要立刻相信。",
-        "supportText": null
-      },
-      "durationSeconds": 30,
-      "enabled": true,
-      "id": "cognitive-008",
-      "intensity": "gentle",
-      "method": "cognitive_calibration",
-      "presentation": {
-        "paletteId": "warm-paper-mist",
-        "visualAnchorId": "quiet-line"
-      },
-      "randomSafe": true,
-      "revision": 1,
-      "source": null,
-      "states": [
-        "fatigue",
-        "rumination"
-      ],
-      "template": "reflection",
-      "validFrom": "2026-09-28T00:00:00+08:00",
-      "validUntil": null
-    },
-    {
-      "content": {
-        "instructionText": "看着这句话，给念头留一点空隙。",
-        "mainText": "不必让心停在一个结论里。",
-        "supportText": "这不是要你忽视现实。"
-      },
-      "durationSeconds": 30,
-      "enabled": true,
-      "id": "wisdom-001",
-      "intensity": "gentle",
-      "method": "eastern_thought",
-      "presentation": {
-        "paletteId": "warm-paper-ink",
-        "visualAnchorId": "soft-ripple"
-      },
-      "randomSafe": true,
-      "revision": 1,
-      "source": {
-        "citation": "《大正新脩大藏經》T08 no.235，鳩摩羅什譯，p.749c22–23；CBETA 行號 T08n0235_p0749c22–23。",
-        "modernNote": "不是要求什么都不在乎，而是不必把心固定在眼前的一个念头上。",
-        "originalText": "應無所住，而生其心。",
-        "rights": "public_domain",
-        "title": "《金刚般若波罗蜜经》"
-      },
-      "states": [
-        "rumination",
-        "uncertainty"
-      ],
-      "template": "wisdom",
-      "validFrom": "2026-09-28T00:00:00+08:00",
-      "validUntil": null
-    },
-    {
-      "content": {
-        "instructionText": "只观察这一刻和上一刻哪里不同。",
-        "mainText": "强烈的时刻，也有它自己的变化。",
-        "supportText": "这不表示难受会立刻结束。"
-      },
-      "durationSeconds": 30,
-      "enabled": true,
-      "id": "wisdom-002",
-      "intensity": "gentle",
-      "method": "eastern_thought",
-      "presentation": {
-        "paletteId": "warm-paper-stone",
-        "visualAnchorId": "quiet-line"
-      },
-      "randomSafe": true,
-      "revision": 1,
-      "source": {
-        "citation": "《老子》第二十三章；中国哲学书电子化计划《道德经》原文页，古籍原文比对候选。",
-        "modernNote": "猛烈的风雨也在变化；这不否定眼前的难受，只提醒它不是静止不动的。",
-        "originalText": "飄風不終朝，驟雨不終日。",
-        "rights": "public_domain",
-        "title": "《道德经》第二十三章"
-      },
-      "states": [
-        "tension",
-        "uncertainty"
-      ],
-      "template": "wisdom",
-      "validFrom": "2026-09-28T00:00:00+08:00",
-      "validUntil": null
-    },
-    {
-      "content": {
-        "instructionText": "看一眼正在变化的光线或影子。",
-        "mainText": "时间在走，你不用同时追上所有事。",
-        "supportText": null
-      },
-      "durationSeconds": 30,
-      "enabled": true,
-      "id": "wisdom-003",
-      "intensity": "gentle",
-      "method": "eastern_thought",
-      "presentation": {
-        "paletteId": "warm-paper-mist",
-        "visualAnchorId": "warm-glow"
-      },
-      "randomSafe": true,
-      "revision": 1,
-      "source": {
-        "citation": "《论语·子罕》第十七章；中国哲学书电子化计划原文页，古籍原文比对候选。",
-        "modernNote": "变化一直发生；这里不是催促自己，而是允许这一刻也成为流动中的一刻。",
-        "originalText": "子在川上，曰：「逝者如斯夫！不舍晝夜。」",
-        "rights": "public_domain",
-        "title": "《论语·子罕》"
-      },
-      "states": [
-        "fatigue",
-        "rumination"
-      ],
-      "template": "wisdom",
-      "validFrom": "2026-09-28T00:00:00+08:00",
-      "validUntil": null
-    },
-    {
-      "content": {
-        "instructionText": "暂时不替眼前的事下最后结论。",
-        "mainText": "心里留一点空处，不等于放弃事情。",
-        "supportText": "现实责任仍然可以被认真对待。"
-      },
-      "durationSeconds": 30,
-      "enabled": true,
-      "id": "wisdom-004",
-      "intensity": "gentle",
-      "method": "eastern_thought",
-      "presentation": {
-        "paletteId": "warm-paper-sage",
-        "visualAnchorId": "small-clear-space"
-      },
-      "randomSafe": true,
-      "revision": 1,
-      "source": {
-        "citation": "《庄子·人间世》；中国哲学书电子化计划原文页及《庄子集释》对应段落，古籍原文比对候选。",
-        "modernNote": "这里借“空室见光”作比喻：给心留一点空间，不是让自己变空，也不是逃避现实。",
-        "originalText": "瞻彼闋者，虛室生白，吉祥止止。",
-        "rights": "public_domain",
-        "title": "《庄子·人间世》"
-      },
       "states": [
         "loss_of_control",
-        "self_criticism"
-      ],
-      "template": "wisdom",
-      "validFrom": "2026-09-28T00:00:00+08:00",
-      "validUntil": null
-    },
-    {
-      "content": {
-        "instructionText": "在心里轻轻说：这是一阵不安。",
-        "mainText": "有一份不安正在这里，但它不是全部。",
-        "supportText": null
-      },
-      "durationSeconds": 25,
-      "enabled": true,
-      "id": "emotion-001",
-      "intensity": "gentle",
-      "method": "emotion_labeling",
-      "presentation": {
-        "paletteId": "warm-paper-mist",
-        "visualAnchorId": "soft-cloud"
-      },
-      "randomSafe": true,
-      "revision": 1,
-      "source": null,
-      "states": [
-        "uncertainty"
-      ],
-      "template": "reflection",
-      "validFrom": "2026-09-28T00:00:00+08:00",
-      "validUntil": null
-    },
-    {
-      "content": {
-        "instructionText": "给眼前的念头加上“我正在想”。",
-        "mainText": "念头很响，不等于它就是事实。",
-        "supportText": null
-      },
-      "durationSeconds": 25,
-      "enabled": true,
-      "id": "emotion-002",
-      "intensity": "gentle",
-      "method": "emotion_labeling",
-      "presentation": {
-        "paletteId": "warm-paper-ink",
-        "visualAnchorId": "split-lines"
-      },
-      "randomSafe": true,
-      "revision": 1,
-      "source": null,
-      "states": [
-        "rumination"
-      ],
-      "template": "reflection",
-      "validFrom": "2026-09-28T00:00:00+08:00",
-      "validUntil": null
-    },
-    {
-      "content": {
-        "instructionText": "在心里说：我注意到自责来了。",
-        "mainText": "自责出现了，不代表你就是错的。",
-        "supportText": null
-      },
-      "durationSeconds": 25,
-      "enabled": true,
-      "id": "emotion-003",
-      "intensity": "gentle",
-      "method": "emotion_labeling",
-      "presentation": {
-        "paletteId": "warm-paper-stone",
-        "visualAnchorId": "quiet-line"
-      },
-      "randomSafe": true,
-      "revision": 1,
-      "source": null,
-      "states": [
-        "self_criticism"
-      ],
-      "template": "reflection",
-      "validFrom": "2026-09-28T00:00:00+08:00",
-      "validUntil": null
-    },
-    {
-      "content": {
-        "instructionText": "为此刻最明显的感受取一个名字。",
-        "mainText": "混乱是一种感受，不是整幅现实。",
-        "supportText": null
-      },
-      "durationSeconds": 25,
-      "enabled": true,
-      "id": "emotion-004",
-      "intensity": "gentle",
-      "method": "emotion_labeling",
-      "presentation": {
-        "paletteId": "warm-paper-sage",
-        "visualAnchorId": "small-clear-space"
-      },
-      "randomSafe": true,
-      "revision": 1,
-      "source": null,
-      "states": [
-        "loss_of_control"
-      ],
-      "template": "reflection",
-      "validFrom": "2026-09-28T00:00:00+08:00",
-      "validUntil": null
-    },
-    {
-      "content": {
-        "instructionText": "在心里承认一句：我现在很累。",
-        "mainText": "累也可以只是累，不必再解释。",
-        "supportText": null
-      },
-      "durationSeconds": 20,
-      "enabled": true,
-      "id": "emotion-005",
-      "intensity": "gentle",
-      "method": "emotion_labeling",
-      "presentation": {
-        "paletteId": "warm-paper-mist",
-        "visualAnchorId": "warm-glow"
-      },
-      "randomSafe": true,
-      "revision": 1,
-      "source": null,
-      "states": [
-        "fatigue"
-      ],
-      "template": "reflection",
-      "validFrom": "2026-09-28T00:00:00+08:00",
-      "validUntil": null
-    },
-    {
-      "content": {
-        "instructionText": "轻轻辨认孤单在身体里的感觉。",
-        "mainText": "孤单在这里，你也仍然在这里。",
-        "supportText": null
-      },
-      "durationSeconds": 25,
-      "enabled": true,
-      "id": "emotion-006",
-      "intensity": "gentle",
-      "method": "emotion_labeling",
-      "presentation": {
-        "paletteId": "warm-paper-ink",
-        "visualAnchorId": "soft-ripple"
-      },
-      "randomSafe": true,
-      "revision": 1,
-      "source": null,
-      "states": [
-        "loneliness"
-      ],
-      "template": "reflection",
-      "validFrom": "2026-09-28T00:00:00+08:00",
-      "validUntil": null
-    },
-    {
-      "content": {
-        "instructionText": "在心里说：紧张正在经过。",
-        "mainText": "紧张是一阵反应，不是命令。",
-        "supportText": null
-      },
-      "durationSeconds": 20,
-      "enabled": true,
-      "id": "emotion-007",
-      "intensity": "gentle",
-      "method": "emotion_labeling",
-      "presentation": {
-        "paletteId": "warm-paper-sage",
-        "visualAnchorId": "soft-cloud"
-      },
-      "randomSafe": true,
-      "revision": 1,
-      "source": null,
-      "states": [
         "tension"
       ],
       "template": "reflection",
@@ -1010,586 +375,1440 @@
     },
     {
       "content": {
-        "instructionText": "把这份担心称作“一种预演”。",
-        "mainText": "担心在预演未来，而未来还没发生。",
-        "supportText": null
-      },
-      "durationSeconds": 25,
-      "enabled": true,
-      "id": "emotion-008",
-      "intensity": "gentle",
-      "method": "emotion_labeling",
-      "presentation": {
-        "paletteId": "warm-paper-stone",
-        "visualAnchorId": "split-lines"
-      },
-      "randomSafe": true,
-      "revision": 1,
-      "source": null,
-      "states": [
-        "uncertainty",
-        "rumination"
-      ],
-      "template": "reflection",
-      "validFrom": "2026-09-28T00:00:00+08:00",
-      "validUntil": null
-    },
-    {
-      "content": {
-        "instructionText": "把下一步缩成一个动词。",
-        "mainText": "现在不用解决整件事。",
-        "supportText": null
-      },
-      "durationSeconds": 25,
-      "enabled": true,
-      "id": "action-001",
-      "intensity": "gentle",
-      "method": "micro_action_connection",
-      "presentation": {
-        "paletteId": "warm-paper-stone",
-        "visualAnchorId": "small-clear-space"
-      },
-      "randomSafe": true,
-      "revision": 1,
-      "source": null,
-      "states": [
-        "loss_of_control"
-      ],
-      "template": "sensory_focus",
-      "validFrom": "2026-09-28T00:00:00+08:00",
-      "validUntil": null
-    },
-    {
-      "content": {
-        "instructionText": "只决定起身后要碰到的第一件东西。",
-        "mainText": "先给接下来一分钟一个小方向。",
-        "supportText": null
-      },
-      "durationSeconds": 25,
-      "enabled": true,
-      "id": "action-002",
-      "intensity": "gentle",
-      "method": "micro_action_connection",
-      "presentation": {
-        "paletteId": "warm-paper-mist",
-        "visualAnchorId": "three-soft-dots"
-      },
-      "randomSafe": true,
-      "revision": 1,
-      "source": null,
-      "states": [
-        "fatigue"
-      ],
-      "template": "sensory_focus",
-      "validFrom": "2026-09-28T00:00:00+08:00",
-      "validUntil": null
-    },
-    {
-      "content": {
-        "instructionText": "找出一件不依赖结果的小事。",
-        "mainText": "等待的时候，也可以保留一点主动。",
-        "supportText": null
-      },
-      "durationSeconds": 25,
-      "enabled": true,
-      "id": "action-003",
-      "intensity": "gentle",
-      "method": "micro_action_connection",
-      "presentation": {
-        "paletteId": "warm-paper-sage",
-        "visualAnchorId": "quiet-line"
-      },
-      "randomSafe": true,
-      "revision": 1,
-      "source": null,
-      "states": [
-        "uncertainty"
-      ],
-      "template": "reflection",
-      "validFrom": "2026-09-28T00:00:00+08:00",
-      "validUntil": null
-    },
-    {
-      "content": {
-        "instructionText": "想起一个让你觉得相对安全的人。",
-        "mainText": "连接不一定从长谈开始。",
-        "supportText": null
-      },
-      "durationSeconds": 25,
-      "enabled": true,
-      "id": "action-004",
-      "intensity": "gentle",
-      "method": "micro_action_connection",
-      "presentation": {
-        "paletteId": "warm-paper-ink",
-        "visualAnchorId": "warm-glow"
-      },
-      "randomSafe": true,
-      "revision": 1,
-      "source": null,
-      "states": [
-        "loneliness"
-      ],
-      "template": "reflection",
-      "validFrom": "2026-09-28T00:00:00+08:00",
-      "validUntil": null
-    },
-    {
-      "content": {
-        "instructionText": "把眼前任务缩小到两分钟以内。",
-        "mainText": "小到几乎不会失败，也算一步。",
-        "supportText": null
-      },
-      "durationSeconds": 25,
-      "enabled": true,
-      "id": "action-005",
-      "intensity": "gentle",
-      "method": "micro_action_connection",
-      "presentation": {
-        "paletteId": "warm-paper-stone",
-        "visualAnchorId": "small-clear-space"
-      },
-      "randomSafe": true,
-      "revision": 1,
-      "source": null,
-      "states": [
-        "self_criticism",
-        "loss_of_control"
-      ],
-      "template": "sensory_focus",
-      "validFrom": "2026-09-28T00:00:00+08:00",
-      "validUntil": null
-    },
-    {
-      "content": {
-        "instructionText": "在心里念出一个可求助的人或机构。",
-        "mainText": "你可以先靠近一点被支持的可能。",
-        "supportText": null
-      },
-      "durationSeconds": 25,
-      "enabled": true,
-      "id": "action-006",
-      "intensity": "gentle",
-      "method": "micro_action_connection",
-      "presentation": {
-        "paletteId": "warm-paper-mist",
-        "visualAnchorId": "soft-ripple"
-      },
-      "randomSafe": true,
-      "revision": 1,
-      "source": null,
-      "states": [
-        "loneliness",
-        "fatigue"
-      ],
-      "template": "reflection",
-      "validFrom": "2026-09-28T00:00:00+08:00",
-      "validUntil": null
-    },
-    {
-      "content": {
-        "instructionText": "对自己说一句：这已经不容易了。",
-        "mainText": "你不必在难受的时候，同时责怪自己。",
-        "supportText": null
-      },
-      "durationSeconds": 25,
-      "enabled": true,
-      "id": "compassion-001",
-      "intensity": "gentle",
-      "method": "self_compassion",
-      "presentation": {
-        "paletteId": "warm-paper-sage",
-        "visualAnchorId": "warm-glow"
-      },
-      "randomSafe": true,
-      "revision": 1,
-      "source": null,
-      "states": [
-        "self_criticism"
-      ],
-      "template": "reflection",
-      "validFrom": "2026-09-28T00:00:00+08:00",
-      "validUntil": null
-    },
-    {
-      "content": {
-        "instructionText": "允许自己把标准放低一点。",
-        "mainText": "此刻的有限，不是你的过错。",
-        "supportText": null
-      },
-      "durationSeconds": 25,
-      "enabled": true,
-      "id": "compassion-002",
-      "intensity": "gentle",
-      "method": "self_compassion",
-      "presentation": {
-        "paletteId": "warm-paper-mist",
-        "visualAnchorId": "soft-cloud"
-      },
-      "randomSafe": true,
-      "revision": 1,
-      "source": null,
-      "states": [
-        "fatigue"
-      ],
-      "template": "reflection",
-      "validFrom": "2026-09-28T00:00:00+08:00",
-      "validUntil": null
-    },
-    {
-      "content": {
-        "instructionText": "把手轻放在自己觉得安稳的位置。",
-        "mainText": "没能掌控全部，不等于你不够好。",
-        "supportText": null
-      },
-      "durationSeconds": 25,
-      "enabled": true,
-      "id": "compassion-003",
-      "intensity": "gentle",
-      "method": "self_compassion",
-      "presentation": {
-        "paletteId": "warm-paper-stone",
-        "visualAnchorId": "small-clear-space"
-      },
-      "randomSafe": true,
-      "revision": 1,
-      "source": null,
-      "states": [
-        "loss_of_control",
-        "self_criticism"
-      ],
-      "template": "reflection",
-      "validFrom": "2026-09-28T00:00:00+08:00",
-      "validUntil": null
-    },
-    {
-      "content": {
-        "instructionText": "想一句你愿意对朋友说的温和话。",
-        "mainText": "你不需要先证明值得，才配被关心。",
-        "supportText": null
+        "instructionText": "对方的哪项行为触发了你对失控、无能或被忽视的恐惧？",
+        "mainText": "对他人的苛刻，有时是在把自己的失控感外包。",
+        "supportText": "追问自身反应，不是否认对方的边界责任。"
       },
       "durationSeconds": 30,
       "enabled": true,
       "id": "compassion-004",
       "intensity": "gentle",
-      "method": "self_compassion",
-      "presentation": {
-        "paletteId": "warm-paper-ink",
-        "visualAnchorId": "quiet-line"
-      },
-      "randomSafe": true,
-      "revision": 1,
-      "source": null,
-      "states": [
-        "loneliness"
-      ],
-      "template": "reflection",
-      "validFrom": "2026-09-28T00:00:00+08:00",
-      "validUntil": null
-    },
-    {
-      "content": {
-        "instructionText": "给此刻的自己留一句理解。",
-        "mainText": "害怕未知，并不说明你软弱。",
-        "supportText": null
-      },
-      "durationSeconds": 25,
-      "enabled": true,
-      "id": "compassion-005",
-      "intensity": "gentle",
-      "method": "self_compassion",
-      "presentation": {
-        "paletteId": "warm-paper-sage",
-        "visualAnchorId": "soft-ripple"
-      },
-      "randomSafe": true,
-      "revision": 1,
-      "source": null,
-      "states": [
-        "uncertainty",
-        "self_criticism"
-      ],
-      "template": "reflection",
-      "validFrom": "2026-09-28T00:00:00+08:00",
-      "validUntil": null
-    },
-    {
-      "content": {
-        "instructionText": "承认一句：我的脑子现在很忙。",
-        "mainText": "停不下思绪，也不是你的失败。",
-        "supportText": null
-      },
-      "durationSeconds": 25,
-      "enabled": true,
-      "id": "compassion-006",
-      "intensity": "gentle",
-      "method": "self_compassion",
-      "presentation": {
-        "paletteId": "warm-paper-mist",
-        "visualAnchorId": "split-lines"
-      },
-      "randomSafe": true,
-      "revision": 1,
-      "source": null,
-      "states": [
-        "rumination",
-        "fatigue"
-      ],
-      "template": "reflection",
-      "validFrom": "2026-09-28T00:00:00+08:00",
-      "validUntil": null
-    },
-    {
-      "content": {
-        "instructionText": "慢慢找出视野里三种不同的颜色。",
-        "mainText": "此刻，先回到你所在的地方。",
-        "supportText": null
-      },
-      "durationSeconds": 25,
-      "enabled": true,
-      "id": "sensory-001",
-      "intensity": "gentle",
-      "method": "sensory_grounding",
-      "presentation": {
-        "paletteId": "warm-paper-sage",
-        "visualAnchorId": "three-soft-dots"
-      },
-      "randomSafe": true,
-      "revision": 1,
-      "source": null,
-      "states": [
-        "rumination"
-      ],
-      "template": "sensory_focus",
-      "validFrom": "2026-09-28T00:00:00+08:00",
-      "validUntil": null
-    },
-    {
-      "content": {
-        "instructionText": "感觉双脚与地面接触最清楚的地方。",
-        "mainText": "地面正在接住你的重量。",
-        "supportText": "不需要改变姿势。"
-      },
-      "durationSeconds": 25,
-      "enabled": true,
-      "id": "sensory-002",
-      "intensity": "gentle",
-      "method": "sensory_grounding",
+      "method": "cognitive_calibration",
       "presentation": {
         "paletteId": "warm-paper-stone",
         "visualAnchorId": "quiet-line"
       },
       "randomSafe": true,
-      "revision": 1,
-      "source": null,
-      "states": [
-        "loss_of_control",
-        "tension"
-      ],
-      "template": "sensory_focus",
-      "validFrom": "2026-09-28T00:00:00+08:00",
-      "validUntil": null
-    },
-    {
-      "content": {
-        "instructionText": "听一听此刻离你最远的声音。",
-        "mainText": "周围还有正在发生的声音。",
-        "supportText": null
-      },
-      "durationSeconds": 25,
-      "enabled": true,
-      "id": "sensory-003",
-      "intensity": "gentle",
-      "method": "sensory_grounding",
-      "presentation": {
-        "paletteId": "warm-paper-mist",
-        "visualAnchorId": "soft-ripple"
-      },
-      "randomSafe": true,
-      "revision": 1,
-      "source": null,
-      "states": [
-        "uncertainty"
-      ],
-      "template": "sensory_focus",
-      "validFrom": "2026-09-28T00:00:00+08:00",
-      "validUntil": null
-    },
-    {
-      "content": {
-        "instructionText": "找一处光和影交界的地方。",
-        "mainText": "让眼睛停在一个安静的细节上。",
-        "supportText": null
-      },
-      "durationSeconds": 20,
-      "enabled": true,
-      "id": "sensory-004",
-      "intensity": "gentle",
-      "method": "sensory_grounding",
-      "presentation": {
-        "paletteId": "warm-paper-ink",
-        "visualAnchorId": "small-clear-space"
-      },
-      "randomSafe": true,
-      "revision": 1,
-      "source": null,
-      "states": [
-        "fatigue"
-      ],
-      "template": "sensory_focus",
-      "validFrom": "2026-09-28T00:00:00+08:00",
-      "validUntil": null
-    },
-    {
-      "content": {
-        "instructionText": "留意空气碰到脸或手的一小处。",
-        "mainText": "皮肤知道此刻的温度。",
-        "supportText": null
-      },
-      "durationSeconds": 25,
-      "enabled": true,
-      "id": "sensory-005",
-      "intensity": "gentle",
-      "method": "sensory_grounding",
-      "presentation": {
-        "paletteId": "warm-paper-sage",
-        "visualAnchorId": "soft-cloud"
-      },
-      "randomSafe": true,
-      "revision": 1,
-      "source": null,
-      "states": [
-        "tension"
-      ],
-      "template": "sensory_focus",
-      "validFrom": "2026-09-28T00:00:00+08:00",
-      "validUntil": null
-    },
-    {
-      "content": {
-        "instructionText": "沿着一个物体的轮廓看一遍。",
-        "mainText": "眼前的物体有它自己的边界。",
-        "supportText": null
-      },
-      "durationSeconds": 25,
-      "enabled": true,
-      "id": "sensory-006",
-      "intensity": "gentle",
-      "method": "sensory_grounding",
-      "presentation": {
-        "paletteId": "warm-paper-stone",
-        "visualAnchorId": "split-lines"
-      },
-      "randomSafe": true,
-      "revision": 1,
-      "source": null,
-      "states": [
-        "rumination",
-        "uncertainty"
-      ],
-      "template": "sensory_focus",
-      "validFrom": "2026-09-28T00:00:00+08:00",
-      "validUntil": null
-    },
-    {
-      "content": {
-        "instructionText": "感受衣服碰到肩膀的一处。",
-        "mainText": "你和此刻的空间仍有接触。",
-        "supportText": null
-      },
-      "durationSeconds": 20,
-      "enabled": true,
-      "id": "sensory-007",
-      "intensity": "gentle",
-      "method": "sensory_grounding",
-      "presentation": {
-        "paletteId": "warm-paper-mist",
-        "visualAnchorId": "warm-glow"
-      },
-      "randomSafe": true,
-      "revision": 1,
-      "source": null,
-      "states": [
-        "loneliness"
-      ],
-      "template": "sensory_focus",
-      "validFrom": "2026-09-28T00:00:00+08:00",
-      "validUntil": null
-    },
-    {
-      "content": {
-        "instructionText": "看清离你最近的一件东西。",
-        "mainText": "先把世界缩小到眼前。",
-        "supportText": "只看它此刻的形状。"
-      },
-      "durationSeconds": 20,
-      "enabled": true,
-      "id": "sensory-008",
-      "intensity": "gentle",
-      "method": "sensory_grounding",
-      "presentation": {
-        "paletteId": "warm-paper-ink",
-        "visualAnchorId": "small-clear-space"
-      },
-      "randomSafe": true,
-      "revision": 1,
-      "source": null,
-      "states": [
-        "loss_of_control"
-      ],
-      "template": "sensory_focus",
-      "validFrom": "2026-09-28T00:00:00+08:00",
-      "validUntil": null
-    },
-    {
-      "content": {
-        "instructionText": "听完一个声音从出现到消失。",
-        "mainText": "声音来了，也会离开。",
-        "supportText": null
-      },
-      "durationSeconds": 25,
-      "enabled": true,
-      "id": "sensory-009",
-      "intensity": "gentle",
-      "method": "sensory_grounding",
-      "presentation": {
-        "paletteId": "warm-paper-sage",
-        "visualAnchorId": "soft-ripple"
-      },
-      "randomSafe": true,
-      "revision": 1,
+      "revision": 2,
       "source": null,
       "states": [
         "self_criticism",
         "rumination"
       ],
-      "template": "sensory_focus",
+      "template": "reflection",
       "validFrom": "2026-09-28T00:00:00+08:00",
       "validUntil": null
     },
     {
       "content": {
-        "instructionText": "选一个颜色柔和的地方看几秒。",
-        "mainText": "先让目光有一个落点。",
-        "supportText": null
+        "instructionText": "这件事中，什么属于你的责任，什么需要留给对方？",
+        "mainText": "关心不是替别人承受全部，而是看清自己能承担的部分。",
+        "supportText": "划分责任，不等于撤回关系。"
       },
-      "durationSeconds": 20,
+      "durationSeconds": 30,
       "enabled": true,
-      "id": "sensory-010",
+      "id": "compassion-005",
       "intensity": "gentle",
-      "method": "sensory_grounding",
+      "method": "cognitive_calibration",
       "presentation": {
         "paletteId": "warm-paper-mist",
-        "visualAnchorId": "three-soft-dots"
+        "visualAnchorId": "small-clear-space"
       },
       "randomSafe": true,
-      "revision": 1,
+      "revision": 2,
       "source": null,
       "states": [
         "fatigue",
         "uncertainty"
       ],
-      "template": "sensory_focus",
+      "template": "reflection",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "在不要求心情变好的前提下，最小的正确动作是什么？",
+        "mainText": "行动不需要等情绪同意；只需要足够小且方向正确。",
+        "supportText": "微小行动不是万能解法，也不替代求助。"
+      },
+      "durationSeconds": 30,
+      "enabled": true,
+      "id": "compassion-006",
+      "intensity": "gentle",
+      "method": "cognitive_calibration",
+      "presentation": {
+        "paletteId": "warm-paper-sage",
+        "visualAnchorId": "warm-glow"
+      },
+      "randomSafe": true,
+      "revision": 2,
+      "source": null,
+      "states": [
+        "loneliness",
+        "rumination"
+      ],
+      "template": "reflection",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "分开观察：什么尚未确定，谁在要求它现在确定？",
+        "mainText": "你痛苦的未必是不确定，而是心智要求它立刻结束。",
+        "supportText": "容许未知，不等于拖延必要决定。"
+      },
+      "durationSeconds": 30,
+      "enabled": true,
+      "id": "epistemic-001",
+      "intensity": "gentle",
+      "method": "cognitive_calibration",
+      "presentation": {
+        "paletteId": "warm-paper-ink",
+        "visualAnchorId": "soft-ripple"
+      },
+      "randomSafe": true,
+      "revision": 2,
+      "source": null,
+      "states": [
+        "rumination",
+        "uncertainty"
+      ],
+      "template": "reflection",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "把当前判断拆成“看到的、解释的、预测的”，分别是什么？",
+        "mainText": "事实、解释、预测常在一句话里伪装成同一件事。",
+        "supportText": "拆分层次，不是否认合理推断。"
+      },
+      "durationSeconds": 30,
+      "enabled": true,
+      "id": "epistemic-002",
+      "intensity": "gentle",
+      "method": "cognitive_calibration",
+      "presentation": {
+        "paletteId": "warm-paper-stone",
+        "visualAnchorId": "quiet-line"
+      },
+      "randomSafe": true,
+      "revision": 2,
+      "source": null,
+      "states": [
+        "loss_of_control",
+        "tension"
+      ],
+      "template": "reflection",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "支持当前确信的证据，与可能推翻它的证据，各有什么？",
+        "mainText": "确信会降低焦虑，也会降低你继续取证的意愿。",
+        "supportText": "保留可证伪性，不等于怀疑一切。"
+      },
+      "durationSeconds": 30,
+      "enabled": true,
+      "id": "epistemic-003",
+      "intensity": "gentle",
+      "method": "cognitive_calibration",
+      "presentation": {
+        "paletteId": "warm-paper-mist",
+        "visualAnchorId": "small-clear-space"
+      },
+      "randomSafe": true,
+      "revision": 2,
+      "source": null,
+      "states": [
+        "self_criticism",
+        "rumination"
+      ],
+      "template": "reflection",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "过去十分钟的新信息是什么，而重复内容又是什么？",
+        "mainText": "反复思考不等于接近真相；它也可能只是在重复模型。",
+        "supportText": "停止重复，不等于停止严肃思考。"
+      },
+      "durationSeconds": 30,
+      "enabled": true,
+      "id": "epistemic-004",
+      "intensity": "gentle",
+      "method": "cognitive_calibration",
+      "presentation": {
+        "paletteId": "warm-paper-sage",
+        "visualAnchorId": "warm-glow"
+      },
+      "randomSafe": true,
+      "revision": 2,
+      "source": null,
+      "states": [
+        "fatigue",
+        "uncertainty"
+      ],
+      "template": "reflection",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "除了最坏情形，中间情形与最常见情形分别是什么？",
+        "mainText": "最坏结果很醒目，但醒目不是概率。",
+        "supportText": "校准概率，不是否认真风险。"
+      },
+      "durationSeconds": 30,
+      "enabled": true,
+      "id": "epistemic-005",
+      "intensity": "gentle",
+      "method": "cognitive_calibration",
+      "presentation": {
+        "paletteId": "warm-paper-ink",
+        "visualAnchorId": "soft-ripple"
+      },
+      "randomSafe": true,
+      "revision": 2,
+      "source": null,
+      "states": [
+        "loneliness",
+        "rumination"
+      ],
+      "template": "reflection",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "为同一事实提出一个不依赖原假设的替代解释，会是什么？",
+        "mainText": "当大脑只能看见一个解释时，通常是搜索提前停止。",
+        "supportText": "增加解释，不等于所有解释同样可信。"
+      },
+      "durationSeconds": 30,
+      "enabled": true,
+      "id": "epistemic-006",
+      "intensity": "gentle",
+      "method": "cognitive_calibration",
+      "presentation": {
+        "paletteId": "warm-paper-stone",
+        "visualAnchorId": "quiet-line"
+      },
+      "randomSafe": true,
+      "revision": 2,
+      "source": null,
+      "states": [
+        "tension"
+      ],
+      "template": "reflection",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "此刻同时存在的身体、环境和预期条件，各找出一个？",
+        "mainText": "焦虑不是凭空出现；它有一组正在合作的条件。",
+        "supportText": "分析条件不是给焦虑找错处。"
+      },
+      "durationSeconds": 35,
+      "enabled": true,
+      "id": "conditions-001",
+      "intensity": "gentle",
+      "method": "eastern_thought",
+      "presentation": {
+        "paletteId": "warm-paper-ink",
+        "visualAnchorId": "soft-ripple"
+      },
+      "randomSafe": true,
+      "revision": 2,
+      "source": {
+        "citation": "《大正新脩大藏經》T02 no.99，卷12，CBETA 行號 T02n0099_p0067a05–08。",
+        "modernNote": "結果隨條件成立或止息；這描述關係，並不宣告宿命。",
+        "originalText": "此有故彼有，此生故彼生……此無故彼無，此滅故彼滅。",
+        "rights": "public_domain",
+        "title": "《雜阿含經》"
+      },
+      "states": [
+        "loss_of_control",
+        "tension"
+      ],
+      "template": "wisdom",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "除你之外，制度、时间或信息中哪项也在产生影响？",
+        "mainText": "把原因缩成“都是我的问题”，会遮住系统性的条件。",
+        "supportText": "看见系统条件，不等于取消个人责任。"
+      },
+      "durationSeconds": 35,
+      "enabled": true,
+      "id": "conditions-002",
+      "intensity": "gentle",
+      "method": "eastern_thought",
+      "presentation": {
+        "paletteId": "warm-paper-stone",
+        "visualAnchorId": "quiet-line"
+      },
+      "randomSafe": true,
+      "revision": 2,
+      "source": {
+        "citation": "《大正新脩大藏經》T30 no.1564，卷4，CBETA 行號 T30n1564_p0033b15–18。",
+        "modernNote": "空指沒有脫離條件的獨立自性；假名仍有溝通與行動的功能。",
+        "originalText": "眾因緣生法，我說即是空……以假名說，離有無二邊，故名為中道。",
+        "rights": "public_domain",
+        "title": "《中論》"
+      },
+      "states": [
+        "self_criticism",
+        "rumination"
+      ],
+      "template": "wisdom",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "你目前归因最多的那个因素，缺少什么便不足以造成结果？",
+        "mainText": "一个结果依赖条件，不等于任何单一条件就是答案。",
+        "supportText": "多因解释不等于没有关键因素。"
+      },
+      "durationSeconds": 35,
+      "enabled": true,
+      "id": "conditions-003",
+      "intensity": "gentle",
+      "method": "eastern_thought",
+      "presentation": {
+        "paletteId": "warm-paper-mist",
+        "visualAnchorId": "small-clear-space"
+      },
+      "randomSafe": true,
+      "revision": 2,
+      "source": {
+        "citation": "《大正新脩大藏經》T30 no.1564，卷1，CBETA 行號 T30n1564_p0003b25–26。",
+        "modernNote": "結果不能被還原成一個具有絕對自性的原因；條件之間彼此限定。",
+        "originalText": "若果從緣生，是緣無自性；從無自性生，何得從緣生？",
+        "rights": "public_domain",
+        "title": "《中論》"
+      },
+      "states": [
+        "fatigue",
+        "uncertainty"
+      ],
+      "template": "wisdom",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "若只改变睡眠、信息或解释中的一项，情绪可能怎样变化？",
+        "mainText": "情绪既来自事件，也来自身体、记忆与预期的合成。",
+        "supportText": "拆分条件，不是否认事件本身的重要性。"
+      },
+      "durationSeconds": 35,
+      "enabled": true,
+      "id": "conditions-004",
+      "intensity": "gentle",
+      "method": "eastern_thought",
+      "presentation": {
+        "paletteId": "warm-paper-sage",
+        "visualAnchorId": "warm-glow"
+      },
+      "randomSafe": true,
+      "revision": 2,
+      "source": {
+        "citation": "《大正新脩大藏經》T14 no.475，鳩摩羅什譯，CBETA 行號 T14n0475_p0539b19。",
+        "modernNote": "經驗像影與回聲，由多重條件顯現，不能只歸因於一個孤立因素。",
+        "originalText": "是身如影，從業緣現；是身如響，屬諸因緣。",
+        "rights": "public_domain",
+        "title": "《維摩詰所說經》"
+      },
+      "states": [
+        "loneliness",
+        "rumination"
+      ],
+      "template": "wisdom",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "哪一个条件最小、最近，而且确实在你的影响范围内？",
+        "mainText": "条件能被辨认，就可能被重新排列。",
+        "supportText": "可调整一个条件，不代表你能控制全部结果。"
+      },
+      "durationSeconds": 35,
+      "enabled": true,
+      "id": "conditions-005",
+      "intensity": "gentle",
+      "method": "eastern_thought",
+      "presentation": {
+        "paletteId": "warm-paper-ink",
+        "visualAnchorId": "soft-ripple"
+      },
+      "randomSafe": true,
+      "revision": 2,
+      "source": {
+        "citation": "《大正新脩大藏經》T30 no.1564，卷4，CBETA 行號 T30n1564_p0033b13–14。",
+        "modernNote": "找不到完全不依條件成立的事物；因此條件的調整具有意義。",
+        "originalText": "未曾有一法，不從因緣生，是故一切法，無不是空者。",
+        "rights": "public_domain",
+        "title": "《中論》"
+      },
+      "states": [
+        "tension"
+      ],
+      "template": "wisdom",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "维持当前困境最关键的条件，今天是否仍完全相同？",
+        "mainText": "因缘不是宿命：条件成立才发生，条件改变也会改变。",
+        "supportText": "条件会变，不构成对结果的承诺。"
+      },
+      "durationSeconds": 35,
+      "enabled": true,
+      "id": "conditions-006",
+      "intensity": "gentle",
+      "method": "eastern_thought",
+      "presentation": {
+        "paletteId": "warm-paper-stone",
+        "visualAnchorId": "quiet-line"
+      },
+      "randomSafe": true,
+      "revision": 2,
+      "source": {
+        "citation": "《大正新脩大藏經》T02 no.99，卷12，CBETA 行號 T02n0099_p0067a05–08。",
+        "modernNote": "結果隨條件成立或止息；這描述關係，並不宣告宿命。",
+        "originalText": "此有故彼有，此生故彼生……此無故彼無，此滅故彼滅。",
+        "rights": "public_domain",
+        "title": "《雜阿含經》"
+      },
+      "states": [
+        "uncertainty"
+      ],
+      "template": "wisdom",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "疲劳、恐惧或角色期待中，哪项正在塑造这个判断？",
+        "mainText": "你的判断也是条件产物，不是无条件的事实。",
+        "supportText": "审视判断的条件，不等于它必然错误。"
+      },
+      "durationSeconds": 35,
+      "enabled": true,
+      "id": "conditions-007",
+      "intensity": "gentle",
+      "method": "eastern_thought",
+      "presentation": {
+        "paletteId": "warm-paper-mist",
+        "visualAnchorId": "small-clear-space"
+      },
+      "randomSafe": true,
+      "revision": 2,
+      "source": {
+        "citation": "《大正新脩大藏經》T17 no.842，CBETA 行號 T17n0842_p0913b23–25。",
+        "modernNote": "人會把身心模型誤認成固定實體；模型有用，但仍是模型。",
+        "originalText": "一切眾生從無始來種種顛倒……妄認四大為自身相，六塵緣影為自心相。",
+        "rights": "public_domain",
+        "title": "《大方廣圓覺修多羅了義經》"
+      },
+      "states": [
+        "rumination",
+        "uncertainty"
+      ],
+      "template": "wisdom",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "双方各自受哪一个压力、利益或信息条件限制？",
+        "mainText": "关系冲突常是两个条件系统相撞，不只是两个人品格相斥。",
+        "supportText": "理解成因，不等于纵容伤害。"
+      },
+      "durationSeconds": 35,
+      "enabled": true,
+      "id": "conditions-008",
+      "intensity": "gentle",
+      "method": "eastern_thought",
+      "presentation": {
+        "paletteId": "warm-paper-sage",
+        "visualAnchorId": "warm-glow"
+      },
+      "randomSafe": true,
+      "revision": 2,
+      "source": {
+        "citation": "《大正新脩大藏經》T14 no.475，鳩摩羅什譯，CBETA 行號 T14n0475_p0537c15–16。",
+        "modernNote": "非固定自我與因果責任可以同時成立；無我不是行為無後果。",
+        "originalText": "說法不有亦不無，以因緣故諸法生；無我無造無受者，善惡之業亦不亡。",
+        "rights": "public_domain",
+        "title": "《維摩詰所說經》"
+      },
+      "states": [
+        "loss_of_control",
+        "tension"
+      ],
+      "template": "wisdom",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "眼前这件事依赖哪些人、规则、材料或解释才成立？",
+        "mainText": "空不是不存在，而是没有脱离条件的自性。",
+        "supportText": "空不是否定现实，也不取消后果。"
+      },
+      "durationSeconds": 35,
+      "enabled": true,
+      "id": "emptiness-001",
+      "intensity": "gentle",
+      "method": "eastern_thought",
+      "presentation": {
+        "paletteId": "warm-paper-ink",
+        "visualAnchorId": "soft-ripple"
+      },
+      "randomSafe": true,
+      "revision": 2,
+      "source": {
+        "citation": "《大正新脩大藏經》T30 no.1564，卷4，CBETA 行號 T30n1564_p0033b15–18。",
+        "modernNote": "空指沒有脫離條件的獨立自性；假名仍有溝通與行動的功能。",
+        "originalText": "眾因緣生法，我說即是空……以假名說，離有無二邊，故名為中道。",
+        "rights": "public_domain",
+        "title": "《中論》"
+      },
+      "states": [
+        "loneliness",
+        "rumination"
+      ],
+      "template": "wisdom",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "你正在使用的那个词，遗漏了经验中的哪一部分？",
+        "mainText": "概念能使用现实，但不能穷尽现实。",
+        "supportText": "概念有限，不等于概念无用。"
+      },
+      "durationSeconds": 35,
+      "enabled": true,
+      "id": "emptiness-002",
+      "intensity": "gentle",
+      "method": "eastern_thought",
+      "presentation": {
+        "paletteId": "warm-paper-stone",
+        "visualAnchorId": "quiet-line"
+      },
+      "randomSafe": true,
+      "revision": 2,
+      "source": {
+        "citation": "《大正新脩大藏經》T14 no.475，鳩摩羅什譯，CBETA 行號 T14n0475_p0540c16–19。",
+        "modernNote": "文字是理解工具；不著文字，是不让描述替代它所描述的经验。",
+        "originalText": "一切諸法如幻化相……至於智者，不著文字故無所懼。",
+        "rights": "public_domain",
+        "title": "《維摩詰所說經》"
+      },
+      "states": [
+        "tension"
+      ],
+      "template": "wisdom",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "你划出的“我与他”“成与败”边界，在哪处其实连续？",
+        "mainText": "边界有功能，却不是自然界刻下的绝对分割。",
+        "supportText": "边界非绝对，不等于边界无需维护。"
+      },
+      "durationSeconds": 35,
+      "enabled": true,
+      "id": "emptiness-003",
+      "intensity": "gentle",
+      "method": "eastern_thought",
+      "presentation": {
+        "paletteId": "warm-paper-mist",
+        "visualAnchorId": "small-clear-space"
+      },
+      "randomSafe": true,
+      "revision": 2,
+      "source": {
+        "citation": "《大正新脩大藏經》T08 no.251，玄奘譯，CBETA 行號 T08n0251_p0848c07–09。",
+        "modernNote": "现象与无自性不是两层世界；具体经验正因为依条件而成，才是空。",
+        "originalText": "色不異空，空不異色，色即是空，空即是色；受、想、行、識，亦復如是。",
+        "rights": "public_domain",
+        "title": "《般若波羅蜜多心經》"
+      },
+      "states": [
+        "uncertainty"
+      ],
+      "template": "wisdom",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "除两个选项外，是否存在程度、时间或条件上的第三种描述？",
+        "mainText": "二选一常是语言的便利，不是事物的全部结构。",
+        "supportText": "超出二选一，不等于回避决定。"
+      },
+      "durationSeconds": 35,
+      "enabled": true,
+      "id": "emptiness-004",
+      "intensity": "gentle",
+      "method": "eastern_thought",
+      "presentation": {
+        "paletteId": "warm-paper-sage",
+        "visualAnchorId": "warm-glow"
+      },
+      "randomSafe": true,
+      "revision": 2,
+      "source": {
+        "citation": "《大正新脩大藏經》T30 no.1564，卷1，CBETA 行號 T30n1564_p0001b14–16。",
+        "modernNote": "八不中道阻止语言把流动关系压成互斥且绝对的二元。",
+        "originalText": "不生亦不滅，不常亦不斷，不一亦不異，不來亦不出。",
+        "rights": "public_domain",
+        "title": "《中論》"
+      },
+      "states": [
+        "rumination",
+        "uncertainty"
+      ],
+      "template": "wisdom",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "“一切皆空”此刻是在打开观察，还是提前终止观察？",
+        "mainText": "若把“空”也当成固定答案，仍然是在执取概念。",
+        "supportText": "空不能被用来否定痛苦、关系或责任。"
+      },
+      "durationSeconds": 35,
+      "enabled": true,
+      "id": "emptiness-005",
+      "intensity": "gentle",
+      "method": "eastern_thought",
+      "presentation": {
+        "paletteId": "warm-paper-ink",
+        "visualAnchorId": "soft-ripple"
+      },
+      "randomSafe": true,
+      "revision": 2,
+      "source": {
+        "citation": "《大正新脩大藏經》T30 no.1564，卷4，CBETA 行號 T30n1564_p0033b15–18。",
+        "modernNote": "空指沒有脫離條件的獨立自性；假名仍有溝通與行動的功能。",
+        "originalText": "眾因緣生法，我說即是空……以假名說，離有無二邊，故名為中道。",
+        "rights": "public_domain",
+        "title": "《中論》"
+      },
+      "states": [
+        "loss_of_control",
+        "tension"
+      ],
+      "template": "wisdom",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "当前结论中，哪一部分被说成无条件成立？",
+        "mainText": "中道不是折中，而是不让“必然如此”冒充事实。",
+        "supportText": "质疑必然性，不等于拒绝清晰立场。"
+      },
+      "durationSeconds": 35,
+      "enabled": true,
+      "id": "emptiness-006",
+      "intensity": "gentle",
+      "method": "eastern_thought",
+      "presentation": {
+        "paletteId": "warm-paper-stone",
+        "visualAnchorId": "quiet-line"
+      },
+      "randomSafe": true,
+      "revision": 2,
+      "source": {
+        "citation": "《大正新脩大藏經》T30 no.1564，卷1，CBETA 行號 T30n1564_p0002b06–07。",
+        "modernNote": "现象不能由一个完全独立的自因、他因或无因充分说明。",
+        "originalText": "諸法不自生，亦不從他生，不共不無因，是故知無生。",
+        "rights": "public_domain",
+        "title": "《中論》"
+      },
+      "states": [
+        "self_criticism",
+        "rumination"
+      ],
+      "template": "wisdom",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "你正在要求哪件事、哪个人或哪种评价不得改变？",
+        "mainText": "执取不是拥有，而是要求事物不得改变。",
+        "supportText": "看见执取，不等于放弃承诺。"
+      },
+      "durationSeconds": 35,
+      "enabled": true,
+      "id": "grasping-001",
+      "intensity": "gentle",
+      "method": "eastern_thought",
+      "presentation": {
+        "paletteId": "warm-paper-ink",
+        "visualAnchorId": "soft-ripple"
+      },
+      "randomSafe": true,
+      "revision": 2,
+      "source": {
+        "citation": "《大正新脩大藏經》T08 no.235，鳩摩羅什譯，CBETA 行號 T08n0235_p0750b22–24。",
+        "modernNote": "可以回應經驗，但不必把心固定在某個感官、概念或結果上。",
+        "originalText": "不應住色生心，不應住聲、香、味、觸、法生心，應生無所住心。若心有住，則為非住。",
+        "rights": "public_domain",
+        "title": "《金剛般若波羅蜜經》"
+      },
+      "states": [
+        "fatigue",
+        "uncertainty"
+      ],
+      "template": "wisdom",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "你试图排除的未来，究竟是可能、概率，还是已经发生？",
+        "mainText": "控制欲常在保护一个无法预先确定的未来。",
+        "supportText": "承认无法预定，不等于停止准备。"
+      },
+      "durationSeconds": 35,
+      "enabled": true,
+      "id": "grasping-002",
+      "intensity": "gentle",
+      "method": "eastern_thought",
+      "presentation": {
+        "paletteId": "warm-paper-stone",
+        "visualAnchorId": "quiet-line"
+      },
+      "randomSafe": true,
+      "revision": 2,
+      "source": {
+        "citation": "《大正新脩大藏經》T08 no.235，鳩摩羅什譯，CBETA 行號 T08n0235_p0752b26–29。",
+        "modernNote": "不取相并非停止行動，而是不让行动的意义只依附一个固定结果。",
+        "originalText": "不取於相，如如不動。何以故？一切有為法，如夢、幻、泡、影。",
+        "rights": "public_domain",
+        "title": "《金剛般若波羅蜜經》"
+      },
+      "states": [
+        "loneliness",
+        "rumination"
+      ],
+      "template": "wisdom",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "如果十秒内不消灭它，只记录它，什么发生了变化？",
+        "mainText": "越急着摆脱一个感受，注意力越围着它组织。",
+        "supportText": "暂不驱赶感受，不等于任由它决定行动。"
+      },
+      "durationSeconds": 35,
+      "enabled": true,
+      "id": "grasping-003",
+      "intensity": "gentle",
+      "method": "eastern_thought",
+      "presentation": {
+        "paletteId": "warm-paper-mist",
+        "visualAnchorId": "small-clear-space"
+      },
+      "randomSafe": true,
+      "revision": 2,
+      "source": {
+        "citation": "《大正新脩大藏經》T08 no.235，鳩摩羅什譯，CBETA 行號 T08n0235_p0749c22–23。",
+        "modernNote": "无所住不是不生心，而是在不固着中继续发心与行动。",
+        "originalText": "不應住色生心，不應住聲、香、味、觸、法生心，應無所住而生其心。",
+        "rights": "public_domain",
+        "title": "《金剛般若波羅蜜經》"
+      },
+      "states": [
+        "tension"
+      ],
+      "template": "wisdom",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "若放下确定姿态，你还需要补哪一条证据？",
+        "mainText": "你抓住的也许不是答案，而是“我已经确定”的位置。",
+        "supportText": "保留疑问，不是否定已有知识。"
+      },
+      "durationSeconds": 35,
+      "enabled": true,
+      "id": "grasping-004",
+      "intensity": "gentle",
+      "method": "eastern_thought",
+      "presentation": {
+        "paletteId": "warm-paper-sage",
+        "visualAnchorId": "warm-glow"
+      },
+      "randomSafe": true,
+      "revision": 2,
+      "source": {
+        "citation": "《大正新脩大藏經》T08 no.235，鳩摩羅什譯，CBETA 行號 T08n0235_p0749b14–16。",
+        "modernNote": "最高概念也不能被固化成可占有的唯一答案。",
+        "originalText": "無有定法名阿耨多羅三藐三菩提，亦無有定法如來可說。",
+        "rights": "public_domain",
+        "title": "《金剛般若波羅蜜經》"
+      },
+      "states": [
+        "uncertainty"
+      ],
+      "template": "wisdom",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "注意力此刻钉在哪个结果、评价或画面上？",
+        "mainText": "不住不是不在乎，而是不把心钉死在一个对象上。",
+        "supportText": "松开注意力，不等于撤回关心。"
+      },
+      "durationSeconds": 35,
+      "enabled": true,
+      "id": "grasping-005",
+      "intensity": "gentle",
+      "method": "eastern_thought",
+      "presentation": {
+        "paletteId": "warm-paper-ink",
+        "visualAnchorId": "soft-ripple"
+      },
+      "randomSafe": true,
+      "revision": 2,
+      "source": {
+        "citation": "《大正新脩大藏經》T08 no.235，鳩摩羅什譯，CBETA 行號 T08n0235_p0750b22–24。",
+        "modernNote": "可以回應經驗，但不必把心固定在某個感官、概念或結果上。",
+        "originalText": "不應住色生心，不應住聲、香、味、觸、法生心，應生無所住心。若心有住，則為非住。",
+        "rights": "public_domain",
+        "title": "《金剛般若波羅蜜經》"
+      },
+      "states": [
+        "rumination",
+        "uncertainty"
+      ],
+      "template": "wisdom",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "这个标签遮住了哪项矛盾证据或具体细节？",
+        "mainText": "标签一旦变成结论，经验就只剩标签允许的部分。",
+        "supportText": "质疑标签，不是否认分类的实用性。"
+      },
+      "durationSeconds": 35,
+      "enabled": true,
+      "id": "grasping-006",
+      "intensity": "gentle",
+      "method": "eastern_thought",
+      "presentation": {
+        "paletteId": "warm-paper-stone",
+        "visualAnchorId": "quiet-line"
+      },
+      "randomSafe": true,
+      "revision": 2,
+      "source": {
+        "citation": "《大正新脩大藏經》T08 no.235，鳩摩羅什譯，CBETA 行號 T08n0235_p0749a24–25。",
+        "modernNote": "表象与标签可以指示经验，却不等于经验的全部实况。",
+        "originalText": "凡所有相，皆是虛妄；若見諸相非相，則見如來。",
+        "rights": "public_domain",
+        "title": "《金剛般若波羅蜜經》"
+      },
+      "states": [
+        "loss_of_control",
+        "tension"
+      ],
+      "template": "wisdom",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "你把哪段关系、位置或能力默认为“本来就该属于我”？",
+        "mainText": "得失之苦，常来自把暂时关系解释为永久所有。",
+        "supportText": "不视为永久所有，不削弱珍惜与照料。"
+      },
+      "durationSeconds": 35,
+      "enabled": true,
+      "id": "grasping-007",
+      "intensity": "gentle",
+      "method": "eastern_thought",
+      "presentation": {
+        "paletteId": "warm-paper-mist",
+        "visualAnchorId": "small-clear-space"
+      },
+      "randomSafe": true,
+      "revision": 2,
+      "source": {
+        "citation": "《大正新脩大藏經》T14 no.475，鳩摩羅什譯，CBETA 行號 T14n0475_p0539b21–23。",
+        "modernNote": "身体真实存在并需要照料，但不构成可永久占有的我与我所。",
+        "originalText": "是身無我，為如火；是身無壽，為如風；是身無人，為如水；是身不實，四大為家；是身為空，離我、我所。",
+        "rights": "public_domain",
+        "title": "《維摩詰所說經》"
+      },
+      "states": [
+        "self_criticism",
+        "rumination"
+      ],
+      "template": "wisdom",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "若结果无法预定，今天仍值得完成的行动是什么？",
+        "mainText": "行动可以坚定，心不必依附唯一结果。",
+        "supportText": "不依附结果，不等于不评估结果。"
+      },
+      "durationSeconds": 35,
+      "enabled": true,
+      "id": "grasping-008",
+      "intensity": "gentle",
+      "method": "eastern_thought",
+      "presentation": {
+        "paletteId": "warm-paper-sage",
+        "visualAnchorId": "warm-glow"
+      },
+      "randomSafe": true,
+      "revision": 2,
+      "source": {
+        "citation": "《大正新脩大藏經》T08 no.235，鳩摩羅什譯，CBETA 行號 T08n0235_p0749a12–15。",
+        "modernNote": "投入行动与不执着回报并不冲突。",
+        "originalText": "菩薩於法應無所住行於布施……菩薩應如是布施，不住於相。",
+        "rights": "public_domain",
+        "title": "《金剛般若波羅蜜經》"
+      },
+      "states": [
+        "fatigue",
+        "uncertainty"
+      ],
+      "template": "wisdom",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "此刻哪件事正在变化，却被你写成了“不会再变”？",
+        "mainText": "你想固定的不是现实，而是现实给你的确定感。",
+        "supportText": "看见变化，不等于否认损失的真实。"
+      },
+      "durationSeconds": 35,
+      "enabled": true,
+      "id": "impermanence-001",
+      "intensity": "gentle",
+      "method": "eastern_thought",
+      "presentation": {
+        "paletteId": "warm-paper-ink",
+        "visualAnchorId": "soft-ripple"
+      },
+      "randomSafe": true,
+      "revision": 2,
+      "source": {
+        "citation": "《大正新脩大藏經》T30 no.1564，卷1，CBETA 行號 T30n1564_p0011b21–22。",
+        "modernNote": "凡依條件成立的事物，都不具備永遠保持原狀的能力。",
+        "originalText": "一切有為法從眾緣生，若住法自住，則不名有為。",
+        "rights": "public_domain",
+        "title": "《中論》"
+      },
+      "states": [
+        "rumination",
+        "uncertainty"
+      ],
+      "template": "wisdom",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "把“永远如此”删掉后，眼前还剩下哪些可观察的事实？",
+        "mainText": "痛苦被当作永恒时，才获得第二层重量。",
+        "supportText": "不把感受永恒化，不等于要求它立刻消失。"
+      },
+      "durationSeconds": 35,
+      "enabled": true,
+      "id": "impermanence-002",
+      "intensity": "gentle",
+      "method": "eastern_thought",
+      "presentation": {
+        "paletteId": "warm-paper-stone",
+        "visualAnchorId": "quiet-line"
+      },
+      "randomSafe": true,
+      "revision": 2,
+      "source": {
+        "citation": "《大正新脩大藏經》T08 no.235，鳩摩羅什譯，CBETA 行號 T08n0235_p0752b28–29。",
+        "modernNote": "原文把條件所成之物比作短暫現象，不是否認它們正在發生。",
+        "originalText": "一切有為法，如夢、幻、泡、影，如露亦如電，應作如是觀。",
+        "rights": "public_domain",
+        "title": "《金剛般若波羅蜜經》"
+      },
+      "states": [
+        "loss_of_control",
+        "tension"
+      ],
+      "template": "wisdom",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "此刻属于记忆的部分，和正在发生的部分，各是什么？",
+        "mainText": "记忆中的过去，并不是仍在发生的过去。",
+        "supportText": "区分时间，不是否认过去造成的影响。"
+      },
+      "durationSeconds": 35,
+      "enabled": true,
+      "id": "impermanence-003",
+      "intensity": "gentle",
+      "method": "eastern_thought",
+      "presentation": {
+        "paletteId": "warm-paper-mist",
+        "visualAnchorId": "small-clear-space"
+      },
+      "randomSafe": true,
+      "revision": 2,
+      "source": {
+        "citation": "《大正新脩大藏經》T08 no.235，鳩摩羅什譯，CBETA 行號 T08n0235_p0751b26–28。",
+        "modernNote": "心並不是可被固定持有的實體；過去、現在、未來也不能被抓成一物。",
+        "originalText": "如來說諸心，皆為非心，是名為心。……過去心不可得，現在心不可得，未來心不可得。",
+        "rights": "public_domain",
+        "title": "《金剛般若波羅蜜經》"
+      },
+      "states": [
+        "self_criticism",
+        "rumination"
+      ],
+      "template": "wisdom",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "比较十秒前后：呼吸、温度或压力有哪一处不同？",
+        "mainText": "身体不是一件持有物，而是一组持续变动的过程。",
+        "supportText": "观察身体变化，不替代必要的医疗判断。"
+      },
+      "durationSeconds": 35,
+      "enabled": true,
+      "id": "impermanence-004",
+      "intensity": "gentle",
+      "method": "eastern_thought",
+      "presentation": {
+        "paletteId": "warm-paper-sage",
+        "visualAnchorId": "warm-glow"
+      },
+      "randomSafe": true,
+      "revision": 2,
+      "source": {
+        "citation": "《大正新脩大藏經》T14 no.475，鳩摩羅什譯，CBETA 行號 T14n0475_p0539b20–21。",
+        "modernNote": "身體是持續變化的過程，而不是永不改變的所有物。",
+        "originalText": "是身如浮雲，須臾變滅；是身如電，念念不住。",
+        "rights": "public_domain",
+        "title": "《維摩詰所說經》"
+      },
+      "states": [
+        "fatigue",
+        "uncertainty"
+      ],
+      "template": "wisdom",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "这份感受的强度、位置或边界，哪一项已经不同？",
+        "mainText": "感受不是命令，只是正在变化的事件。",
+        "supportText": "感受不是命令，不表示它不值得被认真对待。"
+      },
+      "durationSeconds": 35,
+      "enabled": true,
+      "id": "impermanence-005",
+      "intensity": "gentle",
+      "method": "eastern_thought",
+      "presentation": {
+        "paletteId": "warm-paper-ink",
+        "visualAnchorId": "soft-ripple"
+      },
+      "randomSafe": true,
+      "revision": 2,
+      "source": {
+        "citation": "《大正新脩大藏經》T02 no.99，卷17，CBETA 行號 T02n0099_p0121a09–13。",
+        "modernNote": "感受受條件影響而變易；把它當作固定命令，會增加受制於它的程度。",
+        "originalText": "我以一切行無常故，一切諸行變易法故，說諸所有受悉皆是苦。",
+        "rights": "public_domain",
+        "title": "《雜阿含經》"
+      },
+      "states": [
+        "loneliness",
+        "rumination"
+      ],
+      "template": "wisdom",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "所谓“一直”，能否找到一个明确的反例时刻？",
+        "mainText": "“我一直如此”常把变化中的经验写成身份。",
+        "supportText": "发现反例，不等于抹去长期形成的困难。"
+      },
+      "durationSeconds": 35,
+      "enabled": true,
+      "id": "impermanence-006",
+      "intensity": "gentle",
+      "method": "eastern_thought",
+      "presentation": {
+        "paletteId": "warm-paper-stone",
+        "visualAnchorId": "quiet-line"
+      },
+      "randomSafe": true,
+      "revision": 2,
+      "source": {
+        "citation": "《大正新脩大藏經》T02 no.99，卷1，CBETA 行號 T02n0099_p0001a07–14。",
+        "modernNote": "身體、感受、辨識、意向與意識都在變化，不能單獨充當固定身份。",
+        "originalText": "當觀色無常……如是觀受、想、行、識無常。",
+        "rights": "public_domain",
+        "title": "《雜阿含經》"
+      },
+      "states": [
+        "tension"
+      ],
+      "template": "wisdom",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "当前僵局依赖哪一个可能变化的条件？",
+        "mainText": "无常不是坏消息；它也使僵局不必永久。",
+        "supportText": "可能变化不等于结果一定好转，也不替代行动。"
+      },
+      "durationSeconds": 35,
+      "enabled": true,
+      "id": "impermanence-007",
+      "intensity": "gentle",
+      "method": "eastern_thought",
+      "presentation": {
+        "paletteId": "warm-paper-mist",
+        "visualAnchorId": "small-clear-space"
+      },
+      "randomSafe": true,
+      "revision": 2,
+      "source": {
+        "citation": "《大正新脩大藏經》T30 no.1564，卷1，CBETA 行號 T30n1564_p0011b21–22。",
+        "modernNote": "凡依條件成立的事物，都不具備永遠保持原狀的能力。",
+        "originalText": "一切有為法從眾緣生，若住法自住，則不名有為。",
+        "rights": "public_domain",
+        "title": "《中論》"
+      },
+      "states": [
+        "uncertainty"
+      ],
+      "template": "wisdom",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "暂不解释，直接指出这一分钟内出现又消失的一项经验？",
+        "mainText": "变化发生得比你的叙事更快。",
+        "supportText": "停止解释片刻，不等于放弃理解。"
+      },
+      "durationSeconds": 35,
+      "enabled": true,
+      "id": "impermanence-008",
+      "intensity": "gentle",
+      "method": "eastern_thought",
+      "presentation": {
+        "paletteId": "warm-paper-sage",
+        "visualAnchorId": "warm-glow"
+      },
+      "randomSafe": true,
+      "revision": 2,
+      "source": {
+        "citation": "《大正新脩大藏經》T14 no.475，鳩摩羅什譯，CBETA 行號 T14n0475_p0539b20–21。",
+        "modernNote": "身體是持續變化的過程，而不是永不改變的所有物。",
+        "originalText": "是身如浮雲，須臾變滅；是身如電，念念不住。",
+        "rights": "public_domain",
+        "title": "《維摩詰所說經》"
+      },
+      "states": [
+        "rumination",
+        "uncertainty"
+      ],
+      "template": "wisdom",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "这次被否定的，具体是哪句话、哪项成果或哪种角色？",
+        "mainText": "被否定的是一个判断，不是一个固定的“我”。",
+        "supportText": "区分判断与自我，不是否认现实反馈。"
+      },
+      "durationSeconds": 35,
+      "enabled": true,
+      "id": "nonself-001",
+      "intensity": "gentle",
+      "method": "eastern_thought",
+      "presentation": {
+        "paletteId": "warm-paper-ink",
+        "visualAnchorId": "soft-ripple"
+      },
+      "randomSafe": true,
+      "revision": 2,
+      "source": {
+        "citation": "《大正新脩大藏經》T30 no.1564，卷3，CBETA 行號 T30n1564_p0023c20–23。",
+        "modernNote": "把自我等同於身心組成或置於其外，都會遇到概念上的困難。",
+        "originalText": "若我是五陰，我即為生滅；若我異五陰，則非五陰相。若無有我者，何得有我所？",
+        "rights": "public_domain",
+        "title": "《中論》"
+      },
+      "states": [
+        "self_criticism",
+        "rumination"
+      ],
+      "template": "wisdom",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "把“我失败了”改成可录像的事件，会如何描述？",
+        "mainText": "“我失败了”把一次事件误写成了一个实体。",
+        "supportText": "改写句子，不是淡化失败的后果。"
+      },
+      "durationSeconds": 35,
+      "enabled": true,
+      "id": "nonself-002",
+      "intensity": "gentle",
+      "method": "eastern_thought",
+      "presentation": {
+        "paletteId": "warm-paper-stone",
+        "visualAnchorId": "quiet-line"
+      },
+      "randomSafe": true,
+      "revision": 2,
+      "source": {
+        "citation": "《大正新脩大藏經》T02 no.99，卷1，CBETA 行號 T02n0099_p0002a03–06。",
+        "modernNote": "變動的身心經驗不能被當作永遠受控的我或我所有。",
+        "originalText": "色無常，無常即苦，苦即非我，非我者亦非我所。……如是受、想、行、識無常。",
+        "rights": "public_domain",
+        "title": "《雜阿含經》"
+      },
+      "states": [
+        "fatigue",
+        "uncertainty"
+      ],
+      "template": "wisdom",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "暂时拿掉职业、关系和成就标签，还剩哪些正在发生的经验？",
+        "mainText": "角色是真实的功能，却不是完整的你。",
+        "supportText": "角色不是全部，不等于角色没有责任。"
+      },
+      "durationSeconds": 35,
+      "enabled": true,
+      "id": "nonself-003",
+      "intensity": "gentle",
+      "method": "eastern_thought",
+      "presentation": {
+        "paletteId": "warm-paper-mist",
+        "visualAnchorId": "small-clear-space"
+      },
+      "randomSafe": true,
+      "revision": 2,
+      "source": {
+        "citation": "《大正新脩大藏經》T14 no.475，鳩摩羅什譯，CBETA 行號 T14n0475_p0540a04–06。",
+        "modernNote": "概念不必圍繞一個固定自我組織，經驗仍可被如實處理。",
+        "originalText": "法無眾生，離眾生垢故；法無有我，離我垢故；法無壽命，離生死故。",
+        "rights": "public_domain",
+        "title": "《維摩詰所說經》"
+      },
+      "states": [
+        "loneliness",
+        "rumination"
+      ],
+      "template": "wisdom",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "把“我是……”改成“我注意到一个……的念头”，有何差别？",
+        "mainText": "念头属于经验，不必被升级成身份。",
+        "supportText": "拉开距离，不等于压抑念头。"
+      },
+      "durationSeconds": 35,
+      "enabled": true,
+      "id": "nonself-004",
+      "intensity": "gentle",
+      "method": "eastern_thought",
+      "presentation": {
+        "paletteId": "warm-paper-sage",
+        "visualAnchorId": "warm-glow"
+      },
+      "randomSafe": true,
+      "revision": 2,
+      "source": {
+        "citation": "《大正新脩大藏經》T08 no.235，鳩摩羅什譯，CBETA 行號 T08n0235_p0751b26–28。",
+        "modernNote": "心並不是可被固定持有的實體；過去、現在、未來也不能被抓成一物。",
+        "originalText": "如來說諸心，皆為非心，是名為心。……過去心不可得，現在心不可得，未來心不可得。",
+        "rights": "public_domain",
+        "title": "《金剛般若波羅蜜經》"
+      },
+      "states": [
+        "tension"
+      ],
+      "template": "wisdom",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "今天的你与一年前相比，哪些构成已变而连续性仍在？",
+        "mainText": "所谓自我，更像持续更新的模型，而不是内在物件。",
+        "supportText": "模型可更新，不等于人生经历可以随意抹除。"
+      },
+      "durationSeconds": 35,
+      "enabled": true,
+      "id": "nonself-005",
+      "intensity": "gentle",
+      "method": "eastern_thought",
+      "presentation": {
+        "paletteId": "warm-paper-ink",
+        "visualAnchorId": "soft-ripple"
+      },
+      "randomSafe": true,
+      "revision": 2,
+      "source": {
+        "citation": "《大正新脩大藏經》T02 no.99，卷1，CBETA 行號 T02n0099_p0006b18–22。",
+        "modernNote": "自我既不能簡單等同於經驗，也不能被證成為經驗之外的固定物。",
+        "originalText": "一切色不是我、不異我、不相在，是名如實知。如是受、想、行、識……亦復如是。",
+        "rights": "public_domain",
+        "title": "《雜阿含經》"
+      },
+      "states": [
+        "uncertainty"
+      ],
+      "template": "wisdom",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "此刻“我”的感觉主要由身体、感受还是记忆组成？",
+        "mainText": "身体、感受与记忆能被观察；被观察的都在变化。",
+        "supportText": "分析构成，不是在寻找一个神秘的旁观者。"
+      },
+      "durationSeconds": 35,
+      "enabled": true,
+      "id": "nonself-006",
+      "intensity": "gentle",
+      "method": "eastern_thought",
+      "presentation": {
+        "paletteId": "warm-paper-stone",
+        "visualAnchorId": "quiet-line"
+      },
+      "randomSafe": true,
+      "revision": 2,
+      "source": {
+        "citation": "《大正新脩大藏經》T08 no.251，玄奘譯，CBETA 行號 T08n0251_p0848c06–07。",
+        "modernNote": "五蘊沒有獨立不變的自性；這是分析框架，不是說經驗不存在。",
+        "originalText": "照見五蘊皆空，度一切苦厄。",
+        "rights": "public_domain",
+        "title": "《般若波羅蜜多心經》"
+      },
+      "states": [
+        "rumination",
+        "uncertainty"
+      ],
+      "template": "wisdom",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "哪项后果仍需由你处理，即使不再用羞耻定义自己？",
+        "mainText": "没有固定自我，不等于没有连续性与责任。",
+        "supportText": "无我不是免责，也不是否定因果。"
+      },
+      "durationSeconds": 35,
+      "enabled": true,
+      "id": "nonself-007",
+      "intensity": "gentle",
+      "method": "eastern_thought",
+      "presentation": {
+        "paletteId": "warm-paper-mist",
+        "visualAnchorId": "small-clear-space"
+      },
+      "randomSafe": true,
+      "revision": 2,
+      "source": {
+        "citation": "《大正新脩大藏經》T14 no.475，鳩摩羅什譯，CBETA 行號 T14n0475_p0537c15–16。",
+        "modernNote": "非固定自我與因果責任可以同時成立；無我不是行為無後果。",
+        "originalText": "說法不有亦不無，以因緣故諸法生；無我無造無受者，善惡之業亦不亡。",
+        "rights": "public_domain",
+        "title": "《維摩詰所說經》"
+      },
+      "states": [
+        "loss_of_control",
+        "tension"
+      ],
+      "template": "wisdom",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "当前自我叙事省略了哪段证据或哪种可能？",
+        "mainText": "你可以修改叙事，因为叙事从来不是实体。",
+        "supportText": "叙事可修订，不代表事实可任意编造。"
+      },
+      "durationSeconds": 35,
+      "enabled": true,
+      "id": "nonself-008",
+      "intensity": "gentle",
+      "method": "eastern_thought",
+      "presentation": {
+        "paletteId": "warm-paper-sage",
+        "visualAnchorId": "warm-glow"
+      },
+      "randomSafe": true,
+      "revision": 2,
+      "source": {
+        "citation": "《大正新脩大藏經》T17 no.842，CBETA 行號 T17n0842_p0913b23–25。",
+        "modernNote": "人會把身心模型誤認成固定實體；模型有用，但仍是模型。",
+        "originalText": "一切眾生從無始來種種顛倒……妄認四大為自身相，六塵緣影為自心相。",
+        "rights": "public_domain",
+        "title": "《大方廣圓覺修多羅了義經》"
+      },
+      "states": [
+        "self_criticism",
+        "rumination"
+      ],
+      "template": "wisdom",
       "validFrom": "2026-09-28T00:00:00+08:00",
       "validUntil": null
     }
@@ -1597,14 +1816,14 @@
   "schemaVersion": 2,
   "selectionPolicy": {
     "methodWeights": {
-      "body_release": 0.13333333333333333,
+      "body_release": 0.0,
       "breathing": 0.16666666666666666,
-      "cognitive_calibration": 0.13333333333333333,
-      "eastern_thought": 0.06666666666666667,
-      "emotion_labeling": 0.13333333333333333,
-      "micro_action_connection": 0.1,
-      "self_compassion": 0.1,
-      "sensory_grounding": 0.16666666666666666
+      "cognitive_calibration": 0.2,
+      "eastern_thought": 0.6333333333333333,
+      "emotion_labeling": 0.0,
+      "micro_action_connection": 0.0,
+      "self_compassion": 0.0,
+      "sensory_grounding": 0.0
     }
   }
 }

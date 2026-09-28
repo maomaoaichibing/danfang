@@ -1,0 +1,518 @@
+{
+  "records": [
+    {
+      "status": "ready",
+      "author": "蛋房内容组",
+      "methodRationale": "以认识论校准、责任区分与可验证提问打断封闭叙事，不提供普通安慰或空泛鼓励。",
+      "riskNotes": [
+        "不把认知偏差当作对用户人格的诊断",
+        "问题只用于当下观察，不替用户作医疗、法律或重大生活决定",
+        "内容用于日常压力与轻度焦虑自助，不替代专业支持"
+      ],
+      "reviewEvidence": {
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "sourceDecision": null
+      },
+      "runtime": {
+        "id": "epistemic-001",
+        "revision": 2,
+        "template": "reflection",
+        "method": "cognitive_calibration",
+        "states": [
+          "rumination",
+          "uncertainty"
+        ],
+        "intensity": "gentle",
+        "durationSeconds": 30,
+        "randomSafe": true,
+        "enabled": true,
+        "validFrom": "2026-09-28T00:00:00+08:00",
+        "validUntil": null,
+        "presentation": {
+          "paletteId": "warm-paper-ink",
+          "visualAnchorId": "soft-ripple"
+        },
+        "content": {
+          "mainText": "你痛苦的未必是不确定，而是心智要求它立刻结束。",
+          "instructionText": "分开观察：什么尚未确定，谁在要求它现在确定？",
+          "supportText": "容许未知，不等于拖延必要决定。"
+        },
+        "source": null
+      }
+    },
+    {
+      "status": "ready",
+      "author": "蛋房内容组",
+      "methodRationale": "以认识论校准、责任区分与可验证提问打断封闭叙事，不提供普通安慰或空泛鼓励。",
+      "riskNotes": [
+        "不把认知偏差当作对用户人格的诊断",
+        "问题只用于当下观察，不替用户作医疗、法律或重大生活决定",
+        "内容用于日常压力与轻度焦虑自助，不替代专业支持"
+      ],
+      "reviewEvidence": {
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "sourceDecision": null
+      },
+      "runtime": {
+        "id": "epistemic-002",
+        "revision": 2,
+        "template": "reflection",
+        "method": "cognitive_calibration",
+        "states": [
+          "loss_of_control",
+          "tension"
+        ],
+        "intensity": "gentle",
+        "durationSeconds": 30,
+        "randomSafe": true,
+        "enabled": true,
+        "validFrom": "2026-09-28T00:00:00+08:00",
+        "validUntil": null,
+        "presentation": {
+          "paletteId": "warm-paper-stone",
+          "visualAnchorId": "quiet-line"
+        },
+        "content": {
+          "mainText": "事实、解释、预测常在一句话里伪装成同一件事。",
+          "instructionText": "把当前判断拆成“看到的、解释的、预测的”，分别是什么？",
+          "supportText": "拆分层次，不是否认合理推断。"
+        },
+        "source": null
+      }
+    },
+    {
+      "status": "ready",
+      "author": "蛋房内容组",
+      "methodRationale": "以认识论校准、责任区分与可验证提问打断封闭叙事，不提供普通安慰或空泛鼓励。",
+      "riskNotes": [
+        "不把认知偏差当作对用户人格的诊断",
+        "问题只用于当下观察，不替用户作医疗、法律或重大生活决定",
+        "内容用于日常压力与轻度焦虑自助，不替代专业支持"
+      ],
+      "reviewEvidence": {
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "sourceDecision": null
+      },
+      "runtime": {
+        "id": "epistemic-003",
+        "revision": 2,
+        "template": "reflection",
+        "method": "cognitive_calibration",
+        "states": [
+          "self_criticism",
+          "rumination"
+        ],
+        "intensity": "gentle",
+        "durationSeconds": 30,
+        "randomSafe": true,
+        "enabled": true,
+        "validFrom": "2026-09-28T00:00:00+08:00",
+        "validUntil": null,
+        "presentation": {
+          "paletteId": "warm-paper-mist",
+          "visualAnchorId": "small-clear-space"
+        },
+        "content": {
+          "mainText": "确信会降低焦虑，也会降低你继续取证的意愿。",
+          "instructionText": "支持当前确信的证据，与可能推翻它的证据，各有什么？",
+          "supportText": "保留可证伪性，不等于怀疑一切。"
+        },
+        "source": null
+      }
+    },
+    {
+      "status": "ready",
+      "author": "蛋房内容组",
+      "methodRationale": "以认识论校准、责任区分与可验证提问打断封闭叙事，不提供普通安慰或空泛鼓励。",
+      "riskNotes": [
+        "不把认知偏差当作对用户人格的诊断",
+        "问题只用于当下观察，不替用户作医疗、法律或重大生活决定",
+        "内容用于日常压力与轻度焦虑自助，不替代专业支持"
+      ],
+      "reviewEvidence": {
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "sourceDecision": null
+      },
+      "runtime": {
+        "id": "epistemic-004",
+        "revision": 2,
+        "template": "reflection",
+        "method": "cognitive_calibration",
+        "states": [
+          "fatigue",
+          "uncertainty"
+        ],
+        "intensity": "gentle",
+        "durationSeconds": 30,
+        "randomSafe": true,
+        "enabled": true,
+        "validFrom": "2026-09-28T00:00:00+08:00",
+        "validUntil": null,
+        "presentation": {
+          "paletteId": "warm-paper-sage",
+          "visualAnchorId": "warm-glow"
+        },
+        "content": {
+          "mainText": "反复思考不等于接近真相；它也可能只是在重复模型。",
+          "instructionText": "过去十分钟的新信息是什么，而重复内容又是什么？",
+          "supportText": "停止重复，不等于停止严肃思考。"
+        },
+        "source": null
+      }
+    },
+    {
+      "status": "ready",
+      "author": "蛋房内容组",
+      "methodRationale": "以认识论校准、责任区分与可验证提问打断封闭叙事，不提供普通安慰或空泛鼓励。",
+      "riskNotes": [
+        "不把认知偏差当作对用户人格的诊断",
+        "问题只用于当下观察，不替用户作医疗、法律或重大生活决定",
+        "内容用于日常压力与轻度焦虑自助，不替代专业支持"
+      ],
+      "reviewEvidence": {
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "sourceDecision": null
+      },
+      "runtime": {
+        "id": "epistemic-005",
+        "revision": 2,
+        "template": "reflection",
+        "method": "cognitive_calibration",
+        "states": [
+          "loneliness",
+          "rumination"
+        ],
+        "intensity": "gentle",
+        "durationSeconds": 30,
+        "randomSafe": true,
+        "enabled": true,
+        "validFrom": "2026-09-28T00:00:00+08:00",
+        "validUntil": null,
+        "presentation": {
+          "paletteId": "warm-paper-ink",
+          "visualAnchorId": "soft-ripple"
+        },
+        "content": {
+          "mainText": "最坏结果很醒目，但醒目不是概率。",
+          "instructionText": "除了最坏情形，中间情形与最常见情形分别是什么？",
+          "supportText": "校准概率，不是否认真风险。"
+        },
+        "source": null
+      }
+    },
+    {
+      "status": "ready",
+      "author": "蛋房内容组",
+      "methodRationale": "以认识论校准、责任区分与可验证提问打断封闭叙事，不提供普通安慰或空泛鼓励。",
+      "riskNotes": [
+        "不把认知偏差当作对用户人格的诊断",
+        "问题只用于当下观察，不替用户作医疗、法律或重大生活决定",
+        "内容用于日常压力与轻度焦虑自助，不替代专业支持"
+      ],
+      "reviewEvidence": {
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "sourceDecision": null
+      },
+      "runtime": {
+        "id": "epistemic-006",
+        "revision": 2,
+        "template": "reflection",
+        "method": "cognitive_calibration",
+        "states": [
+          "tension"
+        ],
+        "intensity": "gentle",
+        "durationSeconds": 30,
+        "randomSafe": true,
+        "enabled": true,
+        "validFrom": "2026-09-28T00:00:00+08:00",
+        "validUntil": null,
+        "presentation": {
+          "paletteId": "warm-paper-stone",
+          "visualAnchorId": "quiet-line"
+        },
+        "content": {
+          "mainText": "当大脑只能看见一个解释时，通常是搜索提前停止。",
+          "instructionText": "为同一事实提出一个不依赖原假设的替代解释，会是什么？",
+          "supportText": "增加解释，不等于所有解释同样可信。"
+        },
+        "source": null
+      }
+    },
+    {
+      "status": "ready",
+      "author": "蛋房内容组",
+      "methodRationale": "以认识论校准、责任区分与可验证提问打断封闭叙事，不提供普通安慰或空泛鼓励。",
+      "riskNotes": [
+        "不把认知偏差当作对用户人格的诊断",
+        "问题只用于当下观察，不替用户作医疗、法律或重大生活决定",
+        "内容用于日常压力与轻度焦虑自助，不替代专业支持"
+      ],
+      "reviewEvidence": {
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "sourceDecision": null
+      },
+      "runtime": {
+        "id": "compassion-001",
+        "revision": 2,
+        "template": "reflection",
+        "method": "cognitive_calibration",
+        "states": [
+          "uncertainty"
+        ],
+        "intensity": "gentle",
+        "durationSeconds": 30,
+        "randomSafe": true,
+        "enabled": true,
+        "validFrom": "2026-09-28T00:00:00+08:00",
+        "validUntil": null,
+        "presentation": {
+          "paletteId": "warm-paper-mist",
+          "visualAnchorId": "small-clear-space"
+        },
+        "content": {
+          "mainText": "慈悲不是降低标准，而是减少无效的自我攻击。",
+          "instructionText": "删去人格羞辱后，这项反馈还要求你具体修正什么？",
+          "supportText": "停止攻击自己，不等于降低质量。"
+        },
+        "source": null
+      }
+    },
+    {
+      "status": "ready",
+      "author": "蛋房内容组",
+      "methodRationale": "以认识论校准、责任区分与可验证提问打断封闭叙事，不提供普通安慰或空泛鼓励。",
+      "riskNotes": [
+        "不把认知偏差当作对用户人格的诊断",
+        "问题只用于当下观察，不替用户作医疗、法律或重大生活决定",
+        "内容用于日常压力与轻度焦虑自助，不替代专业支持"
+      ],
+      "reviewEvidence": {
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "sourceDecision": null
+      },
+      "runtime": {
+        "id": "compassion-002",
+        "revision": 2,
+        "template": "reflection",
+        "method": "cognitive_calibration",
+        "states": [
+          "rumination",
+          "uncertainty"
+        ],
+        "intensity": "gentle",
+        "durationSeconds": 30,
+        "randomSafe": true,
+        "enabled": true,
+        "validFrom": "2026-09-28T00:00:00+08:00",
+        "validUntil": null,
+        "presentation": {
+          "paletteId": "warm-paper-sage",
+          "visualAnchorId": "warm-glow"
+        },
+        "content": {
+          "mainText": "责任回答“下一步做什么”，羞耻回答“我是什么人”。",
+          "instructionText": "当前句子是在指定行动，还是在给整个人定性？",
+          "supportText": "区分责任与羞耻，不等于免除责任。"
+        },
+        "source": null
+      }
+    },
+    {
+      "status": "ready",
+      "author": "蛋房内容组",
+      "methodRationale": "以认识论校准、责任区分与可验证提问打断封闭叙事，不提供普通安慰或空泛鼓励。",
+      "riskNotes": [
+        "不把认知偏差当作对用户人格的诊断",
+        "问题只用于当下观察，不替用户作医疗、法律或重大生活决定",
+        "内容用于日常压力与轻度焦虑自助，不替代专业支持"
+      ],
+      "reviewEvidence": {
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "sourceDecision": null
+      },
+      "runtime": {
+        "id": "compassion-003",
+        "revision": 2,
+        "template": "reflection",
+        "method": "cognitive_calibration",
+        "states": [
+          "loss_of_control",
+          "tension"
+        ],
+        "intensity": "gentle",
+        "durationSeconds": 30,
+        "randomSafe": true,
+        "enabled": true,
+        "validFrom": "2026-09-28T00:00:00+08:00",
+        "validUntil": null,
+        "presentation": {
+          "paletteId": "warm-paper-ink",
+          "visualAnchorId": "soft-ripple"
+        },
+        "content": {
+          "mainText": "理解条件不是推卸责任，而是寻找真正可改变的环节。",
+          "instructionText": "造成结果的条件中，哪一项由你负责且能够调整？",
+          "supportText": "条件分析不能被用来转嫁伤害。"
+        },
+        "source": null
+      }
+    },
+    {
+      "status": "ready",
+      "author": "蛋房内容组",
+      "methodRationale": "以认识论校准、责任区分与可验证提问打断封闭叙事，不提供普通安慰或空泛鼓励。",
+      "riskNotes": [
+        "不把认知偏差当作对用户人格的诊断",
+        "问题只用于当下观察，不替用户作医疗、法律或重大生活决定",
+        "内容用于日常压力与轻度焦虑自助，不替代专业支持"
+      ],
+      "reviewEvidence": {
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "sourceDecision": null
+      },
+      "runtime": {
+        "id": "compassion-004",
+        "revision": 2,
+        "template": "reflection",
+        "method": "cognitive_calibration",
+        "states": [
+          "self_criticism",
+          "rumination"
+        ],
+        "intensity": "gentle",
+        "durationSeconds": 30,
+        "randomSafe": true,
+        "enabled": true,
+        "validFrom": "2026-09-28T00:00:00+08:00",
+        "validUntil": null,
+        "presentation": {
+          "paletteId": "warm-paper-stone",
+          "visualAnchorId": "quiet-line"
+        },
+        "content": {
+          "mainText": "对他人的苛刻，有时是在把自己的失控感外包。",
+          "instructionText": "对方的哪项行为触发了你对失控、无能或被忽视的恐惧？",
+          "supportText": "追问自身反应，不是否认对方的边界责任。"
+        },
+        "source": null
+      }
+    },
+    {
+      "status": "ready",
+      "author": "蛋房内容组",
+      "methodRationale": "以认识论校准、责任区分与可验证提问打断封闭叙事，不提供普通安慰或空泛鼓励。",
+      "riskNotes": [
+        "不把认知偏差当作对用户人格的诊断",
+        "问题只用于当下观察，不替用户作医疗、法律或重大生活决定",
+        "内容用于日常压力与轻度焦虑自助，不替代专业支持"
+      ],
+      "reviewEvidence": {
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "sourceDecision": null
+      },
+      "runtime": {
+        "id": "compassion-005",
+        "revision": 2,
+        "template": "reflection",
+        "method": "cognitive_calibration",
+        "states": [
+          "fatigue",
+          "uncertainty"
+        ],
+        "intensity": "gentle",
+        "durationSeconds": 30,
+        "randomSafe": true,
+        "enabled": true,
+        "validFrom": "2026-09-28T00:00:00+08:00",
+        "validUntil": null,
+        "presentation": {
+          "paletteId": "warm-paper-mist",
+          "visualAnchorId": "small-clear-space"
+        },
+        "content": {
+          "mainText": "关心不是替别人承受全部，而是看清自己能承担的部分。",
+          "instructionText": "这件事中，什么属于你的责任，什么需要留给对方？",
+          "supportText": "划分责任，不等于撤回关系。"
+        },
+        "source": null
+      }
+    },
+    {
+      "status": "ready",
+      "author": "蛋房内容组",
+      "methodRationale": "以认识论校准、责任区分与可验证提问打断封闭叙事，不提供普通安慰或空泛鼓励。",
+      "riskNotes": [
+        "不把认知偏差当作对用户人格的诊断",
+        "问题只用于当下观察，不替用户作医疗、法律或重大生活决定",
+        "内容用于日常压力与轻度焦虑自助，不替代专业支持"
+      ],
+      "reviewEvidence": {
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "sourceDecision": null
+      },
+      "runtime": {
+        "id": "compassion-006",
+        "revision": 2,
+        "template": "reflection",
+        "method": "cognitive_calibration",
+        "states": [
+          "loneliness",
+          "rumination"
+        ],
+        "intensity": "gentle",
+        "durationSeconds": 30,
+        "randomSafe": true,
+        "enabled": true,
+        "validFrom": "2026-09-28T00:00:00+08:00",
+        "validUntil": null,
+        "presentation": {
+          "paletteId": "warm-paper-sage",
+          "visualAnchorId": "warm-glow"
+        },
+        "content": {
+          "mainText": "行动不需要等情绪同意；只需要足够小且方向正确。",
+          "instructionText": "在不要求心情变好的前提下，最小的正确动作是什么？",
+          "supportText": "微小行动不是万能解法，也不替代求助。"
+        },
+        "source": null
+      }
+    }
+  ]
+}

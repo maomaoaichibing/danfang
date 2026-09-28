@@ -59,13 +59,13 @@ class ContentUpdateIntegrationTest {
             val manifest = manifestClient.fetch().manifest
             val downloaded = manifestClient.fetchPack(manifest.packUrl)
             val decoded = ContentDecoder.decodePack(downloaded)
-            assertEquals("2026.09.28.1", manifest.contentVersion)
+            assertEquals("2026.09.28.2", manifest.contentVersion)
             assertEquals(2, manifest.minAppVersion)
             assertEquals(60, decoded.items.size)
             assertEquals(manifest.sha256, sha256(downloaded))
 
             assertEquals(
-                UpdateResult.Activated("2026.09.28.1"),
+                UpdateResult.Activated("2026.09.28.2"),
                 coordinator.refreshInBackground(now.plusSeconds(1)),
             )
             assertEquals(original, coordinator.currentItem)

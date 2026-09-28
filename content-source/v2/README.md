@@ -7,13 +7,8 @@
 | 文件 | 方法 | 数量 |
 |---|---|---:|
 | 01-breathing.json | breathing | 10 |
-| 02-sensory-grounding.json | sensory_grounding | 10 |
-| 03-body-release.json | body_release | 8 |
-| 04-emotion-labeling.json | emotion_labeling | 8 |
-| 05-cognitive-calibration.json | cognitive_calibration | 8 |
-| 06-self-compassion.json | self_compassion | 6 |
-| 07-micro-action-connection.json | micro_action_connection | 6 |
-| 08-eastern-thought.json | eastern_thought | 4 |
+| 02-buddhist-insight.json | eastern_thought | 38 |
+| 03-epistemic-inquiry.json | cognitive_calibration | 12 |
 
 ## 编辑边界
 
@@ -39,7 +34,7 @@
 - 审核说明；
 - 有原文时还要有来源决定。
 
-当前登记表的 `gateStatus` 是 `approved`。用户已在当前会话明确以产品负责人、内容安全审核人和来源审核人三个角色批准 revision 1 的 60 条内容；任何条目 revision 变化都会使对应决定失效。
+当前登记表的 `gateStatus` 是 `approved`。用户在当前会话确认了高知人群、佛学骨架、现代克制表达、可展开原文与认知探问的 revision 2 整批方向；具体呈现仍需在 Debug 逐条审阅，任何正文、出处或 revision 变化都会使对应决定失效。
 
 ## 自动检查
 
@@ -55,19 +50,17 @@ PYTHONPATH=content-service/src python3 -m calm_content.cli review-packet content
 人工审核完成后，用下面的命令生成正式运行时包：
 
 ```bash
-PYTHONPATH=content-service/src python3 -m calm_content.cli compile content-source/v2 --output contracts/bundled/initial-pack.v2.json --content-version 2026.09.28.1
+PYTHONPATH=content-service/src python3 -m calm_content.cli compile content-source/v2 --output contracts/bundled/initial-pack.v2.json --content-version 2026.09.28.2
 ```
 
-## 东方思想候选来源核对
+## 佛学原典来源核对
 
-访问日期均为 2026-09-28。候选原文先完成机器辅助交叉核对，随后由用户在当前会话以来源审核人角色确认。
+访问日期均为 2026-09-28。38 条原文使用 CBETA XML P5 官方数据中的《杂阿含经》T02 no.99、《金刚般若波罗蜜经》T08 no.235、《般若波罗蜜多心经》T08 no.251、《维摩诘所说经》T14 no.475、《大方广圆觉修多罗了义经》T17 no.842 与《中论》T30 no.1564。每条在源 JSON 内保存经名、大正藏编号、CBETA 行号、公版状态与独立的现代说明。
 
-| 条目 | 原典定位 | 数字核对来源 | 当前结论 |
-|---|---|---|---|
-| wisdom-001 | 《大正新脩大藏經》T08 no.235，p.749c22–23 | CBETA 行号 `T08n0235_p0749c22–23` | “應無所住，而生其心”字句定位明确；来源审核人确认采用 |
-| wisdom-002 | 《老子》第二十三章 | [中国哲学书电子化计划《道德经》](https://ctext.org/dao-de-jing/zh) | “飄風不終朝，驟雨不終日”与章节对应；来源审核人确认采用 |
-| wisdom-003 | 《论语·子罕》第十七章 | [中国哲学书电子化计划《论语·子罕》](https://ctext.org/analects/zi-han/zh) | 原句与篇章对应；来源审核人确认采用当前标点与繁体呈现 |
-| wisdom-004 | 《庄子·人间世》 | [中国哲学书电子化计划《人间世》](https://ctext.org/zhuangzi/man-in-the-world-associated-with/zh) | 原句存在且“止止”有校勘讨论；来源审核人知悉后确认采用当前底本 |
+数字底本说明与下载入口：
+
+- [CBETA Data 全文下载说明](https://cbdata.dila.edu.tw/static_pages/download_fulltext)
+- [CBETA XML P5 官方仓库](https://github.com/cbeta-org/xml-p5)
 
 ## 人工审核操作
 

@@ -12,6 +12,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.calmmoment.core.model.ContentDecoder
+import com.example.calmmoment.core.model.ContentItem
 import com.example.calmmoment.feature.moment.ContentReviewScreen
 import com.example.calmmoment.feature.moment.MomentScreen
 import com.example.calmmoment.feature.moment.MomentViewModel
@@ -24,7 +25,12 @@ class MainActivity : ComponentActivity() {
     private val debugReviewItems by lazy {
         runCatching {
             assets.open("initial-pack.v2.json").use { stream ->
-                ContentDecoder.decodePack(stream.readBytes()).items
+                ContentDecoder.decodePack(stream.readBytes()).items.sortedWith(
+                    compareBy<ContentItem>(
+                        { REVIEW_THEME_ORDER[it.id.substringBeforeLast("-")] ?: Int.MAX_VALUE },
+                        { it.id },
+                    ),
+                )
             }
         }.onFailure { error ->
             Log.e("ContentReview", "Unable to load bundled review content", error)
@@ -79,6 +85,17 @@ class MainActivity : ComponentActivity() {
             1f,
         )
 }
+
+private val REVIEW_THEME_ORDER = mapOf(
+    "impermanence" to 0,
+    "conditions" to 1,
+    "nonself" to 2,
+    "grasping" to 3,
+    "emptiness" to 4,
+    "epistemic" to 5,
+    "compassion" to 6,
+    "breathing" to 7,
+)
 
 class AnimationScaleState(
     private val readScale: () -> Float,

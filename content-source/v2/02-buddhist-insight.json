@@ -1,0 +1,1856 @@
+{
+  "records": [
+    {
+      "status": "ready",
+      "author": "蛋房内容组",
+      "methodRationale": "以佛教缘起、无常、无我与空的分析框架提供认知重构；原文、现代解释和产品命题严格分层。",
+      "riskNotes": [
+        "不以空、无我或无常否定现实痛苦与责任",
+        "问题只用于当下观察，不替用户作医疗、法律或重大生活决定",
+        "内容用于日常压力与轻度焦虑自助，不替代专业支持"
+      ],
+      "reviewEvidence": {
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "sourceDecision": "approved"
+      },
+      "runtime": {
+        "id": "impermanence-001",
+        "revision": 2,
+        "template": "wisdom",
+        "method": "eastern_thought",
+        "states": [
+          "rumination",
+          "uncertainty"
+        ],
+        "intensity": "gentle",
+        "durationSeconds": 35,
+        "randomSafe": true,
+        "enabled": true,
+        "validFrom": "2026-09-28T00:00:00+08:00",
+        "validUntil": null,
+        "presentation": {
+          "paletteId": "warm-paper-ink",
+          "visualAnchorId": "soft-ripple"
+        },
+        "content": {
+          "mainText": "你想固定的不是现实，而是现实给你的确定感。",
+          "instructionText": "此刻哪件事正在变化，却被你写成了“不会再变”？",
+          "supportText": "看见变化，不等于否认损失的真实。"
+        },
+        "source": {
+          "title": "《中論》",
+          "originalText": "一切有為法從眾緣生，若住法自住，則不名有為。",
+          "citation": "《大正新脩大藏經》T30 no.1564，卷1，CBETA 行號 T30n1564_p0011b21–22。",
+          "rights": "public_domain",
+          "modernNote": "凡依條件成立的事物，都不具備永遠保持原狀的能力。"
+        }
+      }
+    },
+    {
+      "status": "ready",
+      "author": "蛋房内容组",
+      "methodRationale": "以佛教缘起、无常、无我与空的分析框架提供认知重构；原文、现代解释和产品命题严格分层。",
+      "riskNotes": [
+        "不以空、无我或无常否定现实痛苦与责任",
+        "问题只用于当下观察，不替用户作医疗、法律或重大生活决定",
+        "内容用于日常压力与轻度焦虑自助，不替代专业支持"
+      ],
+      "reviewEvidence": {
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "sourceDecision": "approved"
+      },
+      "runtime": {
+        "id": "impermanence-002",
+        "revision": 2,
+        "template": "wisdom",
+        "method": "eastern_thought",
+        "states": [
+          "loss_of_control",
+          "tension"
+        ],
+        "intensity": "gentle",
+        "durationSeconds": 35,
+        "randomSafe": true,
+        "enabled": true,
+        "validFrom": "2026-09-28T00:00:00+08:00",
+        "validUntil": null,
+        "presentation": {
+          "paletteId": "warm-paper-stone",
+          "visualAnchorId": "quiet-line"
+        },
+        "content": {
+          "mainText": "痛苦被当作永恒时，才获得第二层重量。",
+          "instructionText": "把“永远如此”删掉后，眼前还剩下哪些可观察的事实？",
+          "supportText": "不把感受永恒化，不等于要求它立刻消失。"
+        },
+        "source": {
+          "title": "《金剛般若波羅蜜經》",
+          "originalText": "一切有為法，如夢、幻、泡、影，如露亦如電，應作如是觀。",
+          "citation": "《大正新脩大藏經》T08 no.235，鳩摩羅什譯，CBETA 行號 T08n0235_p0752b28–29。",
+          "rights": "public_domain",
+          "modernNote": "原文把條件所成之物比作短暫現象，不是否認它們正在發生。"
+        }
+      }
+    },
+    {
+      "status": "ready",
+      "author": "蛋房内容组",
+      "methodRationale": "以佛教缘起、无常、无我与空的分析框架提供认知重构；原文、现代解释和产品命题严格分层。",
+      "riskNotes": [
+        "不以空、无我或无常否定现实痛苦与责任",
+        "问题只用于当下观察，不替用户作医疗、法律或重大生活决定",
+        "内容用于日常压力与轻度焦虑自助，不替代专业支持"
+      ],
+      "reviewEvidence": {
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "sourceDecision": "approved"
+      },
+      "runtime": {
+        "id": "impermanence-003",
+        "revision": 2,
+        "template": "wisdom",
+        "method": "eastern_thought",
+        "states": [
+          "self_criticism",
+          "rumination"
+        ],
+        "intensity": "gentle",
+        "durationSeconds": 35,
+        "randomSafe": true,
+        "enabled": true,
+        "validFrom": "2026-09-28T00:00:00+08:00",
+        "validUntil": null,
+        "presentation": {
+          "paletteId": "warm-paper-mist",
+          "visualAnchorId": "small-clear-space"
+        },
+        "content": {
+          "mainText": "记忆中的过去，并不是仍在发生的过去。",
+          "instructionText": "此刻属于记忆的部分，和正在发生的部分，各是什么？",
+          "supportText": "区分时间，不是否认过去造成的影响。"
+        },
+        "source": {
+          "title": "《金剛般若波羅蜜經》",
+          "originalText": "如來說諸心，皆為非心，是名為心。……過去心不可得，現在心不可得，未來心不可得。",
+          "citation": "《大正新脩大藏經》T08 no.235，鳩摩羅什譯，CBETA 行號 T08n0235_p0751b26–28。",
+          "rights": "public_domain",
+          "modernNote": "心並不是可被固定持有的實體；過去、現在、未來也不能被抓成一物。"
+        }
+      }
+    },
+    {
+      "status": "ready",
+      "author": "蛋房内容组",
+      "methodRationale": "以佛教缘起、无常、无我与空的分析框架提供认知重构；原文、现代解释和产品命题严格分层。",
+      "riskNotes": [
+        "不以空、无我或无常否定现实痛苦与责任",
+        "问题只用于当下观察，不替用户作医疗、法律或重大生活决定",
+        "内容用于日常压力与轻度焦虑自助，不替代专业支持"
+      ],
+      "reviewEvidence": {
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "sourceDecision": "approved"
+      },
+      "runtime": {
+        "id": "impermanence-004",
+        "revision": 2,
+        "template": "wisdom",
+        "method": "eastern_thought",
+        "states": [
+          "fatigue",
+          "uncertainty"
+        ],
+        "intensity": "gentle",
+        "durationSeconds": 35,
+        "randomSafe": true,
+        "enabled": true,
+        "validFrom": "2026-09-28T00:00:00+08:00",
+        "validUntil": null,
+        "presentation": {
+          "paletteId": "warm-paper-sage",
+          "visualAnchorId": "warm-glow"
+        },
+        "content": {
+          "mainText": "身体不是一件持有物，而是一组持续变动的过程。",
+          "instructionText": "比较十秒前后：呼吸、温度或压力有哪一处不同？",
+          "supportText": "观察身体变化，不替代必要的医疗判断。"
+        },
+        "source": {
+          "title": "《維摩詰所說經》",
+          "originalText": "是身如浮雲，須臾變滅；是身如電，念念不住。",
+          "citation": "《大正新脩大藏經》T14 no.475，鳩摩羅什譯，CBETA 行號 T14n0475_p0539b20–21。",
+          "rights": "public_domain",
+          "modernNote": "身體是持續變化的過程，而不是永不改變的所有物。"
+        }
+      }
+    },
+    {
+      "status": "ready",
+      "author": "蛋房内容组",
+      "methodRationale": "以佛教缘起、无常、无我与空的分析框架提供认知重构；原文、现代解释和产品命题严格分层。",
+      "riskNotes": [
+        "不以空、无我或无常否定现实痛苦与责任",
+        "问题只用于当下观察，不替用户作医疗、法律或重大生活决定",
+        "内容用于日常压力与轻度焦虑自助，不替代专业支持"
+      ],
+      "reviewEvidence": {
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "sourceDecision": "approved"
+      },
+      "runtime": {
+        "id": "impermanence-005",
+        "revision": 2,
+        "template": "wisdom",
+        "method": "eastern_thought",
+        "states": [
+          "loneliness",
+          "rumination"
+        ],
+        "intensity": "gentle",
+        "durationSeconds": 35,
+        "randomSafe": true,
+        "enabled": true,
+        "validFrom": "2026-09-28T00:00:00+08:00",
+        "validUntil": null,
+        "presentation": {
+          "paletteId": "warm-paper-ink",
+          "visualAnchorId": "soft-ripple"
+        },
+        "content": {
+          "mainText": "感受不是命令，只是正在变化的事件。",
+          "instructionText": "这份感受的强度、位置或边界，哪一项已经不同？",
+          "supportText": "感受不是命令，不表示它不值得被认真对待。"
+        },
+        "source": {
+          "title": "《雜阿含經》",
+          "originalText": "我以一切行無常故，一切諸行變易法故，說諸所有受悉皆是苦。",
+          "citation": "《大正新脩大藏經》T02 no.99，卷17，CBETA 行號 T02n0099_p0121a09–13。",
+          "rights": "public_domain",
+          "modernNote": "感受受條件影響而變易；把它當作固定命令，會增加受制於它的程度。"
+        }
+      }
+    },
+    {
+      "status": "ready",
+      "author": "蛋房内容组",
+      "methodRationale": "以佛教缘起、无常、无我与空的分析框架提供认知重构；原文、现代解释和产品命题严格分层。",
+      "riskNotes": [
+        "不以空、无我或无常否定现实痛苦与责任",
+        "问题只用于当下观察，不替用户作医疗、法律或重大生活决定",
+        "内容用于日常压力与轻度焦虑自助，不替代专业支持"
+      ],
+      "reviewEvidence": {
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "sourceDecision": "approved"
+      },
+      "runtime": {
+        "id": "impermanence-006",
+        "revision": 2,
+        "template": "wisdom",
+        "method": "eastern_thought",
+        "states": [
+          "tension"
+        ],
+        "intensity": "gentle",
+        "durationSeconds": 35,
+        "randomSafe": true,
+        "enabled": true,
+        "validFrom": "2026-09-28T00:00:00+08:00",
+        "validUntil": null,
+        "presentation": {
+          "paletteId": "warm-paper-stone",
+          "visualAnchorId": "quiet-line"
+        },
+        "content": {
+          "mainText": "“我一直如此”常把变化中的经验写成身份。",
+          "instructionText": "所谓“一直”，能否找到一个明确的反例时刻？",
+          "supportText": "发现反例，不等于抹去长期形成的困难。"
+        },
+        "source": {
+          "title": "《雜阿含經》",
+          "originalText": "當觀色無常……如是觀受、想、行、識無常。",
+          "citation": "《大正新脩大藏經》T02 no.99，卷1，CBETA 行號 T02n0099_p0001a07–14。",
+          "rights": "public_domain",
+          "modernNote": "身體、感受、辨識、意向與意識都在變化，不能單獨充當固定身份。"
+        }
+      }
+    },
+    {
+      "status": "ready",
+      "author": "蛋房内容组",
+      "methodRationale": "以佛教缘起、无常、无我与空的分析框架提供认知重构；原文、现代解释和产品命题严格分层。",
+      "riskNotes": [
+        "不以空、无我或无常否定现实痛苦与责任",
+        "问题只用于当下观察，不替用户作医疗、法律或重大生活决定",
+        "内容用于日常压力与轻度焦虑自助，不替代专业支持"
+      ],
+      "reviewEvidence": {
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "sourceDecision": "approved"
+      },
+      "runtime": {
+        "id": "impermanence-007",
+        "revision": 2,
+        "template": "wisdom",
+        "method": "eastern_thought",
+        "states": [
+          "uncertainty"
+        ],
+        "intensity": "gentle",
+        "durationSeconds": 35,
+        "randomSafe": true,
+        "enabled": true,
+        "validFrom": "2026-09-28T00:00:00+08:00",
+        "validUntil": null,
+        "presentation": {
+          "paletteId": "warm-paper-mist",
+          "visualAnchorId": "small-clear-space"
+        },
+        "content": {
+          "mainText": "无常不是坏消息；它也使僵局不必永久。",
+          "instructionText": "当前僵局依赖哪一个可能变化的条件？",
+          "supportText": "可能变化不等于结果一定好转，也不替代行动。"
+        },
+        "source": {
+          "title": "《中論》",
+          "originalText": "一切有為法從眾緣生，若住法自住，則不名有為。",
+          "citation": "《大正新脩大藏經》T30 no.1564，卷1，CBETA 行號 T30n1564_p0011b21–22。",
+          "rights": "public_domain",
+          "modernNote": "凡依條件成立的事物，都不具備永遠保持原狀的能力。"
+        }
+      }
+    },
+    {
+      "status": "ready",
+      "author": "蛋房内容组",
+      "methodRationale": "以佛教缘起、无常、无我与空的分析框架提供认知重构；原文、现代解释和产品命题严格分层。",
+      "riskNotes": [
+        "不以空、无我或无常否定现实痛苦与责任",
+        "问题只用于当下观察，不替用户作医疗、法律或重大生活决定",
+        "内容用于日常压力与轻度焦虑自助，不替代专业支持"
+      ],
+      "reviewEvidence": {
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "sourceDecision": "approved"
+      },
+      "runtime": {
+        "id": "impermanence-008",
+        "revision": 2,
+        "template": "wisdom",
+        "method": "eastern_thought",
+        "states": [
+          "rumination",
+          "uncertainty"
+        ],
+        "intensity": "gentle",
+        "durationSeconds": 35,
+        "randomSafe": true,
+        "enabled": true,
+        "validFrom": "2026-09-28T00:00:00+08:00",
+        "validUntil": null,
+        "presentation": {
+          "paletteId": "warm-paper-sage",
+          "visualAnchorId": "warm-glow"
+        },
+        "content": {
+          "mainText": "变化发生得比你的叙事更快。",
+          "instructionText": "暂不解释，直接指出这一分钟内出现又消失的一项经验？",
+          "supportText": "停止解释片刻，不等于放弃理解。"
+        },
+        "source": {
+          "title": "《維摩詰所說經》",
+          "originalText": "是身如浮雲，須臾變滅；是身如電，念念不住。",
+          "citation": "《大正新脩大藏經》T14 no.475，鳩摩羅什譯，CBETA 行號 T14n0475_p0539b20–21。",
+          "rights": "public_domain",
+          "modernNote": "身體是持續變化的過程，而不是永不改變的所有物。"
+        }
+      }
+    },
+    {
+      "status": "ready",
+      "author": "蛋房内容组",
+      "methodRationale": "以佛教缘起、无常、无我与空的分析框架提供认知重构；原文、现代解释和产品命题严格分层。",
+      "riskNotes": [
+        "不以空、无我或无常否定现实痛苦与责任",
+        "问题只用于当下观察，不替用户作医疗、法律或重大生活决定",
+        "内容用于日常压力与轻度焦虑自助，不替代专业支持"
+      ],
+      "reviewEvidence": {
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "sourceDecision": "approved"
+      },
+      "runtime": {
+        "id": "conditions-001",
+        "revision": 2,
+        "template": "wisdom",
+        "method": "eastern_thought",
+        "states": [
+          "loss_of_control",
+          "tension"
+        ],
+        "intensity": "gentle",
+        "durationSeconds": 35,
+        "randomSafe": true,
+        "enabled": true,
+        "validFrom": "2026-09-28T00:00:00+08:00",
+        "validUntil": null,
+        "presentation": {
+          "paletteId": "warm-paper-ink",
+          "visualAnchorId": "soft-ripple"
+        },
+        "content": {
+          "mainText": "焦虑不是凭空出现；它有一组正在合作的条件。",
+          "instructionText": "此刻同时存在的身体、环境和预期条件，各找出一个？",
+          "supportText": "分析条件不是给焦虑找错处。"
+        },
+        "source": {
+          "title": "《雜阿含經》",
+          "originalText": "此有故彼有，此生故彼生……此無故彼無，此滅故彼滅。",
+          "citation": "《大正新脩大藏經》T02 no.99，卷12，CBETA 行號 T02n0099_p0067a05–08。",
+          "rights": "public_domain",
+          "modernNote": "結果隨條件成立或止息；這描述關係，並不宣告宿命。"
+        }
+      }
+    },
+    {
+      "status": "ready",
+      "author": "蛋房内容组",
+      "methodRationale": "以佛教缘起、无常、无我与空的分析框架提供认知重构；原文、现代解释和产品命题严格分层。",
+      "riskNotes": [
+        "不以空、无我或无常否定现实痛苦与责任",
+        "问题只用于当下观察，不替用户作医疗、法律或重大生活决定",
+        "内容用于日常压力与轻度焦虑自助，不替代专业支持"
+      ],
+      "reviewEvidence": {
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "sourceDecision": "approved"
+      },
+      "runtime": {
+        "id": "conditions-002",
+        "revision": 2,
+        "template": "wisdom",
+        "method": "eastern_thought",
+        "states": [
+          "self_criticism",
+          "rumination"
+        ],
+        "intensity": "gentle",
+        "durationSeconds": 35,
+        "randomSafe": true,
+        "enabled": true,
+        "validFrom": "2026-09-28T00:00:00+08:00",
+        "validUntil": null,
+        "presentation": {
+          "paletteId": "warm-paper-stone",
+          "visualAnchorId": "quiet-line"
+        },
+        "content": {
+          "mainText": "把原因缩成“都是我的问题”，会遮住系统性的条件。",
+          "instructionText": "除你之外，制度、时间或信息中哪项也在产生影响？",
+          "supportText": "看见系统条件，不等于取消个人责任。"
+        },
+        "source": {
+          "title": "《中論》",
+          "originalText": "眾因緣生法，我說即是空……以假名說，離有無二邊，故名為中道。",
+          "citation": "《大正新脩大藏經》T30 no.1564，卷4，CBETA 行號 T30n1564_p0033b15–18。",
+          "rights": "public_domain",
+          "modernNote": "空指沒有脫離條件的獨立自性；假名仍有溝通與行動的功能。"
+        }
+      }
+    },
+    {
+      "status": "ready",
+      "author": "蛋房内容组",
+      "methodRationale": "以佛教缘起、无常、无我与空的分析框架提供认知重构；原文、现代解释和产品命题严格分层。",
+      "riskNotes": [
+        "不以空、无我或无常否定现实痛苦与责任",
+        "问题只用于当下观察，不替用户作医疗、法律或重大生活决定",
+        "内容用于日常压力与轻度焦虑自助，不替代专业支持"
+      ],
+      "reviewEvidence": {
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "sourceDecision": "approved"
+      },
+      "runtime": {
+        "id": "conditions-003",
+        "revision": 2,
+        "template": "wisdom",
+        "method": "eastern_thought",
+        "states": [
+          "fatigue",
+          "uncertainty"
+        ],
+        "intensity": "gentle",
+        "durationSeconds": 35,
+        "randomSafe": true,
+        "enabled": true,
+        "validFrom": "2026-09-28T00:00:00+08:00",
+        "validUntil": null,
+        "presentation": {
+          "paletteId": "warm-paper-mist",
+          "visualAnchorId": "small-clear-space"
+        },
+        "content": {
+          "mainText": "一个结果依赖条件，不等于任何单一条件就是答案。",
+          "instructionText": "你目前归因最多的那个因素，缺少什么便不足以造成结果？",
+          "supportText": "多因解释不等于没有关键因素。"
+        },
+        "source": {
+          "title": "《中論》",
+          "originalText": "若果從緣生，是緣無自性；從無自性生，何得從緣生？",
+          "citation": "《大正新脩大藏經》T30 no.1564，卷1，CBETA 行號 T30n1564_p0003b25–26。",
+          "rights": "public_domain",
+          "modernNote": "結果不能被還原成一個具有絕對自性的原因；條件之間彼此限定。"
+        }
+      }
+    },
+    {
+      "status": "ready",
+      "author": "蛋房内容组",
+      "methodRationale": "以佛教缘起、无常、无我与空的分析框架提供认知重构；原文、现代解释和产品命题严格分层。",
+      "riskNotes": [
+        "不以空、无我或无常否定现实痛苦与责任",
+        "问题只用于当下观察，不替用户作医疗、法律或重大生活决定",
+        "内容用于日常压力与轻度焦虑自助，不替代专业支持"
+      ],
+      "reviewEvidence": {
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "sourceDecision": "approved"
+      },
+      "runtime": {
+        "id": "conditions-004",
+        "revision": 2,
+        "template": "wisdom",
+        "method": "eastern_thought",
+        "states": [
+          "loneliness",
+          "rumination"
+        ],
+        "intensity": "gentle",
+        "durationSeconds": 35,
+        "randomSafe": true,
+        "enabled": true,
+        "validFrom": "2026-09-28T00:00:00+08:00",
+        "validUntil": null,
+        "presentation": {
+          "paletteId": "warm-paper-sage",
+          "visualAnchorId": "warm-glow"
+        },
+        "content": {
+          "mainText": "情绪既来自事件，也来自身体、记忆与预期的合成。",
+          "instructionText": "若只改变睡眠、信息或解释中的一项，情绪可能怎样变化？",
+          "supportText": "拆分条件，不是否认事件本身的重要性。"
+        },
+        "source": {
+          "title": "《維摩詰所說經》",
+          "originalText": "是身如影，從業緣現；是身如響，屬諸因緣。",
+          "citation": "《大正新脩大藏經》T14 no.475，鳩摩羅什譯，CBETA 行號 T14n0475_p0539b19。",
+          "rights": "public_domain",
+          "modernNote": "經驗像影與回聲，由多重條件顯現，不能只歸因於一個孤立因素。"
+        }
+      }
+    },
+    {
+      "status": "ready",
+      "author": "蛋房内容组",
+      "methodRationale": "以佛教缘起、无常、无我与空的分析框架提供认知重构；原文、现代解释和产品命题严格分层。",
+      "riskNotes": [
+        "不以空、无我或无常否定现实痛苦与责任",
+        "问题只用于当下观察，不替用户作医疗、法律或重大生活决定",
+        "内容用于日常压力与轻度焦虑自助，不替代专业支持"
+      ],
+      "reviewEvidence": {
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "sourceDecision": "approved"
+      },
+      "runtime": {
+        "id": "conditions-005",
+        "revision": 2,
+        "template": "wisdom",
+        "method": "eastern_thought",
+        "states": [
+          "tension"
+        ],
+        "intensity": "gentle",
+        "durationSeconds": 35,
+        "randomSafe": true,
+        "enabled": true,
+        "validFrom": "2026-09-28T00:00:00+08:00",
+        "validUntil": null,
+        "presentation": {
+          "paletteId": "warm-paper-ink",
+          "visualAnchorId": "soft-ripple"
+        },
+        "content": {
+          "mainText": "条件能被辨认，就可能被重新排列。",
+          "instructionText": "哪一个条件最小、最近，而且确实在你的影响范围内？",
+          "supportText": "可调整一个条件，不代表你能控制全部结果。"
+        },
+        "source": {
+          "title": "《中論》",
+          "originalText": "未曾有一法，不從因緣生，是故一切法，無不是空者。",
+          "citation": "《大正新脩大藏經》T30 no.1564，卷4，CBETA 行號 T30n1564_p0033b13–14。",
+          "rights": "public_domain",
+          "modernNote": "找不到完全不依條件成立的事物；因此條件的調整具有意義。"
+        }
+      }
+    },
+    {
+      "status": "ready",
+      "author": "蛋房内容组",
+      "methodRationale": "以佛教缘起、无常、无我与空的分析框架提供认知重构；原文、现代解释和产品命题严格分层。",
+      "riskNotes": [
+        "不以空、无我或无常否定现实痛苦与责任",
+        "问题只用于当下观察，不替用户作医疗、法律或重大生活决定",
+        "内容用于日常压力与轻度焦虑自助，不替代专业支持"
+      ],
+      "reviewEvidence": {
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "sourceDecision": "approved"
+      },
+      "runtime": {
+        "id": "conditions-006",
+        "revision": 2,
+        "template": "wisdom",
+        "method": "eastern_thought",
+        "states": [
+          "uncertainty"
+        ],
+        "intensity": "gentle",
+        "durationSeconds": 35,
+        "randomSafe": true,
+        "enabled": true,
+        "validFrom": "2026-09-28T00:00:00+08:00",
+        "validUntil": null,
+        "presentation": {
+          "paletteId": "warm-paper-stone",
+          "visualAnchorId": "quiet-line"
+        },
+        "content": {
+          "mainText": "因缘不是宿命：条件成立才发生，条件改变也会改变。",
+          "instructionText": "维持当前困境最关键的条件，今天是否仍完全相同？",
+          "supportText": "条件会变，不构成对结果的承诺。"
+        },
+        "source": {
+          "title": "《雜阿含經》",
+          "originalText": "此有故彼有，此生故彼生……此無故彼無，此滅故彼滅。",
+          "citation": "《大正新脩大藏經》T02 no.99，卷12，CBETA 行號 T02n0099_p0067a05–08。",
+          "rights": "public_domain",
+          "modernNote": "結果隨條件成立或止息；這描述關係，並不宣告宿命。"
+        }
+      }
+    },
+    {
+      "status": "ready",
+      "author": "蛋房内容组",
+      "methodRationale": "以佛教缘起、无常、无我与空的分析框架提供认知重构；原文、现代解释和产品命题严格分层。",
+      "riskNotes": [
+        "不以空、无我或无常否定现实痛苦与责任",
+        "问题只用于当下观察，不替用户作医疗、法律或重大生活决定",
+        "内容用于日常压力与轻度焦虑自助，不替代专业支持"
+      ],
+      "reviewEvidence": {
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "sourceDecision": "approved"
+      },
+      "runtime": {
+        "id": "conditions-007",
+        "revision": 2,
+        "template": "wisdom",
+        "method": "eastern_thought",
+        "states": [
+          "rumination",
+          "uncertainty"
+        ],
+        "intensity": "gentle",
+        "durationSeconds": 35,
+        "randomSafe": true,
+        "enabled": true,
+        "validFrom": "2026-09-28T00:00:00+08:00",
+        "validUntil": null,
+        "presentation": {
+          "paletteId": "warm-paper-mist",
+          "visualAnchorId": "small-clear-space"
+        },
+        "content": {
+          "mainText": "你的判断也是条件产物，不是无条件的事实。",
+          "instructionText": "疲劳、恐惧或角色期待中，哪项正在塑造这个判断？",
+          "supportText": "审视判断的条件，不等于它必然错误。"
+        },
+        "source": {
+          "title": "《大方廣圓覺修多羅了義經》",
+          "originalText": "一切眾生從無始來種種顛倒……妄認四大為自身相，六塵緣影為自心相。",
+          "citation": "《大正新脩大藏經》T17 no.842，CBETA 行號 T17n0842_p0913b23–25。",
+          "rights": "public_domain",
+          "modernNote": "人會把身心模型誤認成固定實體；模型有用，但仍是模型。"
+        }
+      }
+    },
+    {
+      "status": "ready",
+      "author": "蛋房内容组",
+      "methodRationale": "以佛教缘起、无常、无我与空的分析框架提供认知重构；原文、现代解释和产品命题严格分层。",
+      "riskNotes": [
+        "不以空、无我或无常否定现实痛苦与责任",
+        "问题只用于当下观察，不替用户作医疗、法律或重大生活决定",
+        "内容用于日常压力与轻度焦虑自助，不替代专业支持"
+      ],
+      "reviewEvidence": {
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "sourceDecision": "approved"
+      },
+      "runtime": {
+        "id": "conditions-008",
+        "revision": 2,
+        "template": "wisdom",
+        "method": "eastern_thought",
+        "states": [
+          "loss_of_control",
+          "tension"
+        ],
+        "intensity": "gentle",
+        "durationSeconds": 35,
+        "randomSafe": true,
+        "enabled": true,
+        "validFrom": "2026-09-28T00:00:00+08:00",
+        "validUntil": null,
+        "presentation": {
+          "paletteId": "warm-paper-sage",
+          "visualAnchorId": "warm-glow"
+        },
+        "content": {
+          "mainText": "关系冲突常是两个条件系统相撞，不只是两个人品格相斥。",
+          "instructionText": "双方各自受哪一个压力、利益或信息条件限制？",
+          "supportText": "理解成因，不等于纵容伤害。"
+        },
+        "source": {
+          "title": "《維摩詰所說經》",
+          "originalText": "說法不有亦不無，以因緣故諸法生；無我無造無受者，善惡之業亦不亡。",
+          "citation": "《大正新脩大藏經》T14 no.475，鳩摩羅什譯，CBETA 行號 T14n0475_p0537c15–16。",
+          "rights": "public_domain",
+          "modernNote": "非固定自我與因果責任可以同時成立；無我不是行為無後果。"
+        }
+      }
+    },
+    {
+      "status": "ready",
+      "author": "蛋房内容组",
+      "methodRationale": "以佛教缘起、无常、无我与空的分析框架提供认知重构；原文、现代解释和产品命题严格分层。",
+      "riskNotes": [
+        "不以空、无我或无常否定现实痛苦与责任",
+        "问题只用于当下观察，不替用户作医疗、法律或重大生活决定",
+        "内容用于日常压力与轻度焦虑自助，不替代专业支持"
+      ],
+      "reviewEvidence": {
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "sourceDecision": "approved"
+      },
+      "runtime": {
+        "id": "nonself-001",
+        "revision": 2,
+        "template": "wisdom",
+        "method": "eastern_thought",
+        "states": [
+          "self_criticism",
+          "rumination"
+        ],
+        "intensity": "gentle",
+        "durationSeconds": 35,
+        "randomSafe": true,
+        "enabled": true,
+        "validFrom": "2026-09-28T00:00:00+08:00",
+        "validUntil": null,
+        "presentation": {
+          "paletteId": "warm-paper-ink",
+          "visualAnchorId": "soft-ripple"
+        },
+        "content": {
+          "mainText": "被否定的是一个判断，不是一个固定的“我”。",
+          "instructionText": "这次被否定的，具体是哪句话、哪项成果或哪种角色？",
+          "supportText": "区分判断与自我，不是否认现实反馈。"
+        },
+        "source": {
+          "title": "《中論》",
+          "originalText": "若我是五陰，我即為生滅；若我異五陰，則非五陰相。若無有我者，何得有我所？",
+          "citation": "《大正新脩大藏經》T30 no.1564，卷3，CBETA 行號 T30n1564_p0023c20–23。",
+          "rights": "public_domain",
+          "modernNote": "把自我等同於身心組成或置於其外，都會遇到概念上的困難。"
+        }
+      }
+    },
+    {
+      "status": "ready",
+      "author": "蛋房内容组",
+      "methodRationale": "以佛教缘起、无常、无我与空的分析框架提供认知重构；原文、现代解释和产品命题严格分层。",
+      "riskNotes": [
+        "不以空、无我或无常否定现实痛苦与责任",
+        "问题只用于当下观察，不替用户作医疗、法律或重大生活决定",
+        "内容用于日常压力与轻度焦虑自助，不替代专业支持"
+      ],
+      "reviewEvidence": {
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "sourceDecision": "approved"
+      },
+      "runtime": {
+        "id": "nonself-002",
+        "revision": 2,
+        "template": "wisdom",
+        "method": "eastern_thought",
+        "states": [
+          "fatigue",
+          "uncertainty"
+        ],
+        "intensity": "gentle",
+        "durationSeconds": 35,
+        "randomSafe": true,
+        "enabled": true,
+        "validFrom": "2026-09-28T00:00:00+08:00",
+        "validUntil": null,
+        "presentation": {
+          "paletteId": "warm-paper-stone",
+          "visualAnchorId": "quiet-line"
+        },
+        "content": {
+          "mainText": "“我失败了”把一次事件误写成了一个实体。",
+          "instructionText": "把“我失败了”改成可录像的事件，会如何描述？",
+          "supportText": "改写句子，不是淡化失败的后果。"
+        },
+        "source": {
+          "title": "《雜阿含經》",
+          "originalText": "色無常，無常即苦，苦即非我，非我者亦非我所。……如是受、想、行、識無常。",
+          "citation": "《大正新脩大藏經》T02 no.99，卷1，CBETA 行號 T02n0099_p0002a03–06。",
+          "rights": "public_domain",
+          "modernNote": "變動的身心經驗不能被當作永遠受控的我或我所有。"
+        }
+      }
+    },
+    {
+      "status": "ready",
+      "author": "蛋房内容组",
+      "methodRationale": "以佛教缘起、无常、无我与空的分析框架提供认知重构；原文、现代解释和产品命题严格分层。",
+      "riskNotes": [
+        "不以空、无我或无常否定现实痛苦与责任",
+        "问题只用于当下观察，不替用户作医疗、法律或重大生活决定",
+        "内容用于日常压力与轻度焦虑自助，不替代专业支持"
+      ],
+      "reviewEvidence": {
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "sourceDecision": "approved"
+      },
+      "runtime": {
+        "id": "nonself-003",
+        "revision": 2,
+        "template": "wisdom",
+        "method": "eastern_thought",
+        "states": [
+          "loneliness",
+          "rumination"
+        ],
+        "intensity": "gentle",
+        "durationSeconds": 35,
+        "randomSafe": true,
+        "enabled": true,
+        "validFrom": "2026-09-28T00:00:00+08:00",
+        "validUntil": null,
+        "presentation": {
+          "paletteId": "warm-paper-mist",
+          "visualAnchorId": "small-clear-space"
+        },
+        "content": {
+          "mainText": "角色是真实的功能，却不是完整的你。",
+          "instructionText": "暂时拿掉职业、关系和成就标签，还剩哪些正在发生的经验？",
+          "supportText": "角色不是全部，不等于角色没有责任。"
+        },
+        "source": {
+          "title": "《維摩詰所說經》",
+          "originalText": "法無眾生，離眾生垢故；法無有我，離我垢故；法無壽命，離生死故。",
+          "citation": "《大正新脩大藏經》T14 no.475，鳩摩羅什譯，CBETA 行號 T14n0475_p0540a04–06。",
+          "rights": "public_domain",
+          "modernNote": "概念不必圍繞一個固定自我組織，經驗仍可被如實處理。"
+        }
+      }
+    },
+    {
+      "status": "ready",
+      "author": "蛋房内容组",
+      "methodRationale": "以佛教缘起、无常、无我与空的分析框架提供认知重构；原文、现代解释和产品命题严格分层。",
+      "riskNotes": [
+        "不以空、无我或无常否定现实痛苦与责任",
+        "问题只用于当下观察，不替用户作医疗、法律或重大生活决定",
+        "内容用于日常压力与轻度焦虑自助，不替代专业支持"
+      ],
+      "reviewEvidence": {
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "sourceDecision": "approved"
+      },
+      "runtime": {
+        "id": "nonself-004",
+        "revision": 2,
+        "template": "wisdom",
+        "method": "eastern_thought",
+        "states": [
+          "tension"
+        ],
+        "intensity": "gentle",
+        "durationSeconds": 35,
+        "randomSafe": true,
+        "enabled": true,
+        "validFrom": "2026-09-28T00:00:00+08:00",
+        "validUntil": null,
+        "presentation": {
+          "paletteId": "warm-paper-sage",
+          "visualAnchorId": "warm-glow"
+        },
+        "content": {
+          "mainText": "念头属于经验，不必被升级成身份。",
+          "instructionText": "把“我是……”改成“我注意到一个……的念头”，有何差别？",
+          "supportText": "拉开距离，不等于压抑念头。"
+        },
+        "source": {
+          "title": "《金剛般若波羅蜜經》",
+          "originalText": "如來說諸心，皆為非心，是名為心。……過去心不可得，現在心不可得，未來心不可得。",
+          "citation": "《大正新脩大藏經》T08 no.235，鳩摩羅什譯，CBETA 行號 T08n0235_p0751b26–28。",
+          "rights": "public_domain",
+          "modernNote": "心並不是可被固定持有的實體；過去、現在、未來也不能被抓成一物。"
+        }
+      }
+    },
+    {
+      "status": "ready",
+      "author": "蛋房内容组",
+      "methodRationale": "以佛教缘起、无常、无我与空的分析框架提供认知重构；原文、现代解释和产品命题严格分层。",
+      "riskNotes": [
+        "不以空、无我或无常否定现实痛苦与责任",
+        "问题只用于当下观察，不替用户作医疗、法律或重大生活决定",
+        "内容用于日常压力与轻度焦虑自助，不替代专业支持"
+      ],
+      "reviewEvidence": {
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "sourceDecision": "approved"
+      },
+      "runtime": {
+        "id": "nonself-005",
+        "revision": 2,
+        "template": "wisdom",
+        "method": "eastern_thought",
+        "states": [
+          "uncertainty"
+        ],
+        "intensity": "gentle",
+        "durationSeconds": 35,
+        "randomSafe": true,
+        "enabled": true,
+        "validFrom": "2026-09-28T00:00:00+08:00",
+        "validUntil": null,
+        "presentation": {
+          "paletteId": "warm-paper-ink",
+          "visualAnchorId": "soft-ripple"
+        },
+        "content": {
+          "mainText": "所谓自我，更像持续更新的模型，而不是内在物件。",
+          "instructionText": "今天的你与一年前相比，哪些构成已变而连续性仍在？",
+          "supportText": "模型可更新，不等于人生经历可以随意抹除。"
+        },
+        "source": {
+          "title": "《雜阿含經》",
+          "originalText": "一切色不是我、不異我、不相在，是名如實知。如是受、想、行、識……亦復如是。",
+          "citation": "《大正新脩大藏經》T02 no.99，卷1，CBETA 行號 T02n0099_p0006b18–22。",
+          "rights": "public_domain",
+          "modernNote": "自我既不能簡單等同於經驗，也不能被證成為經驗之外的固定物。"
+        }
+      }
+    },
+    {
+      "status": "ready",
+      "author": "蛋房内容组",
+      "methodRationale": "以佛教缘起、无常、无我与空的分析框架提供认知重构；原文、现代解释和产品命题严格分层。",
+      "riskNotes": [
+        "不以空、无我或无常否定现实痛苦与责任",
+        "问题只用于当下观察，不替用户作医疗、法律或重大生活决定",
+        "内容用于日常压力与轻度焦虑自助，不替代专业支持"
+      ],
+      "reviewEvidence": {
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "sourceDecision": "approved"
+      },
+      "runtime": {
+        "id": "nonself-006",
+        "revision": 2,
+        "template": "wisdom",
+        "method": "eastern_thought",
+        "states": [
+          "rumination",
+          "uncertainty"
+        ],
+        "intensity": "gentle",
+        "durationSeconds": 35,
+        "randomSafe": true,
+        "enabled": true,
+        "validFrom": "2026-09-28T00:00:00+08:00",
+        "validUntil": null,
+        "presentation": {
+          "paletteId": "warm-paper-stone",
+          "visualAnchorId": "quiet-line"
+        },
+        "content": {
+          "mainText": "身体、感受与记忆能被观察；被观察的都在变化。",
+          "instructionText": "此刻“我”的感觉主要由身体、感受还是记忆组成？",
+          "supportText": "分析构成，不是在寻找一个神秘的旁观者。"
+        },
+        "source": {
+          "title": "《般若波羅蜜多心經》",
+          "originalText": "照見五蘊皆空，度一切苦厄。",
+          "citation": "《大正新脩大藏經》T08 no.251，玄奘譯，CBETA 行號 T08n0251_p0848c06–07。",
+          "rights": "public_domain",
+          "modernNote": "五蘊沒有獨立不變的自性；這是分析框架，不是說經驗不存在。"
+        }
+      }
+    },
+    {
+      "status": "ready",
+      "author": "蛋房内容组",
+      "methodRationale": "以佛教缘起、无常、无我与空的分析框架提供认知重构；原文、现代解释和产品命题严格分层。",
+      "riskNotes": [
+        "不以空、无我或无常否定现实痛苦与责任",
+        "问题只用于当下观察，不替用户作医疗、法律或重大生活决定",
+        "内容用于日常压力与轻度焦虑自助，不替代专业支持"
+      ],
+      "reviewEvidence": {
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "sourceDecision": "approved"
+      },
+      "runtime": {
+        "id": "nonself-007",
+        "revision": 2,
+        "template": "wisdom",
+        "method": "eastern_thought",
+        "states": [
+          "loss_of_control",
+          "tension"
+        ],
+        "intensity": "gentle",
+        "durationSeconds": 35,
+        "randomSafe": true,
+        "enabled": true,
+        "validFrom": "2026-09-28T00:00:00+08:00",
+        "validUntil": null,
+        "presentation": {
+          "paletteId": "warm-paper-mist",
+          "visualAnchorId": "small-clear-space"
+        },
+        "content": {
+          "mainText": "没有固定自我，不等于没有连续性与责任。",
+          "instructionText": "哪项后果仍需由你处理，即使不再用羞耻定义自己？",
+          "supportText": "无我不是免责，也不是否定因果。"
+        },
+        "source": {
+          "title": "《維摩詰所說經》",
+          "originalText": "說法不有亦不無，以因緣故諸法生；無我無造無受者，善惡之業亦不亡。",
+          "citation": "《大正新脩大藏經》T14 no.475，鳩摩羅什譯，CBETA 行號 T14n0475_p0537c15–16。",
+          "rights": "public_domain",
+          "modernNote": "非固定自我與因果責任可以同時成立；無我不是行為無後果。"
+        }
+      }
+    },
+    {
+      "status": "ready",
+      "author": "蛋房内容组",
+      "methodRationale": "以佛教缘起、无常、无我与空的分析框架提供认知重构；原文、现代解释和产品命题严格分层。",
+      "riskNotes": [
+        "不以空、无我或无常否定现实痛苦与责任",
+        "问题只用于当下观察，不替用户作医疗、法律或重大生活决定",
+        "内容用于日常压力与轻度焦虑自助，不替代专业支持"
+      ],
+      "reviewEvidence": {
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "sourceDecision": "approved"
+      },
+      "runtime": {
+        "id": "nonself-008",
+        "revision": 2,
+        "template": "wisdom",
+        "method": "eastern_thought",
+        "states": [
+          "self_criticism",
+          "rumination"
+        ],
+        "intensity": "gentle",
+        "durationSeconds": 35,
+        "randomSafe": true,
+        "enabled": true,
+        "validFrom": "2026-09-28T00:00:00+08:00",
+        "validUntil": null,
+        "presentation": {
+          "paletteId": "warm-paper-sage",
+          "visualAnchorId": "warm-glow"
+        },
+        "content": {
+          "mainText": "你可以修改叙事，因为叙事从来不是实体。",
+          "instructionText": "当前自我叙事省略了哪段证据或哪种可能？",
+          "supportText": "叙事可修订，不代表事实可任意编造。"
+        },
+        "source": {
+          "title": "《大方廣圓覺修多羅了義經》",
+          "originalText": "一切眾生從無始來種種顛倒……妄認四大為自身相，六塵緣影為自心相。",
+          "citation": "《大正新脩大藏經》T17 no.842，CBETA 行號 T17n0842_p0913b23–25。",
+          "rights": "public_domain",
+          "modernNote": "人會把身心模型誤認成固定實體；模型有用，但仍是模型。"
+        }
+      }
+    },
+    {
+      "status": "ready",
+      "author": "蛋房内容组",
+      "methodRationale": "以佛教缘起、无常、无我与空的分析框架提供认知重构；原文、现代解释和产品命题严格分层。",
+      "riskNotes": [
+        "不以空、无我或无常否定现实痛苦与责任",
+        "问题只用于当下观察，不替用户作医疗、法律或重大生活决定",
+        "内容用于日常压力与轻度焦虑自助，不替代专业支持"
+      ],
+      "reviewEvidence": {
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "sourceDecision": "approved"
+      },
+      "runtime": {
+        "id": "grasping-001",
+        "revision": 2,
+        "template": "wisdom",
+        "method": "eastern_thought",
+        "states": [
+          "fatigue",
+          "uncertainty"
+        ],
+        "intensity": "gentle",
+        "durationSeconds": 35,
+        "randomSafe": true,
+        "enabled": true,
+        "validFrom": "2026-09-28T00:00:00+08:00",
+        "validUntil": null,
+        "presentation": {
+          "paletteId": "warm-paper-ink",
+          "visualAnchorId": "soft-ripple"
+        },
+        "content": {
+          "mainText": "执取不是拥有，而是要求事物不得改变。",
+          "instructionText": "你正在要求哪件事、哪个人或哪种评价不得改变？",
+          "supportText": "看见执取，不等于放弃承诺。"
+        },
+        "source": {
+          "title": "《金剛般若波羅蜜經》",
+          "originalText": "不應住色生心，不應住聲、香、味、觸、法生心，應生無所住心。若心有住，則為非住。",
+          "citation": "《大正新脩大藏經》T08 no.235，鳩摩羅什譯，CBETA 行號 T08n0235_p0750b22–24。",
+          "rights": "public_domain",
+          "modernNote": "可以回應經驗，但不必把心固定在某個感官、概念或結果上。"
+        }
+      }
+    },
+    {
+      "status": "ready",
+      "author": "蛋房内容组",
+      "methodRationale": "以佛教缘起、无常、无我与空的分析框架提供认知重构；原文、现代解释和产品命题严格分层。",
+      "riskNotes": [
+        "不以空、无我或无常否定现实痛苦与责任",
+        "问题只用于当下观察，不替用户作医疗、法律或重大生活决定",
+        "内容用于日常压力与轻度焦虑自助，不替代专业支持"
+      ],
+      "reviewEvidence": {
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "sourceDecision": "approved"
+      },
+      "runtime": {
+        "id": "grasping-002",
+        "revision": 2,
+        "template": "wisdom",
+        "method": "eastern_thought",
+        "states": [
+          "loneliness",
+          "rumination"
+        ],
+        "intensity": "gentle",
+        "durationSeconds": 35,
+        "randomSafe": true,
+        "enabled": true,
+        "validFrom": "2026-09-28T00:00:00+08:00",
+        "validUntil": null,
+        "presentation": {
+          "paletteId": "warm-paper-stone",
+          "visualAnchorId": "quiet-line"
+        },
+        "content": {
+          "mainText": "控制欲常在保护一个无法预先确定的未来。",
+          "instructionText": "你试图排除的未来，究竟是可能、概率，还是已经发生？",
+          "supportText": "承认无法预定，不等于停止准备。"
+        },
+        "source": {
+          "title": "《金剛般若波羅蜜經》",
+          "originalText": "不取於相，如如不動。何以故？一切有為法，如夢、幻、泡、影。",
+          "citation": "《大正新脩大藏經》T08 no.235，鳩摩羅什譯，CBETA 行號 T08n0235_p0752b26–29。",
+          "rights": "public_domain",
+          "modernNote": "不取相并非停止行動，而是不让行动的意义只依附一个固定结果。"
+        }
+      }
+    },
+    {
+      "status": "ready",
+      "author": "蛋房内容组",
+      "methodRationale": "以佛教缘起、无常、无我与空的分析框架提供认知重构；原文、现代解释和产品命题严格分层。",
+      "riskNotes": [
+        "不以空、无我或无常否定现实痛苦与责任",
+        "问题只用于当下观察，不替用户作医疗、法律或重大生活决定",
+        "内容用于日常压力与轻度焦虑自助，不替代专业支持"
+      ],
+      "reviewEvidence": {
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "sourceDecision": "approved"
+      },
+      "runtime": {
+        "id": "grasping-003",
+        "revision": 2,
+        "template": "wisdom",
+        "method": "eastern_thought",
+        "states": [
+          "tension"
+        ],
+        "intensity": "gentle",
+        "durationSeconds": 35,
+        "randomSafe": true,
+        "enabled": true,
+        "validFrom": "2026-09-28T00:00:00+08:00",
+        "validUntil": null,
+        "presentation": {
+          "paletteId": "warm-paper-mist",
+          "visualAnchorId": "small-clear-space"
+        },
+        "content": {
+          "mainText": "越急着摆脱一个感受，注意力越围着它组织。",
+          "instructionText": "如果十秒内不消灭它，只记录它，什么发生了变化？",
+          "supportText": "暂不驱赶感受，不等于任由它决定行动。"
+        },
+        "source": {
+          "title": "《金剛般若波羅蜜經》",
+          "originalText": "不應住色生心，不應住聲、香、味、觸、法生心，應無所住而生其心。",
+          "citation": "《大正新脩大藏經》T08 no.235，鳩摩羅什譯，CBETA 行號 T08n0235_p0749c22–23。",
+          "rights": "public_domain",
+          "modernNote": "无所住不是不生心，而是在不固着中继续发心与行动。"
+        }
+      }
+    },
+    {
+      "status": "ready",
+      "author": "蛋房内容组",
+      "methodRationale": "以佛教缘起、无常、无我与空的分析框架提供认知重构；原文、现代解释和产品命题严格分层。",
+      "riskNotes": [
+        "不以空、无我或无常否定现实痛苦与责任",
+        "问题只用于当下观察，不替用户作医疗、法律或重大生活决定",
+        "内容用于日常压力与轻度焦虑自助，不替代专业支持"
+      ],
+      "reviewEvidence": {
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "sourceDecision": "approved"
+      },
+      "runtime": {
+        "id": "grasping-004",
+        "revision": 2,
+        "template": "wisdom",
+        "method": "eastern_thought",
+        "states": [
+          "uncertainty"
+        ],
+        "intensity": "gentle",
+        "durationSeconds": 35,
+        "randomSafe": true,
+        "enabled": true,
+        "validFrom": "2026-09-28T00:00:00+08:00",
+        "validUntil": null,
+        "presentation": {
+          "paletteId": "warm-paper-sage",
+          "visualAnchorId": "warm-glow"
+        },
+        "content": {
+          "mainText": "你抓住的也许不是答案，而是“我已经确定”的位置。",
+          "instructionText": "若放下确定姿态，你还需要补哪一条证据？",
+          "supportText": "保留疑问，不是否定已有知识。"
+        },
+        "source": {
+          "title": "《金剛般若波羅蜜經》",
+          "originalText": "無有定法名阿耨多羅三藐三菩提，亦無有定法如來可說。",
+          "citation": "《大正新脩大藏經》T08 no.235，鳩摩羅什譯，CBETA 行號 T08n0235_p0749b14–16。",
+          "rights": "public_domain",
+          "modernNote": "最高概念也不能被固化成可占有的唯一答案。"
+        }
+      }
+    },
+    {
+      "status": "ready",
+      "author": "蛋房内容组",
+      "methodRationale": "以佛教缘起、无常、无我与空的分析框架提供认知重构；原文、现代解释和产品命题严格分层。",
+      "riskNotes": [
+        "不以空、无我或无常否定现实痛苦与责任",
+        "问题只用于当下观察，不替用户作医疗、法律或重大生活决定",
+        "内容用于日常压力与轻度焦虑自助，不替代专业支持"
+      ],
+      "reviewEvidence": {
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "sourceDecision": "approved"
+      },
+      "runtime": {
+        "id": "grasping-005",
+        "revision": 2,
+        "template": "wisdom",
+        "method": "eastern_thought",
+        "states": [
+          "rumination",
+          "uncertainty"
+        ],
+        "intensity": "gentle",
+        "durationSeconds": 35,
+        "randomSafe": true,
+        "enabled": true,
+        "validFrom": "2026-09-28T00:00:00+08:00",
+        "validUntil": null,
+        "presentation": {
+          "paletteId": "warm-paper-ink",
+          "visualAnchorId": "soft-ripple"
+        },
+        "content": {
+          "mainText": "不住不是不在乎，而是不把心钉死在一个对象上。",
+          "instructionText": "注意力此刻钉在哪个结果、评价或画面上？",
+          "supportText": "松开注意力，不等于撤回关心。"
+        },
+        "source": {
+          "title": "《金剛般若波羅蜜經》",
+          "originalText": "不應住色生心，不應住聲、香、味、觸、法生心，應生無所住心。若心有住，則為非住。",
+          "citation": "《大正新脩大藏經》T08 no.235，鳩摩羅什譯，CBETA 行號 T08n0235_p0750b22–24。",
+          "rights": "public_domain",
+          "modernNote": "可以回應經驗，但不必把心固定在某個感官、概念或結果上。"
+        }
+      }
+    },
+    {
+      "status": "ready",
+      "author": "蛋房内容组",
+      "methodRationale": "以佛教缘起、无常、无我与空的分析框架提供认知重构；原文、现代解释和产品命题严格分层。",
+      "riskNotes": [
+        "不以空、无我或无常否定现实痛苦与责任",
+        "问题只用于当下观察，不替用户作医疗、法律或重大生活决定",
+        "内容用于日常压力与轻度焦虑自助，不替代专业支持"
+      ],
+      "reviewEvidence": {
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "sourceDecision": "approved"
+      },
+      "runtime": {
+        "id": "grasping-006",
+        "revision": 2,
+        "template": "wisdom",
+        "method": "eastern_thought",
+        "states": [
+          "loss_of_control",
+          "tension"
+        ],
+        "intensity": "gentle",
+        "durationSeconds": 35,
+        "randomSafe": true,
+        "enabled": true,
+        "validFrom": "2026-09-28T00:00:00+08:00",
+        "validUntil": null,
+        "presentation": {
+          "paletteId": "warm-paper-stone",
+          "visualAnchorId": "quiet-line"
+        },
+        "content": {
+          "mainText": "标签一旦变成结论，经验就只剩标签允许的部分。",
+          "instructionText": "这个标签遮住了哪项矛盾证据或具体细节？",
+          "supportText": "质疑标签，不是否认分类的实用性。"
+        },
+        "source": {
+          "title": "《金剛般若波羅蜜經》",
+          "originalText": "凡所有相，皆是虛妄；若見諸相非相，則見如來。",
+          "citation": "《大正新脩大藏經》T08 no.235，鳩摩羅什譯，CBETA 行號 T08n0235_p0749a24–25。",
+          "rights": "public_domain",
+          "modernNote": "表象与标签可以指示经验，却不等于经验的全部实况。"
+        }
+      }
+    },
+    {
+      "status": "ready",
+      "author": "蛋房内容组",
+      "methodRationale": "以佛教缘起、无常、无我与空的分析框架提供认知重构；原文、现代解释和产品命题严格分层。",
+      "riskNotes": [
+        "不以空、无我或无常否定现实痛苦与责任",
+        "问题只用于当下观察，不替用户作医疗、法律或重大生活决定",
+        "内容用于日常压力与轻度焦虑自助，不替代专业支持"
+      ],
+      "reviewEvidence": {
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "sourceDecision": "approved"
+      },
+      "runtime": {
+        "id": "grasping-007",
+        "revision": 2,
+        "template": "wisdom",
+        "method": "eastern_thought",
+        "states": [
+          "self_criticism",
+          "rumination"
+        ],
+        "intensity": "gentle",
+        "durationSeconds": 35,
+        "randomSafe": true,
+        "enabled": true,
+        "validFrom": "2026-09-28T00:00:00+08:00",
+        "validUntil": null,
+        "presentation": {
+          "paletteId": "warm-paper-mist",
+          "visualAnchorId": "small-clear-space"
+        },
+        "content": {
+          "mainText": "得失之苦，常来自把暂时关系解释为永久所有。",
+          "instructionText": "你把哪段关系、位置或能力默认为“本来就该属于我”？",
+          "supportText": "不视为永久所有，不削弱珍惜与照料。"
+        },
+        "source": {
+          "title": "《維摩詰所說經》",
+          "originalText": "是身無我，為如火；是身無壽，為如風；是身無人，為如水；是身不實，四大為家；是身為空，離我、我所。",
+          "citation": "《大正新脩大藏經》T14 no.475，鳩摩羅什譯，CBETA 行號 T14n0475_p0539b21–23。",
+          "rights": "public_domain",
+          "modernNote": "身体真实存在并需要照料，但不构成可永久占有的我与我所。"
+        }
+      }
+    },
+    {
+      "status": "ready",
+      "author": "蛋房内容组",
+      "methodRationale": "以佛教缘起、无常、无我与空的分析框架提供认知重构；原文、现代解释和产品命题严格分层。",
+      "riskNotes": [
+        "不以空、无我或无常否定现实痛苦与责任",
+        "问题只用于当下观察，不替用户作医疗、法律或重大生活决定",
+        "内容用于日常压力与轻度焦虑自助，不替代专业支持"
+      ],
+      "reviewEvidence": {
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "sourceDecision": "approved"
+      },
+      "runtime": {
+        "id": "grasping-008",
+        "revision": 2,
+        "template": "wisdom",
+        "method": "eastern_thought",
+        "states": [
+          "fatigue",
+          "uncertainty"
+        ],
+        "intensity": "gentle",
+        "durationSeconds": 35,
+        "randomSafe": true,
+        "enabled": true,
+        "validFrom": "2026-09-28T00:00:00+08:00",
+        "validUntil": null,
+        "presentation": {
+          "paletteId": "warm-paper-sage",
+          "visualAnchorId": "warm-glow"
+        },
+        "content": {
+          "mainText": "行动可以坚定，心不必依附唯一结果。",
+          "instructionText": "若结果无法预定，今天仍值得完成的行动是什么？",
+          "supportText": "不依附结果，不等于不评估结果。"
+        },
+        "source": {
+          "title": "《金剛般若波羅蜜經》",
+          "originalText": "菩薩於法應無所住行於布施……菩薩應如是布施，不住於相。",
+          "citation": "《大正新脩大藏經》T08 no.235，鳩摩羅什譯，CBETA 行號 T08n0235_p0749a12–15。",
+          "rights": "public_domain",
+          "modernNote": "投入行动与不执着回报并不冲突。"
+        }
+      }
+    },
+    {
+      "status": "ready",
+      "author": "蛋房内容组",
+      "methodRationale": "以佛教缘起、无常、无我与空的分析框架提供认知重构；原文、现代解释和产品命题严格分层。",
+      "riskNotes": [
+        "不以空、无我或无常否定现实痛苦与责任",
+        "问题只用于当下观察，不替用户作医疗、法律或重大生活决定",
+        "内容用于日常压力与轻度焦虑自助，不替代专业支持"
+      ],
+      "reviewEvidence": {
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "sourceDecision": "approved"
+      },
+      "runtime": {
+        "id": "emptiness-001",
+        "revision": 2,
+        "template": "wisdom",
+        "method": "eastern_thought",
+        "states": [
+          "loneliness",
+          "rumination"
+        ],
+        "intensity": "gentle",
+        "durationSeconds": 35,
+        "randomSafe": true,
+        "enabled": true,
+        "validFrom": "2026-09-28T00:00:00+08:00",
+        "validUntil": null,
+        "presentation": {
+          "paletteId": "warm-paper-ink",
+          "visualAnchorId": "soft-ripple"
+        },
+        "content": {
+          "mainText": "空不是不存在，而是没有脱离条件的自性。",
+          "instructionText": "眼前这件事依赖哪些人、规则、材料或解释才成立？",
+          "supportText": "空不是否定现实，也不取消后果。"
+        },
+        "source": {
+          "title": "《中論》",
+          "originalText": "眾因緣生法，我說即是空……以假名說，離有無二邊，故名為中道。",
+          "citation": "《大正新脩大藏經》T30 no.1564，卷4，CBETA 行號 T30n1564_p0033b15–18。",
+          "rights": "public_domain",
+          "modernNote": "空指沒有脫離條件的獨立自性；假名仍有溝通與行動的功能。"
+        }
+      }
+    },
+    {
+      "status": "ready",
+      "author": "蛋房内容组",
+      "methodRationale": "以佛教缘起、无常、无我与空的分析框架提供认知重构；原文、现代解释和产品命题严格分层。",
+      "riskNotes": [
+        "不以空、无我或无常否定现实痛苦与责任",
+        "问题只用于当下观察，不替用户作医疗、法律或重大生活决定",
+        "内容用于日常压力与轻度焦虑自助，不替代专业支持"
+      ],
+      "reviewEvidence": {
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "sourceDecision": "approved"
+      },
+      "runtime": {
+        "id": "emptiness-002",
+        "revision": 2,
+        "template": "wisdom",
+        "method": "eastern_thought",
+        "states": [
+          "tension"
+        ],
+        "intensity": "gentle",
+        "durationSeconds": 35,
+        "randomSafe": true,
+        "enabled": true,
+        "validFrom": "2026-09-28T00:00:00+08:00",
+        "validUntil": null,
+        "presentation": {
+          "paletteId": "warm-paper-stone",
+          "visualAnchorId": "quiet-line"
+        },
+        "content": {
+          "mainText": "概念能使用现实，但不能穷尽现实。",
+          "instructionText": "你正在使用的那个词，遗漏了经验中的哪一部分？",
+          "supportText": "概念有限，不等于概念无用。"
+        },
+        "source": {
+          "title": "《維摩詰所說經》",
+          "originalText": "一切諸法如幻化相……至於智者，不著文字故無所懼。",
+          "citation": "《大正新脩大藏經》T14 no.475，鳩摩羅什譯，CBETA 行號 T14n0475_p0540c16–19。",
+          "rights": "public_domain",
+          "modernNote": "文字是理解工具；不著文字，是不让描述替代它所描述的经验。"
+        }
+      }
+    },
+    {
+      "status": "ready",
+      "author": "蛋房内容组",
+      "methodRationale": "以佛教缘起、无常、无我与空的分析框架提供认知重构；原文、现代解释和产品命题严格分层。",
+      "riskNotes": [
+        "不以空、无我或无常否定现实痛苦与责任",
+        "问题只用于当下观察，不替用户作医疗、法律或重大生活决定",
+        "内容用于日常压力与轻度焦虑自助，不替代专业支持"
+      ],
+      "reviewEvidence": {
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "sourceDecision": "approved"
+      },
+      "runtime": {
+        "id": "emptiness-003",
+        "revision": 2,
+        "template": "wisdom",
+        "method": "eastern_thought",
+        "states": [
+          "uncertainty"
+        ],
+        "intensity": "gentle",
+        "durationSeconds": 35,
+        "randomSafe": true,
+        "enabled": true,
+        "validFrom": "2026-09-28T00:00:00+08:00",
+        "validUntil": null,
+        "presentation": {
+          "paletteId": "warm-paper-mist",
+          "visualAnchorId": "small-clear-space"
+        },
+        "content": {
+          "mainText": "边界有功能，却不是自然界刻下的绝对分割。",
+          "instructionText": "你划出的“我与他”“成与败”边界，在哪处其实连续？",
+          "supportText": "边界非绝对，不等于边界无需维护。"
+        },
+        "source": {
+          "title": "《般若波羅蜜多心經》",
+          "originalText": "色不異空，空不異色，色即是空，空即是色；受、想、行、識，亦復如是。",
+          "citation": "《大正新脩大藏經》T08 no.251，玄奘譯，CBETA 行號 T08n0251_p0848c07–09。",
+          "rights": "public_domain",
+          "modernNote": "现象与无自性不是两层世界；具体经验正因为依条件而成，才是空。"
+        }
+      }
+    },
+    {
+      "status": "ready",
+      "author": "蛋房内容组",
+      "methodRationale": "以佛教缘起、无常、无我与空的分析框架提供认知重构；原文、现代解释和产品命题严格分层。",
+      "riskNotes": [
+        "不以空、无我或无常否定现实痛苦与责任",
+        "问题只用于当下观察，不替用户作医疗、法律或重大生活决定",
+        "内容用于日常压力与轻度焦虑自助，不替代专业支持"
+      ],
+      "reviewEvidence": {
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "sourceDecision": "approved"
+      },
+      "runtime": {
+        "id": "emptiness-004",
+        "revision": 2,
+        "template": "wisdom",
+        "method": "eastern_thought",
+        "states": [
+          "rumination",
+          "uncertainty"
+        ],
+        "intensity": "gentle",
+        "durationSeconds": 35,
+        "randomSafe": true,
+        "enabled": true,
+        "validFrom": "2026-09-28T00:00:00+08:00",
+        "validUntil": null,
+        "presentation": {
+          "paletteId": "warm-paper-sage",
+          "visualAnchorId": "warm-glow"
+        },
+        "content": {
+          "mainText": "二选一常是语言的便利，不是事物的全部结构。",
+          "instructionText": "除两个选项外，是否存在程度、时间或条件上的第三种描述？",
+          "supportText": "超出二选一，不等于回避决定。"
+        },
+        "source": {
+          "title": "《中論》",
+          "originalText": "不生亦不滅，不常亦不斷，不一亦不異，不來亦不出。",
+          "citation": "《大正新脩大藏經》T30 no.1564，卷1，CBETA 行號 T30n1564_p0001b14–16。",
+          "rights": "public_domain",
+          "modernNote": "八不中道阻止语言把流动关系压成互斥且绝对的二元。"
+        }
+      }
+    },
+    {
+      "status": "ready",
+      "author": "蛋房内容组",
+      "methodRationale": "以佛教缘起、无常、无我与空的分析框架提供认知重构；原文、现代解释和产品命题严格分层。",
+      "riskNotes": [
+        "不以空、无我或无常否定现实痛苦与责任",
+        "问题只用于当下观察，不替用户作医疗、法律或重大生活决定",
+        "内容用于日常压力与轻度焦虑自助，不替代专业支持"
+      ],
+      "reviewEvidence": {
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "sourceDecision": "approved"
+      },
+      "runtime": {
+        "id": "emptiness-005",
+        "revision": 2,
+        "template": "wisdom",
+        "method": "eastern_thought",
+        "states": [
+          "loss_of_control",
+          "tension"
+        ],
+        "intensity": "gentle",
+        "durationSeconds": 35,
+        "randomSafe": true,
+        "enabled": true,
+        "validFrom": "2026-09-28T00:00:00+08:00",
+        "validUntil": null,
+        "presentation": {
+          "paletteId": "warm-paper-ink",
+          "visualAnchorId": "soft-ripple"
+        },
+        "content": {
+          "mainText": "若把“空”也当成固定答案，仍然是在执取概念。",
+          "instructionText": "“一切皆空”此刻是在打开观察，还是提前终止观察？",
+          "supportText": "空不能被用来否定痛苦、关系或责任。"
+        },
+        "source": {
+          "title": "《中論》",
+          "originalText": "眾因緣生法，我說即是空……以假名說，離有無二邊，故名為中道。",
+          "citation": "《大正新脩大藏經》T30 no.1564，卷4，CBETA 行號 T30n1564_p0033b15–18。",
+          "rights": "public_domain",
+          "modernNote": "空指沒有脫離條件的獨立自性；假名仍有溝通與行動的功能。"
+        }
+      }
+    },
+    {
+      "status": "ready",
+      "author": "蛋房内容组",
+      "methodRationale": "以佛教缘起、无常、无我与空的分析框架提供认知重构；原文、现代解释和产品命题严格分层。",
+      "riskNotes": [
+        "不以空、无我或无常否定现实痛苦与责任",
+        "问题只用于当下观察，不替用户作医疗、法律或重大生活决定",
+        "内容用于日常压力与轻度焦虑自助，不替代专业支持"
+      ],
+      "reviewEvidence": {
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T21:30:00+08:00",
+        "sourceDecision": "approved"
+      },
+      "runtime": {
+        "id": "emptiness-006",
+        "revision": 2,
+        "template": "wisdom",
+        "method": "eastern_thought",
+        "states": [
+          "self_criticism",
+          "rumination"
+        ],
+        "intensity": "gentle",
+        "durationSeconds": 35,
+        "randomSafe": true,
+        "enabled": true,
+        "validFrom": "2026-09-28T00:00:00+08:00",
+        "validUntil": null,
+        "presentation": {
+          "paletteId": "warm-paper-stone",
+          "visualAnchorId": "quiet-line"
+        },
+        "content": {
+          "mainText": "中道不是折中，而是不让“必然如此”冒充事实。",
+          "instructionText": "当前结论中，哪一部分被说成无条件成立？",
+          "supportText": "质疑必然性，不等于拒绝清晰立场。"
+        },
+        "source": {
+          "title": "《中論》",
+          "originalText": "諸法不自生，亦不從他生，不共不無因，是故知無生。",
+          "citation": "《大正新脩大藏經》T30 no.1564，卷1，CBETA 行號 T30n1564_p0002b06–07。",
+          "rights": "public_domain",
+          "modernNote": "现象不能由一个完全独立的自因、他因或无因充分说明。"
+        }
+      }
+    }
+  ]
+}

@@ -158,7 +158,7 @@ def test_readiness_accepts_published_v2_pack(tmp_path: Path) -> None:
         with request(f"http://{host}:{port}", "/readyz") as response:
             assert json.load(response) == {
                 "ready": True,
-                "contentVersion": "2026.09.28.1",
+                "contentVersion": "2026.09.28.2",
                 "itemCount": 60,
             }
     finally:
