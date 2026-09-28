@@ -5,6 +5,7 @@ import android.content.pm.PackageManager
 import android.graphics.drawable.ColorDrawable
 import android.view.ContextThemeWrapper
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.graphics.toPixelMap
@@ -14,14 +15,19 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.Density
 import androidx.test.core.app.ActivityScenario
 import androidx.test.platform.app.InstrumentationRegistry
 import com.example.calmmoment.core.model.BreathingItem
+import com.example.calmmoment.core.model.ContentMethod
+import com.example.calmmoment.core.model.MomentTemplate
 import com.example.calmmoment.core.model.ReflectionItem
+import com.example.calmmoment.core.model.Source
 import com.example.calmmoment.core.model.UnsupportedItem
 import com.example.calmmoment.feature.moment.MomentScreen
 import com.example.calmmoment.feature.moment.MomentUiState
@@ -141,6 +147,32 @@ class MomentAppTest {
         scenario.close()
     }
 
+    @Test
+    fun sameItemRefreshDoesNotDismissSourceOrHelpSheet() {
+        val item = wisdom()
+        val state = mutableStateOf<MomentUiState>(MomentUiState.Ready(item))
+        composeRule.setContent {
+            CalmMomentTheme { MomentScreen(state.value) }
+        }
+
+        composeRule.onNodeWithText("查看原文").performClick()
+        composeRule.onNodeWithTag("source-original").assertIsDisplayed()
+        composeRule.runOnIdle {
+            state.value = MomentUiState.Ready(item.copy(mainText = "后台刷新没有替换这一条。"))
+        }
+        composeRule.onNodeWithTag("source-original").assertIsDisplayed()
+        composeRule.onNodeWithTag("moment-frame-wisdom").assertExists()
+
+        composeRule.onNodeWithContentDescription("关闭原文").performClick()
+        composeRule.onNodeWithText("需要更多帮助").performClick()
+        composeRule.onNodeWithText("蛋房不是医疗或紧急救援服务。").assertIsDisplayed()
+        composeRule.runOnIdle {
+            state.value = MomentUiState.Ready(item.copy(groundingText = "当前内容仍保持不变。"))
+        }
+        composeRule.onNodeWithText("蛋房不是医疗或紧急救援服务。").assertIsDisplayed()
+        composeRule.onNodeWithTag("moment-frame-wisdom").assertExists()
+    }
+
     private fun assertForbiddenActionsAreAbsent() {
         listOf("Next", "Favorite", "Share", "Settings", "换一个", "收藏", "分享", "设置")
             .forEach { label ->
@@ -173,6 +205,28 @@ class MomentAppTest {
         mainText = "念头会经过。",
         groundingText = "感受双脚。",
         source = null,
+    )
+
+    private fun wisdom() = ReflectionItem(
+        id = "wisdom",
+        enabled = true,
+        validFrom = now,
+        validUntil = null,
+        tags = listOf("rumination"),
+        paletteId = "warm-paper-ink",
+        conceptMark = null,
+        mainText = "不必让心停在一个结论里。",
+        groundingText = "给眼前的念头留一点空隙。",
+        source = Source(
+            title = "《金刚般若波罗蜜经》",
+            originalText = "應無所住，而生其心。",
+            citation = "T08n0235_p0749c22–23",
+            rights = "public_domain",
+            modernNote = "不必把心固定在眼前的一个念头上。",
+        ),
+        template = MomentTemplate.WISDOM,
+        method = ContentMethod.EASTERN_THOUGHT,
+        visualAnchorId = "soft-ripple",
     )
 
     private companion object {

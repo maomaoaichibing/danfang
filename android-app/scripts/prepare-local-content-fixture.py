@@ -20,6 +20,7 @@ def main() -> None:
     raw = args.pack.read_bytes()
     pack = json.loads(raw)
     version = pack["contentVersion"]
+    min_app_version = 2 if pack.get("schemaVersion") == 2 else 1
     digest = hashlib.sha256(raw).hexdigest()
     v1 = args.public_dir / "v1"
     packs = v1 / "packs"
@@ -28,7 +29,7 @@ def main() -> None:
     manifest = {
         "schemaVersion": 1,
         "contentVersion": version,
-        "minAppVersion": 1,
+        "minAppVersion": min_app_version,
         "packUrl": f"{args.base_url.rstrip('/')}/v1/packs/{version}.json",
         "sha256": digest,
         "publishedAt": datetime.now(timezone.utc).isoformat(),

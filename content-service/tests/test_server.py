@@ -18,6 +18,7 @@ from calm_content.server import ServerConfig, create_server
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 VALID_PACK = REPO_ROOT / "contracts" / "fixtures" / "pack.v1.json"
+VALID_V2_PACK = REPO_ROOT / "contracts" / "bundled" / "initial-pack.v2.json"
 NOW = datetime(2026, 9, 27, 4, 0, tzinfo=timezone.utc)
 
 
@@ -137,3 +138,30 @@ def test_readiness_reloads_and_rejects_digest_mismatch(tmp_path: Path) -> None:
         assert caught.value.code == 503
         assert payload["ready"] is False
         assert payload["error"] == "digest_mismatch"
+
+
+def test_readiness_accepts_published_v2_pack(tmp_path: Path) -> None:
+    public_root = tmp_path / "public"
+    publish_pack(
+        VALID_V2_PACK,
+        public_root / "v1" / "packs",
+        public_root / "v1",
+        base_url="https://content.example.invalid",
+        min_app_version=2,
+        now=datetime(2026, 9, 28, 8, 0, tzinfo=timezone.utc),
+    )
+    server = create_server(ServerConfig(public_dir=public_root, host="127.0.0.1", port=0))
+    thread = Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    host, port = server.server_address
+    try:
+        with request(f"http://{host}:{port}", "/readyz") as response:
+            assert json.load(response) == {
+                "ready": True,
+                "contentVersion": "2026.09.28.1",
+                "itemCount": 60,
+            }
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join(timeout=2)

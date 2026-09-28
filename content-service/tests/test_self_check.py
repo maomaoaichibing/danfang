@@ -18,14 +18,18 @@ from calm_content.server import ServerConfig, create_server
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 INITIAL_PACK = REPO_ROOT / "contracts" / "bundled" / "initial-pack.v1.json"
+INITIAL_V2_PACK = REPO_ROOT / "contracts" / "bundled" / "initial-pack.v2.json"
 SMALL_PACK = REPO_ROOT / "contracts" / "fixtures" / "pack.v1.json"
 NOW = datetime(2026, 9, 27, 4, 0, tzinfo=timezone.utc)
+V2_NOW = datetime(2026, 9, 28, 8, 0, tzinfo=timezone.utc)
 
 
 @contextmanager
 def published_server(
     tmp_path: Path,
     candidate: Path = INITIAL_PACK,
+    min_app_version: int = 1,
+    now: datetime = NOW,
 ) -> Iterator[tuple[str, Path]]:
     public_root = tmp_path / "public"
     server = create_server(ServerConfig(public_dir=public_root, host="127.0.0.1", port=0))
@@ -36,8 +40,8 @@ def published_server(
         public_root / "v1" / "packs",
         public_root / "v1",
         base_url=base_url.replace("http://", "https://"),
-        min_app_version=1,
-        now=NOW,
+        min_app_version=min_app_version,
+        now=now,
     )
     thread = Thread(target=server.serve_forever, daemon=True)
     thread.start()
@@ -56,6 +60,21 @@ def test_self_check_accepts_valid_launch_pair(tmp_path: Path) -> None:
     assert report.ok is True
     assert report.manifest_version == "2026.09.27.1"
     assert report.item_count == 24
+    assert report.problems == ()
+
+
+def test_self_check_accepts_valid_v2_launch_pair(tmp_path: Path) -> None:
+    with published_server(
+        tmp_path,
+        INITIAL_V2_PACK,
+        min_app_version=2,
+        now=V2_NOW,
+    ) as (base_url, _):
+        report = check_service(base_url)
+
+    assert report.ok is True
+    assert report.manifest_version == "2026.09.28.1"
+    assert report.item_count == 60
     assert report.problems == ()
 
 
@@ -106,13 +125,13 @@ def test_self_check_reports_digest_mismatch(tmp_path: Path) -> None:
     assert "digest_mismatch" in report.problems
 
 
-def test_self_check_requires_exact_launch_item_count(tmp_path: Path) -> None:
+def test_self_check_accepts_any_contract_valid_pack_size(tmp_path: Path) -> None:
     with published_server(tmp_path, SMALL_PACK) as (base_url, _):
         report = check_service(base_url)
 
-    assert report.ok is False
+    assert report.ok is True
     assert report.item_count == 2
-    assert "unexpected_item_count" in report.problems
+    assert report.problems == ()
 
 
 def test_health_can_stay_live_while_corrupt_pack_is_not_ready(tmp_path: Path) -> None:

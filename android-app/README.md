@@ -1,11 +1,12 @@
-# 一刻 Android
+# 蛋房 Android
 
-一个只呈现“一件事”的原生 Android 应用。每次有意义的打开随机选择一个呼吸引导或认知片段；同一会话离开不足 10 分钟时保持原内容，达到 10 分钟后才重新选择。主界面没有换一个、收藏、分享、设置或主动关闭入口。
+一个只呈现“一件事”的原生 Android 应用。每次有意义的打开先随机选择一种方法，再从该方法中随机选择一条内容；同一会话离开不足 10 分钟时保持原内容，达到 10 分钟后才重新选择。主界面没有换一个、收藏、分享、设置或主动关闭入口。
 
 ## 当前能力
 
 - 呼吸内容：圆形随吸气扩张、随呼气收缩；默认 4 秒吸气、6 秒呼气，无屏息阶段。
-- 认知内容：暖纸色单页；只有内容包含可靠来源时才以轻量“原文”入口打开可滚动底部页。
+- 五种模板：呼吸圆、感官聚焦、身体松弛、认知反思与东方智慧。
+- 东方智慧：只有来源字段完整时才以轻量“查看原文”入口打开可滚动底部页，并分别显示原文、出处与现代解释。
 - 内容更新：先显示本地有效内容，再后台读取 manifest、校验版本与 SHA-256，并原子激活新内容。更新不会替换当前页面，只影响下一次有意义的打开。
 - 故障回退：`active -> previous -> bundled`，所以首次离线也能使用。
 - 无障碍：提供稳定的语义顺序、最小 48dp 原文触点、减少动态效果下的静止圆圈与可读阶段提示。
@@ -29,7 +30,7 @@ ANDROID_HOME="$HOME/Library/Android/sdk" ./gradlew :app:testDebugUnitTest :app:l
 
 ```bash
 python3 android-app/scripts/prepare-local-content-fixture.py \
-  --pack contracts/bundled/initial-pack.v1.json \
+  --pack contracts/bundled/initial-pack.v2.json \
   --public-dir /tmp/calm-moment-content-integration \
   --base-url http://10.0.2.2:18088
 ```
@@ -53,7 +54,7 @@ ANDROID_SERIAL=emulator-5554 ANDROID_HOME="$HOME/Library/Android/sdk" \
   -Pandroid.testInstrumentationRunnerArguments.localContentBaseUrl=http://10.0.2.2:18088
 ```
 
-测试会证明 manifest 拉取、24 条内容下载、SHA-256 匹配、原子激活、当前内容不变，以及新内容只在下一次有意义的打开时进入选择池。
+测试会证明 manifest 拉取、60 条 schema-v2 内容下载、SHA-256 匹配、原子激活、当前内容与已打开的帮助/原文页不被后台刷新替换，以及新内容只在下一次有意义的打开时进入选择池。
 
 ## 字体与许可
 

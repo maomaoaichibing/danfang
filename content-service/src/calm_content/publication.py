@@ -39,7 +39,12 @@ def publish_pack(
     try:
         raw = candidate.read_bytes()
         pack = decode_pack(raw)
-        validate_pack(pack, expected_version=pack.content_version, app_version=1, now=now)
+        validate_pack(
+            pack,
+            expected_version=pack.content_version,
+            app_version=min_app_version,
+            now=now,
+        )
     except (OSError, ContractError) as error:
         raise PublicationError("invalid_candidate", str(error)) from error
 

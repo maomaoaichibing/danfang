@@ -4,21 +4,21 @@ This directory contains the small, read-only content service for the Android app
 
 ## Validate and publish
 
-Validate the canonical launch pack:
+Validate the reviewed v2 launch pack:
 
 ```bash
-PYTHONPATH=content-service/src python3 -m calm_content.cli validate contracts/bundled/initial-pack.v1.json
+PYTHONPATH=content-service/src python3 -m calm_content.cli validate contracts/bundled/initial-pack.v2.json
 ```
 
 Publish it into a local public tree:
 
 ```bash
 PYTHONPATH=content-service/src python3 -m calm_content.cli publish \
-  contracts/bundled/initial-pack.v1.json \
+  contracts/bundled/initial-pack.v2.json \
   --releases-dir work/content-public/v1/packs \
   --public-dir work/content-public/v1 \
   --base-url https://content.example.com \
-  --min-app-version 1
+  --min-app-version 2
 ```
 
 Published content has this layout:
@@ -28,7 +28,7 @@ work/content-public/
 └── v1/
     ├── manifest.json
     └── packs/
-        └── 2026.09.27.1.json
+        └── 2026.09.28.1.json
 ```
 
 The manifest is replaced only after the immutable, version-named pack exists. `/v1/manifest.json` uses `Cache-Control: no-store`; versioned packs use `public, max-age=31536000, immutable`.
@@ -52,4 +52,4 @@ PYTHONPATH=content-service/src python3 -m calm_content.cli self-check http://127
 
 ## Proof boundary
 
-The test suite and local self-check prove the local contract, publication ordering, and HTTP behavior. They do not prove a cloud deployment, public reachability, Android integration, domain-expert editorial acceptance, store review, or publication.
+The test suite and local self-check prove the local contract, publication ordering, and HTTP behavior. Emulator integration is a separate rung. These checks do not prove cloud deployment, public reachability, physical-device acceptance, store review, or production publication.

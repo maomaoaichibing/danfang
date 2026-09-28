@@ -78,9 +78,6 @@ def check_service(base_url: str, timeout_seconds: float = 5.0) -> CheckReport:
         )
     except ContractError as error:
         problems.append(error.code)
-    else:
-        if item_count != 24:
-            problems.append("unexpected_item_count")
 
     return CheckReport(
         ok=not problems,
