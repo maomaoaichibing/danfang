@@ -1,6 +1,7 @@
 package com.example.calmmoment.feature.moment
 
 import com.example.calmmoment.core.model.ContentItem
+import com.example.calmmoment.core.model.MomentTemplate
 import com.example.calmmoment.data.content.BundledContentSource
 import com.example.calmmoment.data.content.ContentRepositoryFatalException
 import com.example.calmmoment.data.content.ContentUpdateGateway
@@ -54,7 +55,7 @@ class MomentCoordinator(
             is SessionDecision.SelectNew ->
                 selector.select(
                     loaded.pack,
-                    SUPPORTED_TYPES,
+                    SUPPORTED_TEMPLATES,
                     decision.previousItemId,
                 )
         }
@@ -95,6 +96,6 @@ class MomentCoordinator(
     }
 
     private companion object {
-        val SUPPORTED_TYPES = setOf("breathing", "reflection")
+        val SUPPORTED_TEMPLATES = MomentTemplate.entries.toSet()
     }
 }

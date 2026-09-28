@@ -2,6 +2,7 @@ package com.example.calmmoment.domain.selection
 
 import com.example.calmmoment.core.model.ContentItem
 import com.example.calmmoment.core.model.ContentPack
+import com.example.calmmoment.core.model.MomentTemplate
 import com.example.calmmoment.core.model.UnsupportedItem
 import java.time.Instant
 import kotlin.random.Random
@@ -14,33 +15,42 @@ class RandomSelector(
 ) : ContentSelector {
     override fun select(
         pack: ContentPack,
-        supportedTypes: Set<String>,
+        supportedTemplates: Set<MomentTemplate>,
         previousItemId: String?,
     ): ContentItem {
         val now = nowProvider()
         val eligible = pack.items.filter { item ->
-            item !is UnsupportedItem && item.type in supportedTypes && item.enabled &&
+            item !is UnsupportedItem && item.template in supportedTemplates && item.randomSafe && item.enabled &&
                 !item.validFrom.isAfter(now) &&
                 (item.validUntil == null || item.validUntil!!.isAfter(now))
         }
-        val breathing = eligible.filter { it.type == "breathing" }
-        val reflection = eligible.filter { it.type == "reflection" }
-        if (breathing.isEmpty() && reflection.isEmpty()) throw NoEligibleContentException()
-
-        val breathingWeight = if (breathing.isEmpty()) 0.0 else pack.typeWeights.breathing
-        val reflectionWeight = if (reflection.isEmpty()) 0.0 else pack.typeWeights.reflection
-        val totalWeight = breathingWeight + reflectionWeight
-        val bucket = when {
-            breathing.isEmpty() -> reflection
-            reflection.isEmpty() -> breathing
-            totalWeight <= 0.0 -> if (random.nextDouble() < 0.5) breathing else reflection
-            random.nextDouble() * totalWeight < breathingWeight -> breathing
-            else -> reflection
+        if (eligible.isEmpty()) throw NoEligibleContentException()
+        val withoutImmediateRepeat = if (eligible.size > 1) {
+            eligible.filterNot { it.id == previousItemId }
+        } else {
+            eligible
         }
-        val withoutImmediateRepeat =
-            if (bucket.size > 1) bucket.filterNot { it.id == previousItemId } else bucket
-        return withoutImmediateRepeat[random.nextInt(withoutImmediateRepeat.size)]
+        val grouped = withoutImmediateRepeat.groupBy(ContentItem::method)
+        val weightedBuckets = pack.methodWeights.values.entries.mapNotNull { (method, weight) ->
+            grouped[method]?.takeIf { bucket -> bucket.isNotEmpty() && weight > 0.0 }
+                ?.let { bucket -> WeightedBucket(weight, bucket) }
+        }
+        val totalWeight = weightedBuckets.sumOf(WeightedBucket::weight)
+        if (totalWeight <= 0.0) throw NoEligibleContentException()
+
+        val target = random.nextDouble() * totalWeight
+        var cumulative = 0.0
+        val selectedBucket = weightedBuckets.firstOrNull { bucket ->
+            cumulative += bucket.weight
+            target < cumulative
+        }?.items ?: weightedBuckets.last().items
+        return selectedBucket[random.nextInt(selectedBucket.size)]
     }
+
+    private data class WeightedBucket(
+        val weight: Double,
+        val items: List<ContentItem>,
+    )
 }
 
 private object SystemRandomSource : RandomSource {

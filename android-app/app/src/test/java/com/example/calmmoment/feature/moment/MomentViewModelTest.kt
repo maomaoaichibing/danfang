@@ -2,6 +2,7 @@ package com.example.calmmoment.feature.moment
 
 import com.example.calmmoment.core.model.ContentItem
 import com.example.calmmoment.core.model.ContentPack
+import com.example.calmmoment.core.model.MomentTemplate
 import com.example.calmmoment.core.model.ReflectionItem
 import com.example.calmmoment.core.model.TypeWeights
 import com.example.calmmoment.data.content.BundledContentSource
@@ -95,7 +96,7 @@ class MomentViewModelTest {
             selector = object : ContentSelector {
                 override fun select(
                     pack: ContentPack,
-                    supportedTypes: Set<String>,
+                    supportedTemplates: Set<MomentTemplate>,
                     previousItemId: String?,
                 ): ContentItem = pack.items.first()
             },

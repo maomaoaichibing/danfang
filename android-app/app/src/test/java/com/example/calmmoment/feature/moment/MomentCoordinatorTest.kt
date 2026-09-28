@@ -2,6 +2,7 @@ package com.example.calmmoment.feature.moment
 
 import com.example.calmmoment.core.model.ContentItem
 import com.example.calmmoment.core.model.ContentPack
+import com.example.calmmoment.core.model.MomentTemplate
 import com.example.calmmoment.core.model.ReflectionItem
 import com.example.calmmoment.core.model.TypeWeights
 import com.example.calmmoment.data.content.BundledContentSource
@@ -28,13 +29,15 @@ class MomentCoordinatorTest {
     @Test
     fun `immediately returns bundled content and persists selection`() = runTest {
         val store = MemorySessionStore()
-        val coordinator = coordinator(store = store)
+        val selector = RecordingSelector()
+        val coordinator = coordinator(store = store, selector = selector)
 
         val item = coordinator.open(now)
 
         assertEquals("r1", item.id)
         assertEquals("r1", store.snapshot?.itemId)
         assertEquals(pack.contentVersion, store.snapshot?.packVersion)
+        assertEquals(MomentTemplate.entries.toSet(), selector.supportedTemplates)
     }
 
     @Test
@@ -229,13 +232,15 @@ private class SwitchingRepository(var loadedPack: LoadedPack) : PackRepository {
 
 private class RecordingSelector : ContentSelector {
     var previousItemId: String? = null
+    var supportedTemplates: Set<MomentTemplate>? = null
 
     override fun select(
         pack: ContentPack,
-        supportedTypes: Set<String>,
+        supportedTemplates: Set<MomentTemplate>,
         previousItemId: String?,
     ): ContentItem {
         this.previousItemId = previousItemId
+        this.supportedTemplates = supportedTemplates
         return pack.items.first { it.id != previousItemId }
     }
 }

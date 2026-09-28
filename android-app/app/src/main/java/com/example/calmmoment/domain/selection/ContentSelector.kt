@@ -2,11 +2,12 @@ package com.example.calmmoment.domain.selection
 
 import com.example.calmmoment.core.model.ContentItem
 import com.example.calmmoment.core.model.ContentPack
+import com.example.calmmoment.core.model.MomentTemplate
 
 interface ContentSelector {
     fun select(
         pack: ContentPack,
-        supportedTypes: Set<String>,
+        supportedTemplates: Set<MomentTemplate>,
         previousItemId: String?,
     ): ContentItem
 }
