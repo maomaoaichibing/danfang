@@ -5,8 +5,11 @@ from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 import sys
+from typing import Sequence
 
-from .contract import ContractError, decode_pack
+from .compiler import DEFAULT_METHOD_WEIGHTS, compile_ready, load_editorial_files, render_review_packet
+from .contract import ContentMethod, ContractError, decode_pack
+from .editorial import EditorialRecord
 from .publication import PublicationError, publish_pack
 from .self_check import check_service
 from .server import ServerConfig, create_server
@@ -35,6 +38,15 @@ def build_parser() -> argparse.ArgumentParser:
     check_command = commands.add_parser("self-check", help="check a live content service")
     check_command.add_argument("base_url")
     check_command.add_argument("--timeout", type=float, default=5.0)
+
+    compile_command = commands.add_parser("compile", help="compile ready editorial records")
+    compile_command.add_argument("source_dir", type=Path)
+    compile_command.add_argument("--output", type=Path, required=True)
+    compile_command.add_argument("--content-version", required=True)
+
+    review_command = commands.add_parser("review-packet", help="render editorial review packet")
+    review_command.add_argument("source_dir", type=Path)
+    review_command.add_argument("--output", type=Path, required=True)
     return parser
 
 
@@ -78,6 +90,22 @@ def main(argv: list[str] | None = None) -> int:
             print(f"error self_check_failed: {','.join(report.problems)}", file=sys.stderr)
             return 2
 
+        if arguments.command == "compile":
+            records = load_editorial_files(_editorial_paths(arguments.source_dir))
+            weights = _weights_for_present_methods(records)
+            payload = compile_ready(records, arguments.content_version, weights)
+            arguments.output.parent.mkdir(parents=True, exist_ok=True)
+            arguments.output.write_bytes(payload)
+            print(f"compiled contentVersion={arguments.content_version} itemCount={len(records)}")
+            return 0
+
+        if arguments.command == "review-packet":
+            records = load_editorial_files(_editorial_paths(arguments.source_dir))
+            arguments.output.parent.mkdir(parents=True, exist_ok=True)
+            arguments.output.write_bytes(render_review_packet(records))
+            print(f"review-packet itemCount={len(records)}")
+            return 0
+
         server = create_server(
             ServerConfig(
                 public_dir=arguments.public_dir,
@@ -102,6 +130,28 @@ def main(argv: list[str] | None = None) -> int:
     except OSError as error:
         print(f"error io_error: {error}", file=sys.stderr)
         return 2
+
+
+def _editorial_paths(source_dir: Path) -> list[Path]:
+    if not source_dir.is_dir():
+        raise ContractError("invalid_source_dir", str(source_dir), "must be a directory")
+    paths = sorted(source_dir.glob("*.json"))
+    if not paths:
+        raise ContractError("empty_source_dir", str(source_dir), "no JSON source files found")
+    return paths
+
+
+def _weights_for_present_methods(
+    records: Sequence[EditorialRecord],
+) -> dict[ContentMethod, float]:
+    present = {record.item.method for record in records}
+    retained_total = sum(DEFAULT_METHOD_WEIGHTS[method] for method in present)
+    if retained_total <= 0:
+        raise ContractError("missing_methods", "$editorial", "no supported methods found")
+    return {
+        method: (DEFAULT_METHOD_WEIGHTS[method] / retained_total if method in present else 0.0)
+        for method in DEFAULT_METHOD_WEIGHTS
+    }
 
 
 if __name__ == "__main__":

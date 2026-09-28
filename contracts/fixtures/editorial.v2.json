@@ -1,0 +1,80 @@
+{
+  "records": [
+    {
+      "status": "ready",
+      "author": "蛋房内容组",
+      "methodRationale": "用更长的呼气和视觉节律帮助用户暂时放慢。",
+      "riskNotes": ["不要求屏息", "不舒服时立即停止并回到自然呼吸"],
+      "reviewEvidence": {
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "reviewerRole": "content_editor+safety_reviewer",
+        "reviewDate": "2026-09-28T00:00:00Z",
+        "sourceDecision": null
+      },
+      "runtime": {
+        "id": "breath-001",
+        "revision": 1,
+        "template": "breath_orb",
+        "method": "breathing",
+        "states": ["tension"],
+        "intensity": "gentle",
+        "durationSeconds": 48,
+        "randomSafe": true,
+        "enabled": true,
+        "validFrom": "2026-09-28T00:00:00Z",
+        "validUntil": null,
+        "presentation": {
+          "paletteId": "warm-paper-sage",
+          "visualAnchorId": "breath-orb"
+        },
+        "content": {
+          "mainText": "跟着圆慢一点呼吸。",
+          "instructionText": "吸气四秒，呼气六秒。",
+          "supportText": "如果不舒服，就停下，回到自然呼吸。",
+          "inhaleSeconds": 4,
+          "exhaleSeconds": 6,
+          "inhaleText": "吸气",
+          "exhaleText": "呼气",
+          "cycles": 4
+        }
+      }
+    },
+    {
+      "status": "ready",
+      "author": "蛋房内容组",
+      "methodRationale": "把念头与事实短暂分开，降低当下认知负担。",
+      "riskNotes": ["不作诊断", "不承诺消除焦虑"],
+      "reviewEvidence": {
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "reviewerRole": "content_editor+safety_reviewer",
+        "reviewDate": "2026-09-28T00:00:00Z",
+        "sourceDecision": null
+      },
+      "runtime": {
+        "id": "reflect-001",
+        "revision": 1,
+        "template": "reflection",
+        "method": "cognitive_calibration",
+        "states": ["rumination"],
+        "intensity": "gentle",
+        "durationSeconds": 30,
+        "randomSafe": true,
+        "enabled": true,
+        "validFrom": "2026-09-28T00:00:00Z",
+        "validUntil": null,
+        "presentation": {
+          "paletteId": "warm-paper-ink",
+          "visualAnchorId": "split-lines"
+        },
+        "content": {
+          "mainText": "先只看见：这是一个念头。",
+          "instructionText": "把双脚放稳，慢慢看一眼周围。",
+          "supportText": "此刻不用解决全部。"
+        },
+        "source": null
+      }
+    }
+  ]
+}
