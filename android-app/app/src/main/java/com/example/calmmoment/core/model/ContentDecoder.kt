@@ -35,22 +35,39 @@ object ContentDecoder {
 
     fun decodePack(bytes: ByteArray): ContentPack {
         val root = parseObject(bytes, "\$pack")
+        return when (val schemaVersion = root.requiredInt("schemaVersion", "\$pack")) {
+            1 -> decodeV1Pack(root)
+            2 -> decodeV2Pack(root)
+            else -> throw ContentDecodingException(
+                "unsupported_schema",
+                "\$pack.schemaVersion",
+                "must be 1 or 2, received $schemaVersion",
+            )
+        }
+    }
+
+    private fun decodeV1Pack(root: JsonObject): ContentPack {
         val policy = root.requiredObject("selectionPolicy", "\$pack")
         val weights = policy.requiredObject("typeWeights", "\$pack.selectionPolicy")
-        val rawItems = root["items"] as? JsonArray
-            ?: invalidType("\$pack.items", "must be an array")
+        val typeWeights = TypeWeights(
+            breathing = weights.requiredDouble("breathing", "\$pack.selectionPolicy.typeWeights"),
+            reflection = weights.requiredDouble("reflection", "\$pack.selectionPolicy.typeWeights"),
+        )
         return ContentPack(
-            schemaVersion = root.requiredInt("schemaVersion", "\$pack"),
+            schemaVersion = 1,
             contentVersion = root.requiredString("contentVersion", "\$pack"),
-            typeWeights = TypeWeights(
-                breathing = weights.requiredDouble("breathing", "\$pack.selectionPolicy.typeWeights"),
-                reflection = weights.requiredDouble("reflection", "\$pack.selectionPolicy.typeWeights"),
+            typeWeights = typeWeights,
+            items = root.requiredArray("items", "\$pack").mapIndexed(::decodeV1Item),
+            methodWeights = MethodWeights(
+                mapOf(
+                    ContentMethod.BREATHING to typeWeights.breathing,
+                    ContentMethod.COGNITIVE_CALIBRATION to typeWeights.reflection,
+                ),
             ),
-            items = rawItems.mapIndexed(::decodeItem),
         )
     }
 
-    private fun decodeItem(index: Int, element: JsonElement): ContentItem {
+    private fun decodeV1Item(index: Int, element: JsonElement): ContentItem {
         val path = "\$pack.items[$index]"
         val item = element as? JsonObject ?: invalidType(path, "must be an object")
         val id = item.requiredString("id", path)
@@ -67,20 +84,25 @@ object ContentDecoder {
         val paletteId = presentation.requiredString("paletteId", "$path.presentation")
         val payload = item.requiredObject("payload", path)
         return when (type) {
-            "breathing" -> BreathingItem(
-                id = id,
-                enabled = enabled,
-                validFrom = validFrom,
-                validUntil = validUntil,
-                tags = tags,
-                paletteId = paletteId,
-                inhaleSeconds = payload.requiredInt("inhaleSeconds", "$path.payload"),
-                exhaleSeconds = payload.requiredInt("exhaleSeconds", "$path.payload"),
-                inhaleText = payload.requiredString("inhaleText", "$path.payload"),
-                exhaleText = payload.requiredString("exhaleText", "$path.payload"),
-                supportText = payload.requiredString("supportText", "$path.payload"),
-            )
-            else -> ReflectionItem(
+            "breathing" -> {
+                val supportText = payload.requiredString("supportText", "$path.payload")
+                BreathingItem(
+                    id = id,
+                    enabled = enabled,
+                    validFrom = validFrom,
+                    validUntil = validUntil,
+                    tags = tags,
+                    paletteId = paletteId,
+                    inhaleSeconds = payload.requiredInt("inhaleSeconds", "$path.payload"),
+                    exhaleSeconds = payload.requiredInt("exhaleSeconds", "$path.payload"),
+                    inhaleText = payload.requiredString("inhaleText", "$path.payload"),
+                    exhaleText = payload.requiredString("exhaleText", "$path.payload"),
+                    supportText = supportText,
+                    mainText = supportText,
+                    instructionText = supportText,
+                )
+            }
+            else -> GuidedItem(
                 id = id,
                 enabled = enabled,
                 validFrom = validFrom,
@@ -91,24 +113,132 @@ object ContentDecoder {
                 mainText = payload.requiredString("mainText", "$path.payload"),
                 groundingText = payload.requiredString("groundingText", "$path.payload"),
                 source = payload.optionalObject("source", "$path.payload")?.let { source ->
-                    Source(
-                        title = source.requiredString("title", "$path.payload.source", allowEmpty = true),
-                        originalText = source.requiredString(
-                            "originalText",
-                            "$path.payload.source",
-                            allowEmpty = true,
-                        ),
-                        citation = source.requiredString(
-                            "citation",
-                            "$path.payload.source",
-                            allowEmpty = true,
-                        ),
-                        rights = source.requiredString("rights", "$path.payload.source", allowEmpty = true),
-                    )
+                    decodeSource(source, "$path.payload.source")
                 },
             )
         }
     }
+
+    private fun decodeV2Pack(root: JsonObject): ContentPack {
+        val policy = root.requiredObject("selectionPolicy", "\$pack")
+        val rawWeights = policy.requiredObject("methodWeights", "\$pack.selectionPolicy")
+        val methodWeights = MethodWeights(
+            ContentMethod.entries.associateWith { method ->
+                rawWeights.requiredDouble(method.wireName, "\$pack.selectionPolicy.methodWeights")
+            },
+        )
+        return ContentPack(
+            schemaVersion = 2,
+            contentVersion = root.requiredString("contentVersion", "\$pack"),
+            typeWeights = TypeWeights(
+                breathing = methodWeights[ContentMethod.BREATHING],
+                reflection = 1.0 - methodWeights[ContentMethod.BREATHING],
+            ),
+            items = root.requiredArray("items", "\$pack").mapIndexed(::decodeV2Item),
+            methodWeights = methodWeights,
+        )
+    }
+
+    private fun decodeV2Item(index: Int, element: JsonElement): ContentItem {
+        val path = "\$pack.items[$index]"
+        val item = element as? JsonObject ?: invalidType(path, "must be an object")
+        val id = item.requiredString("id", path)
+        val revision = item.requiredInt("revision", path)
+        val methodText = item.requiredString("method", path)
+        val method = ContentMethod.fromWireName(methodText)
+            ?: throw ContentDecodingException("unsupported_method", "$path.method", methodText)
+        val templateText = item.requiredString("template", path)
+        val template = MomentTemplate.fromWireName(templateText)
+        val states = item.requiredStringList("states", path)
+        val intensity = item.requiredString("intensity", path)
+        val durationSeconds = item.requiredInt("durationSeconds", path)
+        val randomSafe = item.requiredBoolean("randomSafe", path)
+        val enabled = item.requiredBoolean("enabled", path)
+        val validFrom = item.requiredInstant("validFrom", path)
+        val validUntil = item.optionalInstant("validUntil", path)
+        val presentation = item.requiredObject("presentation", path)
+        val paletteId = presentation.requiredString("paletteId", "$path.presentation")
+        val visualAnchorId = presentation.requiredString("visualAnchorId", "$path.presentation")
+        if (template == null) {
+            return UnsupportedItem(
+                id = id,
+                remoteType = templateText,
+                enabled = enabled,
+                validFrom = validFrom,
+                validUntil = validUntil,
+                tags = states,
+                paletteId = paletteId,
+                revision = revision,
+                method = method,
+                intensity = intensity,
+                durationSeconds = durationSeconds,
+                randomSafe = randomSafe,
+                visualAnchorId = visualAnchorId,
+            )
+        }
+
+        val content = item.requiredObject("content", path)
+        val mainText = content.requiredString("mainText", "$path.content")
+        val instructionText = content.requiredString("instructionText", "$path.content")
+        val supportText = content.optionalString("supportText", "$path.content")
+        return if (template == MomentTemplate.BREATH_ORB) {
+            BreathingItem(
+                id = id,
+                enabled = enabled,
+                validFrom = validFrom,
+                validUntil = validUntil,
+                tags = states,
+                paletteId = paletteId,
+                inhaleSeconds = content.requiredInt("inhaleSeconds", "$path.content"),
+                exhaleSeconds = content.requiredInt("exhaleSeconds", "$path.content"),
+                inhaleText = content.requiredString("inhaleText", "$path.content"),
+                exhaleText = content.requiredString("exhaleText", "$path.content"),
+                supportText = supportText.orEmpty(),
+                revision = revision,
+                template = template,
+                method = method,
+                intensity = intensity,
+                durationSeconds = durationSeconds,
+                randomSafe = randomSafe,
+                visualAnchorId = visualAnchorId,
+                mainText = mainText,
+                instructionText = instructionText,
+                cycles = content.requiredInt("cycles", "$path.content"),
+            )
+        } else {
+            GuidedItem(
+                id = id,
+                enabled = enabled,
+                validFrom = validFrom,
+                validUntil = validUntil,
+                tags = states,
+                paletteId = paletteId,
+                conceptMark = null,
+                mainText = mainText,
+                groundingText = instructionText,
+                source = item.optionalObject("source", path)?.let { source ->
+                    decodeSource(source, "$path.source")
+                },
+                revision = revision,
+                template = template,
+                method = method,
+                intensity = intensity,
+                durationSeconds = durationSeconds,
+                randomSafe = randomSafe,
+                visualAnchorId = visualAnchorId,
+                instructionText = instructionText,
+                supportText = supportText,
+            )
+        }
+    }
+
+    private fun decodeSource(source: JsonObject, path: String) = Source(
+        title = source.requiredString("title", path, allowEmpty = true),
+        originalText = source.requiredString("originalText", path, allowEmpty = true),
+        citation = source.requiredString("citation", path, allowEmpty = true),
+        rights = source.requiredString("rights", path, allowEmpty = true),
+        modernNote = source.optionalString("modernNote", path),
+    )
 
     private fun parseObject(bytes: ByteArray, path: String): JsonObject =
         try {
@@ -129,6 +259,9 @@ private fun JsonObject.optionalObject(key: String, path: String): JsonObject? = 
     is JsonObject -> value
     else -> invalidType("$path.$key", "must be an object")
 }
+
+private fun JsonObject.requiredArray(key: String, path: String): JsonArray =
+    this[key] as? JsonArray ?: invalidType("$path.$key", "must be an array")
 
 private fun JsonObject.requiredString(
     key: String,

@@ -157,6 +157,17 @@ class ContentContractTest {
         assertEquals("\$pack.items[0].id", error.path)
     }
 
+    @Test
+    fun `v1 plus zero zero timestamp still decodes after v2 migration`() {
+        val raw = contractFile("fixtures/pack.v1.json").readText()
+            .replace("Z\"", "+00:00\"")
+
+        val pack = ContentDecoder.decodePack(raw.encodeToByteArray())
+
+        assertEquals(1, pack.schemaVersion)
+        assertTrue(pack.items.isNotEmpty())
+    }
+
     private fun fixturePack() =
         ContentDecoder.decodePack(contractFile("fixtures/pack.v1.json").readBytes())
 

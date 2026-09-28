@@ -16,11 +16,50 @@ data class TypeWeights(
     val reflection: Double,
 )
 
+enum class ContentMethod(val wireName: String) {
+    BREATHING("breathing"),
+    SENSORY_GROUNDING("sensory_grounding"),
+    BODY_RELEASE("body_release"),
+    EMOTION_LABELING("emotion_labeling"),
+    COGNITIVE_CALIBRATION("cognitive_calibration"),
+    SELF_COMPASSION("self_compassion"),
+    MICRO_ACTION_CONNECTION("micro_action_connection"),
+    EASTERN_THOUGHT("eastern_thought"),
+    ;
+
+    companion object {
+        fun fromWireName(value: String): ContentMethod? = entries.firstOrNull { it.wireName == value }
+    }
+}
+
+enum class MomentTemplate(val wireName: String) {
+    BREATH_ORB("breath_orb"),
+    SENSORY_FOCUS("sensory_focus"),
+    BODY_RELEASE("body_release"),
+    REFLECTION("reflection"),
+    WISDOM("wisdom"),
+    ;
+
+    companion object {
+        fun fromWireName(value: String): MomentTemplate? = entries.firstOrNull { it.wireName == value }
+    }
+}
+
+data class MethodWeights(val values: Map<ContentMethod, Double>) {
+    operator fun get(method: ContentMethod): Double = values[method] ?: 0.0
+}
+
 data class ContentPack(
     val schemaVersion: Int,
     val contentVersion: String,
     val typeWeights: TypeWeights,
     val items: List<ContentItem>,
+    val methodWeights: MethodWeights = MethodWeights(
+        mapOf(
+            ContentMethod.BREATHING to typeWeights.breathing,
+            ContentMethod.COGNITIVE_CALIBRATION to typeWeights.reflection,
+        ),
+    ),
 )
 
 data class Source(
@@ -28,6 +67,7 @@ data class Source(
     val originalText: String,
     val citation: String,
     val rights: String,
+    val modernNote: String? = null,
 )
 
 sealed interface ContentItem {
@@ -38,6 +78,15 @@ sealed interface ContentItem {
     val validUntil: Instant?
     val tags: List<String>
     val paletteId: String?
+    val revision: Int
+    val template: MomentTemplate?
+    val method: ContentMethod
+    val intensity: String
+    val durationSeconds: Int
+    val randomSafe: Boolean
+    val visualAnchorId: String?
+    val states: List<String>
+        get() = tags
 }
 
 data class BreathingItem(
@@ -52,11 +101,21 @@ data class BreathingItem(
     val inhaleText: String,
     val exhaleText: String,
     val supportText: String,
+    override val revision: Int = 1,
+    override val template: MomentTemplate = MomentTemplate.BREATH_ORB,
+    override val method: ContentMethod = ContentMethod.BREATHING,
+    override val intensity: String = "gentle",
+    override val durationSeconds: Int = 20,
+    override val randomSafe: Boolean = true,
+    override val visualAnchorId: String = "breath-orb",
+    val mainText: String = supportText,
+    val instructionText: String = supportText,
+    val cycles: Int = 4,
 ) : ContentItem {
     override val type: String = "breathing"
 }
 
-data class ReflectionItem(
+data class GuidedItem(
     override val id: String,
     override val enabled: Boolean,
     override val validFrom: Instant,
@@ -67,9 +126,20 @@ data class ReflectionItem(
     val mainText: String,
     val groundingText: String,
     val source: Source?,
+    override val revision: Int = 1,
+    override val template: MomentTemplate = MomentTemplate.REFLECTION,
+    override val method: ContentMethod = ContentMethod.COGNITIVE_CALIBRATION,
+    override val intensity: String = "gentle",
+    override val durationSeconds: Int = 20,
+    override val randomSafe: Boolean = true,
+    override val visualAnchorId: String = "quiet-line",
+    val instructionText: String = groundingText,
+    val supportText: String? = null,
 ) : ContentItem {
     override val type: String = "reflection"
 }
+
+typealias ReflectionItem = GuidedItem
 
 data class UnsupportedItem(
     override val id: String,
@@ -78,7 +148,14 @@ data class UnsupportedItem(
     override val validFrom: Instant,
     override val validUntil: Instant?,
     override val tags: List<String>,
+    override val paletteId: String? = null,
+    override val revision: Int = 1,
+    override val template: MomentTemplate? = null,
+    override val method: ContentMethod = ContentMethod.COGNITIVE_CALIBRATION,
+    override val intensity: String = "gentle",
+    override val durationSeconds: Int = 20,
+    override val randomSafe: Boolean = false,
+    override val visualAnchorId: String? = null,
 ) : ContentItem {
     override val type: String = remoteType
-    override val paletteId: String? = null
 }
