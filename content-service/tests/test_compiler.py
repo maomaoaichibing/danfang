@@ -56,6 +56,7 @@ def test_review_packet_reports_status_and_findings_without_rewriting() -> None:
     assert packet.startswith("# 蛋房内容审核包\n")
     assert "## breath-001 · ready" in packet
     assert "- 自动检查：通过" in packet
+    assert "- 人工审核：content_editor+safety_reviewer · 编辑 approved · 安全 approved" in packet
     assert records[0].item.main_text in packet
 
 
@@ -94,3 +95,11 @@ def test_cli_ignores_review_register_metadata(tmp_path: Path) -> None:
 
     assert main(["review-packet", str(source_dir), "--output", str(review)]) == 0
     assert review.read_text(encoding="utf-8").count("\n## ") == 2
+
+
+def test_cli_validate_uses_schema_compatible_app_version(tmp_path: Path) -> None:
+    pack_path = tmp_path / "pack.v2.json"
+    records = load_editorial_files([FIXTURE])
+    pack_path.write_bytes(compile_ready(records, "2026.09.28.3", WEIGHTS))
+
+    assert main(["validate", str(pack_path)]) == 0

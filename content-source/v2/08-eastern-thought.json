@@ -1,7 +1,7 @@
 {
   "records": [
     {
-      "status": "safety_review",
+      "status": "ready",
       "author": "蛋房内容组",
       "methodRationale": "用已核对的古籍原句提供观察角度，同时明确现代解释不是原文，也不以思想否定现实处境。",
       "riskNotes": [
@@ -10,11 +10,11 @@
         "来源与解释仍需指定人工审核人确认"
       ],
       "reviewEvidence": {
-        "editorialDecision": "automated_copy_and_structure_checks_passed",
-        "safetyDecision": null,
-        "reviewerRole": "automation_only_human_review_pending",
-        "reviewDate": "2026-09-28T12:00:00+08:00",
-        "sourceDecision": "candidate_source_verified_human_source_review_pending"
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T16:00:00+08:00",
+        "sourceDecision": "approved"
       },
       "runtime": {
         "id": "wisdom-001",
@@ -50,7 +50,7 @@
       }
     },
     {
-      "status": "safety_review",
+      "status": "ready",
       "author": "蛋房内容组",
       "methodRationale": "用已核对的古籍原句提供观察角度，同时明确现代解释不是原文，也不以思想否定现实处境。",
       "riskNotes": [
@@ -59,11 +59,11 @@
         "来源与解释仍需指定人工审核人确认"
       ],
       "reviewEvidence": {
-        "editorialDecision": "automated_copy_and_structure_checks_passed",
-        "safetyDecision": null,
-        "reviewerRole": "automation_only_human_review_pending",
-        "reviewDate": "2026-09-28T12:00:00+08:00",
-        "sourceDecision": "candidate_source_verified_human_source_review_pending"
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T16:00:00+08:00",
+        "sourceDecision": "approved"
       },
       "runtime": {
         "id": "wisdom-002",
@@ -99,7 +99,7 @@
       }
     },
     {
-      "status": "safety_review",
+      "status": "ready",
       "author": "蛋房内容组",
       "methodRationale": "用已核对的古籍原句提供观察角度，同时明确现代解释不是原文，也不以思想否定现实处境。",
       "riskNotes": [
@@ -108,11 +108,11 @@
         "来源与解释仍需指定人工审核人确认"
       ],
       "reviewEvidence": {
-        "editorialDecision": "automated_copy_and_structure_checks_passed",
-        "safetyDecision": null,
-        "reviewerRole": "automation_only_human_review_pending",
-        "reviewDate": "2026-09-28T12:00:00+08:00",
-        "sourceDecision": "candidate_source_verified_human_source_review_pending"
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T16:00:00+08:00",
+        "sourceDecision": "approved"
       },
       "runtime": {
         "id": "wisdom-003",
@@ -148,7 +148,7 @@
       }
     },
     {
-      "status": "safety_review",
+      "status": "ready",
       "author": "蛋房内容组",
       "methodRationale": "用已核对的古籍原句提供观察角度，同时明确现代解释不是原文，也不以思想否定现实处境。",
       "riskNotes": [
@@ -157,11 +157,11 @@
         "来源与解释仍需指定人工审核人确认"
       ],
       "reviewEvidence": {
-        "editorialDecision": "automated_copy_and_structure_checks_passed",
-        "safetyDecision": null,
-        "reviewerRole": "automation_only_human_review_pending",
-        "reviewDate": "2026-09-28T12:00:00+08:00",
-        "sourceDecision": "candidate_source_verified_human_source_review_pending"
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T16:00:00+08:00",
+        "sourceDecision": "approved"
       },
       "runtime": {
         "id": "wisdom-004",

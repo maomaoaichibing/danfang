@@ -56,7 +56,12 @@ def main(argv: list[str] | None = None) -> int:
     try:
         if arguments.command == "validate":
             pack = decode_pack(arguments.pack.read_bytes())
-            validate_pack(pack, expected_version=pack.content_version, app_version=1, now=now)
+            validate_pack(
+                pack,
+                expected_version=pack.content_version,
+                app_version=pack.schema_version,
+                now=now,
+            )
             counts = Counter(item.type for item in pack.items if item.enabled)
             print(
                 f"valid contentVersion={pack.content_version} "

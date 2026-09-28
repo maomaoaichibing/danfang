@@ -1,0 +1,1610 @@
+{
+  "contentVersion": "2026.09.28.1",
+  "items": [
+    {
+      "content": {
+        "instructionText": "呼气时，让下颌少咬紧一点。",
+        "mainText": "身体可能还在替你用力。",
+        "supportText": "只减少一点，不需要完全放松。"
+      },
+      "durationSeconds": 25,
+      "enabled": true,
+      "id": "body-001",
+      "intensity": "gentle",
+      "method": "body_release",
+      "presentation": {
+        "paletteId": "warm-paper-stone",
+        "visualAnchorId": "soft-jaw-line"
+      },
+      "randomSafe": true,
+      "revision": 1,
+      "source": null,
+      "states": [
+        "tension"
+      ],
+      "template": "body_release",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "让双肩向下回落一点点。",
+        "mainText": "肩膀也许还提着一件事。",
+        "supportText": "不舒服就保持原样。"
+      },
+      "durationSeconds": 25,
+      "enabled": true,
+      "id": "body-002",
+      "intensity": "gentle",
+      "method": "body_release",
+      "presentation": {
+        "paletteId": "warm-paper-sage",
+        "visualAnchorId": "quiet-line"
+      },
+      "randomSafe": true,
+      "revision": 1,
+      "source": null,
+      "states": [
+        "tension",
+        "loss_of_control"
+      ],
+      "template": "body_release",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "把手指从用力中松开一点。",
+        "mainText": "手不必一直准备着。",
+        "supportText": null
+      },
+      "durationSeconds": 20,
+      "enabled": true,
+      "id": "body-003",
+      "intensity": "gentle",
+      "method": "body_release",
+      "presentation": {
+        "paletteId": "warm-paper-mist",
+        "visualAnchorId": "small-clear-space"
+      },
+      "randomSafe": true,
+      "revision": 1,
+      "source": null,
+      "states": [
+        "self_criticism"
+      ],
+      "template": "body_release",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "留意眉心，再减少一点皱紧。",
+        "mainText": "额头可以少承担一点。",
+        "supportText": null
+      },
+      "durationSeconds": 25,
+      "enabled": true,
+      "id": "body-004",
+      "intensity": "gentle",
+      "method": "body_release",
+      "presentation": {
+        "paletteId": "warm-paper-ink",
+        "visualAnchorId": "soft-cloud"
+      },
+      "randomSafe": true,
+      "revision": 1,
+      "source": null,
+      "states": [
+        "rumination",
+        "tension"
+      ],
+      "template": "body_release",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "让舌头轻轻离开上颚。",
+        "mainText": "舌头也可能悄悄用着力。",
+        "supportText": "不用改变呼吸。"
+      },
+      "durationSeconds": 20,
+      "enabled": true,
+      "id": "body-005",
+      "intensity": "gentle",
+      "method": "body_release",
+      "presentation": {
+        "paletteId": "warm-paper-stone",
+        "visualAnchorId": "soft-jaw-line"
+      },
+      "randomSafe": true,
+      "revision": 1,
+      "source": null,
+      "states": [
+        "fatigue"
+      ],
+      "template": "body_release",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "呼气时，让腹部少收紧一点。",
+        "mainText": "腹部不用替此刻守得那么紧。",
+        "supportText": "只在舒服时尝试。"
+      },
+      "durationSeconds": 25,
+      "enabled": true,
+      "id": "body-006",
+      "intensity": "gentle",
+      "method": "body_release",
+      "presentation": {
+        "paletteId": "warm-paper-sage",
+        "visualAnchorId": "warm-glow"
+      },
+      "randomSafe": true,
+      "revision": 1,
+      "source": null,
+      "states": [
+        "uncertainty",
+        "tension"
+      ],
+      "template": "body_release",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "感觉身体与椅背或床面的接触。",
+        "mainText": "背后也可以有一点支撑。",
+        "supportText": null
+      },
+      "durationSeconds": 25,
+      "enabled": true,
+      "id": "body-007",
+      "intensity": "gentle",
+      "method": "body_release",
+      "presentation": {
+        "paletteId": "warm-paper-mist",
+        "visualAnchorId": "quiet-line"
+      },
+      "randomSafe": true,
+      "revision": 1,
+      "source": null,
+      "states": [
+        "loneliness",
+        "fatigue"
+      ],
+      "template": "body_release",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "选一处绷紧的位置，少用一点力。",
+        "mainText": "先放下一小处多余的力。",
+        "supportText": "不需要找到原因。"
+      },
+      "durationSeconds": 25,
+      "enabled": true,
+      "id": "body-008",
+      "intensity": "gentle",
+      "method": "body_release",
+      "presentation": {
+        "paletteId": "warm-paper-ink",
+        "visualAnchorId": "split-lines"
+      },
+      "randomSafe": true,
+      "revision": 1,
+      "source": null,
+      "states": [
+        "loss_of_control",
+        "fatigue"
+      ],
+      "template": "body_release",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "cycles": 4,
+        "exhaleSeconds": 6,
+        "exhaleText": "呼气",
+        "inhaleSeconds": 4,
+        "inhaleText": "吸气",
+        "instructionText": "跟着圆：吸气四秒，呼气六秒。",
+        "mainText": "不用把自己调好，先让这一口气走完。",
+        "supportText": "不舒服就停下，回到自然呼吸。"
+      },
+      "durationSeconds": 40,
+      "enabled": true,
+      "id": "breathing-001",
+      "intensity": "gentle",
+      "method": "breathing",
+      "presentation": {
+        "paletteId": "warm-paper-sage",
+        "visualAnchorId": "breath-orb"
+      },
+      "randomSafe": true,
+      "revision": 1,
+      "states": [
+        "tension"
+      ],
+      "template": "breath_orb",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "cycles": 5,
+        "exhaleSeconds": 5,
+        "exhaleText": "呼气",
+        "inhaleSeconds": 3,
+        "inhaleText": "吸气",
+        "instructionText": "吸气三秒，再用五秒呼气。",
+        "mainText": "先不追赶，跟着圆慢一点。",
+        "supportText": "按舒服的幅度呼吸，不用吸得更深。"
+      },
+      "durationSeconds": 40,
+      "enabled": true,
+      "id": "breathing-002",
+      "intensity": "gentle",
+      "method": "breathing",
+      "presentation": {
+        "paletteId": "warm-paper-mist",
+        "visualAnchorId": "breath-orb"
+      },
+      "randomSafe": true,
+      "revision": 1,
+      "states": [
+        "rumination",
+        "tension"
+      ],
+      "template": "breath_orb",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "cycles": 5,
+        "exhaleSeconds": 5,
+        "exhaleText": "呼气",
+        "inhaleSeconds": 4,
+        "inhaleText": "吸气",
+        "instructionText": "吸气四秒，呼气五秒。",
+        "mainText": "让呼气比吸气多一点时间。",
+        "supportText": "不用勉强；任何不舒服都可以停下。"
+      },
+      "durationSeconds": 45,
+      "enabled": true,
+      "id": "breathing-003",
+      "intensity": "gentle",
+      "method": "breathing",
+      "presentation": {
+        "paletteId": "warm-paper-sage",
+        "visualAnchorId": "breath-orb"
+      },
+      "randomSafe": true,
+      "revision": 1,
+      "states": [
+        "loss_of_control"
+      ],
+      "template": "breath_orb",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "cycles": 4,
+        "exhaleSeconds": 6,
+        "exhaleText": "呼气",
+        "inhaleSeconds": 4,
+        "inhaleText": "吸气",
+        "instructionText": "跟随圆，吸气四秒，呼气六秒。",
+        "mainText": "只照顾眼前这一轮呼吸。",
+        "supportText": "如果节奏不合适，就回到自然呼吸。"
+      },
+      "durationSeconds": 40,
+      "enabled": true,
+      "id": "breathing-004",
+      "intensity": "gentle",
+      "method": "breathing",
+      "presentation": {
+        "paletteId": "warm-paper-ink",
+        "visualAnchorId": "breath-orb"
+      },
+      "randomSafe": true,
+      "revision": 1,
+      "states": [
+        "uncertainty"
+      ],
+      "template": "breath_orb",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "cycles": 4,
+        "exhaleSeconds": 6,
+        "exhaleText": "呼气",
+        "inhaleSeconds": 3,
+        "inhaleText": "吸气",
+        "instructionText": "吸气三秒，呼气六秒。",
+        "mainText": "圆在变小，你也可以少用一点力。",
+        "supportText": "呼吸不用做对；不舒服就停下。"
+      },
+      "durationSeconds": 36,
+      "enabled": true,
+      "id": "breathing-005",
+      "intensity": "gentle",
+      "method": "breathing",
+      "presentation": {
+        "paletteId": "warm-paper-sage",
+        "visualAnchorId": "breath-orb"
+      },
+      "randomSafe": true,
+      "revision": 1,
+      "states": [
+        "self_criticism",
+        "tension"
+      ],
+      "template": "breath_orb",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "cycles": 4,
+        "exhaleSeconds": 6,
+        "exhaleText": "呼气",
+        "inhaleSeconds": 4,
+        "inhaleText": "吸气",
+        "instructionText": "吸气四秒，再缓缓呼气六秒。",
+        "mainText": "不求深，只求舒服地来回。",
+        "supportText": "疲惫时不用勉强，保持自然呼吸也可以。"
+      },
+      "durationSeconds": 40,
+      "enabled": true,
+      "id": "breathing-006",
+      "intensity": "gentle",
+      "method": "breathing",
+      "presentation": {
+        "paletteId": "warm-paper-stone",
+        "visualAnchorId": "breath-orb"
+      },
+      "randomSafe": true,
+      "revision": 1,
+      "states": [
+        "fatigue"
+      ],
+      "template": "breath_orb",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "cycles": 4,
+        "exhaleSeconds": 7,
+        "exhaleText": "呼气",
+        "inhaleSeconds": 5,
+        "inhaleText": "吸气",
+        "instructionText": "吸气五秒，呼气七秒。",
+        "mainText": "把注意力交给这一呼一吸。",
+        "supportText": "按舒服的速度来；不适时立即停止。"
+      },
+      "durationSeconds": 48,
+      "enabled": true,
+      "id": "breathing-007",
+      "intensity": "gentle",
+      "method": "breathing",
+      "presentation": {
+        "paletteId": "warm-paper-sage",
+        "visualAnchorId": "breath-orb"
+      },
+      "randomSafe": true,
+      "revision": 1,
+      "states": [
+        "loneliness",
+        "tension"
+      ],
+      "template": "breath_orb",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "cycles": 5,
+        "exhaleSeconds": 5,
+        "exhaleText": "呼气",
+        "inhaleSeconds": 3,
+        "inhaleText": "吸气",
+        "instructionText": "吸气三秒，呼气五秒。",
+        "mainText": "这一刻，只让气息经过。",
+        "supportText": "不用控制得很准；不舒服就回到自然呼吸。"
+      },
+      "durationSeconds": 40,
+      "enabled": true,
+      "id": "breathing-008",
+      "intensity": "gentle",
+      "method": "breathing",
+      "presentation": {
+        "paletteId": "warm-paper-mist",
+        "visualAnchorId": "breath-orb"
+      },
+      "randomSafe": true,
+      "revision": 1,
+      "states": [
+        "rumination"
+      ],
+      "template": "breath_orb",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "cycles": 4,
+        "exhaleSeconds": 7,
+        "exhaleText": "呼气",
+        "inhaleSeconds": 4,
+        "inhaleText": "吸气",
+        "instructionText": "吸气四秒，呼气七秒。",
+        "mainText": "不用马上平静，先慢一口。",
+        "supportText": "若有头晕或不舒服，请停下并自然呼吸。"
+      },
+      "durationSeconds": 44,
+      "enabled": true,
+      "id": "breathing-009",
+      "intensity": "gentle",
+      "method": "breathing",
+      "presentation": {
+        "paletteId": "warm-paper-ink",
+        "visualAnchorId": "breath-orb"
+      },
+      "randomSafe": true,
+      "revision": 1,
+      "states": [
+        "uncertainty",
+        "loss_of_control"
+      ],
+      "template": "breath_orb",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "cycles": 5,
+        "exhaleSeconds": 6,
+        "exhaleText": "呼气",
+        "inhaleSeconds": 4,
+        "inhaleText": "吸气",
+        "instructionText": "吸气四秒，再用六秒呼气。",
+        "mainText": "给身体一段不赶时间的呼吸。",
+        "supportText": "按舒服的程度来；不舒服就停下。"
+      },
+      "durationSeconds": 50,
+      "enabled": true,
+      "id": "breathing-010",
+      "intensity": "gentle",
+      "method": "breathing",
+      "presentation": {
+        "paletteId": "warm-paper-stone",
+        "visualAnchorId": "breath-orb"
+      },
+      "randomSafe": true,
+      "revision": 1,
+      "states": [
+        "fatigue",
+        "self_criticism"
+      ],
+      "template": "breath_orb",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "只找出一件此刻已经确定的事。",
+        "mainText": "先把事实和猜测分开。",
+        "supportText": null
+      },
+      "durationSeconds": 30,
+      "enabled": true,
+      "id": "cognitive-001",
+      "intensity": "gentle",
+      "method": "cognitive_calibration",
+      "presentation": {
+        "paletteId": "warm-paper-ink",
+        "visualAnchorId": "split-lines"
+      },
+      "randomSafe": true,
+      "revision": 1,
+      "source": null,
+      "states": [
+        "rumination",
+        "uncertainty"
+      ],
+      "template": "reflection",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "辨认一件可以稍后再想的事。",
+        "mainText": "事情很多，不等于每件都要现在处理。",
+        "supportText": null
+      },
+      "durationSeconds": 30,
+      "enabled": true,
+      "id": "cognitive-002",
+      "intensity": "gentle",
+      "method": "cognitive_calibration",
+      "presentation": {
+        "paletteId": "warm-paper-stone",
+        "visualAnchorId": "small-clear-space"
+      },
+      "randomSafe": true,
+      "revision": 1,
+      "source": null,
+      "states": [
+        "loss_of_control"
+      ],
+      "template": "reflection",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "把“总是”换成“这一次”。",
+        "mainText": "一次没做好，不等于你一直做不好。",
+        "supportText": null
+      },
+      "durationSeconds": 25,
+      "enabled": true,
+      "id": "cognitive-003",
+      "intensity": "gentle",
+      "method": "cognitive_calibration",
+      "presentation": {
+        "paletteId": "warm-paper-sage",
+        "visualAnchorId": "quiet-line"
+      },
+      "randomSafe": true,
+      "revision": 1,
+      "source": null,
+      "states": [
+        "self_criticism"
+      ],
+      "template": "reflection",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "只确认此刻还不知道的那一部分。",
+        "mainText": "不知道答案，也是一种真实状态。",
+        "supportText": null
+      },
+      "durationSeconds": 25,
+      "enabled": true,
+      "id": "cognitive-004",
+      "intensity": "gentle",
+      "method": "cognitive_calibration",
+      "presentation": {
+        "paletteId": "warm-paper-mist",
+        "visualAnchorId": "soft-cloud"
+      },
+      "randomSafe": true,
+      "revision": 1,
+      "source": null,
+      "states": [
+        "uncertainty"
+      ],
+      "template": "reflection",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "问自己：刚才有没有出现新的事实？",
+        "mainText": "反复想，并不会自动增加新信息。",
+        "supportText": null
+      },
+      "durationSeconds": 30,
+      "enabled": true,
+      "id": "cognitive-005",
+      "intensity": "gentle",
+      "method": "cognitive_calibration",
+      "presentation": {
+        "paletteId": "warm-paper-ink",
+        "visualAnchorId": "soft-ripple"
+      },
+      "randomSafe": true,
+      "revision": 1,
+      "source": null,
+      "states": [
+        "rumination"
+      ],
+      "template": "reflection",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "找出眼前唯一能由你决定的部分。",
+        "mainText": "先不处理全部，只看可控的一小块。",
+        "supportText": null
+      },
+      "durationSeconds": 30,
+      "enabled": true,
+      "id": "cognitive-006",
+      "intensity": "gentle",
+      "method": "cognitive_calibration",
+      "presentation": {
+        "paletteId": "warm-paper-stone",
+        "visualAnchorId": "split-lines"
+      },
+      "randomSafe": true,
+      "revision": 1,
+      "source": null,
+      "states": [
+        "tension",
+        "loss_of_control"
+      ],
+      "template": "reflection",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "为眼前的沉默保留另一种解释。",
+        "mainText": "沉默不一定等于拒绝。",
+        "supportText": null
+      },
+      "durationSeconds": 30,
+      "enabled": true,
+      "id": "cognitive-007",
+      "intensity": "gentle",
+      "method": "cognitive_calibration",
+      "presentation": {
+        "paletteId": "warm-paper-sage",
+        "visualAnchorId": "warm-glow"
+      },
+      "randomSafe": true,
+      "revision": 1,
+      "source": null,
+      "states": [
+        "loneliness",
+        "self_criticism"
+      ],
+      "template": "reflection",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "把现在的结论暂时称作“疲惫中的想法”。",
+        "mainText": "疲惫时的结论，未必需要立刻相信。",
+        "supportText": null
+      },
+      "durationSeconds": 30,
+      "enabled": true,
+      "id": "cognitive-008",
+      "intensity": "gentle",
+      "method": "cognitive_calibration",
+      "presentation": {
+        "paletteId": "warm-paper-mist",
+        "visualAnchorId": "quiet-line"
+      },
+      "randomSafe": true,
+      "revision": 1,
+      "source": null,
+      "states": [
+        "fatigue",
+        "rumination"
+      ],
+      "template": "reflection",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "看着这句话，给念头留一点空隙。",
+        "mainText": "不必让心停在一个结论里。",
+        "supportText": "这不是要你忽视现实。"
+      },
+      "durationSeconds": 30,
+      "enabled": true,
+      "id": "wisdom-001",
+      "intensity": "gentle",
+      "method": "eastern_thought",
+      "presentation": {
+        "paletteId": "warm-paper-ink",
+        "visualAnchorId": "soft-ripple"
+      },
+      "randomSafe": true,
+      "revision": 1,
+      "source": {
+        "citation": "《大正新脩大藏經》T08 no.235，鳩摩羅什譯，p.749c22–23；CBETA 行號 T08n0235_p0749c22–23。",
+        "modernNote": "不是要求什么都不在乎，而是不必把心固定在眼前的一个念头上。",
+        "originalText": "應無所住，而生其心。",
+        "rights": "public_domain",
+        "title": "《金刚般若波罗蜜经》"
+      },
+      "states": [
+        "rumination",
+        "uncertainty"
+      ],
+      "template": "wisdom",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "只观察这一刻和上一刻哪里不同。",
+        "mainText": "强烈的时刻，也有它自己的变化。",
+        "supportText": "这不表示难受会立刻结束。"
+      },
+      "durationSeconds": 30,
+      "enabled": true,
+      "id": "wisdom-002",
+      "intensity": "gentle",
+      "method": "eastern_thought",
+      "presentation": {
+        "paletteId": "warm-paper-stone",
+        "visualAnchorId": "quiet-line"
+      },
+      "randomSafe": true,
+      "revision": 1,
+      "source": {
+        "citation": "《老子》第二十三章；中国哲学书电子化计划《道德经》原文页，古籍原文比对候选。",
+        "modernNote": "猛烈的风雨也在变化；这不否定眼前的难受，只提醒它不是静止不动的。",
+        "originalText": "飄風不終朝，驟雨不終日。",
+        "rights": "public_domain",
+        "title": "《道德经》第二十三章"
+      },
+      "states": [
+        "tension",
+        "uncertainty"
+      ],
+      "template": "wisdom",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "看一眼正在变化的光线或影子。",
+        "mainText": "时间在走，你不用同时追上所有事。",
+        "supportText": null
+      },
+      "durationSeconds": 30,
+      "enabled": true,
+      "id": "wisdom-003",
+      "intensity": "gentle",
+      "method": "eastern_thought",
+      "presentation": {
+        "paletteId": "warm-paper-mist",
+        "visualAnchorId": "warm-glow"
+      },
+      "randomSafe": true,
+      "revision": 1,
+      "source": {
+        "citation": "《论语·子罕》第十七章；中国哲学书电子化计划原文页，古籍原文比对候选。",
+        "modernNote": "变化一直发生；这里不是催促自己，而是允许这一刻也成为流动中的一刻。",
+        "originalText": "子在川上，曰：「逝者如斯夫！不舍晝夜。」",
+        "rights": "public_domain",
+        "title": "《论语·子罕》"
+      },
+      "states": [
+        "fatigue",
+        "rumination"
+      ],
+      "template": "wisdom",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "暂时不替眼前的事下最后结论。",
+        "mainText": "心里留一点空处，不等于放弃事情。",
+        "supportText": "现实责任仍然可以被认真对待。"
+      },
+      "durationSeconds": 30,
+      "enabled": true,
+      "id": "wisdom-004",
+      "intensity": "gentle",
+      "method": "eastern_thought",
+      "presentation": {
+        "paletteId": "warm-paper-sage",
+        "visualAnchorId": "small-clear-space"
+      },
+      "randomSafe": true,
+      "revision": 1,
+      "source": {
+        "citation": "《庄子·人间世》；中国哲学书电子化计划原文页及《庄子集释》对应段落，古籍原文比对候选。",
+        "modernNote": "这里借“空室见光”作比喻：给心留一点空间，不是让自己变空，也不是逃避现实。",
+        "originalText": "瞻彼闋者，虛室生白，吉祥止止。",
+        "rights": "public_domain",
+        "title": "《庄子·人间世》"
+      },
+      "states": [
+        "loss_of_control",
+        "self_criticism"
+      ],
+      "template": "wisdom",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "在心里轻轻说：这是一阵不安。",
+        "mainText": "有一份不安正在这里，但它不是全部。",
+        "supportText": null
+      },
+      "durationSeconds": 25,
+      "enabled": true,
+      "id": "emotion-001",
+      "intensity": "gentle",
+      "method": "emotion_labeling",
+      "presentation": {
+        "paletteId": "warm-paper-mist",
+        "visualAnchorId": "soft-cloud"
+      },
+      "randomSafe": true,
+      "revision": 1,
+      "source": null,
+      "states": [
+        "uncertainty"
+      ],
+      "template": "reflection",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "给眼前的念头加上“我正在想”。",
+        "mainText": "念头很响，不等于它就是事实。",
+        "supportText": null
+      },
+      "durationSeconds": 25,
+      "enabled": true,
+      "id": "emotion-002",
+      "intensity": "gentle",
+      "method": "emotion_labeling",
+      "presentation": {
+        "paletteId": "warm-paper-ink",
+        "visualAnchorId": "split-lines"
+      },
+      "randomSafe": true,
+      "revision": 1,
+      "source": null,
+      "states": [
+        "rumination"
+      ],
+      "template": "reflection",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "在心里说：我注意到自责来了。",
+        "mainText": "自责出现了，不代表你就是错的。",
+        "supportText": null
+      },
+      "durationSeconds": 25,
+      "enabled": true,
+      "id": "emotion-003",
+      "intensity": "gentle",
+      "method": "emotion_labeling",
+      "presentation": {
+        "paletteId": "warm-paper-stone",
+        "visualAnchorId": "quiet-line"
+      },
+      "randomSafe": true,
+      "revision": 1,
+      "source": null,
+      "states": [
+        "self_criticism"
+      ],
+      "template": "reflection",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "为此刻最明显的感受取一个名字。",
+        "mainText": "混乱是一种感受，不是整幅现实。",
+        "supportText": null
+      },
+      "durationSeconds": 25,
+      "enabled": true,
+      "id": "emotion-004",
+      "intensity": "gentle",
+      "method": "emotion_labeling",
+      "presentation": {
+        "paletteId": "warm-paper-sage",
+        "visualAnchorId": "small-clear-space"
+      },
+      "randomSafe": true,
+      "revision": 1,
+      "source": null,
+      "states": [
+        "loss_of_control"
+      ],
+      "template": "reflection",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "在心里承认一句：我现在很累。",
+        "mainText": "累也可以只是累，不必再解释。",
+        "supportText": null
+      },
+      "durationSeconds": 20,
+      "enabled": true,
+      "id": "emotion-005",
+      "intensity": "gentle",
+      "method": "emotion_labeling",
+      "presentation": {
+        "paletteId": "warm-paper-mist",
+        "visualAnchorId": "warm-glow"
+      },
+      "randomSafe": true,
+      "revision": 1,
+      "source": null,
+      "states": [
+        "fatigue"
+      ],
+      "template": "reflection",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "轻轻辨认孤单在身体里的感觉。",
+        "mainText": "孤单在这里，你也仍然在这里。",
+        "supportText": null
+      },
+      "durationSeconds": 25,
+      "enabled": true,
+      "id": "emotion-006",
+      "intensity": "gentle",
+      "method": "emotion_labeling",
+      "presentation": {
+        "paletteId": "warm-paper-ink",
+        "visualAnchorId": "soft-ripple"
+      },
+      "randomSafe": true,
+      "revision": 1,
+      "source": null,
+      "states": [
+        "loneliness"
+      ],
+      "template": "reflection",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "在心里说：紧张正在经过。",
+        "mainText": "紧张是一阵反应，不是命令。",
+        "supportText": null
+      },
+      "durationSeconds": 20,
+      "enabled": true,
+      "id": "emotion-007",
+      "intensity": "gentle",
+      "method": "emotion_labeling",
+      "presentation": {
+        "paletteId": "warm-paper-sage",
+        "visualAnchorId": "soft-cloud"
+      },
+      "randomSafe": true,
+      "revision": 1,
+      "source": null,
+      "states": [
+        "tension"
+      ],
+      "template": "reflection",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "把这份担心称作“一种预演”。",
+        "mainText": "担心在预演未来，而未来还没发生。",
+        "supportText": null
+      },
+      "durationSeconds": 25,
+      "enabled": true,
+      "id": "emotion-008",
+      "intensity": "gentle",
+      "method": "emotion_labeling",
+      "presentation": {
+        "paletteId": "warm-paper-stone",
+        "visualAnchorId": "split-lines"
+      },
+      "randomSafe": true,
+      "revision": 1,
+      "source": null,
+      "states": [
+        "uncertainty",
+        "rumination"
+      ],
+      "template": "reflection",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "把下一步缩成一个动词。",
+        "mainText": "现在不用解决整件事。",
+        "supportText": null
+      },
+      "durationSeconds": 25,
+      "enabled": true,
+      "id": "action-001",
+      "intensity": "gentle",
+      "method": "micro_action_connection",
+      "presentation": {
+        "paletteId": "warm-paper-stone",
+        "visualAnchorId": "small-clear-space"
+      },
+      "randomSafe": true,
+      "revision": 1,
+      "source": null,
+      "states": [
+        "loss_of_control"
+      ],
+      "template": "sensory_focus",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "只决定起身后要碰到的第一件东西。",
+        "mainText": "先给接下来一分钟一个小方向。",
+        "supportText": null
+      },
+      "durationSeconds": 25,
+      "enabled": true,
+      "id": "action-002",
+      "intensity": "gentle",
+      "method": "micro_action_connection",
+      "presentation": {
+        "paletteId": "warm-paper-mist",
+        "visualAnchorId": "three-soft-dots"
+      },
+      "randomSafe": true,
+      "revision": 1,
+      "source": null,
+      "states": [
+        "fatigue"
+      ],
+      "template": "sensory_focus",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "找出一件不依赖结果的小事。",
+        "mainText": "等待的时候，也可以保留一点主动。",
+        "supportText": null
+      },
+      "durationSeconds": 25,
+      "enabled": true,
+      "id": "action-003",
+      "intensity": "gentle",
+      "method": "micro_action_connection",
+      "presentation": {
+        "paletteId": "warm-paper-sage",
+        "visualAnchorId": "quiet-line"
+      },
+      "randomSafe": true,
+      "revision": 1,
+      "source": null,
+      "states": [
+        "uncertainty"
+      ],
+      "template": "reflection",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "想起一个让你觉得相对安全的人。",
+        "mainText": "连接不一定从长谈开始。",
+        "supportText": null
+      },
+      "durationSeconds": 25,
+      "enabled": true,
+      "id": "action-004",
+      "intensity": "gentle",
+      "method": "micro_action_connection",
+      "presentation": {
+        "paletteId": "warm-paper-ink",
+        "visualAnchorId": "warm-glow"
+      },
+      "randomSafe": true,
+      "revision": 1,
+      "source": null,
+      "states": [
+        "loneliness"
+      ],
+      "template": "reflection",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "把眼前任务缩小到两分钟以内。",
+        "mainText": "小到几乎不会失败，也算一步。",
+        "supportText": null
+      },
+      "durationSeconds": 25,
+      "enabled": true,
+      "id": "action-005",
+      "intensity": "gentle",
+      "method": "micro_action_connection",
+      "presentation": {
+        "paletteId": "warm-paper-stone",
+        "visualAnchorId": "small-clear-space"
+      },
+      "randomSafe": true,
+      "revision": 1,
+      "source": null,
+      "states": [
+        "self_criticism",
+        "loss_of_control"
+      ],
+      "template": "sensory_focus",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "在心里念出一个可求助的人或机构。",
+        "mainText": "你可以先靠近一点被支持的可能。",
+        "supportText": null
+      },
+      "durationSeconds": 25,
+      "enabled": true,
+      "id": "action-006",
+      "intensity": "gentle",
+      "method": "micro_action_connection",
+      "presentation": {
+        "paletteId": "warm-paper-mist",
+        "visualAnchorId": "soft-ripple"
+      },
+      "randomSafe": true,
+      "revision": 1,
+      "source": null,
+      "states": [
+        "loneliness",
+        "fatigue"
+      ],
+      "template": "reflection",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "对自己说一句：这已经不容易了。",
+        "mainText": "你不必在难受的时候，同时责怪自己。",
+        "supportText": null
+      },
+      "durationSeconds": 25,
+      "enabled": true,
+      "id": "compassion-001",
+      "intensity": "gentle",
+      "method": "self_compassion",
+      "presentation": {
+        "paletteId": "warm-paper-sage",
+        "visualAnchorId": "warm-glow"
+      },
+      "randomSafe": true,
+      "revision": 1,
+      "source": null,
+      "states": [
+        "self_criticism"
+      ],
+      "template": "reflection",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "允许自己把标准放低一点。",
+        "mainText": "此刻的有限，不是你的过错。",
+        "supportText": null
+      },
+      "durationSeconds": 25,
+      "enabled": true,
+      "id": "compassion-002",
+      "intensity": "gentle",
+      "method": "self_compassion",
+      "presentation": {
+        "paletteId": "warm-paper-mist",
+        "visualAnchorId": "soft-cloud"
+      },
+      "randomSafe": true,
+      "revision": 1,
+      "source": null,
+      "states": [
+        "fatigue"
+      ],
+      "template": "reflection",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "把手轻放在自己觉得安稳的位置。",
+        "mainText": "没能掌控全部，不等于你不够好。",
+        "supportText": null
+      },
+      "durationSeconds": 25,
+      "enabled": true,
+      "id": "compassion-003",
+      "intensity": "gentle",
+      "method": "self_compassion",
+      "presentation": {
+        "paletteId": "warm-paper-stone",
+        "visualAnchorId": "small-clear-space"
+      },
+      "randomSafe": true,
+      "revision": 1,
+      "source": null,
+      "states": [
+        "loss_of_control",
+        "self_criticism"
+      ],
+      "template": "reflection",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "想一句你愿意对朋友说的温和话。",
+        "mainText": "你不需要先证明值得，才配被关心。",
+        "supportText": null
+      },
+      "durationSeconds": 30,
+      "enabled": true,
+      "id": "compassion-004",
+      "intensity": "gentle",
+      "method": "self_compassion",
+      "presentation": {
+        "paletteId": "warm-paper-ink",
+        "visualAnchorId": "quiet-line"
+      },
+      "randomSafe": true,
+      "revision": 1,
+      "source": null,
+      "states": [
+        "loneliness"
+      ],
+      "template": "reflection",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "给此刻的自己留一句理解。",
+        "mainText": "害怕未知，并不说明你软弱。",
+        "supportText": null
+      },
+      "durationSeconds": 25,
+      "enabled": true,
+      "id": "compassion-005",
+      "intensity": "gentle",
+      "method": "self_compassion",
+      "presentation": {
+        "paletteId": "warm-paper-sage",
+        "visualAnchorId": "soft-ripple"
+      },
+      "randomSafe": true,
+      "revision": 1,
+      "source": null,
+      "states": [
+        "uncertainty",
+        "self_criticism"
+      ],
+      "template": "reflection",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "承认一句：我的脑子现在很忙。",
+        "mainText": "停不下思绪，也不是你的失败。",
+        "supportText": null
+      },
+      "durationSeconds": 25,
+      "enabled": true,
+      "id": "compassion-006",
+      "intensity": "gentle",
+      "method": "self_compassion",
+      "presentation": {
+        "paletteId": "warm-paper-mist",
+        "visualAnchorId": "split-lines"
+      },
+      "randomSafe": true,
+      "revision": 1,
+      "source": null,
+      "states": [
+        "rumination",
+        "fatigue"
+      ],
+      "template": "reflection",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "慢慢找出视野里三种不同的颜色。",
+        "mainText": "此刻，先回到你所在的地方。",
+        "supportText": null
+      },
+      "durationSeconds": 25,
+      "enabled": true,
+      "id": "sensory-001",
+      "intensity": "gentle",
+      "method": "sensory_grounding",
+      "presentation": {
+        "paletteId": "warm-paper-sage",
+        "visualAnchorId": "three-soft-dots"
+      },
+      "randomSafe": true,
+      "revision": 1,
+      "source": null,
+      "states": [
+        "rumination"
+      ],
+      "template": "sensory_focus",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "感觉双脚与地面接触最清楚的地方。",
+        "mainText": "地面正在接住你的重量。",
+        "supportText": "不需要改变姿势。"
+      },
+      "durationSeconds": 25,
+      "enabled": true,
+      "id": "sensory-002",
+      "intensity": "gentle",
+      "method": "sensory_grounding",
+      "presentation": {
+        "paletteId": "warm-paper-stone",
+        "visualAnchorId": "quiet-line"
+      },
+      "randomSafe": true,
+      "revision": 1,
+      "source": null,
+      "states": [
+        "loss_of_control",
+        "tension"
+      ],
+      "template": "sensory_focus",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "听一听此刻离你最远的声音。",
+        "mainText": "周围还有正在发生的声音。",
+        "supportText": null
+      },
+      "durationSeconds": 25,
+      "enabled": true,
+      "id": "sensory-003",
+      "intensity": "gentle",
+      "method": "sensory_grounding",
+      "presentation": {
+        "paletteId": "warm-paper-mist",
+        "visualAnchorId": "soft-ripple"
+      },
+      "randomSafe": true,
+      "revision": 1,
+      "source": null,
+      "states": [
+        "uncertainty"
+      ],
+      "template": "sensory_focus",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "找一处光和影交界的地方。",
+        "mainText": "让眼睛停在一个安静的细节上。",
+        "supportText": null
+      },
+      "durationSeconds": 20,
+      "enabled": true,
+      "id": "sensory-004",
+      "intensity": "gentle",
+      "method": "sensory_grounding",
+      "presentation": {
+        "paletteId": "warm-paper-ink",
+        "visualAnchorId": "small-clear-space"
+      },
+      "randomSafe": true,
+      "revision": 1,
+      "source": null,
+      "states": [
+        "fatigue"
+      ],
+      "template": "sensory_focus",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "留意空气碰到脸或手的一小处。",
+        "mainText": "皮肤知道此刻的温度。",
+        "supportText": null
+      },
+      "durationSeconds": 25,
+      "enabled": true,
+      "id": "sensory-005",
+      "intensity": "gentle",
+      "method": "sensory_grounding",
+      "presentation": {
+        "paletteId": "warm-paper-sage",
+        "visualAnchorId": "soft-cloud"
+      },
+      "randomSafe": true,
+      "revision": 1,
+      "source": null,
+      "states": [
+        "tension"
+      ],
+      "template": "sensory_focus",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "沿着一个物体的轮廓看一遍。",
+        "mainText": "眼前的物体有它自己的边界。",
+        "supportText": null
+      },
+      "durationSeconds": 25,
+      "enabled": true,
+      "id": "sensory-006",
+      "intensity": "gentle",
+      "method": "sensory_grounding",
+      "presentation": {
+        "paletteId": "warm-paper-stone",
+        "visualAnchorId": "split-lines"
+      },
+      "randomSafe": true,
+      "revision": 1,
+      "source": null,
+      "states": [
+        "rumination",
+        "uncertainty"
+      ],
+      "template": "sensory_focus",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "感受衣服碰到肩膀的一处。",
+        "mainText": "你和此刻的空间仍有接触。",
+        "supportText": null
+      },
+      "durationSeconds": 20,
+      "enabled": true,
+      "id": "sensory-007",
+      "intensity": "gentle",
+      "method": "sensory_grounding",
+      "presentation": {
+        "paletteId": "warm-paper-mist",
+        "visualAnchorId": "warm-glow"
+      },
+      "randomSafe": true,
+      "revision": 1,
+      "source": null,
+      "states": [
+        "loneliness"
+      ],
+      "template": "sensory_focus",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "看清离你最近的一件东西。",
+        "mainText": "先把世界缩小到眼前。",
+        "supportText": "只看它此刻的形状。"
+      },
+      "durationSeconds": 20,
+      "enabled": true,
+      "id": "sensory-008",
+      "intensity": "gentle",
+      "method": "sensory_grounding",
+      "presentation": {
+        "paletteId": "warm-paper-ink",
+        "visualAnchorId": "small-clear-space"
+      },
+      "randomSafe": true,
+      "revision": 1,
+      "source": null,
+      "states": [
+        "loss_of_control"
+      ],
+      "template": "sensory_focus",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "听完一个声音从出现到消失。",
+        "mainText": "声音来了，也会离开。",
+        "supportText": null
+      },
+      "durationSeconds": 25,
+      "enabled": true,
+      "id": "sensory-009",
+      "intensity": "gentle",
+      "method": "sensory_grounding",
+      "presentation": {
+        "paletteId": "warm-paper-sage",
+        "visualAnchorId": "soft-ripple"
+      },
+      "randomSafe": true,
+      "revision": 1,
+      "source": null,
+      "states": [
+        "self_criticism",
+        "rumination"
+      ],
+      "template": "sensory_focus",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "选一个颜色柔和的地方看几秒。",
+        "mainText": "先让目光有一个落点。",
+        "supportText": null
+      },
+      "durationSeconds": 20,
+      "enabled": true,
+      "id": "sensory-010",
+      "intensity": "gentle",
+      "method": "sensory_grounding",
+      "presentation": {
+        "paletteId": "warm-paper-mist",
+        "visualAnchorId": "three-soft-dots"
+      },
+      "randomSafe": true,
+      "revision": 1,
+      "source": null,
+      "states": [
+        "fatigue",
+        "uncertainty"
+      ],
+      "template": "sensory_focus",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    }
+  ],
+  "schemaVersion": 2,
+  "selectionPolicy": {
+    "methodWeights": {
+      "body_release": 0.13333333333333333,
+      "breathing": 0.16666666666666666,
+      "cognitive_calibration": 0.13333333333333333,
+      "eastern_thought": 0.06666666666666667,
+      "emotion_labeling": 0.13333333333333333,
+      "micro_action_connection": 0.1,
+      "self_compassion": 0.1,
+      "sensory_grounding": 0.16666666666666666
+    }
+  }
+}

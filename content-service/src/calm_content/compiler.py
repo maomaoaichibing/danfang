@@ -104,8 +104,8 @@ def render_review_packet(records: Sequence[EditorialRecord]) -> bytes:
         "# 蛋房内容审核包",
         "",
         f"- 条目数：{len(records)}",
-        "- 边界：本文件记录自动检查结果，不代表人工编辑、安全或来源审核已经完成。",
-        "- 审核动作：请逐条在 review-register.json 中填写具名角色、决定、日期与说明。",
+        "- 边界：自动检查与人工编辑、安全、来源审核状态分别记录，不互相替代。",
+        "- 审核登记：具名角色、决定、日期与说明以 review-register.json 为准。",
         "",
     ]
     for record in sorted(records, key=lambda value: value.item.id):
@@ -116,6 +116,19 @@ def render_review_packet(records: Sequence[EditorialRecord]) -> bytes:
         checks = [finding.code for finding in findings]
         if editorial_error is not None:
             checks.append(editorial_error.code)
+        evidence = record.review_evidence
+        human_review = "待具名审核人确认"
+        if (
+            record.status is EditorialStatus.READY
+            and evidence.reviewer_role
+            and evidence.editorial_decision
+            and evidence.safety_decision
+            and evidence.review_date is not None
+        ):
+            human_review = (
+                f"{evidence.reviewer_role} · 编辑 {evidence.editorial_decision}"
+                f" · 安全 {evidence.safety_decision} · {evidence.review_date.isoformat()}"
+            )
         lines.extend(
             [
                 f"## {item.id} · {record.status.value}",
@@ -130,7 +143,7 @@ def render_review_packet(records: Sequence[EditorialRecord]) -> bytes:
                 f"- 方法依据：{record.method_rationale}",
                 f"- 风险提示：{'；'.join(record.risk_notes)}",
                 f"- 自动检查：{'通过' if not checks else '阻断：' + ', '.join(checks)}",
-                "- 人工审核：待具名审核人确认",
+                f"- 人工审核：{human_review}",
             ]
         )
         if isinstance(item, RuntimeGuidedItem) and item.source is not None:
@@ -141,7 +154,11 @@ def render_review_packet(records: Sequence[EditorialRecord]) -> bytes:
                     f"- 出处：{item.source.citation}",
                     f"- 权利状态：{item.source.rights}",
                     f"- 现代解释：{item.source.modern_note or '无'}",
-                    "- 来源审核：候选文本已机器辅助核对，待指定来源审核人确认",
+                    (
+                        f"- 来源审核：{evidence.source_decision}"
+                        if evidence.source_decision
+                        else "- 来源审核：候选文本已机器辅助核对，待指定来源审核人确认"
+                    ),
                 ]
             )
         lines.append("")

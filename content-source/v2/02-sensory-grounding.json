@@ -1,7 +1,7 @@
 {
   "records": [
     {
-      "status": "safety_review",
+      "status": "ready",
       "author": "蛋房内容组",
       "methodRationale": "用单一感官线索把注意力带回当前环境，减少继续追随脑内循环的负担。",
       "riskNotes": [
@@ -10,10 +10,10 @@
         "内容可在普通环境中跳过而无失败含义"
       ],
       "reviewEvidence": {
-        "editorialDecision": "automated_copy_and_structure_checks_passed",
-        "safetyDecision": null,
-        "reviewerRole": "automation_only_human_review_pending",
-        "reviewDate": "2026-09-28T12:00:00+08:00",
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T16:00:00+08:00",
         "sourceDecision": null
       },
       "runtime": {
@@ -43,7 +43,7 @@
       }
     },
     {
-      "status": "safety_review",
+      "status": "ready",
       "author": "蛋房内容组",
       "methodRationale": "用单一感官线索把注意力带回当前环境，减少继续追随脑内循环的负担。",
       "riskNotes": [
@@ -52,10 +52,10 @@
         "内容可在普通环境中跳过而无失败含义"
       ],
       "reviewEvidence": {
-        "editorialDecision": "automated_copy_and_structure_checks_passed",
-        "safetyDecision": null,
-        "reviewerRole": "automation_only_human_review_pending",
-        "reviewDate": "2026-09-28T12:00:00+08:00",
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T16:00:00+08:00",
         "sourceDecision": null
       },
       "runtime": {
@@ -86,7 +86,7 @@
       }
     },
     {
-      "status": "safety_review",
+      "status": "ready",
       "author": "蛋房内容组",
       "methodRationale": "用单一感官线索把注意力带回当前环境，减少继续追随脑内循环的负担。",
       "riskNotes": [
@@ -95,10 +95,10 @@
         "内容可在普通环境中跳过而无失败含义"
       ],
       "reviewEvidence": {
-        "editorialDecision": "automated_copy_and_structure_checks_passed",
-        "safetyDecision": null,
-        "reviewerRole": "automation_only_human_review_pending",
-        "reviewDate": "2026-09-28T12:00:00+08:00",
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T16:00:00+08:00",
         "sourceDecision": null
       },
       "runtime": {
@@ -128,7 +128,7 @@
       }
     },
     {
-      "status": "safety_review",
+      "status": "ready",
       "author": "蛋房内容组",
       "methodRationale": "用单一感官线索把注意力带回当前环境，减少继续追随脑内循环的负担。",
       "riskNotes": [
@@ -137,10 +137,10 @@
         "内容可在普通环境中跳过而无失败含义"
       ],
       "reviewEvidence": {
-        "editorialDecision": "automated_copy_and_structure_checks_passed",
-        "safetyDecision": null,
-        "reviewerRole": "automation_only_human_review_pending",
-        "reviewDate": "2026-09-28T12:00:00+08:00",
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T16:00:00+08:00",
         "sourceDecision": null
       },
       "runtime": {
@@ -170,7 +170,7 @@
       }
     },
     {
-      "status": "safety_review",
+      "status": "ready",
       "author": "蛋房内容组",
       "methodRationale": "用单一感官线索把注意力带回当前环境，减少继续追随脑内循环的负担。",
       "riskNotes": [
@@ -179,10 +179,10 @@
         "内容可在普通环境中跳过而无失败含义"
       ],
       "reviewEvidence": {
-        "editorialDecision": "automated_copy_and_structure_checks_passed",
-        "safetyDecision": null,
-        "reviewerRole": "automation_only_human_review_pending",
-        "reviewDate": "2026-09-28T12:00:00+08:00",
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T16:00:00+08:00",
         "sourceDecision": null
       },
       "runtime": {
@@ -212,7 +212,7 @@
       }
     },
     {
-      "status": "safety_review",
+      "status": "ready",
       "author": "蛋房内容组",
       "methodRationale": "用单一感官线索把注意力带回当前环境，减少继续追随脑内循环的负担。",
       "riskNotes": [
@@ -221,10 +221,10 @@
         "内容可在普通环境中跳过而无失败含义"
       ],
       "reviewEvidence": {
-        "editorialDecision": "automated_copy_and_structure_checks_passed",
-        "safetyDecision": null,
-        "reviewerRole": "automation_only_human_review_pending",
-        "reviewDate": "2026-09-28T12:00:00+08:00",
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T16:00:00+08:00",
         "sourceDecision": null
       },
       "runtime": {
@@ -255,7 +255,7 @@
       }
     },
     {
-      "status": "safety_review",
+      "status": "ready",
       "author": "蛋房内容组",
       "methodRationale": "用单一感官线索把注意力带回当前环境，减少继续追随脑内循环的负担。",
       "riskNotes": [
@@ -264,10 +264,10 @@
         "内容可在普通环境中跳过而无失败含义"
       ],
       "reviewEvidence": {
-        "editorialDecision": "automated_copy_and_structure_checks_passed",
-        "safetyDecision": null,
-        "reviewerRole": "automation_only_human_review_pending",
-        "reviewDate": "2026-09-28T12:00:00+08:00",
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T16:00:00+08:00",
         "sourceDecision": null
       },
       "runtime": {
@@ -297,7 +297,7 @@
       }
     },
     {
-      "status": "safety_review",
+      "status": "ready",
       "author": "蛋房内容组",
       "methodRationale": "用单一感官线索把注意力带回当前环境，减少继续追随脑内循环的负担。",
       "riskNotes": [
@@ -306,10 +306,10 @@
         "内容可在普通环境中跳过而无失败含义"
       ],
       "reviewEvidence": {
-        "editorialDecision": "automated_copy_and_structure_checks_passed",
-        "safetyDecision": null,
-        "reviewerRole": "automation_only_human_review_pending",
-        "reviewDate": "2026-09-28T12:00:00+08:00",
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T16:00:00+08:00",
         "sourceDecision": null
       },
       "runtime": {
@@ -339,7 +339,7 @@
       }
     },
     {
-      "status": "safety_review",
+      "status": "ready",
       "author": "蛋房内容组",
       "methodRationale": "用单一感官线索把注意力带回当前环境，减少继续追随脑内循环的负担。",
       "riskNotes": [
@@ -348,10 +348,10 @@
         "内容可在普通环境中跳过而无失败含义"
       ],
       "reviewEvidence": {
-        "editorialDecision": "automated_copy_and_structure_checks_passed",
-        "safetyDecision": null,
-        "reviewerRole": "automation_only_human_review_pending",
-        "reviewDate": "2026-09-28T12:00:00+08:00",
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T16:00:00+08:00",
         "sourceDecision": null
       },
       "runtime": {
@@ -382,7 +382,7 @@
       }
     },
     {
-      "status": "safety_review",
+      "status": "ready",
       "author": "蛋房内容组",
       "methodRationale": "用单一感官线索把注意力带回当前环境，减少继续追随脑内循环的负担。",
       "riskNotes": [
@@ -391,10 +391,10 @@
         "内容可在普通环境中跳过而无失败含义"
       ],
       "reviewEvidence": {
-        "editorialDecision": "automated_copy_and_structure_checks_passed",
-        "safetyDecision": null,
-        "reviewerRole": "automation_only_human_review_pending",
-        "reviewDate": "2026-09-28T12:00:00+08:00",
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T16:00:00+08:00",
         "sourceDecision": null
       },
       "runtime": {
@@ -426,4 +426,3 @@
     }
   ]
 }
-

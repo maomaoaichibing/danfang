@@ -1,7 +1,7 @@
 {
   "records": [
     {
-      "status": "safety_review",
+      "status": "ready",
       "author": "蛋房内容组",
       "methodRationale": "帮助区分事实、猜测与可控部分，不替用户判断现实，也不否定风险。",
       "riskNotes": [
@@ -10,10 +10,10 @@
         "不替用户作重要决定"
       ],
       "reviewEvidence": {
-        "editorialDecision": "automated_copy_and_structure_checks_passed",
-        "safetyDecision": null,
-        "reviewerRole": "automation_only_human_review_pending",
-        "reviewDate": "2026-09-28T12:00:00+08:00",
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T16:00:00+08:00",
         "sourceDecision": null
       },
       "runtime": {
@@ -44,7 +44,7 @@
       }
     },
     {
-      "status": "safety_review",
+      "status": "ready",
       "author": "蛋房内容组",
       "methodRationale": "帮助区分事实、猜测与可控部分，不替用户判断现实，也不否定风险。",
       "riskNotes": [
@@ -53,10 +53,10 @@
         "不替用户作重要决定"
       ],
       "reviewEvidence": {
-        "editorialDecision": "automated_copy_and_structure_checks_passed",
-        "safetyDecision": null,
-        "reviewerRole": "automation_only_human_review_pending",
-        "reviewDate": "2026-09-28T12:00:00+08:00",
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T16:00:00+08:00",
         "sourceDecision": null
       },
       "runtime": {
@@ -86,7 +86,7 @@
       }
     },
     {
-      "status": "safety_review",
+      "status": "ready",
       "author": "蛋房内容组",
       "methodRationale": "帮助区分事实、猜测与可控部分，不替用户判断现实，也不否定风险。",
       "riskNotes": [
@@ -95,10 +95,10 @@
         "不替用户作重要决定"
       ],
       "reviewEvidence": {
-        "editorialDecision": "automated_copy_and_structure_checks_passed",
-        "safetyDecision": null,
-        "reviewerRole": "automation_only_human_review_pending",
-        "reviewDate": "2026-09-28T12:00:00+08:00",
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T16:00:00+08:00",
         "sourceDecision": null
       },
       "runtime": {
@@ -128,7 +128,7 @@
       }
     },
     {
-      "status": "safety_review",
+      "status": "ready",
       "author": "蛋房内容组",
       "methodRationale": "帮助区分事实、猜测与可控部分，不替用户判断现实，也不否定风险。",
       "riskNotes": [
@@ -137,10 +137,10 @@
         "不替用户作重要决定"
       ],
       "reviewEvidence": {
-        "editorialDecision": "automated_copy_and_structure_checks_passed",
-        "safetyDecision": null,
-        "reviewerRole": "automation_only_human_review_pending",
-        "reviewDate": "2026-09-28T12:00:00+08:00",
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T16:00:00+08:00",
         "sourceDecision": null
       },
       "runtime": {
@@ -170,7 +170,7 @@
       }
     },
     {
-      "status": "safety_review",
+      "status": "ready",
       "author": "蛋房内容组",
       "methodRationale": "帮助区分事实、猜测与可控部分，不替用户判断现实，也不否定风险。",
       "riskNotes": [
@@ -179,10 +179,10 @@
         "不替用户作重要决定"
       ],
       "reviewEvidence": {
-        "editorialDecision": "automated_copy_and_structure_checks_passed",
-        "safetyDecision": null,
-        "reviewerRole": "automation_only_human_review_pending",
-        "reviewDate": "2026-09-28T12:00:00+08:00",
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T16:00:00+08:00",
         "sourceDecision": null
       },
       "runtime": {
@@ -212,7 +212,7 @@
       }
     },
     {
-      "status": "safety_review",
+      "status": "ready",
       "author": "蛋房内容组",
       "methodRationale": "帮助区分事实、猜测与可控部分，不替用户判断现实，也不否定风险。",
       "riskNotes": [
@@ -221,10 +221,10 @@
         "不替用户作重要决定"
       ],
       "reviewEvidence": {
-        "editorialDecision": "automated_copy_and_structure_checks_passed",
-        "safetyDecision": null,
-        "reviewerRole": "automation_only_human_review_pending",
-        "reviewDate": "2026-09-28T12:00:00+08:00",
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T16:00:00+08:00",
         "sourceDecision": null
       },
       "runtime": {
@@ -255,7 +255,7 @@
       }
     },
     {
-      "status": "safety_review",
+      "status": "ready",
       "author": "蛋房内容组",
       "methodRationale": "帮助区分事实、猜测与可控部分，不替用户判断现实，也不否定风险。",
       "riskNotes": [
@@ -264,10 +264,10 @@
         "不替用户作重要决定"
       ],
       "reviewEvidence": {
-        "editorialDecision": "automated_copy_and_structure_checks_passed",
-        "safetyDecision": null,
-        "reviewerRole": "automation_only_human_review_pending",
-        "reviewDate": "2026-09-28T12:00:00+08:00",
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T16:00:00+08:00",
         "sourceDecision": null
       },
       "runtime": {
@@ -298,7 +298,7 @@
       }
     },
     {
-      "status": "safety_review",
+      "status": "ready",
       "author": "蛋房内容组",
       "methodRationale": "帮助区分事实、猜测与可控部分，不替用户判断现实，也不否定风险。",
       "riskNotes": [
@@ -307,10 +307,10 @@
         "不替用户作重要决定"
       ],
       "reviewEvidence": {
-        "editorialDecision": "automated_copy_and_structure_checks_passed",
-        "safetyDecision": null,
-        "reviewerRole": "automation_only_human_review_pending",
-        "reviewDate": "2026-09-28T12:00:00+08:00",
+        "editorialDecision": "approved",
+        "safetyDecision": "approved",
+        "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
+        "reviewDate": "2026-09-28T16:00:00+08:00",
         "sourceDecision": null
       },
       "runtime": {
@@ -342,4 +342,3 @@
     }
   ]
 }
-

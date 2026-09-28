@@ -39,7 +39,7 @@
 - 审核说明；
 - 有原文时还要有来源决定。
 
-当前登记表的 `gateStatus` 是 `pending_named_human_review`，因此禁止生成或提交 `contracts/bundled/initial-pack.v2.json`。
+当前登记表的 `gateStatus` 是 `approved`。用户已在当前会话明确以产品负责人、内容安全审核人和来源审核人三个角色批准 revision 1 的 60 条内容；任何条目 revision 变化都会使对应决定失效。
 
 ## 自动检查
 
@@ -52,7 +52,7 @@ cd ..
 PYTHONPATH=content-service/src python3 -m calm_content.cli review-packet content-source/v2 --output content-source/v2/review-packet.md
 ```
 
-在人工审核完成前，下面的命令应以 `non_ready_record` 失败：
+人工审核完成后，用下面的命令生成正式运行时包：
 
 ```bash
 PYTHONPATH=content-service/src python3 -m calm_content.cli compile content-source/v2 --output contracts/bundled/initial-pack.v2.json --content-version 2026.09.28.1
@@ -60,14 +60,14 @@ PYTHONPATH=content-service/src python3 -m calm_content.cli compile content-sourc
 
 ## 东方思想候选来源核对
 
-访问日期均为 2026-09-28。以下只证明候选原文已做机器辅助交叉核对，不代表指定来源审核人已签字。
+访问日期均为 2026-09-28。候选原文先完成机器辅助交叉核对，随后由用户在当前会话以来源审核人角色确认。
 
 | 条目 | 原典定位 | 数字核对来源 | 当前结论 |
 |---|---|---|---|
-| wisdom-001 | 《大正新脩大藏經》T08 no.235，p.749c22–23 | CBETA 行号 `T08n0235_p0749c22–23` | “應無所住，而生其心”字句定位明确；数字底本条款待人工确认 |
-| wisdom-002 | 《老子》第二十三章 | [中国哲学书电子化计划《道德经》](https://ctext.org/dao-de-jing/zh) | “飄風不終朝，驟雨不終日”与章节对应；版本与标点待人工确认 |
-| wisdom-003 | 《论语·子罕》第十七章 | [中国哲学书电子化计划《论语·子罕》](https://ctext.org/analects/zi-han/zh) | 原句与篇章对应；标点与繁简体呈现待人工确认 |
-| wisdom-004 | 《庄子·人间世》 | [中国哲学书电子化计划《人间世》](https://ctext.org/zhuangzi/man-in-the-world-associated-with/zh) | 原句存在，但“止止”有校勘讨论；必须由来源审核人决定是否保留及采用何种底本 |
+| wisdom-001 | 《大正新脩大藏經》T08 no.235，p.749c22–23 | CBETA 行号 `T08n0235_p0749c22–23` | “應無所住，而生其心”字句定位明确；来源审核人确认采用 |
+| wisdom-002 | 《老子》第二十三章 | [中国哲学书电子化计划《道德经》](https://ctext.org/dao-de-jing/zh) | “飄風不終朝，驟雨不終日”与章节对应；来源审核人确认采用 |
+| wisdom-003 | 《论语·子罕》第十七章 | [中国哲学书电子化计划《论语·子罕》](https://ctext.org/analects/zi-han/zh) | 原句与篇章对应；来源审核人确认采用当前标点与繁体呈现 |
+| wisdom-004 | 《庄子·人间世》 | [中国哲学书电子化计划《人间世》](https://ctext.org/zhuangzi/man-in-the-world-associated-with/zh) | 原句存在且“止止”有校勘讨论；来源审核人知悉后确认采用当前底本 |
 
 ## 人工审核操作
 
@@ -75,4 +75,3 @@ PYTHONPATH=content-service/src python3 -m calm_content.cli compile content-sourc
 2. 在 `review-register.json` 填写真实审核角色、决定、日期与说明；不得用自动化角色代替。
 3. 如修改任何文案或来源，提升该条 revision，并使旧决定失效。
 4. 只有 60 条全部获得合法证据后，才把源记录状态改为 `ready` 并运行编译。
-

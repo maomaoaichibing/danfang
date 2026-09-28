@@ -1,12 +1,12 @@
 from __future__ import annotations
 
 from collections import Counter
+import json
 from pathlib import Path
 
-import pytest
-
 from calm_content.compiler import DEFAULT_METHOD_WEIGHTS, compile_ready, load_editorial_files
-from calm_content.contract import ContentMethod, ContractError, MomentTemplate
+from calm_content.contract import ContentMethod, MomentTemplate, RuntimeGuidedItem, decode_pack
+from calm_content.editorial import EditorialStatus
 from calm_content.editorial import validate_editorial
 from calm_content.language_lint import lint_record
 from calm_content.validation import ALLOWED_PALETTES, ALLOWED_STATES, ALLOWED_VISUAL_ANCHORS
@@ -53,10 +53,48 @@ def test_editorial_library_has_exact_approved_quota_and_coverage() -> None:
     assert all(lint_record(record) == () for record in records)
 
 
-def test_unreviewed_library_cannot_compile_as_a_runtime_pack() -> None:
+def test_reviewed_library_compiles_deterministically_without_editorial_metadata() -> None:
     records = load_editorial_files(SOURCE_FILES)
 
-    with pytest.raises(ContractError) as caught:
-        compile_ready(records, "2026.09.28.1", DEFAULT_METHOD_WEIGHTS)
+    first = compile_ready(records, "2026.09.28.1", DEFAULT_METHOD_WEIGHTS)
+    second = compile_ready(records, "2026.09.28.1", DEFAULT_METHOD_WEIGHTS)
+    pack = decode_pack(first)
 
-    assert caught.value.code == "non_ready_record"
+    assert first == second
+    assert len(pack.items) == 60
+    assert all(record.status is EditorialStatus.READY for record in records)
+    assert b"reviewEvidence" not in first
+    assert b"methodRationale" not in first
+    assert b"riskNotes" not in first
+    assert all(
+        item.source is not None
+        and all(
+            (
+                item.source.title.strip(),
+                item.source.original_text.strip(),
+                item.source.citation.strip(),
+                item.source.rights.strip(),
+            )
+        )
+        for item in pack.items
+        if isinstance(item, RuntimeGuidedItem) and item.method is ContentMethod.EASTERN_THOUGHT
+    )
+    assert len(json.loads(first)["items"]) == 60
+
+
+def test_review_register_contains_human_decisions_for_every_revision() -> None:
+    register = json.loads((SOURCE_DIR / "review-register.json").read_bytes())
+
+    assert register["gateStatus"] == "approved"
+    assert len(register["items"]) == 60
+    assert all(item["currentStatus"] == "ready" for item in register["items"])
+    assert all(item["humanReview"]["editorialDecision"] == "approved" for item in register["items"])
+    assert all(item["humanReview"]["safetyDecision"] == "approved" for item in register["items"])
+    assert all(item["humanReview"]["reviewerRole"] for item in register["items"])
+    assert all(item["humanReview"]["reviewDate"] for item in register["items"])
+    assert all(item["humanReview"]["note"] for item in register["items"])
+    assert all(
+        not item["sourceReviewRequired"]
+        or item["humanReview"]["sourceDecision"] == "approved"
+        for item in register["items"]
+    )
