@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-labelledby="title desc">
+  <title id="title">蛋房圆润房屋应用图标</title>
+  <desc id="desc">暖纸色圆角底板上的灰绿色圆润鸡蛋房屋。</desc>
+  <rect width="1024" height="1024" rx="224" fill="#F4EFE5"/>
+  <g transform="translate(117.76 117.76) scale(.77)">
+    <path fill="#AEB8B1" fill-rule="evenodd" d="M512 112C545 112 574 131 603 157L779 317C827 361 854 424 854 491V778C854 854 792 916 716 916H308C232 916 170 854 170 778V491C170 424 197 361 245 317L421 157C450 131 479 112 512 112ZM512 548C445 548 394 600 394 668V916H630V668C630 600 579 548 512 548Z"/>
+  </g>
+</svg>

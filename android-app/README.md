@@ -11,6 +11,10 @@
 - 故障回退：`active -> previous -> bundled`，所以首次离线也能使用。
 - 无障碍：提供稳定的语义顺序、最小 48dp 原文触点、减少动态效果下的静止圆圈与可读阶段提示。
 
+## 品牌图标
+
+启动器图标使用暖米色背景上的灰绿色蛋形小屋，并提供普通、圆形和 Android 13 单色主题图标。可编辑源文件保存在 `brand/danfang-launcher-icon.svg`；Android 运行资源由 `res/drawable/ic_launcher_*` 与 `res/mipmap-anydpi-v*/ic_launcher*` 提供。
+
 ## 构建
 
 要求 JDK 17 与 Android SDK 36。当前依赖固定在与 `compileSdk 36` / AGP 8.12 兼容的版本；不要直接升级到要求 SDK 37 或 AGP 9.1 的新版 Compose/Lifecycle 组合。

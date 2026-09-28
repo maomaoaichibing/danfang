@@ -36,3 +36,14 @@
 ## 证据边界
 
 本记录证明代码、自动化测试、Lint、Debug 构建、本地内容服务和 Android API 35 模拟器链路。未进行实体 Android 手机安装与人工视觉验收，未配置生产域名或云端服务，未生成正式签名包，未提交 Google Play，也未证明商店审核或线上发布。
+
+## 品牌图标增量验收
+
+- 验收时间：2026-09-28 17:23（Asia/Shanghai）。
+- 将已确认的圆润蛋形房屋 SVG 集成为普通、圆形和 Android 13 单色主题启动器图标。
+- TDD RED：新增品牌测试在 API 35 上因 `applicationInfo.icon == 0` 明确失败。
+- TDD GREEN：同一测试读取到自适应、圆形和单色图层后通过。
+- 完整 Android 验证：单元测试、Lint、Debug APK 构建与 API 35 模拟器 30 项仪器测试一次通过，0 跳过、0 失败；`BUILD SUCCESSFUL`，耗时 53 秒。
+- `aapt dump badging` 确认应用标签为“蛋房”，APK 图标解析为 `res/mipmap-anydpi-v33/ic_launcher.xml`。
+- 在 `CalmMomentApi35` 应用抽屉人工检查了圆形裁切、安全区、颜色和“蛋房”标签。
+- 更新后的 Debug APK SHA-256：`1b1592bb806caf4b4f86728d590be5635db057b3201caa825c34a0638d6b84f3`；它取代上文同一路径下较早的 Debug APK 构建。
