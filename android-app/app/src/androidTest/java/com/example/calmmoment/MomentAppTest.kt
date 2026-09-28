@@ -98,6 +98,7 @@ class MomentAppTest {
 
         composeRule.onNodeWithText("念头会经过。").assertIsDisplayed()
         composeRule.onNodeWithText("感受双脚。").assertIsDisplayed()
+        composeRule.onNodeWithText("需要更多帮助").assertIsDisplayed()
     }
 
     @Test

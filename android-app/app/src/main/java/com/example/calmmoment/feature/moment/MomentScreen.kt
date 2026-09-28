@@ -34,19 +34,27 @@ fun MomentScreen(
             modifier = modifier.testTag("moment-error"),
         )
         is MomentUiState.Ready -> when (RendererRegistry.rendererFor(state.item)) {
-            RendererKind.BREATHING -> BreathingMoment(
-                item = state.item as BreathingItem,
-                reduceMotion = reduceMotion,
-                modifier = modifier,
-            )
-            RendererKind.REFLECTION -> ReflectionMoment(
-                item = state.item as ReflectionItem,
-                modifier = modifier,
-            )
             RendererKind.UNSUPPORTED -> QuietFallback(
                 text = "这一刻，先停一下。我们正在准备内容。",
                 modifier = modifier.testTag("moment-unsupported"),
             )
+            else -> Box(modifier = modifier.fillMaxSize()) {
+                MomentFrame(
+                    itemId = state.item.id,
+                    paletteId = requireNotNull(state.item.paletteId),
+                ) {
+                    when (RendererRegistry.rendererFor(state.item)) {
+                        RendererKind.BREATHING -> BreathingMoment(
+                            item = state.item as BreathingItem,
+                            reduceMotion = reduceMotion,
+                        )
+                        RendererKind.REFLECTION -> ReflectionMoment(
+                            item = state.item as ReflectionItem,
+                        )
+                        RendererKind.UNSUPPORTED -> Unit
+                    }
+                }
+            }
         }
     }
 }

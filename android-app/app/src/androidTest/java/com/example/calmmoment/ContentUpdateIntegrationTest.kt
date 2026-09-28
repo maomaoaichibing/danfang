@@ -4,6 +4,7 @@ import androidx.test.platform.app.InstrumentationRegistry
 import com.example.calmmoment.core.model.ContentDecoder
 import com.example.calmmoment.core.model.ContentItem
 import com.example.calmmoment.core.model.ContentPack
+import com.example.calmmoment.core.model.MomentTemplate
 import com.example.calmmoment.data.content.BundledContentSource
 import com.example.calmmoment.data.content.CachedPackStore
 import com.example.calmmoment.data.content.ContentRepository
@@ -114,9 +115,9 @@ class ContentUpdateIntegrationTest {
 private object FirstEligibleSelector : ContentSelector {
     override fun select(
         pack: ContentPack,
-        supportedTypes: Set<String>,
+        supportedTemplates: Set<MomentTemplate>,
         previousItemId: String?,
-    ): ContentItem = pack.items.first { it.type in supportedTypes && it.enabled }
+    ): ContentItem = pack.items.first { it.template in supportedTemplates && it.enabled }
 }
 
 private class MemorySessionStore : SessionStore {
