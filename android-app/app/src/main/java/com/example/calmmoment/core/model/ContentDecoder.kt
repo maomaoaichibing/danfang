@@ -1,6 +1,7 @@
 package com.example.calmmoment.core.model
 
 import java.time.Instant
+import java.time.OffsetDateTime
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
@@ -305,8 +306,7 @@ private fun JsonObject.requiredBoolean(key: String, path: String): Boolean {
 private fun JsonObject.requiredInstant(key: String, path: String): Instant =
     try {
         val raw = requiredString(key, path)
-        val normalized = if (raw.endsWith("+00:00")) raw.dropLast(6) + "Z" else raw
-        Instant.parse(normalized)
+        OffsetDateTime.parse(raw).toInstant()
     } catch (error: ContentDecodingException) {
         throw error
     } catch (error: Exception) {

@@ -17,4 +17,15 @@ class ContentDecoderDeviceCompatibilityTest {
         assertEquals(24, pack.items.size)
         assertEquals(Instant.parse("2026-09-01T00:00:00Z"), pack.items.first().validFrom)
     }
+
+    @Test
+    fun bundledPositiveUtcOffsetsDecodeOnSupportedAndroidVersions() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val bytes = context.assets.open("initial-pack.v2.json").use { it.readBytes() }
+
+        val pack = ContentDecoder.decodePack(bytes)
+
+        assertEquals(60, pack.items.size)
+        assertEquals(Instant.parse("2026-09-27T16:00:00Z"), pack.items.first().validFrom)
+    }
 }

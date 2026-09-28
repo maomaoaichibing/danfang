@@ -2,6 +2,7 @@ package com.example.calmmoment
 
 import android.os.Bundle
 import android.provider.Settings
+import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.addCallback
 import androidx.activity.compose.setContent
@@ -25,6 +26,8 @@ class MainActivity : ComponentActivity() {
             assets.open("initial-pack.v2.json").use { stream ->
                 ContentDecoder.decodePack(stream.readBytes()).items
             }
+        }.onFailure { error ->
+            Log.e("ContentReview", "Unable to load bundled review content", error)
         }.getOrDefault(emptyList())
     }
     private var hasEnteredForeground = false
