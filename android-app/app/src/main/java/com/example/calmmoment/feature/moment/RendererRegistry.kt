@@ -2,19 +2,31 @@ package com.example.calmmoment.feature.moment
 
 import com.example.calmmoment.core.model.BreathingItem
 import com.example.calmmoment.core.model.ContentItem
-import com.example.calmmoment.core.model.ReflectionItem
+import com.example.calmmoment.core.model.GuidedItem
+import com.example.calmmoment.core.model.MomentTemplate
 import com.example.calmmoment.core.model.UnsupportedItem
 
 enum class RendererKind {
-    BREATHING,
+    BREATH_ORB,
+    SENSORY_FOCUS,
+    BODY_RELEASE,
     REFLECTION,
     UNSUPPORTED,
 }
 
 object RendererRegistry {
     fun rendererFor(item: ContentItem): RendererKind = when (item) {
-        is BreathingItem -> RendererKind.BREATHING
-        is ReflectionItem -> RendererKind.REFLECTION
+        is BreathingItem -> if (item.template == MomentTemplate.BREATH_ORB) {
+            RendererKind.BREATH_ORB
+        } else {
+            RendererKind.UNSUPPORTED
+        }
+        is GuidedItem -> when (item.template) {
+            MomentTemplate.SENSORY_FOCUS -> RendererKind.SENSORY_FOCUS
+            MomentTemplate.BODY_RELEASE -> RendererKind.BODY_RELEASE
+            MomentTemplate.REFLECTION, MomentTemplate.WISDOM -> RendererKind.REFLECTION
+            MomentTemplate.BREATH_ORB -> RendererKind.UNSUPPORTED
+        }
         is UnsupportedItem -> RendererKind.UNSUPPORTED
     }
 }

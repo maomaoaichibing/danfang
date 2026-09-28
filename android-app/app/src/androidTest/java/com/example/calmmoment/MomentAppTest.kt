@@ -42,7 +42,7 @@ class MomentAppTest {
     @Test
     fun registryAndScreenDispatchBreathing() {
         val item = breathing()
-        assertEquals(RendererKind.BREATHING, RendererRegistry.rendererFor(item))
+        assertEquals(RendererKind.BREATH_ORB, RendererRegistry.rendererFor(item))
         composeRule.mainClock.autoAdvance = false
         composeRule.setContent {
             CalmMomentTheme {

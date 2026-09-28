@@ -15,7 +15,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.example.calmmoment.core.model.BreathingItem
 import com.example.calmmoment.core.model.ReflectionItem
+import com.example.calmmoment.feature.body.BodyReleaseMoment
 import com.example.calmmoment.feature.breathing.BreathingMoment
+import com.example.calmmoment.feature.grounding.SensoryFocusMoment
 import com.example.calmmoment.feature.reflection.ReflectionMoment
 
 @Composable
@@ -44,8 +46,16 @@ fun MomentScreen(
                     paletteId = requireNotNull(state.item.paletteId),
                 ) {
                     when (RendererRegistry.rendererFor(state.item)) {
-                        RendererKind.BREATHING -> BreathingMoment(
+                        RendererKind.BREATH_ORB -> BreathingMoment(
                             item = state.item as BreathingItem,
+                            reduceMotion = reduceMotion,
+                        )
+                        RendererKind.SENSORY_FOCUS -> SensoryFocusMoment(
+                            item = state.item as ReflectionItem,
+                            reduceMotion = reduceMotion,
+                        )
+                        RendererKind.BODY_RELEASE -> BodyReleaseMoment(
+                            item = state.item as ReflectionItem,
                             reduceMotion = reduceMotion,
                         )
                         RendererKind.REFLECTION -> ReflectionMoment(

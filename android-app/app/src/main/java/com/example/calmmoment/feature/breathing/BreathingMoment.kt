@@ -1,6 +1,5 @@
 package com.example.calmmoment.feature.breathing
 
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -35,6 +34,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.example.calmmoment.core.model.BreathingItem
+import com.example.calmmoment.feature.moment.VisualAnchor
 import com.example.calmmoment.ui.theme.PaletteRegistry
 
 @Composable
@@ -109,7 +109,7 @@ fun BreathingMoment(
         }
         val verticalPadding = if (compact) 12.dp else 40.dp
         val circleGap = if (compact) 14.dp else 30.dp
-        val supportGap = if (compact) 10.dp else 18.dp
+        val supportGap = if (compact) 6.dp else 14.dp
         val phaseStyle = if (compact) {
             MaterialTheme.typography.titleLarge.copy(fontSize = 20.sp, lineHeight = 28.sp)
         } else {
@@ -125,13 +125,23 @@ fun BreathingMoment(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
         ) {
+            Text(
+                text = item.mainText,
+                color = palette.primaryText,
+                style = supportStyle,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.testTag("breathing-main"),
+            )
+            Spacer(Modifier.height(if (compact) 8.dp else 18.dp))
             Box(
                 modifier = Modifier
                     .size(circleContainerSize)
                     .testTag("breathing-circle"),
                 contentAlignment = Alignment.Center,
             ) {
-                Canvas(
+                VisualAnchor(
+                    anchorId = item.visualAnchorId,
+                    reduceMotion = reduceMotion,
                     modifier = Modifier
                         .size(circleSize)
                         .then(
@@ -143,9 +153,7 @@ fun BreathingMoment(
                                     .testTag("breathing-circle-animated")
                             },
                         ),
-                ) {
-                    drawCircle(color = palette.circle.copy(alpha = 0.72f))
-                }
+                )
             }
             Spacer(Modifier.height(circleGap))
             Text(
@@ -157,10 +165,19 @@ fun BreathingMoment(
             )
             Spacer(Modifier.height(supportGap))
             Text(
+                text = item.instructionText,
+                color = palette.secondaryText,
+                style = supportStyle,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.testTag("breathing-instruction"),
+            )
+            Spacer(Modifier.height(supportGap))
+            Text(
                 text = item.supportText,
                 color = palette.secondaryText,
                 style = supportStyle,
                 textAlign = TextAlign.Center,
+                modifier = Modifier.testTag("breathing-support"),
             )
         }
     }

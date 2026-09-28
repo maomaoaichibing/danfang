@@ -13,6 +13,7 @@ import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.LifecycleRegistry
@@ -43,6 +44,12 @@ class BreathingMomentTest {
         composeRule.onNodeWithTag("breathing-practice")
             .assertContentDescriptionEquals("呼吸练习")
         composeRule.onNodeWithTag("breathing-circle-animated").assertExists()
+        composeRule.onAllNodesWithText("先把这一口气放慢。").assertCountEquals(1)
+        composeRule.onAllNodesWithText("跟着圆圈，舒服地呼吸。").assertCountEquals(1)
+        composeRule.onNodeWithText("如果不舒服，就停下，回到自然呼吸。").assertIsDisplayed()
+        listOf("完成", "得分", "进度").forEach { label ->
+            composeRule.onAllNodesWithText(label, substring = true).assertCountEquals(0)
+        }
     }
 
     @Test
@@ -103,7 +110,7 @@ class BreathingMomentTest {
 
         composeRule.onNodeWithTag("breathing-circle").assertIsDisplayed()
         composeRule.onNodeWithTag("breathing-phase").assertIsDisplayed()
-        composeRule.onNodeWithText("让这一轮呼吸自然完成。").assertIsDisplayed()
+        composeRule.onNodeWithText("如果不舒服，就停下，回到自然呼吸。").assertIsDisplayed()
     }
 
     private fun item() = BreathingItem(
@@ -117,7 +124,10 @@ class BreathingMomentTest {
         exhaleSeconds = 6,
         inhaleText = "吸气",
         exhaleText = "呼气",
-        supportText = "让这一轮呼吸自然完成。",
+        supportText = "如果不舒服，就停下，回到自然呼吸。",
+        mainText = "先把这一口气放慢。",
+        instructionText = "跟着圆圈，舒服地呼吸。",
+        cycles = 4,
     )
 }
 
