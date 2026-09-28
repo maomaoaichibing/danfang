@@ -1,0 +1,429 @@
+{
+  "records": [
+    {
+      "status": "safety_review",
+      "author": "蛋房内容组",
+      "methodRationale": "用单一感官线索把注意力带回当前环境，减少继续追随脑内循环的负担。",
+      "riskNotes": [
+        "不把感官练习描述为治疗",
+        "不要求用户忽视现实危险",
+        "内容可在普通环境中跳过而无失败含义"
+      ],
+      "reviewEvidence": {
+        "editorialDecision": "automated_copy_and_structure_checks_passed",
+        "safetyDecision": null,
+        "reviewerRole": "automation_only_human_review_pending",
+        "reviewDate": "2026-09-28T12:00:00+08:00",
+        "sourceDecision": null
+      },
+      "runtime": {
+        "id": "sensory-001",
+        "revision": 1,
+        "template": "sensory_focus",
+        "method": "sensory_grounding",
+        "states": [
+          "rumination"
+        ],
+        "intensity": "gentle",
+        "durationSeconds": 25,
+        "randomSafe": true,
+        "enabled": true,
+        "validFrom": "2026-09-28T00:00:00+08:00",
+        "validUntil": null,
+        "presentation": {
+          "paletteId": "warm-paper-sage",
+          "visualAnchorId": "three-soft-dots"
+        },
+        "content": {
+          "mainText": "此刻，先回到你所在的地方。",
+          "instructionText": "慢慢找出视野里三种不同的颜色。",
+          "supportText": null
+        },
+        "source": null
+      }
+    },
+    {
+      "status": "safety_review",
+      "author": "蛋房内容组",
+      "methodRationale": "用单一感官线索把注意力带回当前环境，减少继续追随脑内循环的负担。",
+      "riskNotes": [
+        "不把感官练习描述为治疗",
+        "不要求用户忽视现实危险",
+        "内容可在普通环境中跳过而无失败含义"
+      ],
+      "reviewEvidence": {
+        "editorialDecision": "automated_copy_and_structure_checks_passed",
+        "safetyDecision": null,
+        "reviewerRole": "automation_only_human_review_pending",
+        "reviewDate": "2026-09-28T12:00:00+08:00",
+        "sourceDecision": null
+      },
+      "runtime": {
+        "id": "sensory-002",
+        "revision": 1,
+        "template": "sensory_focus",
+        "method": "sensory_grounding",
+        "states": [
+          "loss_of_control",
+          "tension"
+        ],
+        "intensity": "gentle",
+        "durationSeconds": 25,
+        "randomSafe": true,
+        "enabled": true,
+        "validFrom": "2026-09-28T00:00:00+08:00",
+        "validUntil": null,
+        "presentation": {
+          "paletteId": "warm-paper-stone",
+          "visualAnchorId": "quiet-line"
+        },
+        "content": {
+          "mainText": "地面正在接住你的重量。",
+          "instructionText": "感觉双脚与地面接触最清楚的地方。",
+          "supportText": "不需要改变姿势。"
+        },
+        "source": null
+      }
+    },
+    {
+      "status": "safety_review",
+      "author": "蛋房内容组",
+      "methodRationale": "用单一感官线索把注意力带回当前环境，减少继续追随脑内循环的负担。",
+      "riskNotes": [
+        "不把感官练习描述为治疗",
+        "不要求用户忽视现实危险",
+        "内容可在普通环境中跳过而无失败含义"
+      ],
+      "reviewEvidence": {
+        "editorialDecision": "automated_copy_and_structure_checks_passed",
+        "safetyDecision": null,
+        "reviewerRole": "automation_only_human_review_pending",
+        "reviewDate": "2026-09-28T12:00:00+08:00",
+        "sourceDecision": null
+      },
+      "runtime": {
+        "id": "sensory-003",
+        "revision": 1,
+        "template": "sensory_focus",
+        "method": "sensory_grounding",
+        "states": [
+          "uncertainty"
+        ],
+        "intensity": "gentle",
+        "durationSeconds": 25,
+        "randomSafe": true,
+        "enabled": true,
+        "validFrom": "2026-09-28T00:00:00+08:00",
+        "validUntil": null,
+        "presentation": {
+          "paletteId": "warm-paper-mist",
+          "visualAnchorId": "soft-ripple"
+        },
+        "content": {
+          "mainText": "周围还有正在发生的声音。",
+          "instructionText": "听一听此刻离你最远的声音。",
+          "supportText": null
+        },
+        "source": null
+      }
+    },
+    {
+      "status": "safety_review",
+      "author": "蛋房内容组",
+      "methodRationale": "用单一感官线索把注意力带回当前环境，减少继续追随脑内循环的负担。",
+      "riskNotes": [
+        "不把感官练习描述为治疗",
+        "不要求用户忽视现实危险",
+        "内容可在普通环境中跳过而无失败含义"
+      ],
+      "reviewEvidence": {
+        "editorialDecision": "automated_copy_and_structure_checks_passed",
+        "safetyDecision": null,
+        "reviewerRole": "automation_only_human_review_pending",
+        "reviewDate": "2026-09-28T12:00:00+08:00",
+        "sourceDecision": null
+      },
+      "runtime": {
+        "id": "sensory-004",
+        "revision": 1,
+        "template": "sensory_focus",
+        "method": "sensory_grounding",
+        "states": [
+          "fatigue"
+        ],
+        "intensity": "gentle",
+        "durationSeconds": 20,
+        "randomSafe": true,
+        "enabled": true,
+        "validFrom": "2026-09-28T00:00:00+08:00",
+        "validUntil": null,
+        "presentation": {
+          "paletteId": "warm-paper-ink",
+          "visualAnchorId": "small-clear-space"
+        },
+        "content": {
+          "mainText": "让眼睛停在一个安静的细节上。",
+          "instructionText": "找一处光和影交界的地方。",
+          "supportText": null
+        },
+        "source": null
+      }
+    },
+    {
+      "status": "safety_review",
+      "author": "蛋房内容组",
+      "methodRationale": "用单一感官线索把注意力带回当前环境，减少继续追随脑内循环的负担。",
+      "riskNotes": [
+        "不把感官练习描述为治疗",
+        "不要求用户忽视现实危险",
+        "内容可在普通环境中跳过而无失败含义"
+      ],
+      "reviewEvidence": {
+        "editorialDecision": "automated_copy_and_structure_checks_passed",
+        "safetyDecision": null,
+        "reviewerRole": "automation_only_human_review_pending",
+        "reviewDate": "2026-09-28T12:00:00+08:00",
+        "sourceDecision": null
+      },
+      "runtime": {
+        "id": "sensory-005",
+        "revision": 1,
+        "template": "sensory_focus",
+        "method": "sensory_grounding",
+        "states": [
+          "tension"
+        ],
+        "intensity": "gentle",
+        "durationSeconds": 25,
+        "randomSafe": true,
+        "enabled": true,
+        "validFrom": "2026-09-28T00:00:00+08:00",
+        "validUntil": null,
+        "presentation": {
+          "paletteId": "warm-paper-sage",
+          "visualAnchorId": "soft-cloud"
+        },
+        "content": {
+          "mainText": "皮肤知道此刻的温度。",
+          "instructionText": "留意空气碰到脸或手的一小处。",
+          "supportText": null
+        },
+        "source": null
+      }
+    },
+    {
+      "status": "safety_review",
+      "author": "蛋房内容组",
+      "methodRationale": "用单一感官线索把注意力带回当前环境，减少继续追随脑内循环的负担。",
+      "riskNotes": [
+        "不把感官练习描述为治疗",
+        "不要求用户忽视现实危险",
+        "内容可在普通环境中跳过而无失败含义"
+      ],
+      "reviewEvidence": {
+        "editorialDecision": "automated_copy_and_structure_checks_passed",
+        "safetyDecision": null,
+        "reviewerRole": "automation_only_human_review_pending",
+        "reviewDate": "2026-09-28T12:00:00+08:00",
+        "sourceDecision": null
+      },
+      "runtime": {
+        "id": "sensory-006",
+        "revision": 1,
+        "template": "sensory_focus",
+        "method": "sensory_grounding",
+        "states": [
+          "rumination",
+          "uncertainty"
+        ],
+        "intensity": "gentle",
+        "durationSeconds": 25,
+        "randomSafe": true,
+        "enabled": true,
+        "validFrom": "2026-09-28T00:00:00+08:00",
+        "validUntil": null,
+        "presentation": {
+          "paletteId": "warm-paper-stone",
+          "visualAnchorId": "split-lines"
+        },
+        "content": {
+          "mainText": "眼前的物体有它自己的边界。",
+          "instructionText": "沿着一个物体的轮廓看一遍。",
+          "supportText": null
+        },
+        "source": null
+      }
+    },
+    {
+      "status": "safety_review",
+      "author": "蛋房内容组",
+      "methodRationale": "用单一感官线索把注意力带回当前环境，减少继续追随脑内循环的负担。",
+      "riskNotes": [
+        "不把感官练习描述为治疗",
+        "不要求用户忽视现实危险",
+        "内容可在普通环境中跳过而无失败含义"
+      ],
+      "reviewEvidence": {
+        "editorialDecision": "automated_copy_and_structure_checks_passed",
+        "safetyDecision": null,
+        "reviewerRole": "automation_only_human_review_pending",
+        "reviewDate": "2026-09-28T12:00:00+08:00",
+        "sourceDecision": null
+      },
+      "runtime": {
+        "id": "sensory-007",
+        "revision": 1,
+        "template": "sensory_focus",
+        "method": "sensory_grounding",
+        "states": [
+          "loneliness"
+        ],
+        "intensity": "gentle",
+        "durationSeconds": 20,
+        "randomSafe": true,
+        "enabled": true,
+        "validFrom": "2026-09-28T00:00:00+08:00",
+        "validUntil": null,
+        "presentation": {
+          "paletteId": "warm-paper-mist",
+          "visualAnchorId": "warm-glow"
+        },
+        "content": {
+          "mainText": "你和此刻的空间仍有接触。",
+          "instructionText": "感受衣服碰到肩膀的一处。",
+          "supportText": null
+        },
+        "source": null
+      }
+    },
+    {
+      "status": "safety_review",
+      "author": "蛋房内容组",
+      "methodRationale": "用单一感官线索把注意力带回当前环境，减少继续追随脑内循环的负担。",
+      "riskNotes": [
+        "不把感官练习描述为治疗",
+        "不要求用户忽视现实危险",
+        "内容可在普通环境中跳过而无失败含义"
+      ],
+      "reviewEvidence": {
+        "editorialDecision": "automated_copy_and_structure_checks_passed",
+        "safetyDecision": null,
+        "reviewerRole": "automation_only_human_review_pending",
+        "reviewDate": "2026-09-28T12:00:00+08:00",
+        "sourceDecision": null
+      },
+      "runtime": {
+        "id": "sensory-008",
+        "revision": 1,
+        "template": "sensory_focus",
+        "method": "sensory_grounding",
+        "states": [
+          "loss_of_control"
+        ],
+        "intensity": "gentle",
+        "durationSeconds": 20,
+        "randomSafe": true,
+        "enabled": true,
+        "validFrom": "2026-09-28T00:00:00+08:00",
+        "validUntil": null,
+        "presentation": {
+          "paletteId": "warm-paper-ink",
+          "visualAnchorId": "small-clear-space"
+        },
+        "content": {
+          "mainText": "先把世界缩小到眼前。",
+          "instructionText": "看清离你最近的一件东西。",
+          "supportText": "只看它此刻的形状。"
+        },
+        "source": null
+      }
+    },
+    {
+      "status": "safety_review",
+      "author": "蛋房内容组",
+      "methodRationale": "用单一感官线索把注意力带回当前环境，减少继续追随脑内循环的负担。",
+      "riskNotes": [
+        "不把感官练习描述为治疗",
+        "不要求用户忽视现实危险",
+        "内容可在普通环境中跳过而无失败含义"
+      ],
+      "reviewEvidence": {
+        "editorialDecision": "automated_copy_and_structure_checks_passed",
+        "safetyDecision": null,
+        "reviewerRole": "automation_only_human_review_pending",
+        "reviewDate": "2026-09-28T12:00:00+08:00",
+        "sourceDecision": null
+      },
+      "runtime": {
+        "id": "sensory-009",
+        "revision": 1,
+        "template": "sensory_focus",
+        "method": "sensory_grounding",
+        "states": [
+          "self_criticism",
+          "rumination"
+        ],
+        "intensity": "gentle",
+        "durationSeconds": 25,
+        "randomSafe": true,
+        "enabled": true,
+        "validFrom": "2026-09-28T00:00:00+08:00",
+        "validUntil": null,
+        "presentation": {
+          "paletteId": "warm-paper-sage",
+          "visualAnchorId": "soft-ripple"
+        },
+        "content": {
+          "mainText": "声音来了，也会离开。",
+          "instructionText": "听完一个声音从出现到消失。",
+          "supportText": null
+        },
+        "source": null
+      }
+    },
+    {
+      "status": "safety_review",
+      "author": "蛋房内容组",
+      "methodRationale": "用单一感官线索把注意力带回当前环境，减少继续追随脑内循环的负担。",
+      "riskNotes": [
+        "不把感官练习描述为治疗",
+        "不要求用户忽视现实危险",
+        "内容可在普通环境中跳过而无失败含义"
+      ],
+      "reviewEvidence": {
+        "editorialDecision": "automated_copy_and_structure_checks_passed",
+        "safetyDecision": null,
+        "reviewerRole": "automation_only_human_review_pending",
+        "reviewDate": "2026-09-28T12:00:00+08:00",
+        "sourceDecision": null
+      },
+      "runtime": {
+        "id": "sensory-010",
+        "revision": 1,
+        "template": "sensory_focus",
+        "method": "sensory_grounding",
+        "states": [
+          "fatigue",
+          "uncertainty"
+        ],
+        "intensity": "gentle",
+        "durationSeconds": 20,
+        "randomSafe": true,
+        "enabled": true,
+        "validFrom": "2026-09-28T00:00:00+08:00",
+        "validUntil": null,
+        "presentation": {
+          "paletteId": "warm-paper-mist",
+          "visualAnchorId": "three-soft-dots"
+        },
+        "content": {
+          "mainText": "先让目光有一个落点。",
+          "instructionText": "选一个颜色柔和的地方看几秒。",
+          "supportText": null
+        },
+        "source": null
+      }
+    }
+  ]
+}
+

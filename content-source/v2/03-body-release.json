@@ -1,0 +1,346 @@
+{
+  "records": [
+    {
+      "status": "safety_review",
+      "author": "蛋房内容组",
+      "methodRationale": "只邀请觉察并减少一小处多余用力，不解释症状，也不要求全身放松。",
+      "riskNotes": [
+        "不诊断疼痛或身体问题",
+        "不要求拉伸或强行放松",
+        "不适合时可不执行"
+      ],
+      "reviewEvidence": {
+        "editorialDecision": "automated_copy_and_structure_checks_passed",
+        "safetyDecision": null,
+        "reviewerRole": "automation_only_human_review_pending",
+        "reviewDate": "2026-09-28T12:00:00+08:00",
+        "sourceDecision": null
+      },
+      "runtime": {
+        "id": "body-001",
+        "revision": 1,
+        "template": "body_release",
+        "method": "body_release",
+        "states": [
+          "tension"
+        ],
+        "intensity": "gentle",
+        "durationSeconds": 25,
+        "randomSafe": true,
+        "enabled": true,
+        "validFrom": "2026-09-28T00:00:00+08:00",
+        "validUntil": null,
+        "presentation": {
+          "paletteId": "warm-paper-stone",
+          "visualAnchorId": "soft-jaw-line"
+        },
+        "content": {
+          "mainText": "身体可能还在替你用力。",
+          "instructionText": "呼气时，让下颌少咬紧一点。",
+          "supportText": "只减少一点，不需要完全放松。"
+        },
+        "source": null
+      }
+    },
+    {
+      "status": "safety_review",
+      "author": "蛋房内容组",
+      "methodRationale": "只邀请觉察并减少一小处多余用力，不解释症状，也不要求全身放松。",
+      "riskNotes": [
+        "不诊断疼痛或身体问题",
+        "不要求拉伸或强行放松",
+        "不适合时可不执行"
+      ],
+      "reviewEvidence": {
+        "editorialDecision": "automated_copy_and_structure_checks_passed",
+        "safetyDecision": null,
+        "reviewerRole": "automation_only_human_review_pending",
+        "reviewDate": "2026-09-28T12:00:00+08:00",
+        "sourceDecision": null
+      },
+      "runtime": {
+        "id": "body-002",
+        "revision": 1,
+        "template": "body_release",
+        "method": "body_release",
+        "states": [
+          "tension",
+          "loss_of_control"
+        ],
+        "intensity": "gentle",
+        "durationSeconds": 25,
+        "randomSafe": true,
+        "enabled": true,
+        "validFrom": "2026-09-28T00:00:00+08:00",
+        "validUntil": null,
+        "presentation": {
+          "paletteId": "warm-paper-sage",
+          "visualAnchorId": "quiet-line"
+        },
+        "content": {
+          "mainText": "肩膀也许还提着一件事。",
+          "instructionText": "让双肩向下回落一点点。",
+          "supportText": "不舒服就保持原样。"
+        },
+        "source": null
+      }
+    },
+    {
+      "status": "safety_review",
+      "author": "蛋房内容组",
+      "methodRationale": "只邀请觉察并减少一小处多余用力，不解释症状，也不要求全身放松。",
+      "riskNotes": [
+        "不诊断疼痛或身体问题",
+        "不要求拉伸或强行放松",
+        "不适合时可不执行"
+      ],
+      "reviewEvidence": {
+        "editorialDecision": "automated_copy_and_structure_checks_passed",
+        "safetyDecision": null,
+        "reviewerRole": "automation_only_human_review_pending",
+        "reviewDate": "2026-09-28T12:00:00+08:00",
+        "sourceDecision": null
+      },
+      "runtime": {
+        "id": "body-003",
+        "revision": 1,
+        "template": "body_release",
+        "method": "body_release",
+        "states": [
+          "self_criticism"
+        ],
+        "intensity": "gentle",
+        "durationSeconds": 20,
+        "randomSafe": true,
+        "enabled": true,
+        "validFrom": "2026-09-28T00:00:00+08:00",
+        "validUntil": null,
+        "presentation": {
+          "paletteId": "warm-paper-mist",
+          "visualAnchorId": "small-clear-space"
+        },
+        "content": {
+          "mainText": "手不必一直准备着。",
+          "instructionText": "把手指从用力中松开一点。",
+          "supportText": null
+        },
+        "source": null
+      }
+    },
+    {
+      "status": "safety_review",
+      "author": "蛋房内容组",
+      "methodRationale": "只邀请觉察并减少一小处多余用力，不解释症状，也不要求全身放松。",
+      "riskNotes": [
+        "不诊断疼痛或身体问题",
+        "不要求拉伸或强行放松",
+        "不适合时可不执行"
+      ],
+      "reviewEvidence": {
+        "editorialDecision": "automated_copy_and_structure_checks_passed",
+        "safetyDecision": null,
+        "reviewerRole": "automation_only_human_review_pending",
+        "reviewDate": "2026-09-28T12:00:00+08:00",
+        "sourceDecision": null
+      },
+      "runtime": {
+        "id": "body-004",
+        "revision": 1,
+        "template": "body_release",
+        "method": "body_release",
+        "states": [
+          "rumination",
+          "tension"
+        ],
+        "intensity": "gentle",
+        "durationSeconds": 25,
+        "randomSafe": true,
+        "enabled": true,
+        "validFrom": "2026-09-28T00:00:00+08:00",
+        "validUntil": null,
+        "presentation": {
+          "paletteId": "warm-paper-ink",
+          "visualAnchorId": "soft-cloud"
+        },
+        "content": {
+          "mainText": "额头可以少承担一点。",
+          "instructionText": "留意眉心，再减少一点皱紧。",
+          "supportText": null
+        },
+        "source": null
+      }
+    },
+    {
+      "status": "safety_review",
+      "author": "蛋房内容组",
+      "methodRationale": "只邀请觉察并减少一小处多余用力，不解释症状，也不要求全身放松。",
+      "riskNotes": [
+        "不诊断疼痛或身体问题",
+        "不要求拉伸或强行放松",
+        "不适合时可不执行"
+      ],
+      "reviewEvidence": {
+        "editorialDecision": "automated_copy_and_structure_checks_passed",
+        "safetyDecision": null,
+        "reviewerRole": "automation_only_human_review_pending",
+        "reviewDate": "2026-09-28T12:00:00+08:00",
+        "sourceDecision": null
+      },
+      "runtime": {
+        "id": "body-005",
+        "revision": 1,
+        "template": "body_release",
+        "method": "body_release",
+        "states": [
+          "fatigue"
+        ],
+        "intensity": "gentle",
+        "durationSeconds": 20,
+        "randomSafe": true,
+        "enabled": true,
+        "validFrom": "2026-09-28T00:00:00+08:00",
+        "validUntil": null,
+        "presentation": {
+          "paletteId": "warm-paper-stone",
+          "visualAnchorId": "soft-jaw-line"
+        },
+        "content": {
+          "mainText": "舌头也可能悄悄用着力。",
+          "instructionText": "让舌头轻轻离开上颚。",
+          "supportText": "不用改变呼吸。"
+        },
+        "source": null
+      }
+    },
+    {
+      "status": "safety_review",
+      "author": "蛋房内容组",
+      "methodRationale": "只邀请觉察并减少一小处多余用力，不解释症状，也不要求全身放松。",
+      "riskNotes": [
+        "不诊断疼痛或身体问题",
+        "不要求拉伸或强行放松",
+        "不适合时可不执行"
+      ],
+      "reviewEvidence": {
+        "editorialDecision": "automated_copy_and_structure_checks_passed",
+        "safetyDecision": null,
+        "reviewerRole": "automation_only_human_review_pending",
+        "reviewDate": "2026-09-28T12:00:00+08:00",
+        "sourceDecision": null
+      },
+      "runtime": {
+        "id": "body-006",
+        "revision": 1,
+        "template": "body_release",
+        "method": "body_release",
+        "states": [
+          "uncertainty",
+          "tension"
+        ],
+        "intensity": "gentle",
+        "durationSeconds": 25,
+        "randomSafe": true,
+        "enabled": true,
+        "validFrom": "2026-09-28T00:00:00+08:00",
+        "validUntil": null,
+        "presentation": {
+          "paletteId": "warm-paper-sage",
+          "visualAnchorId": "warm-glow"
+        },
+        "content": {
+          "mainText": "腹部不用替此刻守得那么紧。",
+          "instructionText": "呼气时，让腹部少收紧一点。",
+          "supportText": "只在舒服时尝试。"
+        },
+        "source": null
+      }
+    },
+    {
+      "status": "safety_review",
+      "author": "蛋房内容组",
+      "methodRationale": "只邀请觉察并减少一小处多余用力，不解释症状，也不要求全身放松。",
+      "riskNotes": [
+        "不诊断疼痛或身体问题",
+        "不要求拉伸或强行放松",
+        "不适合时可不执行"
+      ],
+      "reviewEvidence": {
+        "editorialDecision": "automated_copy_and_structure_checks_passed",
+        "safetyDecision": null,
+        "reviewerRole": "automation_only_human_review_pending",
+        "reviewDate": "2026-09-28T12:00:00+08:00",
+        "sourceDecision": null
+      },
+      "runtime": {
+        "id": "body-007",
+        "revision": 1,
+        "template": "body_release",
+        "method": "body_release",
+        "states": [
+          "loneliness",
+          "fatigue"
+        ],
+        "intensity": "gentle",
+        "durationSeconds": 25,
+        "randomSafe": true,
+        "enabled": true,
+        "validFrom": "2026-09-28T00:00:00+08:00",
+        "validUntil": null,
+        "presentation": {
+          "paletteId": "warm-paper-mist",
+          "visualAnchorId": "quiet-line"
+        },
+        "content": {
+          "mainText": "背后也可以有一点支撑。",
+          "instructionText": "感觉身体与椅背或床面的接触。",
+          "supportText": null
+        },
+        "source": null
+      }
+    },
+    {
+      "status": "safety_review",
+      "author": "蛋房内容组",
+      "methodRationale": "只邀请觉察并减少一小处多余用力，不解释症状，也不要求全身放松。",
+      "riskNotes": [
+        "不诊断疼痛或身体问题",
+        "不要求拉伸或强行放松",
+        "不适合时可不执行"
+      ],
+      "reviewEvidence": {
+        "editorialDecision": "automated_copy_and_structure_checks_passed",
+        "safetyDecision": null,
+        "reviewerRole": "automation_only_human_review_pending",
+        "reviewDate": "2026-09-28T12:00:00+08:00",
+        "sourceDecision": null
+      },
+      "runtime": {
+        "id": "body-008",
+        "revision": 1,
+        "template": "body_release",
+        "method": "body_release",
+        "states": [
+          "loss_of_control",
+          "fatigue"
+        ],
+        "intensity": "gentle",
+        "durationSeconds": 25,
+        "randomSafe": true,
+        "enabled": true,
+        "validFrom": "2026-09-28T00:00:00+08:00",
+        "validUntil": null,
+        "presentation": {
+          "paletteId": "warm-paper-ink",
+          "visualAnchorId": "split-lines"
+        },
+        "content": {
+          "mainText": "先放下一小处多余的力。",
+          "instructionText": "选一处绷紧的位置，少用一点力。",
+          "supportText": "不需要找到原因。"
+        },
+        "source": null
+      }
+    }
+  ]
+}
+

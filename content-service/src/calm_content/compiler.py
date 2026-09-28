@@ -100,35 +100,52 @@ def compile_ready(
 
 
 def render_review_packet(records: Sequence[EditorialRecord]) -> bytes:
-    rows = []
+    lines = [
+        "# 蛋房内容审核包",
+        "",
+        f"- 条目数：{len(records)}",
+        "- 边界：本文件记录自动检查结果，不代表人工编辑、安全或来源审核已经完成。",
+        "- 审核动作：请逐条在 review-register.json 中填写具名角色、决定、日期与说明。",
+        "",
+    ]
     for record in sorted(records, key=lambda value: value.item.id):
-        rows.append(
-            {
-                "id": record.item.id,
-                "revision": record.item.revision,
-                "status": record.status.value,
-                "method": record.item.method.value,
-                "template": (
-                    record.item.template.value
-                    if hasattr(record.item.template, "value")
-                    else str(record.item.template)
-                ),
-                "mainText": getattr(record.item, "main_text", ""),
-                "instructionText": getattr(record.item, "instruction_text", ""),
-                "findings": [
-                    {"code": finding.code, "path": finding.path, "message": finding.message}
-                    for finding in lint_record(record)
-                ],
-                "editorialValidation": (
-                    None
-                    if (error := validate_editorial(record)) is None
-                    else {"code": error.code, "path": error.path, "message": error.message}
-                ),
-            }
+        item = record.item
+        template = item.template.value if hasattr(item.template, "value") else str(item.template)
+        findings = lint_record(record)
+        editorial_error = validate_editorial(record)
+        checks = [finding.code for finding in findings]
+        if editorial_error is not None:
+            checks.append(editorial_error.code)
+        lines.extend(
+            [
+                f"## {item.id} · {record.status.value}",
+                "",
+                f"- 版本：{item.revision}",
+                f"- 方法：{item.method.value}",
+                f"- 模板：{template}",
+                f"- 状态标签：{', '.join(item.states)}",
+                f"- 主句：{getattr(item, 'main_text', '')}",
+                f"- 动作：{getattr(item, 'instruction_text', '')}",
+                f"- 轻提示：{getattr(item, 'support_text', None) or '无'}",
+                f"- 方法依据：{record.method_rationale}",
+                f"- 风险提示：{'；'.join(record.risk_notes)}",
+                f"- 自动检查：{'通过' if not checks else '阻断：' + ', '.join(checks)}",
+                "- 人工审核：待具名审核人确认",
+            ]
         )
-    return (json.dumps({"records": rows}, ensure_ascii=False, sort_keys=True, indent=2) + "\n").encode(
-        "utf-8"
-    )
+        if isinstance(item, RuntimeGuidedItem) and item.source is not None:
+            lines.extend(
+                [
+                    f"- 原文标题：{item.source.title}",
+                    f"- 原文：{item.source.original_text}",
+                    f"- 出处：{item.source.citation}",
+                    f"- 权利状态：{item.source.rights}",
+                    f"- 现代解释：{item.source.modern_note or '无'}",
+                    "- 来源审核：候选文本已机器辅助核对，待指定来源审核人确认",
+                ]
+            )
+        lines.append("")
+    return ("\n".join(lines).rstrip() + "\n").encode("utf-8")
 
 
 def _decode_editorial_record(value: Any, path: str) -> EditorialRecord:

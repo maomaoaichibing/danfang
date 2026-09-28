@@ -135,7 +135,11 @@ def main(argv: list[str] | None = None) -> int:
 def _editorial_paths(source_dir: Path) -> list[Path]:
     if not source_dir.is_dir():
         raise ContractError("invalid_source_dir", str(source_dir), "must be a directory")
-    paths = sorted(source_dir.glob("*.json"))
+    paths = sorted(
+        path
+        for path in source_dir.glob("*.json")
+        if path.name != "review-register.json"
+    )
     if not paths:
         raise ContractError("empty_source_dir", str(source_dir), "no JSON source files found")
     return paths

@@ -51,12 +51,12 @@ def test_identical_input_compiles_to_identical_sorted_runtime_bytes() -> None:
 
 def test_review_packet_reports_status_and_findings_without_rewriting() -> None:
     records = load_editorial_files([FIXTURE])
-    packet = json.loads(render_review_packet(records))
+    packet = render_review_packet(records).decode("utf-8")
 
-    assert packet["records"][0]["id"] == "breath-001"
-    assert packet["records"][0]["status"] == "ready"
-    assert packet["records"][0]["findings"] == []
-    assert packet["records"][0]["mainText"] == records[0].item.main_text
+    assert packet.startswith("# 蛋房内容审核包\n")
+    assert "## breath-001 · ready" in packet
+    assert "- 自动检查：通过" in packet
+    assert records[0].item.main_text in packet
 
 
 def test_cli_compile_and_review_packet_write_outputs(tmp_path: Path) -> None:
@@ -64,7 +64,7 @@ def test_cli_compile_and_review_packet_write_outputs(tmp_path: Path) -> None:
     source_dir.mkdir()
     (source_dir / "editorial.json").write_bytes(FIXTURE.read_bytes())
     compiled = tmp_path / "out" / "pack.json"
-    review = tmp_path / "out" / "review.json"
+    review = tmp_path / "out" / "review.md"
 
     assert main(
         [
@@ -79,4 +79,18 @@ def test_cli_compile_and_review_packet_write_outputs(tmp_path: Path) -> None:
     assert main(["review-packet", str(source_dir), "--output", str(review)]) == 0
 
     assert decode_pack(compiled.read_bytes()).content_version == "2026.09.28.2"
-    assert json.loads(review.read_bytes())["records"][1]["id"] == "reflect-001"
+    assert "## reflect-001 · ready" in review.read_text(encoding="utf-8")
+
+
+def test_cli_ignores_review_register_metadata(tmp_path: Path) -> None:
+    source_dir = tmp_path / "source"
+    source_dir.mkdir()
+    (source_dir / "01-editorial.json").write_bytes(FIXTURE.read_bytes())
+    (source_dir / "review-register.json").write_text(
+        '{"schemaVersion": 1, "items": []}\n',
+        encoding="utf-8",
+    )
+    review = tmp_path / "review.md"
+
+    assert main(["review-packet", str(source_dir), "--output", str(review)]) == 0
+    assert review.read_text(encoding="utf-8").count("\n## ") == 2

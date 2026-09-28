@@ -1,0 +1,260 @@
+{
+  "records": [
+    {
+      "status": "safety_review",
+      "author": "蛋房内容组",
+      "methodRationale": "减少难受之上的二次自责，以不催促的语言允许当下有限和疲惫。",
+      "riskNotes": [
+        "不把关怀写成逃避责任",
+        "不暗示用户需要立刻原谅自己",
+        "不替代专业支持"
+      ],
+      "reviewEvidence": {
+        "editorialDecision": "automated_copy_and_structure_checks_passed",
+        "safetyDecision": null,
+        "reviewerRole": "automation_only_human_review_pending",
+        "reviewDate": "2026-09-28T12:00:00+08:00",
+        "sourceDecision": null
+      },
+      "runtime": {
+        "id": "compassion-001",
+        "revision": 1,
+        "template": "reflection",
+        "method": "self_compassion",
+        "states": [
+          "self_criticism"
+        ],
+        "intensity": "gentle",
+        "durationSeconds": 25,
+        "randomSafe": true,
+        "enabled": true,
+        "validFrom": "2026-09-28T00:00:00+08:00",
+        "validUntil": null,
+        "presentation": {
+          "paletteId": "warm-paper-sage",
+          "visualAnchorId": "warm-glow"
+        },
+        "content": {
+          "mainText": "你不必在难受的时候，同时责怪自己。",
+          "instructionText": "对自己说一句：这已经不容易了。",
+          "supportText": null
+        },
+        "source": null
+      }
+    },
+    {
+      "status": "safety_review",
+      "author": "蛋房内容组",
+      "methodRationale": "减少难受之上的二次自责，以不催促的语言允许当下有限和疲惫。",
+      "riskNotes": [
+        "不把关怀写成逃避责任",
+        "不暗示用户需要立刻原谅自己",
+        "不替代专业支持"
+      ],
+      "reviewEvidence": {
+        "editorialDecision": "automated_copy_and_structure_checks_passed",
+        "safetyDecision": null,
+        "reviewerRole": "automation_only_human_review_pending",
+        "reviewDate": "2026-09-28T12:00:00+08:00",
+        "sourceDecision": null
+      },
+      "runtime": {
+        "id": "compassion-002",
+        "revision": 1,
+        "template": "reflection",
+        "method": "self_compassion",
+        "states": [
+          "fatigue"
+        ],
+        "intensity": "gentle",
+        "durationSeconds": 25,
+        "randomSafe": true,
+        "enabled": true,
+        "validFrom": "2026-09-28T00:00:00+08:00",
+        "validUntil": null,
+        "presentation": {
+          "paletteId": "warm-paper-mist",
+          "visualAnchorId": "soft-cloud"
+        },
+        "content": {
+          "mainText": "此刻的有限，不是你的过错。",
+          "instructionText": "允许自己把标准放低一点。",
+          "supportText": null
+        },
+        "source": null
+      }
+    },
+    {
+      "status": "safety_review",
+      "author": "蛋房内容组",
+      "methodRationale": "减少难受之上的二次自责，以不催促的语言允许当下有限和疲惫。",
+      "riskNotes": [
+        "不把关怀写成逃避责任",
+        "不暗示用户需要立刻原谅自己",
+        "不替代专业支持"
+      ],
+      "reviewEvidence": {
+        "editorialDecision": "automated_copy_and_structure_checks_passed",
+        "safetyDecision": null,
+        "reviewerRole": "automation_only_human_review_pending",
+        "reviewDate": "2026-09-28T12:00:00+08:00",
+        "sourceDecision": null
+      },
+      "runtime": {
+        "id": "compassion-003",
+        "revision": 1,
+        "template": "reflection",
+        "method": "self_compassion",
+        "states": [
+          "loss_of_control",
+          "self_criticism"
+        ],
+        "intensity": "gentle",
+        "durationSeconds": 25,
+        "randomSafe": true,
+        "enabled": true,
+        "validFrom": "2026-09-28T00:00:00+08:00",
+        "validUntil": null,
+        "presentation": {
+          "paletteId": "warm-paper-stone",
+          "visualAnchorId": "small-clear-space"
+        },
+        "content": {
+          "mainText": "没能掌控全部，不等于你不够好。",
+          "instructionText": "把手轻放在自己觉得安稳的位置。",
+          "supportText": null
+        },
+        "source": null
+      }
+    },
+    {
+      "status": "safety_review",
+      "author": "蛋房内容组",
+      "methodRationale": "减少难受之上的二次自责，以不催促的语言允许当下有限和疲惫。",
+      "riskNotes": [
+        "不把关怀写成逃避责任",
+        "不暗示用户需要立刻原谅自己",
+        "不替代专业支持"
+      ],
+      "reviewEvidence": {
+        "editorialDecision": "automated_copy_and_structure_checks_passed",
+        "safetyDecision": null,
+        "reviewerRole": "automation_only_human_review_pending",
+        "reviewDate": "2026-09-28T12:00:00+08:00",
+        "sourceDecision": null
+      },
+      "runtime": {
+        "id": "compassion-004",
+        "revision": 1,
+        "template": "reflection",
+        "method": "self_compassion",
+        "states": [
+          "loneliness"
+        ],
+        "intensity": "gentle",
+        "durationSeconds": 30,
+        "randomSafe": true,
+        "enabled": true,
+        "validFrom": "2026-09-28T00:00:00+08:00",
+        "validUntil": null,
+        "presentation": {
+          "paletteId": "warm-paper-ink",
+          "visualAnchorId": "quiet-line"
+        },
+        "content": {
+          "mainText": "你不需要先证明值得，才配被关心。",
+          "instructionText": "想一句你愿意对朋友说的温和话。",
+          "supportText": null
+        },
+        "source": null
+      }
+    },
+    {
+      "status": "safety_review",
+      "author": "蛋房内容组",
+      "methodRationale": "减少难受之上的二次自责，以不催促的语言允许当下有限和疲惫。",
+      "riskNotes": [
+        "不把关怀写成逃避责任",
+        "不暗示用户需要立刻原谅自己",
+        "不替代专业支持"
+      ],
+      "reviewEvidence": {
+        "editorialDecision": "automated_copy_and_structure_checks_passed",
+        "safetyDecision": null,
+        "reviewerRole": "automation_only_human_review_pending",
+        "reviewDate": "2026-09-28T12:00:00+08:00",
+        "sourceDecision": null
+      },
+      "runtime": {
+        "id": "compassion-005",
+        "revision": 1,
+        "template": "reflection",
+        "method": "self_compassion",
+        "states": [
+          "uncertainty",
+          "self_criticism"
+        ],
+        "intensity": "gentle",
+        "durationSeconds": 25,
+        "randomSafe": true,
+        "enabled": true,
+        "validFrom": "2026-09-28T00:00:00+08:00",
+        "validUntil": null,
+        "presentation": {
+          "paletteId": "warm-paper-sage",
+          "visualAnchorId": "soft-ripple"
+        },
+        "content": {
+          "mainText": "害怕未知，并不说明你软弱。",
+          "instructionText": "给此刻的自己留一句理解。",
+          "supportText": null
+        },
+        "source": null
+      }
+    },
+    {
+      "status": "safety_review",
+      "author": "蛋房内容组",
+      "methodRationale": "减少难受之上的二次自责，以不催促的语言允许当下有限和疲惫。",
+      "riskNotes": [
+        "不把关怀写成逃避责任",
+        "不暗示用户需要立刻原谅自己",
+        "不替代专业支持"
+      ],
+      "reviewEvidence": {
+        "editorialDecision": "automated_copy_and_structure_checks_passed",
+        "safetyDecision": null,
+        "reviewerRole": "automation_only_human_review_pending",
+        "reviewDate": "2026-09-28T12:00:00+08:00",
+        "sourceDecision": null
+      },
+      "runtime": {
+        "id": "compassion-006",
+        "revision": 1,
+        "template": "reflection",
+        "method": "self_compassion",
+        "states": [
+          "rumination",
+          "fatigue"
+        ],
+        "intensity": "gentle",
+        "durationSeconds": 25,
+        "randomSafe": true,
+        "enabled": true,
+        "validFrom": "2026-09-28T00:00:00+08:00",
+        "validUntil": null,
+        "presentation": {
+          "paletteId": "warm-paper-mist",
+          "visualAnchorId": "split-lines"
+        },
+        "content": {
+          "mainText": "停不下思绪，也不是你的失败。",
+          "instructionText": "承认一句：我的脑子现在很忙。",
+          "supportText": null
+        },
+        "source": null
+      }
+    }
+  ]
+}
+
