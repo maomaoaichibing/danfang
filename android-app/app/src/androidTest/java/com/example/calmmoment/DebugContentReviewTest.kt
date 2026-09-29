@@ -25,6 +25,7 @@ class DebugContentReviewTest {
 
     @Before
     fun enableReducedMotion() {
+        composeRule.mainClock.autoAdvance = false
         previousAnimatorScale = shell("settings get global animator_duration_scale")
         setAnimatorScale("0")
         composeRule.activityRule.scenario.recreate()
@@ -45,6 +46,7 @@ class DebugContentReviewTest {
             .assertIsDisplayed()
 
         composeRule.onNodeWithTag("content-review-pager").performTouchInput { swipeUp() }
+        composeRule.mainClock.advanceTimeBy(1_000)
         composeRule.waitUntil(timeoutMillis = 5_000) {
             composeRule.onAllNodesWithText("2 / 199").fetchSemanticsNodes().isNotEmpty()
         }
@@ -52,6 +54,7 @@ class DebugContentReviewTest {
             .assertIsDisplayed()
 
         composeRule.onNodeWithTag("content-review-pager").performTouchInput { swipeDown() }
+        composeRule.mainClock.advanceTimeBy(1_000)
         composeRule.onNodeWithTag("content-review-progress")
             .assertTextEquals("1 / 199")
     }

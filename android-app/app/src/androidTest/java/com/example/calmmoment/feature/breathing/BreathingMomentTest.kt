@@ -116,6 +116,7 @@ class BreathingMomentTest {
 
     @Test
     fun breathingCueUsesSquareBounds() {
+        composeRule.mainClock.autoAdvance = false
         composeRule.setContent {
             CalmMomentTheme { BreathingMoment(item = item(), reduceMotion = true) }
         }
