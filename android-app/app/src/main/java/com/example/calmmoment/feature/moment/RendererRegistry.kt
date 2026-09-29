@@ -15,6 +15,7 @@ enum class RendererKind {
     REFLECTION,
     WISDOM,
     VIDEO,
+    AUDIO,
     UNSUPPORTED,
 }
 
@@ -35,10 +36,10 @@ object RendererRegistry {
             MomentTemplate.AUDIO_PLAYER,
             -> RendererKind.UNSUPPORTED
         }
-        is MediaItem -> if (item.template == MomentTemplate.VIDEO_PLAYER && item.format == ContentFormat.VIDEO) {
-            RendererKind.VIDEO
-        } else {
-            RendererKind.UNSUPPORTED
+        is MediaItem -> when {
+            item.template == MomentTemplate.VIDEO_PLAYER && item.format == ContentFormat.VIDEO -> RendererKind.VIDEO
+            item.template == MomentTemplate.AUDIO_PLAYER && item.format == ContentFormat.AUDIO -> RendererKind.AUDIO
+            else -> RendererKind.UNSUPPORTED
         }
         is UnsupportedItem -> RendererKind.UNSUPPORTED
     }

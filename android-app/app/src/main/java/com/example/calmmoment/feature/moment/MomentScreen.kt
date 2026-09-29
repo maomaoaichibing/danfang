@@ -22,6 +22,7 @@ import com.example.calmmoment.feature.grounding.SensoryFocusMoment
 import com.example.calmmoment.feature.reflection.ReflectionMoment
 import com.example.calmmoment.feature.wisdom.WisdomMoment
 import com.example.calmmoment.feature.media.VideoMoment
+import com.example.calmmoment.feature.media.AudioMoment
 import com.example.calmmoment.media.MediaPlaybackController
 
 @Composable
@@ -77,6 +78,15 @@ fun MomentScreen(
                             )
                         } else {
                             QuietFallback("这一刻，先停一下。视频正在准备。")
+                        }
+                        RendererKind.AUDIO -> if (mediaController != null) {
+                            AudioMoment(
+                                item = state.item as MediaItem,
+                                controller = mediaController,
+                                isActive = true,
+                            )
+                        } else {
+                            QuietFallback("这一刻，先停一下。音频正在准备。")
                         }
                         RendererKind.UNSUPPORTED -> Unit
                     }

@@ -1,6 +1,8 @@
 package com.example.calmmoment.media
 
 import android.content.Context
+import android.os.Handler
+import android.os.Looper
 import androidx.media3.common.MediaItem as ExoMediaItem
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
@@ -145,6 +147,14 @@ private class AndroidMediaEngine(
     dataSourceFactory: CacheDataSource.Factory,
 ) : MediaEngine, Player.Listener {
     private var callback: MediaEngine.Listener? = null
+    private val handler = Handler(Looper.getMainLooper())
+    private val positionTicker = object : Runnable {
+        override fun run() {
+            if (!player.isPlaying) return
+            callback?.onPosition(player.currentPosition)
+            handler.postDelayed(this, 250)
+        }
+    }
     private val player = ExoPlayer.Builder(context)
         .setMediaSourceFactory(DefaultMediaSourceFactory(dataSourceFactory))
         .build()
@@ -167,17 +177,28 @@ private class AndroidMediaEngine(
     override fun play() = player.play()
     override fun pause() = player.pause()
     override fun seekTo(positionMs: Long) = player.seekTo(positionMs)
-    override fun release() = player.release()
+    override fun release() {
+        handler.removeCallbacks(positionTicker)
+        player.release()
+    }
 
     override fun onPlaybackStateChanged(playbackState: Int) {
         when (playbackState) {
             Player.STATE_READY -> callback?.onReady(player.duration.coerceAtLeast(0))
-            Player.STATE_ENDED -> callback?.onEnded()
+            Player.STATE_ENDED -> {
+                handler.removeCallbacks(positionTicker)
+                callback?.onEnded()
+            }
         }
     }
 
     override fun onIsPlayingChanged(isPlaying: Boolean) {
-        if (isPlaying) callback?.onPlaying() else if (player.playbackState == Player.STATE_READY) {
+        if (isPlaying) {
+            callback?.onPlaying()
+            handler.removeCallbacks(positionTicker)
+            handler.post(positionTicker)
+        } else if (player.playbackState == Player.STATE_READY) {
+            handler.removeCallbacks(positionTicker)
             callback?.onPaused(player.currentPosition)
         }
     }
