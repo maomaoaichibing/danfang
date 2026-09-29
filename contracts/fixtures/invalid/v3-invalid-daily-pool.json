@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 3,
+  "contentVersion": "2026.09.29.3",
+  "packId": "danfang-invalid-policy",
+  "generatedAt": "2026-09-29T09:00:00+08:00",
+  "dailyPool": {
+    "minItems": 2,
+    "maxItems": 8,
+    "formatWeights": {"breathing": 0, "text": 0, "video": 0, "audio": 0},
+    "avoidSingleFormat": true,
+    "policyVersion": 0
+  },
+  "items": []
+}

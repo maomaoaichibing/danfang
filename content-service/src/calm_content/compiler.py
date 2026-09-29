@@ -268,6 +268,7 @@ def _encode_runtime_item(item: RuntimeContentItem) -> dict[str, Any]:
             "citation": item.source.citation,
             "rights": item.source.rights,
             "modernNote": item.source.modern_note,
+            "url": item.source.url,
         }
     return result
 

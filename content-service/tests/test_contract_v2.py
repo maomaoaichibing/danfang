@@ -23,7 +23,13 @@ def test_v2_decodes_all_eight_methods_and_five_templates() -> None:
     pack = contract.decode_pack(fixture("pack.v2.json"))
 
     assert set(pack.method_weights) == set(contract.ContentMethod)
-    assert {item.template for item in pack.items} == set(contract.MomentTemplate)
+    assert {item.template for item in pack.items} == {
+        contract.MomentTemplate.BREATH_ORB,
+        contract.MomentTemplate.SENSORY_FOCUS,
+        contract.MomentTemplate.BODY_RELEASE,
+        contract.MomentTemplate.REFLECTION,
+        contract.MomentTemplate.WISDOM,
+    }
     assert all(item.random_safe for item in pack.items)
     assert any(isinstance(item, contract.RuntimeBreathingItem) for item in pack.items)
     assert any(isinstance(item, contract.RuntimeGuidedItem) for item in pack.items)

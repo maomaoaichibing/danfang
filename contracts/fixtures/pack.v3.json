@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 3,
+  "contentVersion": "2026.09.29.1",
+  "packId": "danfang-cn-2026-09-29-01",
+  "generatedAt": "2026-09-29T09:00:00+08:00",
+  "dailyPool": {
+    "minItems": 3,
+    "maxItems": 7,
+    "formatWeights": {
+      "breathing": 25,
+      "text": 45,
+      "video": 15,
+      "audio": 15
+    },
+    "avoidSingleFormat": true,
+    "policyVersion": 1
+  },
+  "items": [
+    {
+      "id": "breathing-v3-001",
+      "revision": 1,
+      "template": "breath_orb",
+      "method": "breathing",
+      "format": "breathing",
+      "states": ["tension"],
+      "intensity": "gentle",
+      "durationSeconds": 40,
+      "randomSafe": true,
+      "enabled": true,
+      "validFrom": "2026-09-29T00:00:00+08:00",
+      "validUntil": null,
+      "content": {
+        "mainText": "先让这一口气走完。",
+        "instructionText": "跟着圆圈，舒服地呼吸四轮。",
+        "supportText": "不舒服时，回到平常呼吸。",
+        "inhaleSeconds": 4,
+        "exhaleSeconds": 6,
+        "inhaleText": "轻轻吸气",
+        "exhaleText": "自然呼气",
+        "cycles": 4
+      },
+      "presentation": {
+        "paletteId": "warm-paper-sage",
+        "visualAnchorId": "breath-orb"
+      },
+      "source": null
+    },
+    {
+      "id": "text-v3-001",
+      "revision": 1,
+      "template": "wisdom",
+      "method": "eastern_thought",
+      "format": "text",
+      "states": ["rumination", "uncertainty"],
+      "intensity": "gentle",
+      "durationSeconds": 25,
+      "randomSafe": true,
+      "enabled": true,
+      "validFrom": "2026-09-29T00:00:00+08:00",
+      "validUntil": null,
+      "content": {
+        "mainText": "不必让心停在一个结论里。",
+        "instructionText": "先看见念头，再决定是否跟随。",
+        "supportText": null
+      },
+      "presentation": {
+        "paletteId": "warm-paper-ink",
+        "visualAnchorId": "soft-ripple"
+      },
+      "source": {
+        "title": "金刚般若波罗蜜经",
+        "originalText": "应无所住，而生其心。",
+        "citation": "《金刚般若波罗蜜经》核对版",
+        "rights": "public_domain",
+        "modernNote": "不必被眼前的一个念头困住。",
+        "url": "https://example.com/source/diamond-sutra"
+      }
+    },
+    {
+      "id": "video-v3-001",
+      "revision": 1,
+      "template": "video_player",
+      "method": "eastern_thought",
+      "format": "video",
+      "states": ["rumination"],
+      "intensity": "gentle",
+      "durationSeconds": 82,
+      "randomSafe": true,
+      "enabled": true,
+      "validFrom": "2026-09-29T00:00:00+08:00",
+      "validUntil": null,
+      "presentation": {
+        "paletteId": "warm-paper-ink",
+        "visualAnchorId": "video-frame"
+      },
+      "content": {
+        "title": "变化并不是故障",
+        "lead": "先看完这一小段，不急着得出结论。",
+        "media": {
+          "mediaUrl": "https://cdn.example.com/video/impermanence-001-v1.mp4",
+          "mimeType": "video/mp4",
+          "durationSeconds": 82,
+          "byteSize": 12873491,
+          "sha256": "9c56cc51b374c3ba189210d5b6d4bf57790d351c96c47c02190ecf1e430635ab",
+          "posterUrl": "https://cdn.example.com/poster/impermanence-001-v1.webp",
+          "width": 1080,
+          "height": 1920,
+          "subtitleUrl": "https://cdn.example.com/subtitle/impermanence-001-v1.vtt",
+          "transcript": "变化不是偏离生活，变化本身就是生活的条件。"
+        },
+        "source": {
+          "title": "所据文本名称",
+          "url": "https://example.com/source/impermanence"
+        },
+        "rights": "licensed",
+        "modernNote": "本内容是面向当代生活的解释，不替代原文。"
+      }
+    },
+    {
+      "id": "audio-v3-001",
+      "revision": 1,
+      "template": "audio_player",
+      "method": "cognitive_calibration",
+      "format": "audio",
+      "states": ["rumination", "uncertainty"],
+      "intensity": "gentle",
+      "durationSeconds": 121,
+      "randomSafe": true,
+      "enabled": true,
+      "validFrom": "2026-09-29T00:00:00+08:00",
+      "validUntil": null,
+      "presentation": {
+        "paletteId": "warm-paper-sage",
+        "visualAnchorId": "brand-breath-ring"
+      },
+      "content": {
+        "title": "把念头看成事件",
+        "lead": "一段两分钟的观察练习。",
+        "media": {
+          "mediaUrl": "https://cdn.example.com/audio/observe-thought-001-v1.m4a",
+          "mimeType": "audio/mp4",
+          "durationSeconds": 121,
+          "byteSize": 2844932,
+          "sha256": "0199923e97e9f486aa51b57335fba203f711e86617c76384f93426f86fc3d9fb",
+          "artworkUrl": "https://cdn.example.com/artwork/observe-thought-001-v1.webp",
+          "transcript": "先不处理这个念头，只观察它如何出现、停留和离开。"
+        },
+        "source": {
+          "title": "观察练习说明",
+          "url": "https://example.com/source/observe-thought"
+        },
+        "rights": "owned"
+      }
+    }
+  ]
+}

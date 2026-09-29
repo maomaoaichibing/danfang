@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 3,
+  "contentVersion": "2026.09.29.2",
+  "packId": "danfang-invalid-media",
+  "generatedAt": "2026-09-29T09:00:00+08:00",
+  "dailyPool": {
+    "minItems": 3,
+    "maxItems": 7,
+    "formatWeights": {"breathing": 0, "text": 0, "video": 1, "audio": 0},
+    "avoidSingleFormat": true,
+    "policyVersion": 1
+  },
+  "items": [
+    {
+      "id": "invalid-video",
+      "revision": 1,
+      "template": "video_player",
+      "method": "eastern_thought",
+      "format": "video",
+      "states": ["rumination"],
+      "intensity": "gentle",
+      "durationSeconds": 20,
+      "randomSafe": true,
+      "enabled": true,
+      "validFrom": "2026-09-29T00:00:00+08:00",
+      "validUntil": null,
+      "presentation": {"paletteId": "warm-paper-ink", "visualAnchorId": "video-frame"},
+      "content": {
+        "title": "无效视频",
+        "lead": "用于验证。",
+        "media": {
+          "mediaUrl": "http://cdn.example.com/video/invalid.mp4",
+          "mimeType": "video/mp4",
+          "durationSeconds": 20,
+          "byteSize": 100,
+          "sha256": "not-a-sha"
+        },
+        "source": null,
+        "rights": "licensed"
+      }
+    }
+  ]
+}

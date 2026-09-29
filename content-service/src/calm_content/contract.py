@@ -7,7 +7,7 @@ import json
 from typing import Any, Mapping
 
 
-@dataclass(frozen=True)
+@dataclass
 class ContractError(ValueError):
     code: str
     path: str
@@ -50,6 +50,15 @@ class MomentTemplate(str, Enum):
     BODY_RELEASE = "body_release"
     REFLECTION = "reflection"
     WISDOM = "wisdom"
+    VIDEO_PLAYER = "video_player"
+    AUDIO_PLAYER = "audio_player"
+
+
+class ContentFormat(str, Enum):
+    BREATHING = "breathing"
+    TEXT = "text"
+    VIDEO = "video"
+    AUDIO = "audio"
 
 
 MethodWeights = Mapping[ContentMethod, float]
@@ -62,6 +71,31 @@ class Source:
     citation: str
     rights: str
     modern_note: str | None = None
+    url: str | None = None
+
+
+@dataclass(frozen=True)
+class DailyPoolPolicy:
+    min_items: int
+    max_items: int
+    format_weights: Mapping[ContentFormat, float]
+    avoid_single_format: bool
+    policy_version: int
+
+
+@dataclass(frozen=True)
+class MediaAsset:
+    media_url: str
+    mime_type: str
+    duration_seconds: int
+    byte_size: int
+    sha256: str
+    poster_url: str | None
+    artwork_url: str | None
+    width: int | None
+    height: int | None
+    subtitle_url: str | None
+    transcript: str | None
 
 
 @dataclass(frozen=True)
@@ -87,6 +121,14 @@ class RuntimeContentItem:
         if isinstance(self, UnsupportedItem):
             return self.remote_type
         return "reflection"
+
+    @property
+    def format(self) -> ContentFormat:
+        if isinstance(self, RuntimeBreathingItem):
+            return ContentFormat.BREATHING
+        if isinstance(self, RuntimeMediaItem):
+            return self.media_format
+        return ContentFormat.TEXT
 
     @property
     def tags(self) -> tuple[str, ...]:
@@ -119,6 +161,17 @@ class RuntimeGuidedItem(RuntimeContentItem):
 
 
 @dataclass(frozen=True)
+class RuntimeMediaItem(RuntimeContentItem):
+    media_format: ContentFormat
+    title: str
+    lead: str | None
+    media: MediaAsset
+    source: Source | None
+    rights: str
+    modern_note: str | None
+
+
+@dataclass(frozen=True)
 class UnsupportedItem(RuntimeContentItem):
     remote_type: str
 
@@ -135,6 +188,9 @@ class ContentPack:
     method_weights: MethodWeights
     items: tuple[RuntimeContentItem, ...]
     legacy_type_weights: TypeWeights | None = None
+    pack_id: str | None = None
+    generated_at: datetime | None = None
+    daily_pool: DailyPoolPolicy | None = None
 
     @property
     def type_weights(self) -> TypeWeights:
@@ -163,7 +219,9 @@ def decode_pack(raw: bytes) -> ContentPack:
         return _decode_v1_pack(root)
     if schema_version == 2:
         return _decode_v2_pack(root)
-    raise ContractError("unsupported_schema", "$pack.schemaVersion", "must be 1 or 2")
+    if schema_version == 3:
+        return _decode_v3_pack(root)
+    raise ContractError("unsupported_schema", "$pack.schemaVersion", "must be 1, 2, or 3")
 
 
 def _decode_v1_pack(root: Mapping[str, Any]) -> ContentPack:
@@ -355,6 +413,136 @@ def _decode_v2_item(value: Any, index: int) -> RuntimeContentItem:
     )
 
 
+def _decode_v3_pack(root: Mapping[str, Any]) -> ContentPack:
+    raw_policy = _require_object(root, "dailyPool", "$pack")
+    raw_weights = _require_object(raw_policy, "formatWeights", "$pack.dailyPool")
+    raw_items = root.get("items")
+    if not isinstance(raw_items, list):
+        raise ContractError("invalid_type", "$pack.items", "must be an array")
+    return ContentPack(
+        schema_version=3,
+        content_version=_require_string(root, "contentVersion", "$pack"),
+        method_weights={},
+        items=tuple(_decode_v3_item(value, index) for index, value in enumerate(raw_items)),
+        pack_id=_require_string(root, "packId", "$pack"),
+        generated_at=_require_datetime(root, "generatedAt", "$pack"),
+        daily_pool=DailyPoolPolicy(
+            min_items=_require_int(raw_policy, "minItems", "$pack.dailyPool"),
+            max_items=_require_int(raw_policy, "maxItems", "$pack.dailyPool"),
+            format_weights={
+                content_format: _require_number(
+                    raw_weights,
+                    content_format.value,
+                    "$pack.dailyPool.formatWeights",
+                )
+                for content_format in ContentFormat
+            },
+            avoid_single_format=_require_bool(
+                raw_policy,
+                "avoidSingleFormat",
+                "$pack.dailyPool",
+            ),
+            policy_version=_require_int(raw_policy, "policyVersion", "$pack.dailyPool"),
+        ),
+    )
+
+
+def _decode_v3_item(value: Any, index: int) -> RuntimeContentItem:
+    path = f"$pack.items[{index}]"
+    if not isinstance(value, Mapping):
+        raise ContractError("invalid_type", path, "must be an object")
+    format_text = _require_string(value, "format", path)
+    try:
+        content_format = ContentFormat(format_text)
+    except ValueError as error:
+        raise ContractError("unsupported_format", f"{path}.format", format_text) from error
+
+    if content_format in {ContentFormat.BREATHING, ContentFormat.TEXT}:
+        item = _decode_v2_item(value, index)
+        if item.format is not content_format:
+            raise ContractError(
+                "template_format_mismatch",
+                f"{path}.format",
+                f"{format_text} does not match {item.template}",
+            )
+        return item
+
+    method_text = _require_string(value, "method", path)
+    try:
+        method = ContentMethod(method_text)
+    except ValueError as error:
+        raise ContractError("unsupported_method", f"{path}.method", method_text) from error
+    template_text = _require_string(value, "template", path)
+    expected_template = (
+        MomentTemplate.VIDEO_PLAYER
+        if content_format is ContentFormat.VIDEO
+        else MomentTemplate.AUDIO_PLAYER
+    )
+    if template_text != expected_template.value:
+        raise ContractError(
+            "template_format_mismatch",
+            f"{path}.template",
+            f"{template_text} does not match {format_text}",
+        )
+    presentation = _require_object(value, "presentation", path)
+    content = _require_object(value, "content", path)
+    media = _require_object(content, "media", f"{path}.content")
+    rights = _require_string(content, "rights", f"{path}.content", allow_empty=True)
+    source = _decode_media_source(content.get("source"), f"{path}.content.source", rights)
+    return RuntimeMediaItem(
+        id=_require_string(value, "id", path),
+        revision=_require_int(value, "revision", path),
+        template=expected_template,
+        method=method,
+        states=_require_string_array(value, "states", path),
+        intensity=_require_string(value, "intensity", path),
+        duration_seconds=_require_int(value, "durationSeconds", path),
+        random_safe=_require_bool(value, "randomSafe", path),
+        enabled=_require_bool(value, "enabled", path),
+        valid_from=_require_datetime(value, "validFrom", path),
+        valid_until=_optional_datetime(value, "validUntil", path),
+        palette_id=_require_string(presentation, "paletteId", f"{path}.presentation"),
+        visual_anchor_id=_require_string(
+            presentation,
+            "visualAnchorId",
+            f"{path}.presentation",
+        ),
+        media_format=content_format,
+        title=_require_string(content, "title", f"{path}.content"),
+        lead=_optional_string(content, "lead", f"{path}.content"),
+        media=MediaAsset(
+            media_url=_require_string(media, "mediaUrl", f"{path}.content.media"),
+            mime_type=_require_string(media, "mimeType", f"{path}.content.media"),
+            duration_seconds=_require_int(media, "durationSeconds", f"{path}.content.media"),
+            byte_size=_require_int(media, "byteSize", f"{path}.content.media"),
+            sha256=_require_string(media, "sha256", f"{path}.content.media", allow_empty=True),
+            poster_url=_optional_string(media, "posterUrl", f"{path}.content.media"),
+            artwork_url=_optional_string(media, "artworkUrl", f"{path}.content.media"),
+            width=_optional_int(media, "width", f"{path}.content.media"),
+            height=_optional_int(media, "height", f"{path}.content.media"),
+            subtitle_url=_optional_string(media, "subtitleUrl", f"{path}.content.media"),
+            transcript=_optional_string(media, "transcript", f"{path}.content.media"),
+        ),
+        source=source,
+        rights=rights,
+        modern_note=_optional_string(content, "modernNote", f"{path}.content"),
+    )
+
+
+def _decode_media_source(value: Any, path: str, rights: str) -> Source | None:
+    if value is None:
+        return None
+    if not isinstance(value, Mapping):
+        raise ContractError("invalid_type", path, "must be an object")
+    return Source(
+        title=_require_string(value, "title", path),
+        original_text="",
+        citation="",
+        rights=rights,
+        url=_require_string(value, "url", path),
+    )
+
+
 def _decode_source(value: Any, path: str) -> Source | None:
     if value is None:
         return None
@@ -366,6 +554,7 @@ def _decode_source(value: Any, path: str) -> Source | None:
         citation=_require_string(value, "citation", path, allow_empty=True),
         rights=_require_string(value, "rights", path, allow_empty=True),
         modern_note=_optional_string(value, "modernNote", path),
+        url=_optional_string(value, "url", path),
     )
 
 
@@ -412,6 +601,15 @@ def _require_int(value: Mapping[str, Any], key: str, path: str) -> int:
     result = value.get(key)
     if isinstance(result, bool) or not isinstance(result, int):
         raise ContractError("invalid_type", f"{path}.{key}", "must be an integer")
+    return result
+
+
+def _optional_int(value: Mapping[str, Any], key: str, path: str) -> int | None:
+    result = value.get(key)
+    if result is None:
+        return None
+    if isinstance(result, bool) or not isinstance(result, int):
+        raise ContractError("invalid_type", f"{path}.{key}", "must be an integer or null")
     return result
 
 
