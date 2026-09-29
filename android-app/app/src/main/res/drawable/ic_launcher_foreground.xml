@@ -10,8 +10,14 @@
         android:translateX="117.76"
         android:translateY="117.76">
         <path
-            android:fillColor="@color/launcher_house"
-            android:fillType="evenOdd"
-            android:pathData="M512,112C545,112 574,131 603,157L779,317C827,361 854,424 854,491V778C854,854 792,916 716,916H308C232,916 170,854 170,778V491C170,424 197,361 245,317L421,157C450,131 479,112 512,112ZM512,548C445,548 394,600 394,668V916H630V668C630,600 579,548 512,548Z" />
+            android:fillColor="@android:color/transparent"
+            android:pathData="M700,306C618,212 473,178 355,241C234,306 177,454 221,588C264,719 388,808 531,795C664,783 762,696 790,584"
+            android:strokeColor="@color/launcher_mark"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:strokeWidth="110" />
+        <path
+            android:fillColor="@color/launcher_accent"
+            android:pathData="M778,360A60,60 0,1 1,777.9 360Z" />
     </group>
 </vector>

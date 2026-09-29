@@ -59,6 +59,9 @@ class WisdomMomentTest {
         composeRule.onNodeWithTag("source-modern-note").assertIsDisplayed()
         composeRule.onNodeWithText("不必被眼前的一个念头困住。").assertIsDisplayed()
         composeRule.onNodeWithTag("original-sheet-scroll").assert(hasScrollAction())
+
+        composeRule.onNodeWithContentDescription("关闭原文").performClick()
+        composeRule.onNodeWithTag("source-original").assertDoesNotExist()
     }
 
     @Test
@@ -79,6 +82,8 @@ class WisdomMomentTest {
             CalmMomentTheme { MomentScreen(MomentUiState.Ready(item)) }
         }
         composeRule.onNodeWithText("查看原文").performClick()
+        composeRule.onNodeWithText(source().originalText).assertIsDisplayed()
+        composeRule.waitForIdle()
 
         pressBack()
 
