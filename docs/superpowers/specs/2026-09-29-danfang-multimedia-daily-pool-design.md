@@ -76,6 +76,7 @@ Android 客户端
 ```json
 {
   "schemaVersion": 3,
+  "contentVersion": "2026.09.29.1",
   "packId": "danfang-cn-2026-09-29-01",
   "generatedAt": "2026-09-29T09:00:00+08:00",
   "dailyPool": {
@@ -89,11 +90,11 @@ Android 客户端
     },
     "avoidSingleFormat": true
   },
-  "moments": []
+  "items": []
 }
 ```
 
-`dailyPool` 缺失时，客户端使用内置默认值：3–7 条、呼吸 25、文字 45、视频 15、音频 15、尽可能避免单一类型。
+v3 继续保留 v1/v2 已使用的 `contentVersion` 和 `items`，以维持 manifest、发布器与客户端缓存链路；`packId` 是参与每日稳定抽样的不可变包标识。`dailyPool` 缺失时，客户端使用内置默认值：3–7 条、呼吸 25、文字 45、视频 15、音频 15、尽可能避免单一类型。
 
 ### 4.2 统一内容模型
 
