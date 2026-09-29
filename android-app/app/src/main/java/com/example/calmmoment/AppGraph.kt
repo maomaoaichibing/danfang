@@ -1,6 +1,8 @@
 package com.example.calmmoment
 
 import android.content.Context
+import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
 import androidx.datastore.preferences.preferencesDataStore
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
@@ -14,6 +16,8 @@ import com.example.calmmoment.data.daily.DataStoreDailyPoolStore
 import com.example.calmmoment.domain.selection.RandomSelector
 import com.example.calmmoment.feature.moment.MomentCoordinator
 import com.example.calmmoment.feature.moment.MomentViewModel
+import com.example.calmmoment.media.ExoMediaPlaybackController
+import com.example.calmmoment.media.MediaPlaybackController
 import java.util.concurrent.TimeUnit
 import okhttp3.OkHttpClient
 
@@ -34,6 +38,7 @@ data class RemoteContentConfig(
 
 class AppGraph private constructor(
     val momentViewModelFactory: ViewModelProvider.Factory,
+    val mediaPlaybackController: MediaPlaybackController,
 ) {
     companion object {
         fun create(
@@ -55,6 +60,11 @@ class AppGraph private constructor(
                 allowCleartextForTests = remoteContent.allowCleartextForTests,
             )
             val updater = ContentUpdater(manifestClient, cache, BuildConfig.VERSION_CODE)
+            val connectivity = applicationContext.getSystemService(ConnectivityManager::class.java)
+            val mediaController = ExoMediaPlaybackController.create(applicationContext, client) {
+                val network = connectivity.activeNetwork ?: return@create false
+                connectivity.getNetworkCapabilities(network)?.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) == true
+            }
             val coordinator = MomentCoordinator(
                 repository = repository,
                 emergencyBundledSource = bundled,
@@ -70,7 +80,7 @@ class AppGraph private constructor(
                     return MomentViewModel(coordinator) as T
                 }
             }
-            return AppGraph(factory)
+            return AppGraph(factory, mediaController)
         }
     }
 }
