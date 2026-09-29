@@ -8,11 +8,13 @@ from pathlib import Path
 import pytest
 
 from calm_content.publication import PublicationError, publish_pack, sha256_bytes
+from calm_content.media_validation import MediaProbeResult
 
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 VALID_PACK = REPO_ROOT / "contracts" / "fixtures" / "pack.v1.json"
 VALID_V2_PACK = REPO_ROOT / "contracts" / "bundled" / "initial-pack.v2.json"
+VALID_V3_PACK = REPO_ROOT / "contracts" / "fixtures" / "pack.v3.json"
 NOW = datetime(2026, 9, 27, 4, 0, tzinfo=timezone.utc)
 
 
@@ -224,3 +226,30 @@ def test_pack_swap_failure_preserves_previous_manifest(tmp_path: Path) -> None:
     assert caught.value.code == "pack_swap_failed"
     assert (public / "manifest.json").read_bytes() == previous_manifest
     assert not (releases / "2026.09.27.2.json").exists()
+
+
+def test_v3_media_probe_failure_preserves_previous_manifest(tmp_path: Path) -> None:
+    releases = tmp_path / "public" / "v1" / "packs"
+    public = tmp_path / "public" / "v1"
+    public.mkdir(parents=True)
+    previous = b'{"contentVersion":"2026.09.28.9"}'
+    (public / "manifest.json").write_bytes(previous)
+
+    class UnavailableProbe:
+        def probe(self, asset):
+            return MediaProbeResult(404, asset.mime_type, asset.byte_size, True, asset.sha256)
+
+    with pytest.raises(PublicationError) as caught:
+        publish_pack(
+            VALID_V3_PACK,
+            releases,
+            public,
+            base_url="https://content.example.invalid",
+            min_app_version=3,
+            now=datetime(2026, 9, 29, 4, 0, tzinfo=timezone.utc),
+            media_probe=UnavailableProbe(),
+        )
+
+    assert caught.value.code == "invalid_candidate"
+    assert (public / "manifest.json").read_bytes() == previous
+    assert not releases.exists()

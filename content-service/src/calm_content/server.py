@@ -4,6 +4,7 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
+import mimetypes
 from pathlib import Path
 import re
 from urllib.parse import unquote, urlsplit
@@ -16,6 +17,33 @@ from .validation import validate_manifest, validate_pack
 PACK_PATH_RE = re.compile(
     r"^/v1/packs/(?P<version>[0-9]{4}\.[0-9]{2}\.[0-9]{2}\.[0-9]+)\.json$"
 )
+
+
+class RangeNotSatisfiable(ValueError):
+    pass
+
+
+def parse_single_range(value: str, size: int) -> tuple[int, int]:
+    if size <= 0 or not value.startswith("bytes=") or "," in value:
+        raise RangeNotSatisfiable(value)
+    spec = value.removeprefix("bytes=")
+    if "-" not in spec:
+        raise RangeNotSatisfiable(value)
+    start_text, end_text = spec.split("-", 1)
+    try:
+        if not start_text:
+            suffix = int(end_text)
+            if suffix <= 0:
+                raise RangeNotSatisfiable(value)
+            start = max(0, size - suffix)
+            return start, size - 1
+        start = int(start_text)
+        end = size - 1 if not end_text else min(int(end_text), size - 1)
+    except ValueError as error:
+        raise RangeNotSatisfiable(value) from error
+    if start < 0 or start >= size or end < start:
+        raise RangeNotSatisfiable(value)
+    return start, end
 
 
 @dataclass(frozen=True)
@@ -60,7 +88,67 @@ def create_server(config: ServerConfig) -> ThreadingHTTPServer:
                     head_only,
                 )
                 return
+            if path.startswith("/media/"):
+                self._send_media(path, head_only)
+                return
             self._send_json(404, {"error": "not_found"}, "no-store", head_only)
+
+        def _send_media(self, request_path: str, head_only: bool) -> None:
+            relative = request_path.removeprefix("/media/")
+            parts = Path(relative).parts
+            if not relative or ".." in parts or "\\" in relative or "\x00" in relative:
+                self._send_json(404, {"error": "not_found"}, "no-store", head_only)
+                return
+            media_root = (public_dir / "media").resolve()
+            candidate = (media_root / relative).resolve()
+            if candidate == media_root or media_root not in candidate.parents:
+                self._send_json(404, {"error": "not_found"}, "no-store", head_only)
+                return
+            try:
+                raw = candidate.read_bytes()
+            except OSError:
+                self._send_json(404, {"error": "not_found"}, "no-store", head_only)
+                return
+            content_type = mimetypes.guess_type(candidate.name)[0] or "application/octet-stream"
+            range_value = self.headers.get("Range")
+            if range_value is None:
+                self._send_media_bytes(200, raw, content_type, head_only, None)
+                return
+            try:
+                start, end = parse_single_range(range_value, len(raw))
+            except RangeNotSatisfiable:
+                self.send_response(416)
+                self.send_header("Content-Range", f"bytes */{len(raw)}")
+                self.send_header("Accept-Ranges", "bytes")
+                self.send_header("Content-Length", "0")
+                self.end_headers()
+                return
+            self._send_media_bytes(
+                206,
+                raw[start : end + 1],
+                content_type,
+                head_only,
+                f"bytes {start}-{end}/{len(raw)}",
+            )
+
+        def _send_media_bytes(
+            self,
+            status: int,
+            raw: bytes,
+            content_type: str,
+            head_only: bool,
+            content_range: str | None,
+        ) -> None:
+            self.send_response(status)
+            self.send_header("Content-Type", content_type)
+            self.send_header("Cache-Control", "public, max-age=31536000, immutable")
+            self.send_header("Accept-Ranges", "bytes")
+            if content_range is not None:
+                self.send_header("Content-Range", content_range)
+            self.send_header("Content-Length", str(len(raw)))
+            self.end_headers()
+            if not head_only:
+                self.wfile.write(raw)
 
         def _send_file(self, path: Path, cache_control: str, head_only: bool) -> None:
             try:

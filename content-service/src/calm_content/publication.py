@@ -10,6 +10,7 @@ from pathlib import Path
 import tempfile
 
 from .contract import ContractError, Manifest, decode_pack
+from .media_validation import MediaProbe, validate_media_assets
 from .validation import validate_manifest, validate_pack
 
 
@@ -35,6 +36,7 @@ def publish_pack(
     now: datetime,
     *,
     replace_file: Callable[[Path, Path], None] = os.replace,
+    media_probe: MediaProbe | None = None,
 ) -> Manifest:
     try:
         raw = candidate.read_bytes()
@@ -45,6 +47,14 @@ def publish_pack(
             app_version=min_app_version,
             now=now,
         )
+        if pack.schema_version == 3:
+            if media_probe is None:
+                raise ContractError(
+                    "media_probe_required",
+                    "$pack.items",
+                    "schema 3 publication requires a media probe",
+                )
+            validate_media_assets(pack, media_probe)
     except (OSError, ContractError) as error:
         raise PublicationError("invalid_candidate", str(error)) from error
 
