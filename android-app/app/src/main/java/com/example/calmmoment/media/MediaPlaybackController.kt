@@ -23,6 +23,7 @@ enum class MediaErrorCategory {
 }
 
 data class MediaPlaybackState(
+    val itemId: String? = null,
     val phase: PlaybackPhase = PlaybackPhase.IDLE,
     val positionMs: Long = 0,
     val durationMs: Long = 0,
@@ -37,6 +38,7 @@ interface MediaPlaybackController {
     fun pause()
     fun seekTo(positionMs: Long)
     fun retry()
+    fun setSubtitlesEnabled(enabled: Boolean) = Unit
     fun detach()
     fun release()
 }
@@ -56,5 +58,6 @@ interface MediaEngine {
     fun play()
     fun pause()
     fun seekTo(positionMs: Long)
+    fun setSubtitlesEnabled(enabled: Boolean) = Unit
     fun release()
 }

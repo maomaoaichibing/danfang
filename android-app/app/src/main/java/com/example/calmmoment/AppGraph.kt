@@ -42,15 +42,23 @@ class AppGraph private constructor(
     val mediaPlaybackController: MediaPlaybackController,
 ) {
     companion object {
+        @Volatile private var instance: AppGraph? = null
+
         @androidx.annotation.OptIn(markerClass = [UnstableApi::class])
-        fun create(
+        fun get(
             context: Context,
             remoteContent: RemoteContentConfig = RemoteContentConfig.ProductionPlaceholder,
-        ): AppGraph {
+        ): AppGraph = instance ?: synchronized(this) {
+            instance ?: create(context, remoteContent).also { instance = it }
+        }
+
+        @androidx.annotation.OptIn(markerClass = [UnstableApi::class])
+        private fun create(context: Context, remoteContent: RemoteContentConfig): AppGraph {
             val applicationContext = context.applicationContext
+            val debugCleartextHosts = if (remoteContent.allowCleartextForTests) remoteContent.allowedHosts else emptySet()
             val bundled = BundledContentSource.fromAssets(applicationContext.assets)
             val cache = CachedPackStore(applicationContext.filesDir.toPath().resolve("content"))
-            val repository = ContentRepository(cache, bundled, BuildConfig.VERSION_CODE)
+            val repository = ContentRepository(cache, bundled, BuildConfig.VERSION_CODE, debugCleartextHosts)
             val client = OkHttpClient.Builder()
                 .connectTimeout(3, TimeUnit.SECONDS)
                 .readTimeout(5, TimeUnit.SECONDS)
@@ -61,7 +69,7 @@ class AppGraph private constructor(
                 allowedHosts = remoteContent.allowedHosts,
                 allowCleartextForTests = remoteContent.allowCleartextForTests,
             )
-            val updater = ContentUpdater(manifestClient, cache, BuildConfig.VERSION_CODE)
+            val updater = ContentUpdater(manifestClient, cache, BuildConfig.VERSION_CODE, debugCleartextHosts)
             val connectivity = applicationContext.getSystemService(ConnectivityManager::class.java)
             val mediaController = ExoMediaPlaybackController.create(applicationContext, client) {
                 val network = connectivity.activeNetwork ?: return@create false

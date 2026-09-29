@@ -24,6 +24,7 @@ import com.example.calmmoment.core.model.Source
 fun MediaTextSheet(
     title: String,
     transcript: String?,
+    modernNote: String?,
     source: Source?,
     onDismiss: () -> Unit,
 ) {
@@ -38,6 +39,9 @@ fun MediaTextSheet(
             ) {
                 transcript?.takeIf(String::isNotBlank)?.let {
                     Text(it, style = MaterialTheme.typography.bodyLarge)
+                }
+                modernNote?.takeIf(String::isNotBlank)?.let {
+                    Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 source?.let {
                     Spacer(Modifier.height(4.dp))

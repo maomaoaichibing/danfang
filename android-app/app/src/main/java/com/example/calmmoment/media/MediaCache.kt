@@ -25,8 +25,8 @@ object MediaCacheKey {
 }
 
 interface MediaCacheStore {
-    fun cachedBytes(key: String): Long
-    fun read(key: String): InputStream
+    fun isComplete(key: String, byteSize: Long): Boolean
+    fun read(key: String, byteSize: Long): InputStream
     fun remove(key: String)
 }
 
@@ -35,9 +35,9 @@ enum class IntegrityStatus { INCOMPLETE, VALID, CORRUPT }
 class MediaIntegrityVerifier(private val store: MediaCacheStore) {
     fun verify(asset: MediaAsset): IntegrityStatus {
         val key = MediaCacheKey.forAsset(asset)
-        if (store.cachedBytes(key) < asset.byteSize) return IntegrityStatus.INCOMPLETE
+        if (!store.isComplete(key, asset.byteSize)) return IntegrityStatus.INCOMPLETE
         val digest = runCatching {
-            store.read(key).use { input ->
+            store.read(key, asset.byteSize).use { input ->
                 val hasher = MessageDigest.getInstance("SHA-256")
                 val buffer = ByteArray(DEFAULT_BUFFER_SIZE)
                 while (true) {
@@ -57,17 +57,19 @@ class MediaIntegrityVerifier(private val store: MediaCacheStore) {
 @UnstableApi
 class Media3CacheStore(
     private val cache: Cache,
-    private val cacheDataSourceFactory: CacheDataSource.Factory,
 ) : MediaCacheStore {
-    override fun cachedBytes(key: String): Long = cache.getCachedSpans(key).sumOf { it.length }
+    override fun isComplete(key: String, byteSize: Long): Boolean =
+        byteSize >= 0 && cache.getCachedLength(key, 0, byteSize) == byteSize
 
-    override fun read(key: String): InputStream {
-        val source = cacheDataSourceFactory.createDataSource()
-        val length = cachedBytes(key)
+    override fun read(key: String, byteSize: Long): InputStream {
+        val source = CacheDataSource.Factory()
+            .setCache(cache)
+            .setUpstreamDataSourceFactory(null)
+            .createDataSource()
         val spec = DataSpec.Builder()
             .setUri(Uri.parse("https://cache.danfang.invalid/$key"))
             .setKey(key)
-            .setLength(length)
+            .setLength(byteSize)
             .build()
         return DataSourceInputStream(source, spec).also { it.open() }
     }

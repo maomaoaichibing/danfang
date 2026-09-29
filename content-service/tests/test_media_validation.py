@@ -6,7 +6,9 @@ from pathlib import Path
 import pytest
 
 from calm_content.contract import ContractError, RuntimeMediaItem, decode_pack
-from calm_content.media_validation import MediaProbeResult, validate_media_assets
+from calm_content.media_validation import HttpMediaProbe, MediaProbeResult, validate_media_assets
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from threading import Thread
 
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -63,6 +65,43 @@ def test_media_probe_rejects_mismatch(result_change: dict, expected_code: str) -
         validate_media_assets(PACK, probe)
 
     assert caught.value.code == expected_code
+
+
+def test_http_media_probe_streams_bytes_and_reports_server_metadata() -> None:
+    raw = b"calm-media"
+
+    class Handler(BaseHTTPRequestHandler):
+        def do_GET(self) -> None:
+            self.send_response(200)
+            self.send_header("Content-Type", "audio/mpeg")
+            self.send_header("Accept-Ranges", "bytes")
+            self.send_header("Content-Length", str(len(raw)))
+            self.end_headers()
+            self.wfile.write(raw)
+
+        def log_message(self, format: str, *args: object) -> None:
+            return
+
+    server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+    thread = Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    try:
+        asset = media_item("audio").media
+        result = HttpMediaProbe().probe(replace(
+            asset,
+            media_url=f"http://127.0.0.1:{server.server_port}/audio.mp3",
+            mime_type="audio/mpeg",
+            byte_size=len(raw),
+        ))
+    finally:
+        server.shutdown()
+        server.server_close()
+
+    assert result.status == 200
+    assert result.content_type == "audio/mpeg"
+    assert result.content_length == len(raw)
+    assert result.accept_ranges is True
+    assert result.sha256 == __import__("hashlib").sha256(raw).hexdigest()
 
 
 def test_disabled_media_is_still_probed_before_publication() -> None:

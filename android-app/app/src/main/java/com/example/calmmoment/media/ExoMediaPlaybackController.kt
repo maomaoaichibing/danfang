@@ -4,6 +4,8 @@ import android.content.Context
 import android.os.Handler
 import android.os.Looper
 import androidx.media3.common.MediaItem as ExoMediaItem
+import androidx.media3.common.C
+import androidx.media3.common.MimeTypes
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import androidx.media3.common.util.UnstableApi
@@ -26,12 +28,15 @@ class ExoMediaPlaybackController(
     override val state: StateFlow<MediaPlaybackState> = mutableState.asStateFlow()
     private var current: MediaItem? = null
     private var automaticallyRetried = false
+    private var resumeAfterPrepare = false
 
     override val platformPlayer: Any? get() = engine.platformPlayer
 
     override fun prepare(item: MediaItem) {
+        if (current?.id != null && current?.id != item.id) engine.pause()
         current = item
         automaticallyRetried = false
+        resumeAfterPrepare = false
         prepareCurrent()
     }
 
@@ -39,20 +44,21 @@ class ExoMediaPlaybackController(
         val item = current ?: return
         val integrity = verifier.verify(item.media)
         if (integrity == IntegrityStatus.VALID) {
-            mutableState.value = MediaPlaybackState(PlaybackPhase.VERIFYING, durationMs = item.durationSeconds * 1_000L)
+            mutableState.value = MediaPlaybackState(item.id, PlaybackPhase.VERIFYING, durationMs = item.durationSeconds * 1_000L)
             engine.prepare(item, cacheOnly = !online(), listener = this)
             return
         }
         if (integrity == IntegrityStatus.CORRUPT) verifier.evict(item.media)
         if (!online()) {
             mutableState.value = MediaPlaybackState(
-                PlaybackPhase.UNAVAILABLE,
+                itemId = item.id,
+                phase = PlaybackPhase.UNAVAILABLE,
                 durationMs = item.durationSeconds * 1_000L,
                 error = MediaErrorCategory.OFFLINE,
             )
             return
         }
-        mutableState.value = MediaPlaybackState(PlaybackPhase.IDLE, durationMs = item.durationSeconds * 1_000L)
+        mutableState.value = MediaPlaybackState(item.id, PlaybackPhase.IDLE, durationMs = item.durationSeconds * 1_000L)
         engine.prepare(item, cacheOnly = false, listener = this)
     }
 
@@ -72,11 +78,16 @@ class ExoMediaPlaybackController(
 
     override fun retry() {
         automaticallyRetried = false
+        resumeAfterPrepare = false
         prepareCurrent()
     }
 
+    override fun setSubtitlesEnabled(enabled: Boolean) = engine.setSubtitlesEnabled(enabled)
+
     override fun detach() {
-        if (mutableState.value.phase == PlaybackPhase.PLAYING) engine.pause()
+        if (current != null && mutableState.value.phase !in setOf(PlaybackPhase.UNAVAILABLE, PlaybackPhase.CORRUPT)) {
+            engine.pause()
+        }
     }
 
     override fun release() {
@@ -86,7 +97,11 @@ class ExoMediaPlaybackController(
     }
 
     override fun onReady(durationMs: Long) {
-        mutableState.value = MediaPlaybackState(PlaybackPhase.READY, durationMs = durationMs)
+        mutableState.value = MediaPlaybackState(current?.id, PlaybackPhase.READY, durationMs = durationMs)
+        if (resumeAfterPrepare) {
+            resumeAfterPrepare = false
+            engine.play()
+        }
     }
 
     override fun onPlaying() {
@@ -102,6 +117,11 @@ class ExoMediaPlaybackController(
     }
 
     override fun onEnded() {
+        val item = current
+        if (item != null && verifier.verify(item.media) == IntegrityStatus.CORRUPT) {
+            retryCorrupt(item)
+            return
+        }
         mutableState.value = mutableState.value.copy(
             phase = PlaybackPhase.ENDED,
             positionMs = mutableState.value.durationMs,
@@ -111,15 +131,25 @@ class ExoMediaPlaybackController(
     override fun onError(category: MediaErrorCategory) {
         val item = current
         if (category == MediaErrorCategory.CORRUPT && item != null && !automaticallyRetried) {
-            automaticallyRetried = true
-            verifier.evict(item.media)
-            engine.prepare(item, cacheOnly = false, listener = this)
+            retryCorrupt(item)
             return
         }
         mutableState.value = mutableState.value.copy(
             phase = if (category == MediaErrorCategory.CORRUPT) PlaybackPhase.CORRUPT else PlaybackPhase.UNAVAILABLE,
             error = category,
         )
+    }
+
+    private fun retryCorrupt(item: MediaItem) {
+        if (!online() || automaticallyRetried) {
+            mutableState.value = mutableState.value.copy(phase = PlaybackPhase.CORRUPT, error = MediaErrorCategory.CORRUPT)
+            return
+        }
+        automaticallyRetried = true
+        resumeAfterPrepare = true
+        verifier.evict(item.media)
+        mutableState.value = mutableState.value.copy(phase = PlaybackPhase.VERIFYING, error = null)
+        engine.prepare(item, cacheOnly = false, listener = this)
     }
 
     companion object {
@@ -131,9 +161,12 @@ class ExoMediaPlaybackController(
                 .setCache(cache)
                 .setUpstreamDataSourceFactory(upstream)
                 .setFlags(CacheDataSource.FLAG_IGNORE_CACHE_ON_ERROR)
-            val store = Media3CacheStore(cache, cacheFactory)
+            val cacheOnlyFactory = CacheDataSource.Factory()
+                .setCache(cache)
+                .setUpstreamDataSourceFactory(null)
+            val store = Media3CacheStore(cache)
             return ExoMediaPlaybackController(
-                AndroidMediaEngine(context.applicationContext, cacheFactory),
+                AndroidMediaEngine(context.applicationContext, cacheFactory, cacheOnlyFactory),
                 MediaIntegrityVerifier(store),
                 online,
             )
@@ -144,7 +177,8 @@ class ExoMediaPlaybackController(
 @UnstableApi
 private class AndroidMediaEngine(
     context: Context,
-    dataSourceFactory: CacheDataSource.Factory,
+    private val onlineDataSourceFactory: CacheDataSource.Factory,
+    private val cacheOnlyDataSourceFactory: CacheDataSource.Factory,
 ) : MediaEngine, Player.Listener {
     private var callback: MediaEngine.Listener? = null
     private val handler = Handler(Looper.getMainLooper())
@@ -155,20 +189,34 @@ private class AndroidMediaEngine(
             handler.postDelayed(this, 250)
         }
     }
-    private val player = ExoPlayer.Builder(context)
-        .setMediaSourceFactory(DefaultMediaSourceFactory(dataSourceFactory))
-        .build()
-        .also { it.addListener(this) }
+    private val appContext = context.applicationContext
+    private var wasPlaying = false
+    private var player = buildPlayer(onlineDataSourceFactory)
 
     override val platformPlayer: Any get() = player
 
     override fun prepare(item: MediaItem, cacheOnly: Boolean, listener: MediaEngine.Listener) {
         callback = listener
+        val expectedFactory = if (cacheOnly) cacheOnlyDataSourceFactory else onlineDataSourceFactory
+        player.removeListener(this)
+        player.release()
+        player = buildPlayer(expectedFactory)
+        wasPlaying = false
+        val builder = ExoMediaItem.Builder()
+            .setUri(item.media.mediaUrl)
+            .setCustomCacheKey(MediaCacheKey.forAsset(item.media))
+        item.media.subtitleUrl?.let { subtitleUrl ->
+            builder.setSubtitleConfigurations(
+                listOf(
+                    ExoMediaItem.SubtitleConfiguration.Builder(android.net.Uri.parse(subtitleUrl))
+                        .setMimeType(MimeTypes.TEXT_VTT)
+                        .setLanguage("zh")
+                        .build(),
+                ),
+            )
+        }
         player.setMediaItem(
-            ExoMediaItem.Builder()
-                .setUri(item.media.mediaUrl)
-                .setCustomCacheKey(MediaCacheKey.forAsset(item.media))
-                .build(),
+            builder.build(),
         )
         player.playWhenReady = false
         player.prepare()
@@ -177,6 +225,11 @@ private class AndroidMediaEngine(
     override fun play() = player.play()
     override fun pause() = player.pause()
     override fun seekTo(positionMs: Long) = player.seekTo(positionMs)
+    override fun setSubtitlesEnabled(enabled: Boolean) {
+        player.trackSelectionParameters = player.trackSelectionParameters.buildUpon()
+            .setTrackTypeDisabled(C.TRACK_TYPE_TEXT, !enabled)
+            .build()
+    }
     override fun release() {
         handler.removeCallbacks(positionTicker)
         player.release()
@@ -194,14 +247,22 @@ private class AndroidMediaEngine(
 
     override fun onIsPlayingChanged(isPlaying: Boolean) {
         if (isPlaying) {
+            wasPlaying = true
             callback?.onPlaying()
             handler.removeCallbacks(positionTicker)
             handler.post(positionTicker)
-        } else if (player.playbackState == Player.STATE_READY) {
+        } else if (wasPlaying && player.playbackState == Player.STATE_READY) {
+            wasPlaying = false
             handler.removeCallbacks(positionTicker)
             callback?.onPaused(player.currentPosition)
         }
     }
+
+    private fun buildPlayer(factory: CacheDataSource.Factory): ExoPlayer =
+        ExoPlayer.Builder(appContext)
+            .setMediaSourceFactory(DefaultMediaSourceFactory(factory))
+            .build()
+            .also { it.addListener(this) }
 
     override fun onPlayerError(error: PlaybackException) {
         val category = when (error.errorCode) {

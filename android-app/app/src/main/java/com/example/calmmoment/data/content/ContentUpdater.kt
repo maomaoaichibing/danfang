@@ -23,6 +23,7 @@ class ContentUpdater(
     private val manifestClient: ManifestClient,
     private val store: PackCache,
     private val appVersion: Int,
+    private val allowedCleartextMediaHosts: Set<String> = emptySet(),
 ) : ContentUpdateGateway {
     override fun refresh(activeVersion: String, now: Instant): UpdateResult = try {
         refreshValidated(activeVersion, now)
@@ -68,6 +69,7 @@ class ContentUpdater(
                 expectedVersion = manifest.contentVersion,
                 appVersion = appVersion,
                 now = now,
+                allowedCleartextMediaHosts = allowedCleartextMediaHosts,
             )
         ) {
             ValidationResult.Valid -> Unit

@@ -15,7 +15,8 @@ python3.14 -m pytest -q
 python3.14 android-app/scripts/prepare-local-content-fixture.py \
   --pack contracts/bundled/initial-pack.v3.json \
   --public-dir build/local-content-fixture \
-  --base-url http://10.0.2.2:18088
+  --base-url http://10.0.2.2:18088 \
+  --content-version 2026.09.29.99
 
 PYTHONPATH=content-service/src python3.14 -m calm_content.cli serve \
   --public-dir build/local-content-fixture \
@@ -54,10 +55,18 @@ ANDROID_HOME="$HOME/Library/Android/sdk" ./gradlew connectedDebugAndroidTest \
 
 人工检查清单：
 
+先让调试 App 使用上面生成的 v3 本地内容池（这会停止并重新启动应用，不会清除数据）：
+
+```bash
+adb shell am force-stop com.example.calmmoment
+adb shell am start -n com.example.calmmoment/.MainActivity \
+  --es localContentBaseUrl http://10.0.2.2:18088
+```
+
 - 每日出现 3–7 条内容，可上下刷，重开后同日顺序和页码不漂移。
 - 呼吸、文字、视频、音频四种内容都能打开；没有收藏、分享、推荐、下一条或“换一个”。
 - 视频初始只显示完整适配的封面；点击后才播放；暂停、继续、拖动、结束后重播可用。
-- 有字幕时显示字幕入口；文字稿和出处入口保持低强调；“查看原文”可点击。
+- 有字幕时字幕入口能真实开关字幕轨；文字稿、现代释义和出处入口保持低强调；“查看原文”可点击。
 - 音频初始不播放；点击后呼吸环有轻微进度/动效；关闭系统动画后保持静态。
 - 快速上下刷、旋转屏幕、退后台再回来时不会有旧页面继续发声，也不会自动续播。
 - 关闭本地服务后，已经完整缓存并通过摘要校验的媒体仍可播放；未缓存媒体保留原内容并显示“暂时无法播放/重试”。

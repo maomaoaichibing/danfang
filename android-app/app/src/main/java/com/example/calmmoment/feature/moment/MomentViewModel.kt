@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.calmmoment.core.model.ContentItem
 import com.example.calmmoment.media.MediaPlaybackController
+import com.example.calmmoment.data.content.UpdateResult
 import java.time.Instant
 import java.time.ZoneId
 import kotlinx.coroutines.CoroutineDispatcher
@@ -97,11 +98,25 @@ class MomentViewModel(
         }
     }
 
+    fun onRoundExhausted() {
+        viewModelScope.launch(workDispatcher) {
+            sessionEventMutex.withLock {
+                coordinator.onRoundExhausted()?.let { mutableUiState.value = MomentUiState.Ready(it) }
+            }
+        }
+    }
+
     private fun startRefresh(observedAt: Instant) {
         val job = synchronized(refreshLock) {
             if (refreshJob?.isActive == true) return
             viewModelScope.launch(workDispatcher, start = CoroutineStart.LAZY) {
-                runCatching { coordinator.refreshInBackground(observedAt) }
+                val result = runCatching { coordinator.refreshInBackground(observedAt) }.getOrNull()
+                if (result is UpdateResult.Activated) {
+                    sessionEventMutex.withLock {
+                        runCatching { coordinator.open(observedAt, zoneProvider()) }
+                            .onSuccess { mutableUiState.value = MomentUiState.Ready(it) }
+                    }
+                }
             }.also { created ->
                 refreshJob = created
                 created.invokeOnCompletion {

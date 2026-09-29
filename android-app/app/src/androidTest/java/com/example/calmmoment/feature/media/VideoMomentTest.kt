@@ -42,7 +42,7 @@ class VideoMomentTest {
 
     @Test
     fun unavailable_keeps_title_and_offers_retry() {
-        val controller = FakeVideoController(MediaPlaybackState(PlaybackPhase.UNAVAILABLE))
+        val controller = FakeVideoController(MediaPlaybackState(itemId = "video", phase = PlaybackPhase.UNAVAILABLE))
         compose.setContent { VideoMoment(item(), controller, isActive = true) }
 
         compose.onNodeWithText("无常不是坏消息").assertExists()
@@ -84,7 +84,7 @@ private class FakeVideoController(
     var prepareCalls = 0
     var playCalls = 0
     var retryCalls = 0
-    override fun prepare(item: MediaItem) { prepareCalls += 1; mutable.value = MediaPlaybackState(PlaybackPhase.READY, durationMs = 4_000) }
+    override fun prepare(item: MediaItem) { prepareCalls += 1; mutable.value = MediaPlaybackState(itemId = item.id, phase = PlaybackPhase.READY, durationMs = 4_000) }
     override fun play() { playCalls += 1; mutable.value = mutable.value.copy(phase = PlaybackPhase.PLAYING) }
     override fun pause() { mutable.value = mutable.value.copy(phase = PlaybackPhase.PAUSED) }
     override fun seekTo(positionMs: Long) { mutable.value = mutable.value.copy(positionMs = positionMs) }

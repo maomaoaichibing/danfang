@@ -42,6 +42,7 @@ import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import com.example.calmmoment.core.model.MediaItem
 import com.example.calmmoment.media.MediaPlaybackController
+import com.example.calmmoment.media.MediaPlaybackState
 import com.example.calmmoment.media.PlaybackPhase
 import kotlin.math.min
 
@@ -53,9 +54,10 @@ fun AudioMoment(
     modifier: Modifier = Modifier,
 ) {
     val state by controller.state.collectAsState()
+    val displayState = if (isActive && state.itemId == item.id) state else MediaPlaybackState(itemId = item.id)
     var requestedPlay by remember(item.id) { mutableStateOf(false) }
     var showSheet by remember(item.id) { mutableStateOf(false) }
-    val playing = state.phase == PlaybackPhase.PLAYING
+    val playing = displayState.phase == PlaybackPhase.PLAYING
     val transition = rememberInfiniteTransition(label = "audio-breath")
     val pulse by transition.animateFloat(
         initialValue = 0.985f,
@@ -68,8 +70,8 @@ fun AudioMoment(
     DisposableEffect(isActive, item.id) {
         onDispose { if (isActive) controller.detach() }
     }
-    LaunchedEffect(state.phase, requestedPlay, isActive) {
-        if (requestedPlay && isActive && state.phase == PlaybackPhase.READY) {
+    LaunchedEffect(displayState.phase, requestedPlay, isActive) {
+        if (requestedPlay && isActive && displayState.phase == PlaybackPhase.READY) {
             controller.play()
             requestedPlay = false
         }
@@ -95,7 +97,7 @@ fun AudioMoment(
             }
             val trackColor = MaterialTheme.colorScheme.outlineVariant
             val progressColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.72f)
-            val progress = if (state.durationMs > 0) state.positionMs.toFloat() / state.durationMs else 0f
+            val progress = if (displayState.durationMs > 0) displayState.positionMs.toFloat() / displayState.durationMs else 0f
             Canvas(Modifier.fillMaxSize().testTag("audio_breath_ring")) {
                 val stroke = min(size.width, size.height) * 0.035f
                 val inset = stroke / 2
@@ -110,32 +112,37 @@ fun AudioMoment(
                     style = Stroke(stroke, cap = StrokeCap.Round),
                 )
             }
-            if (state.phase in setOf(PlaybackPhase.IDLE, PlaybackPhase.READY, PlaybackPhase.PAUSED, PlaybackPhase.ENDED)) {
+            if (displayState.phase in setOf(PlaybackPhase.IDLE, PlaybackPhase.READY, PlaybackPhase.PAUSED, PlaybackPhase.ENDED)) {
                 Button(
                     onClick = {
-                        requestedPlay = true
-                        if (state.phase == PlaybackPhase.IDLE) controller.prepare(item) else controller.play()
+                        if (state.itemId != item.id) {
+                            requestedPlay = true
+                            controller.prepare(item)
+                        } else {
+                            requestedPlay = false
+                            controller.play()
+                        }
                     },
-                ) { Text(if (state.phase == PlaybackPhase.ENDED) "重新播放" else "播放音频") }
+                ) { Text(if (displayState.phase == PlaybackPhase.ENDED) "重新播放" else "播放音频") }
             }
         }
 
         Text(item.title, modifier = Modifier.padding(top = 28.dp), style = MaterialTheme.typography.headlineSmall)
         item.lead?.let { Text(it, modifier = Modifier.padding(top = 8.dp), color = MaterialTheme.colorScheme.onSurfaceVariant) }
-        if (state.durationMs > 0) {
+        if (displayState.durationMs > 0) {
             Slider(
-                value = state.positionMs.coerceIn(0, state.durationMs).toFloat(),
+                value = displayState.positionMs.coerceIn(0, displayState.durationMs).toFloat(),
                 onValueChange = { controller.seekTo(it.toLong()) },
-                valueRange = 0f..state.durationMs.toFloat(),
+                valueRange = 0f..displayState.durationMs.toFloat(),
                 modifier = Modifier.fillMaxWidth().padding(top = 20.dp),
             )
-            Text("剩余 ${formatMillis((state.durationMs - state.positionMs).coerceAtLeast(0))}", style = MaterialTheme.typography.labelMedium)
+            Text("剩余 ${formatMillis((displayState.durationMs - displayState.positionMs).coerceAtLeast(0))}", style = MaterialTheme.typography.labelMedium)
         }
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             if (playing) TextButton(onClick = controller::pause) { Text("暂停") }
-            if (state.phase == PlaybackPhase.PAUSED) TextButton(onClick = controller::play) { Text("继续") }
+            if (displayState.phase == PlaybackPhase.PAUSED) TextButton(onClick = controller::play) { Text("继续") }
         }
-        if (state.phase == PlaybackPhase.UNAVAILABLE || state.phase == PlaybackPhase.CORRUPT) {
+        if (displayState.phase == PlaybackPhase.UNAVAILABLE || displayState.phase == PlaybackPhase.CORRUPT) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text("暂时无法播放", color = MaterialTheme.colorScheme.onSurfaceVariant)
                 TextButton(onClick = controller::retry) { Text("重试") }
@@ -146,7 +153,7 @@ fun AudioMoment(
         }
     }
 
-    if (showSheet) MediaTextSheet(item.title, item.media.transcript, item.source) { showSheet = false }
+    if (showSheet) MediaTextSheet(item.title, item.media.transcript, item.modernNote, item.source) { showSheet = false }
 }
 
 private fun formatMillis(value: Long): String {

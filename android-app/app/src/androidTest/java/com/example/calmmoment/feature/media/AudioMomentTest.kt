@@ -43,7 +43,7 @@ class AudioMomentTest {
 
     @Test
     fun unavailable_keeps_content_and_retry_and_text_sheet() {
-        val controller = FakeAudioController(MediaPlaybackState(PlaybackPhase.UNAVAILABLE))
+        val controller = FakeAudioController(MediaPlaybackState(itemId = "audio", phase = PlaybackPhase.UNAVAILABLE))
         compose.setContent { AudioMoment(item(), controller, isActive = true) }
         compose.onNodeWithText("看见念头，而不是成为念头").assertExists()
         compose.onNodeWithText("暂时无法播放").assertExists()
@@ -73,7 +73,7 @@ private class FakeAudioController(
     var prepareCalls = 0
     var playCalls = 0
     var retryCalls = 0
-    override fun prepare(item: MediaItem) { prepareCalls += 1; mutable.value = MediaPlaybackState(PlaybackPhase.READY, durationMs = 12_000) }
+    override fun prepare(item: MediaItem) { prepareCalls += 1; mutable.value = MediaPlaybackState(itemId = item.id, phase = PlaybackPhase.READY, durationMs = 12_000) }
     override fun play() { playCalls += 1; mutable.value = mutable.value.copy(phase = PlaybackPhase.PLAYING) }
     override fun pause() { mutable.value = mutable.value.copy(phase = PlaybackPhase.PAUSED) }
     override fun seekTo(positionMs: Long) { mutable.value = mutable.value.copy(positionMs = positionMs) }

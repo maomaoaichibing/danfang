@@ -39,6 +39,7 @@ fun MomentScreen(
     reduceMotion: Boolean = false,
     mediaController: MediaPlaybackController? = null,
     onPageChanged: (Int) -> Unit = {},
+    onRoundExhausted: () -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     when (state) {
@@ -55,6 +56,7 @@ fun MomentScreen(
             reduceMotion = reduceMotion,
             mediaController = mediaController,
             onPageChanged = onPageChanged,
+            onRoundExhausted = onRoundExhausted,
             modifier = modifier,
         )
     }
@@ -66,6 +68,7 @@ private fun DailyDeckPager(
     reduceMotion: Boolean,
     mediaController: MediaPlaybackController?,
     onPageChanged: (Int) -> Unit,
+    onRoundExhausted: () -> Unit,
     modifier: Modifier,
 ) {
     if (deck.items.isEmpty()) {
@@ -74,17 +77,22 @@ private fun DailyDeckPager(
     }
     val pagerState = rememberPagerState(
         initialPage = deck.currentIndex.coerceIn(deck.items.indices),
-        pageCount = deck.items::size,
+        pageCount = { deck.items.size + if (deck.items.size > 1) 1 else 0 },
     )
-    LaunchedEffect(pagerState) {
+    LaunchedEffect(deck.snapshot.round) {
+        if (pagerState.currentPage != deck.currentIndex) pagerState.scrollToPage(deck.currentIndex)
+    }
+    LaunchedEffect(pagerState, deck.snapshot.round) {
+        var previousPage = deck.currentIndex
         snapshotFlow { pagerState.isScrollInProgress to pagerState.settledPage }
             .filter { (scrolling, _) -> !scrolling }
             .map { it.second }
             .distinctUntilChanged()
             .collect { page ->
-                if (page != deck.currentIndex) {
+                if (page != previousPage) {
                     mediaController?.detach()
-                    onPageChanged(page)
+                    if (page == deck.items.size) onRoundExhausted() else onPageChanged(page)
+                    previousPage = page
                 }
             }
     }
@@ -92,18 +100,22 @@ private fun DailyDeckPager(
     Box(modifier.fillMaxSize()) {
         VerticalPager(
             state = pagerState,
-            key = { deck.items[it].id },
+            key = { if (it < deck.items.size) deck.items[it].id else "round-${deck.snapshot.round}-end" },
             modifier = Modifier.fillMaxSize().testTag("daily-deck-pager"),
         ) { page ->
-            MomentPage(
-                item = deck.items[page],
-                reduceMotion = reduceMotion,
-                mediaController = mediaController,
-                isActive = page == pagerState.settledPage && !pagerState.isScrollInProgress,
-            )
+            if (page < deck.items.size) {
+                MomentPage(
+                    item = deck.items[page],
+                    reduceMotion = reduceMotion,
+                    mediaController = mediaController,
+                    isActive = page == pagerState.settledPage && !pagerState.isScrollInProgress,
+                )
+            } else {
+                QuietFallback("稍候，正在重新排列今天的内容。")
+            }
         }
         Text(
-            text = "${pagerState.settledPage + 1} / ${deck.items.size}",
+            text = "${pagerState.settledPage.coerceAtMost(deck.items.lastIndex) + 1} / ${deck.items.size}",
             modifier = Modifier
                 .align(Alignment.TopEnd)
                 .statusBarsPadding()

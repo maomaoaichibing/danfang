@@ -53,6 +53,19 @@ class ContentValidatorV3Test {
         assertEquals(ValidationResult.Valid, result)
     }
 
+    @Test
+    fun `cleartext media is accepted only for an explicitly approved debug host`() {
+        val raw = contractFile("fixtures/pack.v3.json").readText()
+            .replaceFirst("https://cdn.example.com/video", "http://10.0.2.2:18088/video")
+        val pack = decode(raw)
+
+        assertEquals("invalid_media_url", primaryCode(pack))
+        assertEquals(
+            ValidationResult.Valid,
+            ContentValidator.validatePack(pack, pack.contentVersion, 3, now, setOf("10.0.2.2")),
+        )
+    }
+
     private fun decode(raw: String = contractFile("fixtures/pack.v3.json").readText()) =
         ContentDecoder.decodePack(raw.encodeToByteArray())
 

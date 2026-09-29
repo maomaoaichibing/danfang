@@ -30,6 +30,8 @@ ANDROID_HOME="$HOME/Library/Android/sdk" ./gradlew :app:testDebugUnitTest :app:l
 
 Debug 构建会加载全部 60 条内容，并按“无常、缘起、无我、执取、空性、认识论、慈悲、呼吸”的审阅顺序排列：向上滑看下一条，向下滑看上一条，首尾停止且不循环；右上角以轻量 `N / 60` 标记当前位置。此模式仅用于逐条审阅内容，Release 构建仍保持每次有意义的打开只随机呈现一件事，也没有“换一个”入口。
 
+若用 `MainActivity` 的 `localContentBaseUrl` intent extra 启动调试 App，它会退出静态审阅模式，直接走与正式版相同的远端 manifest、每日 3–7 条内容池和多媒体播放路径，便于验证真实 App，而不只是测试进程。
+
 ## 本地内容服务联调
 
 下面的 HTTP 配置只存在于 `debug` source set，且仅允许 Android 模拟器访问宿主机地址 `10.0.2.2`。release 构建仍由 `ManifestClient` 强制 HTTPS 与主机白名单。

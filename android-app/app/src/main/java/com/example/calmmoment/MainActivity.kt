@@ -17,9 +17,19 @@ import com.example.calmmoment.feature.moment.ContentReviewScreen
 import com.example.calmmoment.feature.moment.MomentScreen
 import com.example.calmmoment.feature.moment.MomentViewModel
 import com.example.calmmoment.ui.theme.CalmMomentTheme
+import java.net.URI
 
 class MainActivity : ComponentActivity() {
-    private val graph by lazy { AppGraph.create(applicationContext) }
+    private val localContentConfig by lazy {
+        intent.getStringExtra("localContentBaseUrl")?.trim()?.trimEnd('/')?.takeIf(String::isNotEmpty)?.let { base ->
+            runCatching {
+                val host = requireNotNull(URI(base).host)
+                RemoteContentConfig("$base/v1/manifest.json", setOf(host), allowCleartextForTests = true)
+            }.onFailure { Log.e("LocalContent", "Invalid localContentBaseUrl", it) }.getOrNull()
+        }
+    }
+    private val showDebugReview by lazy { BuildConfig.DEBUG && localContentConfig == null }
+    private val graph by lazy { AppGraph.get(applicationContext, localContentConfig ?: RemoteContentConfig.ProductionPlaceholder) }
     private val viewModel by viewModels<MomentViewModel> { graph.momentViewModelFactory }
     private val animationScaleState by lazy { AnimationScaleState(::animationScale) }
     private val debugReviewItems by lazy {
@@ -38,7 +48,7 @@ class MainActivity : ComponentActivity() {
         onBackPressedDispatcher.addCallback(this) { finish() }
         setContent {
             CalmMomentTheme {
-                if (BuildConfig.DEBUG) {
+                if (showDebugReview) {
                     ContentReviewScreen(
                         items = debugReviewItems,
                         reduceMotion = animationScaleState.reduceMotion,
@@ -51,6 +61,7 @@ class MainActivity : ComponentActivity() {
                         reduceMotion = animationScaleState.reduceMotion,
                         mediaController = graph.mediaPlaybackController,
                         onPageChanged = viewModel::onPageChanged,
+                        onRoundExhausted = viewModel::onRoundExhausted,
                     )
                 }
             }
@@ -64,7 +75,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onStart() {
         super.onStart()
-        if (BuildConfig.DEBUG) return
+        if (showDebugReview) return
         if (hasEnteredForeground) {
             viewModel.open()
         } else {
@@ -73,7 +84,9 @@ class MainActivity : ComponentActivity() {
     }
 
     override fun onStop() {
-        if (!BuildConfig.DEBUG) {
+        if (showDebugReview) {
+            graph.mediaPlaybackController.detach()
+        } else {
             viewModel.onAppBackgrounded()
         }
         super.onStop()

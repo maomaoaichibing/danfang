@@ -17,9 +17,14 @@ def main() -> None:
     parser.add_argument("--pack", type=Path, required=True)
     parser.add_argument("--public-dir", type=Path, required=True)
     parser.add_argument("--base-url", required=True)
+    parser.add_argument("--content-version", help="override the source version so an installed bundled pack does not suppress the update")
     args = parser.parse_args()
 
     pack = json.loads(args.pack.read_bytes())
+    if args.content_version:
+        pack["contentVersion"] = args.content_version
+        if pack.get("schemaVersion") == 3:
+            pack["packId"] = f"{pack.get('packId', 'local-pack')}-local-{args.content_version}"
     if pack.get("schemaVersion") == 3:
         _generate_media_fixture(pack, args.public_dir, args.base_url)
     raw = (json.dumps(pack, ensure_ascii=False, indent=2) + "\n").encode("utf-8")

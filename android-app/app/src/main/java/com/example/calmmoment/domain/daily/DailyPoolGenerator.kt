@@ -110,12 +110,15 @@ object DailyPoolGenerator {
         val remaining = candidates.sortedBy(ContentItem::id).toMutableList()
         val result = mutableListOf<ContentItem>()
         repeat(count) {
-            val total = remaining.sumOf { policy.formatWeights[it.format] ?: 0.0 }
+            val remainingPerFormat = remaining.groupingBy(ContentItem::format).eachCount()
+            fun itemWeight(item: ContentItem): Double =
+                (policy.formatWeights[item.format] ?: 0.0) / (remainingPerFormat[item.format] ?: 1)
+            val total = remaining.sumOf(::itemWeight)
             if (total <= 0.0) return@repeat
             var point = random.nextDouble() * total
             var selectedIndex = remaining.lastIndex
             for ((index, item) in remaining.withIndex()) {
-                point -= policy.formatWeights[item.format] ?: 0.0
+                point -= itemWeight(item)
                 if (point < 0.0) {
                     selectedIndex = index
                     break

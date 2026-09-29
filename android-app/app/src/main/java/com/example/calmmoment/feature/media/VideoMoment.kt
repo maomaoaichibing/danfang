@@ -35,6 +35,7 @@ import androidx.media3.ui.PlayerView
 import coil3.compose.AsyncImage
 import com.example.calmmoment.core.model.MediaItem
 import com.example.calmmoment.media.MediaPlaybackController
+import com.example.calmmoment.media.MediaPlaybackState
 import com.example.calmmoment.media.PlaybackPhase
 
 @androidx.annotation.OptIn(markerClass = [UnstableApi::class])
@@ -46,6 +47,7 @@ fun VideoMoment(
     modifier: Modifier = Modifier,
 ) {
     val state by controller.state.collectAsState()
+    val displayState = if (isActive && state.itemId == item.id) state else MediaPlaybackState(itemId = item.id)
     var requestedPlay by remember(item.id) { mutableStateOf(false) }
     var showSheet by remember(item.id) { mutableStateOf(false) }
     var subtitlesEnabled by remember(item.id) { mutableStateOf(item.media.subtitleUrl != null) }
@@ -58,8 +60,9 @@ fun VideoMoment(
     DisposableEffect(isActive, item.id) {
         onDispose { if (isActive) controller.detach() }
     }
-    LaunchedEffect(state.phase, requestedPlay, isActive) {
-        if (requestedPlay && isActive && state.phase == PlaybackPhase.READY) {
+    LaunchedEffect(displayState.phase, requestedPlay, isActive) {
+        if (requestedPlay && isActive && displayState.phase == PlaybackPhase.READY) {
+            controller.setSubtitlesEnabled(subtitlesEnabled)
             controller.play()
             requestedPlay = false
         }
@@ -78,7 +81,7 @@ fun VideoMoment(
             contentAlignment = Alignment.Center,
         ) {
             val player = controller.platformPlayer as? Player
-            if (requestedPlay && player != null || state.phase in setOf(PlaybackPhase.PLAYING, PlaybackPhase.PAUSED, PlaybackPhase.ENDED)) {
+            if (isActive && (requestedPlay && player != null || displayState.phase in setOf(PlaybackPhase.PLAYING, PlaybackPhase.PAUSED, PlaybackPhase.ENDED))) {
                 if (player != null) {
                     AndroidView(
                         modifier = Modifier.fillMaxSize().testTag("video_surface"),
@@ -102,35 +105,43 @@ fun VideoMoment(
                 )
             }
 
-            if (state.phase in setOf(PlaybackPhase.IDLE, PlaybackPhase.READY, PlaybackPhase.PAUSED, PlaybackPhase.ENDED)) {
-                val label = if (state.phase == PlaybackPhase.ENDED) "重新播放" else "播放视频"
+            if (displayState.phase in setOf(PlaybackPhase.IDLE, PlaybackPhase.READY, PlaybackPhase.PAUSED, PlaybackPhase.ENDED)) {
+                val label = if (displayState.phase == PlaybackPhase.ENDED) "重新播放" else "播放视频"
                 Button(
                     onClick = {
-                        requestedPlay = true
-                        if (state.phase == PlaybackPhase.IDLE) controller.prepare(item) else controller.play()
+                        if (state.itemId != item.id) {
+                            requestedPlay = true
+                            controller.prepare(item)
+                        } else {
+                            requestedPlay = false
+                            controller.play()
+                        }
                     },
                 ) { Text(label) }
             }
         }
 
-        if (state.durationMs > 0) {
+        if (displayState.durationMs > 0) {
             Slider(
-                value = state.positionMs.coerceIn(0, state.durationMs).toFloat(),
+                value = displayState.positionMs.coerceIn(0, displayState.durationMs).toFloat(),
                 onValueChange = { controller.seekTo(it.toLong()) },
-                valueRange = 0f..state.durationMs.toFloat(),
+                valueRange = 0f..displayState.durationMs.toFloat(),
                 modifier = Modifier.fillMaxWidth(),
             )
         }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            if (state.phase == PlaybackPhase.PLAYING) TextButton(onClick = controller::pause) { Text("暂停") }
-            if (state.phase == PlaybackPhase.PAUSED) TextButton(onClick = controller::play) { Text("继续") }
+            if (displayState.phase == PlaybackPhase.PLAYING) TextButton(onClick = controller::pause) { Text("暂停") }
+            if (displayState.phase == PlaybackPhase.PAUSED) TextButton(onClick = controller::play) { Text("继续") }
             if (item.media.subtitleUrl != null) {
-                TextButton(onClick = { subtitlesEnabled = !subtitlesEnabled }) {
+                TextButton(onClick = {
+                    subtitlesEnabled = !subtitlesEnabled
+                    controller.setSubtitlesEnabled(subtitlesEnabled)
+                }) {
                     Text(if (subtitlesEnabled) "字幕" else "字幕关闭")
                 }
             }
         }
-        if (state.phase == PlaybackPhase.UNAVAILABLE || state.phase == PlaybackPhase.CORRUPT) {
+        if (displayState.phase == PlaybackPhase.UNAVAILABLE || displayState.phase == PlaybackPhase.CORRUPT) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text("暂时无法播放", color = MaterialTheme.colorScheme.onSurfaceVariant)
                 TextButton(onClick = controller::retry) { Text("重试") }
@@ -142,6 +153,6 @@ fun VideoMoment(
     }
 
     if (showSheet) {
-        MediaTextSheet(item.title, item.media.transcript, item.source) { showSheet = false }
+        MediaTextSheet(item.title, item.media.transcript, item.modernNote, item.source) { showSheet = false }
     }
 }

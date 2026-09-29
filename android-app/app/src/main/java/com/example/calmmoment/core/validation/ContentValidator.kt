@@ -62,6 +62,7 @@ object ContentValidator {
         expectedVersion: String?,
         appVersion: Int,
         now: Instant,
+        allowedCleartextMediaHosts: Set<String> = emptySet(),
     ): ValidationResult {
         val errors = mutableListOf<ValidationError>()
         fun add(code: String, path: String, message: String) {
@@ -86,7 +87,7 @@ object ContentValidator {
             add("incompatible_app_version", "\$appVersion", "schema 3 requires app version 3")
         }
         if (pack.schemaVersion == 3) {
-            validateV3Pack(pack, now, ::add)
+            validateV3Pack(pack, now, allowedCleartextMediaHosts, ::add)
         } else if (pack.schemaVersion == 2) {
             validateV2Pack(pack, now, ::add)
         } else if (pack.schemaVersion == 1) {
@@ -188,6 +189,7 @@ object ContentValidator {
     private fun validateV3Pack(
         pack: ContentPack,
         now: Instant,
+        allowedCleartextMediaHosts: Set<String>,
         add: (String, String, String) -> Unit,
     ) {
         if (pack.packId.isNullOrBlank()) add("invalid_pack_id", "\$pack.packId", "must not be empty")
@@ -219,7 +221,7 @@ object ContentValidator {
             if (item.id.isBlank()) add("invalid_item_id", "$path.id", "must not be empty")
             when (item) {
                 is UnsupportedItem -> add("unsupported_template", "$path.template", item.remoteType)
-                is MediaItem -> validateV3Media(item, path, now, add)
+                is MediaItem -> validateV3Media(item, path, now, allowedCleartextMediaHosts, add)
                 else -> validateV2Item(item, path, now, add)
             }
             if (item !is UnsupportedItem && item.enabled && item.randomSafe && !item.validFrom.isAfter(now) && (item.validUntil == null || item.validUntil!!.isAfter(now))) {
@@ -233,6 +235,7 @@ object ContentValidator {
         item: MediaItem,
         path: String,
         now: Instant,
+        allowedCleartextMediaHosts: Set<String>,
         add: (String, String, String) -> Unit,
     ) {
         if (item.revision < 1) add("invalid_revision", "$path.revision", "must be positive")
@@ -248,13 +251,13 @@ object ContentValidator {
         if (item.rights !in allowedRights) add("invalid_media_rights", "$path.content.rights", item.rights)
         item.source?.let { if (it.title.isBlank() || !isHttps(it.url)) add("incomplete_media_source", "$path.content.source", "title and https url required") }
         val media = item.media
-        if (!isHttps(media.mediaUrl)) add("invalid_media_url", "$path.content.media.mediaUrl", "must be HTTPS")
+        if (!isAllowedMediaUrl(media.mediaUrl, allowedCleartextMediaHosts)) add("invalid_media_url", "$path.content.media.mediaUrl", "must be HTTPS or an approved debug host")
         if (media.durationSeconds <= 0) add("invalid_media_duration", "$path.content.media.durationSeconds", "must be positive")
         if (media.byteSize <= 0) add("invalid_media_size", "$path.content.media.byteSize", "must be positive")
         if (!sha256Pattern.matches(media.sha256)) add("invalid_media_sha256", "$path.content.media.sha256", "invalid sha")
         if (item.durationSeconds != media.durationSeconds) add("media_duration_mismatch", "$path.content.media.durationSeconds", "must match")
         listOf(media.posterUrl, media.artworkUrl, media.subtitleUrl).filterNotNull().forEach {
-            if (!isHttps(it)) add("invalid_media_url", "$path.content.media", "must be HTTPS")
+            if (!isAllowedMediaUrl(it, allowedCleartextMediaHosts)) add("invalid_media_url", "$path.content.media", "must be HTTPS or an approved debug host")
         }
         if (item.format == ContentFormat.VIDEO) {
             if (item.template != MomentTemplate.VIDEO_PLAYER) add("template_format_mismatch", "$path.template", "video")
@@ -270,6 +273,13 @@ object ContentValidator {
 
     private fun isHttps(value: String?): Boolean = try {
         value != null && URI(value).scheme == "https" && !URI(value).host.isNullOrBlank()
+    } catch (_: Exception) {
+        false
+    }
+
+    private fun isAllowedMediaUrl(value: String?, allowedCleartextHosts: Set<String>): Boolean = try {
+        val uri = value?.let(::URI) ?: return false
+        !uri.host.isNullOrBlank() && (uri.scheme == "https" || (uri.scheme == "http" && uri.host in allowedCleartextHosts))
     } catch (_: Exception) {
         false
     }

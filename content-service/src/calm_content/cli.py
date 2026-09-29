@@ -11,6 +11,7 @@ from .compiler import DEFAULT_METHOD_WEIGHTS, compile_ready, load_editorial_file
 from .contract import ContentMethod, ContractError, decode_pack
 from .editorial import EditorialRecord
 from .publication import PublicationError, publish_pack
+from .media_validation import HttpMediaProbe
 from .self_check import check_service
 from .server import ServerConfig, create_server
 from .validation import validate_pack
@@ -29,6 +30,7 @@ def build_parser() -> argparse.ArgumentParser:
     publish_command.add_argument("--public-dir", type=Path, required=True)
     publish_command.add_argument("--base-url", required=True)
     publish_command.add_argument("--min-app-version", type=int, default=1)
+    publish_command.add_argument("--media-probe-timeout", type=float, default=10.0)
 
     serve_command = commands.add_parser("serve", help="serve published content")
     serve_command.add_argument("--public-dir", type=Path, required=True)
@@ -77,6 +79,7 @@ def main(argv: list[str] | None = None) -> int:
                 arguments.base_url,
                 arguments.min_app_version,
                 now,
+                media_probe=HttpMediaProbe(arguments.media_probe_timeout),
             )
             print(
                 f"published contentVersion={manifest.content_version} "

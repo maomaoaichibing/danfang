@@ -1,7 +1,10 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+import hashlib
 from typing import Protocol
+from urllib.error import HTTPError, URLError
+from urllib.request import Request, urlopen
 
 from .contract import ContentPack, ContractError, MediaAsset, RuntimeMediaItem
 
@@ -17,6 +20,35 @@ class MediaProbeResult:
 
 class MediaProbe(Protocol):
     def probe(self, asset: MediaAsset) -> MediaProbeResult: ...
+
+
+class HttpMediaProbe:
+    def __init__(self, timeout: float = 10.0) -> None:
+        self.timeout = timeout
+
+    def probe(self, asset: MediaAsset) -> MediaProbeResult:
+        request = Request(asset.media_url, headers={"User-Agent": "danfang-content-probe/1"})
+        try:
+            with urlopen(request, timeout=self.timeout) as response:
+                hasher = hashlib.sha256()
+                total = 0
+                while True:
+                    chunk = response.read(64 * 1024)
+                    if not chunk:
+                        break
+                    total += len(chunk)
+                    hasher.update(chunk)
+                return MediaProbeResult(
+                    status=response.status,
+                    content_type=response.headers.get("Content-Type", ""),
+                    content_length=total,
+                    accept_ranges=response.headers.get("Accept-Ranges", "").lower() == "bytes",
+                    sha256=hasher.hexdigest(),
+                )
+        except HTTPError as error:
+            return MediaProbeResult(error.code, "", 0, False, None)
+        except (URLError, OSError):
+            return MediaProbeResult(0, "", 0, False, None)
 
 
 def validate_media_assets(pack: ContentPack, probe: MediaProbe) -> None:

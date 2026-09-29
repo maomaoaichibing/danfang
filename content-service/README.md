@@ -10,7 +10,7 @@ Validate the bundled v3 multimedia pack:
 PYTHONPATH=content-service/src python3.14 -m calm_content.cli validate contracts/bundled/initial-pack.v3.json
 ```
 
-Publish it into a local public tree:
+Schema-v3 publication probes every referenced media URL, streams the bytes, checks MIME type, size, Range support and SHA-256, and refuses publication when any check fails. Therefore the placeholder URLs in the bundled review pack are valid for `validate` but intentionally cannot be published. Once a reviewed pack points at already-hosted immutable media, publish it with:
 
 ```bash
 PYTHONPATH=content-service/src python3.14 -m calm_content.cli publish \
@@ -18,7 +18,8 @@ PYTHONPATH=content-service/src python3.14 -m calm_content.cli publish \
   --releases-dir work/content-public/v1/packs \
   --public-dir work/content-public/v1 \
   --base-url https://content.example.com \
-  --min-app-version 3
+  --min-app-version 3 \
+  --media-probe-timeout 10
 ```
 
 Published content has this layout:

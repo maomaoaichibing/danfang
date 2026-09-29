@@ -79,12 +79,49 @@ class MediaPlaybackControllerTest {
         assertEquals(3, engine.prepareCalls)
     }
 
+    @Test
+    fun `preparing a different item pauses the old item and binds state to the new item`() {
+        val engine = FakeMediaEngine()
+        val controller = ExoMediaPlaybackController(engine, verifier(byteArrayOf()), online = { true })
+        val first = item(byteArrayOf(), id = "first")
+        val second = item(byteArrayOf(), id = "second")
+
+        controller.prepare(first)
+        controller.play()
+        controller.prepare(second)
+
+        assertFalse(engine.playing)
+        assertEquals("second", engine.preparedItemId)
+        assertEquals("second", controller.state.value.itemId)
+        assertEquals(PlaybackPhase.READY, controller.state.value.phase)
+    }
+
+    @Test
+    fun `completed first download is digest checked and corrupt bytes retry only once`() {
+        val expected = "calm".encodeToByteArray()
+        val store = FakeCacheStore()
+        val engine = FakeMediaEngine()
+        val controller = ExoMediaPlaybackController(engine, MediaIntegrityVerifier(store), online = { true })
+
+        controller.prepare(item(expected))
+        store.replace("nope".encodeToByteArray())
+        engine.end()
+        assertEquals(1, store.removeCalls)
+        assertEquals(2, engine.prepareCalls)
+        assertTrue(engine.playing)
+
+        store.replace("nope".encodeToByteArray())
+        engine.end()
+        assertEquals(PlaybackPhase.CORRUPT, controller.state.value.phase)
+        assertEquals(2, engine.prepareCalls)
+    }
+
     private fun verifier(bytes: ByteArray) = MediaIntegrityVerifier(FakeCacheStore(bytes))
 
-    private fun item(bytes: ByteArray): MediaItem {
+    private fun item(bytes: ByteArray, id: String = "media"): MediaItem {
         val digest = MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") { "%02x".format(it) }
         return MediaItem(
-            "media", true, Instant.EPOCH, null, listOf("tension"), "warm-paper-ink", 1,
+            id, true, Instant.EPOCH, null, listOf("tension"), "warm-paper-ink", 1,
             MomentTemplate.VIDEO_PLAYER, ContentMethod.COGNITIVE_CALIBRATION, ContentFormat.VIDEO,
             "gentle", 4, true, "video-frame", "Title", null,
             MediaAsset("https://cdn.example.com/media.mp4", "video/mp4", 4, bytes.size.toLong(), digest, null, null, 10, 10, null, null),
@@ -95,9 +132,10 @@ class MediaPlaybackControllerTest {
 
 private class FakeCacheStore(private var bytes: ByteArray = byteArrayOf()) : MediaCacheStore {
     var removeCalls = 0
-    override fun cachedBytes(key: String): Long = bytes.size.toLong()
-    override fun read(key: String) = ByteArrayInputStream(bytes)
+    override fun isComplete(key: String, byteSize: Long): Boolean = bytes.size.toLong() == byteSize
+    override fun read(key: String, byteSize: Long) = ByteArrayInputStream(bytes)
     override fun remove(key: String) { removeCalls += 1; bytes = byteArrayOf() }
+    fun replace(value: ByteArray) { bytes = value }
 }
 
 private class FakeMediaEngine : MediaEngine {
@@ -105,9 +143,11 @@ private class FakeMediaEngine : MediaEngine {
     var prepareCalls = 0
     var playing = false
     var position = 0L
+    var preparedItemId: String? = null
     override fun prepare(item: MediaItem, cacheOnly: Boolean, listener: MediaEngine.Listener) {
         this.listener = listener
         prepareCalls += 1
+        preparedItemId = item.id
         listener.onReady(item.durationSeconds * 1_000L)
     }
     override fun play() { playing = true; listener.onPlaying() }

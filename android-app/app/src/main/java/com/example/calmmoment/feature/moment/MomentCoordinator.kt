@@ -82,6 +82,20 @@ class MomentCoordinator(
         saveDailySnapshotSafely(snapshot)
     }
 
+    suspend fun onRoundExhausted(): DailyDeck? = operationMutex.withLock {
+        val deck = currentDeck ?: return@withLock null
+        val next = DailyPoolGenerator.advance(deck.snapshot)
+        if (next == deck.snapshot) return@withLock deck
+        val byId = deck.items.associateBy(ContentItem::id)
+        val items = next.displayOrder.mapNotNull(byId::get)
+        if (items.isEmpty()) return@withLock deck
+        val updated = DailyDeck(items, next.cursor.coerceIn(items.indices), next)
+        currentDeck = updated
+        currentItem = items[updated.currentIndex]
+        saveDailySnapshotSafely(next)
+        updated
+    }
+
     private suspend fun openLegacyLocked(now: Instant): ContentItem {
         val snapshot = loadSnapshotSafely()
         val existingItem = currentItem

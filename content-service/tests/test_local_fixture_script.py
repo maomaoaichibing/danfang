@@ -49,6 +49,8 @@ def test_local_fixture_generates_playable_v3_media_and_real_digests(tmp_path: Pa
             str(public_dir),
             "--base-url",
             "http://10.0.2.2:18088",
+            "--content-version",
+            "2026.09.29.99",
         ],
         check=True,
         capture_output=True,
@@ -56,7 +58,10 @@ def test_local_fixture_generates_playable_v3_media_and_real_digests(tmp_path: Pa
     )
 
     manifest = json.loads((public_dir / "v1" / "manifest.json").read_bytes())
-    pack = json.loads((public_dir / "v1" / "packs" / "2026.09.29.1.json").read_bytes())
+    assert manifest["contentVersion"] == "2026.09.29.99"
+    pack = json.loads((public_dir / "v1" / "packs" / "2026.09.29.99.json").read_bytes())
+    assert pack["contentVersion"] == "2026.09.29.99"
+    assert pack["packId"].endswith("-local-2026.09.29.99")
     media_dir = public_dir / "media"
     assert manifest["minAppVersion"] == 3
     assert {path.name for path in media_dir.iterdir()} == {

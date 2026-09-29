@@ -62,6 +62,28 @@ class DailyPoolGeneratorTest {
     }
 
     @Test
+    fun `format weights are not multiplied by the number of items in a format`() {
+        val text = base.items.single { it.format == ContentFormat.TEXT }
+        val audio = base.items.single { it.format == ContentFormat.AUDIO }
+        val pack = base.copy(
+            items = List(100) { clone(text, "text-$it") } + clone(audio, "audio-only"),
+            dailyPool = requireNotNull(base.dailyPool).copy(
+                minItems = 1,
+                maxItems = 1,
+                avoidSingleFormat = false,
+                formatWeights = ContentFormat.entries.associateWith { format ->
+                    if (format == ContentFormat.TEXT || format == ContentFormat.AUDIO) 1.0 else 0.0
+                },
+            ),
+        )
+        val audioSelections = (0 until 1_000).count { seed ->
+            DailyPoolGenerator.generate(pack, "balance-$seed", date).itemIds.single() == "audio-only"
+        }
+
+        assertTrue("expected format-level probability, got $audioSelections audio picks", audioSelections in 400..600)
+    }
+
+    @Test
     fun `single format supply is an allowed fallback`() {
         val onlyText = expandedPack(10).copy(items = expandedPack(10).items.filter { it.format == ContentFormat.TEXT })
         val pool = DailyPoolGenerator.generate(onlyText, "one-format", date)

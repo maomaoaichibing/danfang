@@ -105,36 +105,40 @@ def create_server(config: ServerConfig) -> ThreadingHTTPServer:
                 self._send_json(404, {"error": "not_found"}, "no-store", head_only)
                 return
             try:
-                raw = candidate.read_bytes()
+                size = candidate.stat().st_size
             except OSError:
                 self._send_json(404, {"error": "not_found"}, "no-store", head_only)
                 return
             content_type = mimetypes.guess_type(candidate.name)[0] or "application/octet-stream"
             range_value = self.headers.get("Range")
             if range_value is None:
-                self._send_media_bytes(200, raw, content_type, head_only, None)
+                self._send_media_file(200, candidate, 0, size, content_type, head_only, None)
                 return
             try:
-                start, end = parse_single_range(range_value, len(raw))
+                start, end = parse_single_range(range_value, size)
             except RangeNotSatisfiable:
                 self.send_response(416)
-                self.send_header("Content-Range", f"bytes */{len(raw)}")
+                self.send_header("Content-Range", f"bytes */{size}")
                 self.send_header("Accept-Ranges", "bytes")
                 self.send_header("Content-Length", "0")
                 self.end_headers()
                 return
-            self._send_media_bytes(
+            self._send_media_file(
                 206,
-                raw[start : end + 1],
+                candidate,
+                start,
+                end - start + 1,
                 content_type,
                 head_only,
-                f"bytes {start}-{end}/{len(raw)}",
+                f"bytes {start}-{end}/{size}",
             )
 
-        def _send_media_bytes(
+        def _send_media_file(
             self,
             status: int,
-            raw: bytes,
+            path: Path,
+            start: int,
+            length: int,
             content_type: str,
             head_only: bool,
             content_range: str | None,
@@ -145,10 +149,18 @@ def create_server(config: ServerConfig) -> ThreadingHTTPServer:
             self.send_header("Accept-Ranges", "bytes")
             if content_range is not None:
                 self.send_header("Content-Range", content_range)
-            self.send_header("Content-Length", str(len(raw)))
+            self.send_header("Content-Length", str(length))
             self.end_headers()
             if not head_only:
-                self.wfile.write(raw)
+                with path.open("rb") as source:
+                    source.seek(start)
+                    remaining = length
+                    while remaining > 0:
+                        chunk = source.read(min(64 * 1024, remaining))
+                        if not chunk:
+                            break
+                        self.wfile.write(chunk)
+                        remaining -= len(chunk)
 
         def _send_file(self, path: Path, cache_control: str, head_only: bool) -> None:
             try:

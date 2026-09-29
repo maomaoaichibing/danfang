@@ -1,6 +1,7 @@
 package com.example.calmmoment.feature.moment
 
 import com.example.calmmoment.core.model.ContentItem
+import com.example.calmmoment.core.model.ContentDecoder
 import com.example.calmmoment.core.model.ContentPack
 import com.example.calmmoment.core.model.MomentTemplate
 import com.example.calmmoment.core.model.ReflectionItem
@@ -12,11 +13,15 @@ import com.example.calmmoment.data.content.PackOrigin
 import com.example.calmmoment.data.content.PackRepository
 import com.example.calmmoment.data.content.UpdateResult
 import com.example.calmmoment.data.session.SessionStore
+import com.example.calmmoment.data.daily.DailyPoolStore
+import com.example.calmmoment.domain.daily.DailyPoolSnapshot
 import com.example.calmmoment.domain.selection.ContentSelector
 import com.example.calmmoment.domain.session.SessionSnapshot
 import com.example.calmmoment.media.MediaPlaybackController
 import com.example.calmmoment.media.MediaPlaybackState
 import java.time.Instant
+import java.time.ZoneId
+import java.io.File
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
@@ -93,6 +98,64 @@ class MomentViewModelTest {
 
             assertEquals(1, media.detachCalls)
             assertEquals(before, viewModel.uiState.value)
+        } finally {
+            Dispatchers.resetMain()
+        }
+    }
+
+    @Test
+    fun `activated daily pack immediately removes a withdrawn visible item`() = runTest {
+        val dispatcher = StandardTestDispatcher(testScheduler)
+        val observedAt = Instant.parse("2026-09-29T04:00:00Z")
+        Dispatchers.setMain(dispatcher)
+        try {
+            val original = ContentDecoder.decodePack(
+                generateSequence(File(requireNotNull(System.getProperty("user.dir")))) { it.parentFile }
+                    .map { File(it, "contracts/fixtures/pack.v3.json") }
+                    .first { it.isFile }
+                    .readBytes(),
+            )
+            val repository = object : PackRepository {
+                var pack = original
+                override fun loadBestAvailable(now: Instant) = LoadedPack(pack, PackOrigin.ACTIVE, emptyList())
+            }
+            val updater = object : ContentUpdateGateway {
+                var replacement: ContentPack? = null
+                override fun refresh(activeVersion: String, now: Instant): UpdateResult {
+                    replacement?.let { repository.pack = it } ?: return UpdateResult.NoChange
+                    return UpdateResult.Activated(requireNotNull(replacement).contentVersion)
+                }
+            }
+            val dailyStore = object : DailyPoolStore {
+                var value: DailyPoolSnapshot? = null
+                override suspend fun installId() = "view-model-install"
+                override suspend fun load() = value
+                override suspend fun save(snapshot: DailyPoolSnapshot) { value = snapshot }
+            }
+            val coordinator = MomentCoordinator(
+                repository = repository,
+                emergencyBundledSource = BundledContentSource { error("not needed") },
+                sessionStore = MemoryStore(),
+                selector = object : ContentSelector {
+                    override fun select(pack: ContentPack, supportedTemplates: Set<MomentTemplate>, previousItemId: String?) = pack.items.first()
+                },
+                updater = updater,
+                dailyPoolStore = dailyStore,
+            )
+            val viewModel = MomentViewModel(coordinator, { observedAt }, dispatcher, { ZoneId.of("UTC") })
+            advanceUntilIdle()
+            val withdrawnId = (viewModel.uiState.value as MomentUiState.Ready).deck.items.first().id
+            updater.replacement = original.copy(
+                contentVersion = "2026.09.29.2",
+                packId = "replacement-pack",
+                items = original.items.filterNot { it.id == withdrawnId },
+            )
+
+            viewModel.refreshInBackground()
+            advanceUntilIdle()
+
+            val refreshed = (viewModel.uiState.value as MomentUiState.Ready).deck
+            assertEquals(false, refreshed.items.any { it.id == withdrawnId })
         } finally {
             Dispatchers.resetMain()
         }

@@ -207,6 +207,21 @@ class MomentCoordinatorTest {
         assertEquals(0, shanghai.currentIndex)
     }
 
+    @Test
+    fun `exhausting the visible deck advances to a persisted reshuffled round`() = runTest {
+        val daily = MemoryDailyPoolStore("round-install")
+        val coordinator = dailyCoordinator(v3Pack(), daily)
+        val first = coordinator.open(Instant.parse("2026-09-29T04:00:00Z"), ZoneId.of("Asia/Shanghai"))
+        coordinator.onPageChanged(first.items.lastIndex)
+
+        val next = requireNotNull(coordinator.onRoundExhausted())
+
+        assertEquals(first.snapshot.round + 1, next.snapshot.round)
+        assertEquals(0, next.currentIndex)
+        assertEquals(next.snapshot, daily.value)
+        if (next.items.size > 1) assertEquals(false, first.items.last().id == next.items.first().id)
+    }
+
     private fun dailyCoordinator(pack: ContentPack, store: MemoryDailyPoolStore) = MomentCoordinator(
         repository = FixedRepository(LoadedPack(pack, PackOrigin.ACTIVE, emptyList())),
         emergencyBundledSource = BundledContentSource { packBytes() },
