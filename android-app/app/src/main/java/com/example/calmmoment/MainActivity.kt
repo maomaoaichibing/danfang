@@ -54,6 +54,7 @@ class MainActivity : ComponentActivity() {
                         state = state,
                         reduceMotion = animationScaleState.reduceMotion,
                         mediaController = graph.mediaPlaybackController,
+                        onPageChanged = viewModel::onPageChanged,
                     )
                 }
             }
@@ -77,7 +78,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onStop() {
         if (!BuildConfig.DEBUG) {
-            viewModel.onBackgrounded()
+            viewModel.onAppBackgrounded()
         }
         super.onStop()
     }

@@ -56,8 +56,7 @@ fun VideoMoment(
     }
 
     DisposableEffect(isActive, item.id) {
-        if (!isActive) controller.detach()
-        onDispose { controller.detach() }
+        onDispose { if (isActive) controller.detach() }
     }
     LaunchedEffect(state.phase, requestedPlay, isActive) {
         if (requestedPlay && isActive && state.phase == PlaybackPhase.READY) {

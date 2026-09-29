@@ -66,8 +66,7 @@ fun AudioMoment(
     val visualScale = if (playing && ValueAnimator.areAnimatorsEnabled()) pulse else 1f
 
     DisposableEffect(isActive, item.id) {
-        if (!isActive) controller.detach()
-        onDispose { controller.detach() }
+        onDispose { if (isActive) controller.detach() }
     }
     LaunchedEffect(state.phase, requestedPlay, isActive) {
         if (requestedPlay && isActive && state.phase == PlaybackPhase.READY) {

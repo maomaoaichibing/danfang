@@ -3,6 +3,7 @@ package com.example.calmmoment.feature.moment
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.calmmoment.core.model.ContentItem
+import com.example.calmmoment.media.MediaPlaybackController
 import java.time.Instant
 import java.time.ZoneId
 import kotlinx.coroutines.CoroutineDispatcher
@@ -39,6 +40,7 @@ class MomentViewModel(
     private val nowProvider: () -> Instant = Instant::now,
     private val workDispatcher: CoroutineDispatcher = Dispatchers.IO,
     private val zoneProvider: () -> ZoneId = ZoneId::systemDefault,
+    private val mediaController: MediaPlaybackController? = null,
 ) : ViewModel() {
     private val mutableUiState = MutableStateFlow<MomentUiState>(MomentUiState.Loading)
     val uiState: StateFlow<MomentUiState> = mutableUiState.asStateFlow()
@@ -70,12 +72,15 @@ class MomentViewModel(
         startRefresh(nowProvider())
     }
 
-    fun onBackgrounded() {
+    fun onAppBackgrounded() {
+        mediaController?.detach()
         val observedAt = nowProvider()
         viewModelScope.launch(workDispatcher) {
             sessionEventMutex.withLock { coordinator.onBackgrounded(observedAt) }
         }
     }
+
+    fun onBackgrounded() = onAppBackgrounded()
 
     fun onPageChanged(index: Int) {
         viewModelScope.launch(workDispatcher) {

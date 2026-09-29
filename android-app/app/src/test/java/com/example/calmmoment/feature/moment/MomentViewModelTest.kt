@@ -14,6 +14,8 @@ import com.example.calmmoment.data.content.UpdateResult
 import com.example.calmmoment.data.session.SessionStore
 import com.example.calmmoment.domain.selection.ContentSelector
 import com.example.calmmoment.domain.session.SessionSnapshot
+import com.example.calmmoment.media.MediaPlaybackController
+import com.example.calmmoment.media.MediaPlaybackState
 import java.time.Instant
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineDispatcher
@@ -25,6 +27,8 @@ import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
@@ -38,9 +42,9 @@ class MomentViewModelTest {
         Dispatchers.setMain(dispatcher)
         try {
             val store = BlockingSessionStore()
-            val viewModel = viewModel(store, CountingUpdater(), dispatcher) {
+            val viewModel = viewModel(store, CountingUpdater(), dispatcher, nowProvider = {
                 if (store.timeReads++ == 0) now else now.plusSeconds(30)
-            }
+            })
             runCurrent()
 
             viewModel.onBackgrounded()
@@ -60,7 +64,7 @@ class MomentViewModelTest {
         Dispatchers.setMain(dispatcher)
         try {
             val updater = CountingUpdater()
-            val viewModel = viewModel(MemoryStore(), updater, dispatcher) { now }
+            val viewModel = viewModel(MemoryStore(), updater, dispatcher, nowProvider = { now })
             advanceUntilIdle()
             updater.calls = 0
 
@@ -74,11 +78,32 @@ class MomentViewModelTest {
         }
     }
 
+    @Test
+    fun `app background pauses shared media without advancing content`() = runTest {
+        val dispatcher = StandardTestDispatcher(testScheduler)
+        Dispatchers.setMain(dispatcher)
+        try {
+            val media = RecordingMediaController()
+            val viewModel = viewModel(MemoryStore(), CountingUpdater(), dispatcher, { now }, media)
+            advanceUntilIdle()
+            val before = viewModel.uiState.value
+
+            viewModel.onAppBackgrounded()
+            advanceUntilIdle()
+
+            assertEquals(1, media.detachCalls)
+            assertEquals(before, viewModel.uiState.value)
+        } finally {
+            Dispatchers.resetMain()
+        }
+    }
+
     private fun viewModel(
         store: SessionStore,
         updater: CountingUpdater,
         dispatcher: CoroutineDispatcher,
         nowProvider: () -> Instant,
+        mediaController: MediaPlaybackController? = null,
     ): MomentViewModel {
         val pack = ContentPack(
             schemaVersion = 1,
@@ -102,7 +127,7 @@ class MomentViewModelTest {
             },
             updater = updater,
         )
-        return MomentViewModel(coordinator, nowProvider, dispatcher)
+        return MomentViewModel(coordinator, nowProvider, dispatcher, mediaController = mediaController)
     }
 
     private fun reflection() = ReflectionItem(
@@ -117,6 +142,18 @@ class MomentViewModelTest {
         groundingText = "感受双脚。",
         source = null,
     )
+}
+
+private class RecordingMediaController : MediaPlaybackController {
+    override val state: StateFlow<MediaPlaybackState> = MutableStateFlow(MediaPlaybackState())
+    var detachCalls = 0
+    override fun prepare(item: com.example.calmmoment.core.model.MediaItem) = Unit
+    override fun play() = Unit
+    override fun pause() = Unit
+    override fun seekTo(positionMs: Long) = Unit
+    override fun retry() = Unit
+    override fun detach() { detachCalls += 1 }
+    override fun release() = Unit
 }
 
 private class BlockingSessionStore : SessionStore {

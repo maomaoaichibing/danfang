@@ -77,7 +77,7 @@ class AppGraph private constructor(
                 @Suppress("UNCHECKED_CAST")
                 override fun <T : ViewModel> create(modelClass: Class<T>): T {
                     require(modelClass.isAssignableFrom(MomentViewModel::class.java))
-                    return MomentViewModel(coordinator) as T
+                    return MomentViewModel(coordinator, mediaController = mediaController) as T
                 }
             }
             return AppGraph(factory, mediaController)
