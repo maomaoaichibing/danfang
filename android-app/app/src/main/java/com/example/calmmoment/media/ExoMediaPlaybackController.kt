@@ -205,6 +205,7 @@ private class AndroidMediaEngine(
         val builder = ExoMediaItem.Builder()
             .setUri(item.media.mediaUrl)
             .setCustomCacheKey(MediaCacheKey.forAsset(item.media))
+        item.media.toClippingConfiguration()?.let(builder::setClippingConfiguration)
         item.media.subtitleUrl?.let { subtitleUrl ->
             builder.setSubtitleConfigurations(
                 listOf(
@@ -279,4 +280,13 @@ private class AndroidMediaEngine(
         }
         callback?.onError(category)
     }
+}
+
+internal fun com.example.calmmoment.core.model.MediaAsset.toClippingConfiguration(): ExoMediaItem.ClippingConfiguration? {
+    val start = clipStartMs ?: return null
+    val end = clipEndMs ?: return null
+    return ExoMediaItem.ClippingConfiguration.Builder()
+        .setStartPositionMs(start)
+        .setEndPositionMs(end)
+        .build()
 }

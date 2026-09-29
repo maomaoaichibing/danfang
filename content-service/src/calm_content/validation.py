@@ -270,11 +270,31 @@ def _validate_v3_media_item(item: RuntimeMediaItem, path: str, now: datetime) ->
             raise ContractError("incomplete_media_source", f"{path}.content.source", "title and url required")
         _validate_https_url(item.source.url, f"{path}.content.source.url", "invalid_source_url")
     _validate_media_asset(item.media, item.media_format, path)
-    if item.duration_seconds != item.media.duration_seconds:
+    clip_start = item.media.clip_start_ms
+    clip_end = item.media.clip_end_ms
+    clip_is_complete = clip_start is not None and clip_end is not None
+    clip_is_valid = (
+        clip_is_complete
+        and clip_start >= 0
+        and clip_end > clip_start
+        and clip_end <= item.media.duration_seconds * 1_000
+    )
+    if (clip_start is None) != (clip_end is None) or (clip_is_complete and not clip_is_valid):
+        raise ContractError(
+            "invalid_media_clip",
+            f"{path}.content.media",
+            "clip must be complete, ordered, and inside the asset",
+        )
+    expected_duration = (
+        (clip_end - clip_start + 999) // 1_000
+        if clip_is_valid
+        else item.media.duration_seconds
+    )
+    if item.duration_seconds != expected_duration:
         raise ContractError(
             "media_duration_mismatch",
-            f"{path}.content.media.durationSeconds",
-            "must match item durationSeconds",
+            f"{path}.durationSeconds",
+            "must match the asset or rounded-up clip duration",
         )
 
 

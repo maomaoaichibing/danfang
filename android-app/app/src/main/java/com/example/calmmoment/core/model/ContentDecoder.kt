@@ -325,6 +325,8 @@ object ContentDecoder {
                 height = media.optionalInt("height", "$path.content.media"),
                 subtitleUrl = media.optionalString("subtitleUrl", "$path.content.media"),
                 transcript = media.optionalString("transcript", "$path.content.media"),
+                clipStartMs = media.optionalLong("clipStartMs", "$path.content.media"),
+                clipEndMs = media.optionalLong("clipEndMs", "$path.content.media"),
             ),
             source = content.optionalObject("source", "$path.content")?.let { source ->
                 Source(
@@ -408,6 +410,14 @@ private fun JsonObject.requiredLong(key: String, path: String): Long {
     val primitive = requiredPrimitive(key, path)
     if (primitive.isString) invalidType("$path.$key", "must be an integer")
     return primitive.longOrNull ?: invalidType("$path.$key", "must be an integer")
+}
+
+private fun JsonObject.optionalLong(key: String, path: String): Long? = when (this[key]) {
+    null, JsonNull -> null
+    else -> {
+        val primitive = this[key] as? JsonPrimitive ?: invalidType("$path.$key", "must be an integer")
+        primitive.longOrNull ?: invalidType("$path.$key", "must be an integer")
+    }
 }
 
 private fun JsonObject.requiredDouble(key: String, path: String): Double {

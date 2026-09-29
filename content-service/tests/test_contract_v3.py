@@ -124,6 +124,46 @@ def test_v3_audio_accepts_m4a_and_mp3_without_artwork() -> None:
     assert audio.media.artwork_url is None
 
 
+def clipped_audio_payload() -> dict:
+    value = payload()
+    item = value["items"][3]
+    item["durationSeconds"] = 28
+    item["content"]["media"].update(
+        durationSeconds=336,
+        clipStartMs=22_010,
+        clipEndMs=49_269,
+    )
+    return value
+
+
+def test_v3_audio_clip_decodes_as_a_short_item_over_a_full_asset() -> None:
+    pack = decode_and_validate(clipped_audio_payload())
+    audio = next(item for item in pack.items if item.format is contract.ContentFormat.AUDIO)
+
+    assert audio.duration_seconds == 28
+    assert audio.media.duration_seconds == 336
+    assert audio.media.clip_start_ms == 22_010
+    assert audio.media.clip_end_ms == 49_269
+
+
+@pytest.mark.parametrize(
+    "mutate",
+    [
+        lambda media: media.pop("clipEndMs"),
+        lambda media: media.update(clipEndMs=21_000),
+        lambda media: media.update(clipEndMs=337_000),
+    ],
+)
+def test_v3_rejects_incomplete_reversed_or_out_of_asset_clip(mutate) -> None:
+    value = clipped_audio_payload()
+    mutate(value["items"][3]["content"]["media"])
+
+    with pytest.raises(ContractError) as caught:
+        decode_and_validate(value)
+
+    assert caught.value.code == "invalid_media_clip"
+
+
 def test_v3_rejects_daily_pool_outside_three_to_seven() -> None:
     pack = contract.decode_pack(fixture("invalid/v3-invalid-daily-pool.json"))
 

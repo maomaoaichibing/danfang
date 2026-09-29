@@ -79,6 +79,8 @@ data class MediaAsset(
     val height: Int?,
     val subtitleUrl: String?,
     val transcript: String?,
+    val clipStartMs: Long? = null,
+    val clipEndMs: Long? = null,
 )
 
 data class MethodWeights(val values: Map<ContentMethod, Double>) {

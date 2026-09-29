@@ -66,6 +66,24 @@ class ContentValidatorV3Test {
         )
     }
 
+    @Test
+    fun `chapter clip requires a complete ordered range inside the full asset`() {
+        assertEquals(ValidationResult.Valid, ContentValidator.validatePack(decode(clippedAudioRaw()), "2026.09.29.1", 3, now))
+        assertEquals("invalid_media_clip", primaryCode(decode(clippedAudioRaw().replaceFirst("\"clipEndMs\": 49269", "\"clipEndMs\": 21000"))))
+        assertEquals("invalid_media_clip", primaryCode(decode(clippedAudioRaw().replaceFirst("\"clipEndMs\": 49269", "\"clipEndMs\": 337000"))))
+        assertEquals("invalid_media_clip", primaryCode(decode(clippedAudioRaw().replaceFirst("          \"clipEndMs\": 49269,\n", ""))))
+    }
+
+    private fun clippedAudioRaw(): String = contractFile("fixtures/pack.v3.json").readText()
+        .replaceFirst("\"durationSeconds\": 121", "\"durationSeconds\": 28")
+        .replaceFirst("\"durationSeconds\": 121", "\"durationSeconds\": 336")
+        .replaceFirst(
+            "\"sha256\": \"0199923e97e9f486aa51b57335fba203f711e86617c76384f93426f86fc3d9fb\"",
+            "\"sha256\": \"0199923e97e9f486aa51b57335fba203f711e86617c76384f93426f86fc3d9fb\",\n" +
+                "          \"clipStartMs\": 22010,\n" +
+                "          \"clipEndMs\": 49269",
+        )
+
     private fun decode(raw: String = contractFile("fixtures/pack.v3.json").readText()) =
         ContentDecoder.decodePack(raw.encodeToByteArray())
 

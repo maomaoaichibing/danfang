@@ -57,6 +57,27 @@ class ContentContractV3Test {
         assertNull(audio.media.artworkUrl)
     }
 
+    @Test
+    fun `audio chapter clip decodes independently from its full asset`() {
+        val pack = ContentDecoder.decodePack(clippedAudioRaw().encodeToByteArray())
+        val audio = pack.items.filterIsInstance<MediaItem>().single { it.format == ContentFormat.AUDIO }
+
+        assertEquals(28, audio.durationSeconds)
+        assertEquals(336, audio.media.durationSeconds)
+        assertEquals(22_010L, audio.media.clipStartMs)
+        assertEquals(49_269L, audio.media.clipEndMs)
+    }
+
+    private fun clippedAudioRaw(): String = contractFile("fixtures/pack.v3.json").readText()
+        .replaceFirst("\"durationSeconds\": 121", "\"durationSeconds\": 28")
+        .replaceFirst("\"durationSeconds\": 121", "\"durationSeconds\": 336")
+        .replaceFirst(
+            "\"sha256\": \"0199923e97e9f486aa51b57335fba203f711e86617c76384f93426f86fc3d9fb\"",
+            "\"sha256\": \"0199923e97e9f486aa51b57335fba203f711e86617c76384f93426f86fc3d9fb\",\n" +
+                "          \"clipStartMs\": 22010,\n" +
+                "          \"clipEndMs\": 49269",
+        )
+
     private fun contractFile(relativePath: String): File =
         generateSequence(File(requireNotNull(System.getProperty("user.dir")))) { it.parentFile }
             .map { File(it, "contracts/$relativePath") }

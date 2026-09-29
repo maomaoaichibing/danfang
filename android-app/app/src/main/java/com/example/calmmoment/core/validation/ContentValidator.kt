@@ -255,7 +255,23 @@ object ContentValidator {
         if (media.durationSeconds <= 0) add("invalid_media_duration", "$path.content.media.durationSeconds", "must be positive")
         if (media.byteSize <= 0) add("invalid_media_size", "$path.content.media.byteSize", "must be positive")
         if (!sha256Pattern.matches(media.sha256)) add("invalid_media_sha256", "$path.content.media.sha256", "invalid sha")
-        if (item.durationSeconds != media.durationSeconds) add("media_duration_mismatch", "$path.content.media.durationSeconds", "must match")
+        val clipStart = media.clipStartMs
+        val clipEnd = media.clipEndMs
+        val clipIsComplete = clipStart != null && clipEnd != null
+        val clipIsValid = clipIsComplete &&
+            clipStart >= 0L &&
+            clipEnd > clipStart &&
+            clipEnd <= media.durationSeconds * 1_000L
+        if ((clipStart == null) != (clipEnd == null) || (clipIsComplete && !clipIsValid)) {
+            add("invalid_media_clip", "$path.content.media", "clip must be complete, ordered, and inside the asset")
+        } else if (clipIsValid) {
+            val clipDurationSeconds = ((clipEnd - clipStart + 999L) / 1_000L).toInt()
+            if (item.durationSeconds != clipDurationSeconds) {
+                add("media_duration_mismatch", "$path.durationSeconds", "must match the rounded-up clip duration")
+            }
+        } else if (item.durationSeconds != media.durationSeconds) {
+            add("media_duration_mismatch", "$path.content.media.durationSeconds", "must match")
+        }
         listOf(media.posterUrl, media.artworkUrl, media.subtitleUrl).filterNotNull().forEach {
             if (!isAllowedMediaUrl(it, allowedCleartextMediaHosts)) add("invalid_media_url", "$path.content.media", "must be HTTPS or an approved debug host")
         }

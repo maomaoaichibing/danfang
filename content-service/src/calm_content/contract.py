@@ -96,6 +96,8 @@ class MediaAsset:
     height: int | None
     subtitle_url: str | None
     transcript: str | None
+    clip_start_ms: int | None = None
+    clip_end_ms: int | None = None
 
 
 @dataclass(frozen=True)
@@ -522,6 +524,8 @@ def _decode_v3_item(value: Any, index: int) -> RuntimeContentItem:
             height=_optional_int(media, "height", f"{path}.content.media"),
             subtitle_url=_optional_string(media, "subtitleUrl", f"{path}.content.media"),
             transcript=_optional_string(media, "transcript", f"{path}.content.media"),
+            clip_start_ms=_optional_int(media, "clipStartMs", f"{path}.content.media"),
+            clip_end_ms=_optional_int(media, "clipEndMs", f"{path}.content.media"),
         ),
         source=source,
         rights=rights,
