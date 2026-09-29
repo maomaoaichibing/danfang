@@ -14,11 +14,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import com.example.calmmoment.core.model.ContentItem
+import com.example.calmmoment.media.MediaPlaybackController
 
 @Composable
 fun ContentReviewScreen(
     items: List<ContentItem>,
     reduceMotion: Boolean,
+    mediaController: MediaPlaybackController? = null,
     modifier: Modifier = Modifier,
 ) {
     if (items.isEmpty()) {
@@ -41,6 +43,7 @@ fun ContentReviewScreen(
             MomentScreen(
                 state = MomentUiState.Ready(items[page]),
                 reduceMotion = reduceMotion,
+                mediaController = mediaController,
             )
         }
 

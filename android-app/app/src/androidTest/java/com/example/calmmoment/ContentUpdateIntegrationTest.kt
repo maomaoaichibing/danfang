@@ -36,14 +36,14 @@ class ContentUpdateIntegrationTest {
         try {
             val store = CachedPackStore(cacheDirectory.toPath())
             val oldBundled = BundledContentSource { oldPackBytes() }
-            val repository = ContentRepository(store, oldBundled, appVersion = 2)
+            val repository = ContentRepository(store, oldBundled, appVersion = 3)
             val manifestClient = ManifestClient(
                 client = OkHttpClient(),
                 manifestUrl = "$baseUrl/v1/manifest.json",
                 allowedHosts = setOf(baseUrl.toHttpUrl().host),
                 allowCleartextForTests = true,
             )
-            val updater = ContentUpdater(manifestClient, store, appVersion = 2)
+            val updater = ContentUpdater(manifestClient, store, appVersion = 3)
             val sessions = MemorySessionStore()
             val coordinator = MomentCoordinator(
                 repository = repository,
@@ -52,24 +52,24 @@ class ContentUpdateIntegrationTest {
                 selector = FirstEligibleSelector,
                 updater = updater,
             )
-            val now = Instant.parse("2026-09-28T08:00:00Z")
+            val now = Instant.parse("2026-09-29T08:00:00Z")
             val original = coordinator.open(now)
             assertEquals("old-reflection", original.id)
 
             val manifest = manifestClient.fetch().manifest
             val downloaded = manifestClient.fetchPack(manifest.packUrl)
             val decoded = ContentDecoder.decodePack(downloaded)
-            assertEquals("2026.09.28.2", manifest.contentVersion)
-            assertEquals(2, manifest.minAppVersion)
-            assertEquals(60, decoded.items.size)
+            assertEquals("2026.09.29.1", manifest.contentVersion)
+            assertEquals(3, manifest.minAppVersion)
+            assertEquals(4, decoded.items.size)
             assertEquals(manifest.sha256, sha256(downloaded))
 
             assertEquals(
-                UpdateResult.Activated("2026.09.28.2"),
+                UpdateResult.Activated("2026.09.29.1"),
                 coordinator.refreshInBackground(now.plusSeconds(1)),
             )
             assertEquals(original, coordinator.currentItem)
-            assertEquals(60, ContentDecoder.decodePack(store.loadActive()!!).items.size)
+            assertEquals(4, ContentDecoder.decodePack(store.loadActive()!!).items.size)
 
             coordinator.onBackgrounded(now.plusSeconds(2))
             val shortReturn = coordinator.open(now.plusSeconds(3))

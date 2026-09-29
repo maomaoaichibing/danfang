@@ -3,6 +3,7 @@ package com.example.calmmoment
 import android.content.Context
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
+import androidx.media3.common.util.UnstableApi
 import androidx.datastore.preferences.preferencesDataStore
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
@@ -41,6 +42,7 @@ class AppGraph private constructor(
     val mediaPlaybackController: MediaPlaybackController,
 ) {
     companion object {
+        @androidx.annotation.OptIn(markerClass = [UnstableApi::class])
         fun create(
             context: Context,
             remoteContent: RemoteContentConfig = RemoteContentConfig.ProductionPlaceholder,

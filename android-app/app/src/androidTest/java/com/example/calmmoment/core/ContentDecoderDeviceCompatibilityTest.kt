@@ -28,4 +28,16 @@ class ContentDecoderDeviceCompatibilityTest {
         assertEquals(60, pack.items.size)
         assertEquals(Instant.parse("2026-09-27T16:00:00Z"), pack.items.first().validFrom)
     }
+
+    @Test
+    fun bundledMultimediaPackDecodesOnSupportedAndroidVersions() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val bytes = context.assets.open("initial-pack.v3.json").use { it.readBytes() }
+
+        val pack = ContentDecoder.decodePack(bytes)
+
+        assertEquals(3, pack.schemaVersion)
+        assertEquals(4, pack.items.size)
+        assertEquals(Instant.parse("2026-09-29T01:00:00Z"), pack.generatedAt)
+    }
 }

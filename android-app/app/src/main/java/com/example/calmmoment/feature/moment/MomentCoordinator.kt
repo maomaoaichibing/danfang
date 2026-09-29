@@ -52,7 +52,7 @@ class MomentCoordinator(
             return@withLock legacyDeck(openLegacyLocked(now), loaded.pack.contentVersion, now, zoneId)
         }
         val installId = runCatching { store.installId() }.getOrElse { "memory-install" }
-        val date = LocalDate.ofInstant(now, zoneId)
+        val date = now.atZone(zoneId).toLocalDate()
         val existing = loadDailySnapshotSafely()
         val snapshot = if (existing == null || existing.localDate != date) {
             DailyPoolGenerator.generate(loaded.pack, installId, date)
@@ -177,7 +177,7 @@ class MomentCoordinator(
 
     private fun legacyDeck(item: ContentItem, packVersion: String, now: Instant, zoneId: ZoneId): DailyDeck {
         val snapshot = DailyPoolSnapshot(
-            localDate = LocalDate.ofInstant(now, zoneId),
+            localDate = now.atZone(zoneId).toLocalDate(),
             packId = packVersion,
             policyVersion = 0,
             targetSize = 1,

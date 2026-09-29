@@ -12,7 +12,7 @@ class BundledContentSource(
     companion object {
         fun fromAssets(
             assets: AssetManager,
-            fileName: String = "initial-pack.v1.json",
+            fileName: String = "initial-pack.v3.json",
         ): BundledContentSource = BundledContentSource {
             assets.open(fileName).use { it.readBytes() }
         }

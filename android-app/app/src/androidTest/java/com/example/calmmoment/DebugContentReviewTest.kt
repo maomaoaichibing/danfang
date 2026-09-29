@@ -36,20 +36,20 @@ class DebugContentReviewTest {
     @Test
     fun debugReviewMovesSequentiallyThroughBundledContent() {
         composeRule.onNodeWithTag("content-review-progress")
-            .assertTextEquals("1 / 60")
-        composeRule.onNodeWithText("你想固定的不是现实，而是现实给你的确定感。")
+            .assertTextEquals("1 / 4")
+        composeRule.onNodeWithText("先让这一口气走完。")
             .assertIsDisplayed()
 
         composeRule.onNodeWithTag("content-review-pager").performTouchInput { swipeUp() }
         composeRule.waitUntil(timeoutMillis = 5_000) {
-            composeRule.onAllNodesWithText("2 / 60").fetchSemanticsNodes().isNotEmpty()
+            composeRule.onAllNodesWithText("2 / 4").fetchSemanticsNodes().isNotEmpty()
         }
-        composeRule.onNodeWithText("痛苦被当作永恒时，才获得第二层重量。")
+        composeRule.onNodeWithText("不必让心停在一个结论里。")
             .assertIsDisplayed()
 
         composeRule.onNodeWithTag("content-review-pager").performTouchInput { swipeDown() }
         composeRule.onNodeWithTag("content-review-progress")
-            .assertTextEquals("1 / 60")
+            .assertTextEquals("1 / 4")
     }
 
     private fun setAnimatorScale(scale: String) {

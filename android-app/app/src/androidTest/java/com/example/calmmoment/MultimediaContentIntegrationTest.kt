@@ -1,0 +1,35 @@
+package com.example.calmmoment
+
+import androidx.test.platform.app.InstrumentationRegistry
+import com.example.calmmoment.core.model.ContentDecoder
+import com.example.calmmoment.core.model.ContentFormat
+import com.example.calmmoment.domain.daily.DailyPoolGenerator
+import com.example.calmmoment.feature.moment.RendererKind
+import com.example.calmmoment.feature.moment.RendererRegistry
+import java.time.LocalDate
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class MultimediaContentIntegrationTest {
+    @Test
+    fun bundled_v3_opens_all_formats_and_generates_a_diverse_daily_pool() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val pack = context.assets.open("initial-pack.v3.json").use { ContentDecoder.decodePack(it.readBytes()) }
+
+        assertEquals(
+            setOf(ContentFormat.BREATHING, ContentFormat.TEXT, ContentFormat.VIDEO, ContentFormat.AUDIO),
+            pack.items.map { it.format }.toSet(),
+        )
+        assertEquals(
+            setOf(RendererKind.BREATH_ORB, RendererKind.WISDOM, RendererKind.VIDEO, RendererKind.AUDIO),
+            pack.items.map(RendererRegistry::rendererFor).toSet(),
+        )
+
+        val pool = DailyPoolGenerator.generate(pack, "integration-install", LocalDate.of(2026, 9, 29))
+        val selected = pool.itemIds.map { id -> pack.items.single { it.id == id } }
+        assertTrue(pool.targetSize in 3..4)
+        assertTrue(selected.map { it.format }.distinct().size >= 2)
+        assertEquals(pool.itemIds.size, pool.itemIds.distinct().size)
+    }
+}

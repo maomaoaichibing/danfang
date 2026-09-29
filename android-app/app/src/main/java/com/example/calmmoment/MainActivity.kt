@@ -24,13 +24,8 @@ class MainActivity : ComponentActivity() {
     private val animationScaleState by lazy { AnimationScaleState(::animationScale) }
     private val debugReviewItems by lazy {
         runCatching {
-            assets.open("initial-pack.v2.json").use { stream ->
-                ContentDecoder.decodePack(stream.readBytes()).items.sortedWith(
-                    compareBy<ContentItem>(
-                        { REVIEW_THEME_ORDER[it.id.substringBeforeLast("-")] ?: Int.MAX_VALUE },
-                        { it.id },
-                    ),
-                )
+            assets.open("initial-pack.v3.json").use { stream ->
+                ContentDecoder.decodePack(stream.readBytes()).items
             }
         }.onFailure { error ->
             Log.e("ContentReview", "Unable to load bundled review content", error)
@@ -47,6 +42,7 @@ class MainActivity : ComponentActivity() {
                     ContentReviewScreen(
                         items = debugReviewItems,
                         reduceMotion = animationScaleState.reduceMotion,
+                        mediaController = graph.mediaPlaybackController,
                     )
                 } else {
                     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -90,17 +86,6 @@ class MainActivity : ComponentActivity() {
             1f,
         )
 }
-
-private val REVIEW_THEME_ORDER = mapOf(
-    "impermanence" to 0,
-    "conditions" to 1,
-    "nonself" to 2,
-    "grasping" to 3,
-    "emptiness" to 4,
-    "epistemic" to 5,
-    "compassion" to 6,
-    "breathing" to 7,
-)
 
 class AnimationScaleState(
     private val readScale: () -> Float,
