@@ -9,8 +9,8 @@
     "formatWeights": {
       "breathing": 25,
       "text": 45,
-      "video": 15,
-      "audio": 15
+      "video": 0,
+      "audio": 30
     },
     "avoidSingleFormat": true,
     "policyVersion": 1
@@ -124,7 +124,7 @@
       "format": "audio",
       "states": ["rumination", "uncertainty"],
       "intensity": "gentle",
-      "durationSeconds": 121,
+      "durationSeconds": 28,
       "randomSafe": true,
       "enabled": true,
       "validFrom": "2026-09-29T00:00:00+08:00",
@@ -139,9 +139,11 @@
         "media": {
           "mediaUrl": "https://cdn.example.com/audio/observe-thought-001-v1.m4a",
           "mimeType": "audio/mp4",
-          "durationSeconds": 121,
+          "durationSeconds": 336,
           "byteSize": 2844932,
           "sha256": "0199923e97e9f486aa51b57335fba203f711e86617c76384f93426f86fc3d9fb",
+          "clipStartMs": 22010,
+          "clipEndMs": 49269,
           "artworkUrl": "https://cdn.example.com/artwork/observe-thought-001-v1.webp",
           "transcript": "先不处理这个念头，只观察它如何出现、停留和离开。"
         },

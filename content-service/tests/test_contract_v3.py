@@ -13,6 +13,7 @@ from calm_content.validation import ContractError, validate_pack
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 FIXTURES = REPO_ROOT / "contracts" / "fixtures"
+BUNDLED_PACK = REPO_ROOT / "contracts" / "bundled" / "initial-pack.v3.json"
 NOW = datetime(2026, 9, 29, 4, 0, tzinfo=timezone.utc)
 
 
@@ -48,8 +49,8 @@ def test_v3_decodes_daily_policy_and_video_audio_items() -> None:
     assert pack.daily_pool.format_weights == {
         contract.ContentFormat.BREATHING: 25.0,
         contract.ContentFormat.TEXT: 45.0,
-        contract.ContentFormat.VIDEO: 15.0,
-        contract.ContentFormat.AUDIO: 15.0,
+        contract.ContentFormat.VIDEO: 0.0,
+        contract.ContentFormat.AUDIO: 30.0,
     }
     assert {item.format for item in pack.items} == set(contract.ContentFormat)
     video = next(item for item in pack.items if item.format is contract.ContentFormat.VIDEO)
@@ -194,6 +195,35 @@ def test_v3_structural_invalid_fixture_is_rejected() -> None:
         validate_pack(pack, pack.content_version, app_version=3, now=NOW)
 
     assert caught.value.code == "invalid_media_url"
+
+
+def test_bundled_v3_contains_all_beixiaohe_chapter_explanations() -> None:
+    pack = contract.decode_pack(BUNDLED_PACK.read_bytes())
+    validate_pack(pack, pack.content_version, app_version=3, now=NOW)
+    audio = [item for item in pack.items if item.format is contract.ContentFormat.AUDIO]
+    first = next(item for item in audio if item.id == "audio-yijuan-heart-01")
+
+    assert len(audio) == 196
+    assert len({item.id for item in audio}) == 196
+    assert len({item.source.title for item in audio if item.source is not None}) == 13
+    assert first.duration_seconds == 28
+    assert first.media.clip_start_ms == 22_010
+    assert first.media.clip_end_ms == 49_269
+    assert first.media.sha256 == "33340b4206ff4afd2eaa86f9cc5552b9e84715fb246b67f6e108524e3c96bf85"
+    assert first.media.transcript.startswith("将觉知沉到足够深")
+    assert first.source is not None
+    assert first.source.url == "https://cbetaonline.dila.edu.tw/zh/T0251"
+    assert pack.daily_pool is not None
+    assert pack.daily_pool.format_weights[contract.ContentFormat.VIDEO] == 0
+    assert {
+        content_format
+        for content_format, weight in pack.daily_pool.format_weights.items()
+        if weight > 0
+    } == {
+        contract.ContentFormat.BREATHING,
+        contract.ContentFormat.TEXT,
+        contract.ContentFormat.AUDIO,
+    }
 
 
 def test_v3_disabled_or_random_unsafe_items_remain_structurally_valid() -> None:

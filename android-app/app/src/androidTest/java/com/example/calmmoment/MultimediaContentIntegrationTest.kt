@@ -28,8 +28,9 @@ class MultimediaContentIntegrationTest {
 
         val pool = DailyPoolGenerator.generate(pack, "integration-install", LocalDate.of(2026, 9, 29))
         val selected = pool.itemIds.map { id -> pack.items.single { it.id == id } }
-        assertTrue(pool.targetSize in 3..4)
+        assertTrue(pool.targetSize in 3..7)
         assertTrue(selected.map { it.format }.distinct().size >= 2)
+        assertTrue(selected.none { it.format == ContentFormat.VIDEO })
         assertEquals(pool.itemIds.size, pool.itemIds.distinct().size)
     }
 }

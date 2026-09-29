@@ -34,6 +34,21 @@ class ContentContractV3Test {
     }
 
     @Test
+    fun `bundled v3 contains every Beixiaohe chapter and excludes video from daily selection`() {
+        val pack = ContentDecoder.decodePack(contractFile("bundled/initial-pack.v3.json").readBytes())
+        val audio = pack.items.filterIsInstance<MediaItem>().filter { it.format == ContentFormat.AUDIO }
+        val first = audio.single { it.id == "audio-yijuan-heart-01" }
+
+        assertEquals(196, audio.size)
+        assertEquals(196, audio.map { it.id }.toSet().size)
+        assertEquals(13, audio.mapNotNull { it.source?.title }.toSet().size)
+        assertEquals(0.0, pack.dailyPool?.formatWeights?.get(ContentFormat.VIDEO) ?: -1.0, 0.0)
+        assertEquals(22_010L, first.media.clipStartMs)
+        assertEquals(49_269L, first.media.clipEndMs)
+        assertTrue(first.media.transcript.orEmpty().startsWith("将觉知沉到足够深"))
+    }
+
+    @Test
     fun `v1 and v2 derive formats without changing content`() {
         val v1 = ContentDecoder.decodePack(contractFile("fixtures/pack.v1.json").readBytes())
         val v2 = ContentDecoder.decodePack(contractFile("fixtures/pack.v2.json").readBytes())
@@ -69,14 +84,6 @@ class ContentContractV3Test {
     }
 
     private fun clippedAudioRaw(): String = contractFile("fixtures/pack.v3.json").readText()
-        .replaceFirst("\"durationSeconds\": 121", "\"durationSeconds\": 28")
-        .replaceFirst("\"durationSeconds\": 121", "\"durationSeconds\": 336")
-        .replaceFirst(
-            "\"sha256\": \"0199923e97e9f486aa51b57335fba203f711e86617c76384f93426f86fc3d9fb\"",
-            "\"sha256\": \"0199923e97e9f486aa51b57335fba203f711e86617c76384f93426f86fc3d9fb\",\n" +
-                "          \"clipStartMs\": 22010,\n" +
-                "          \"clipEndMs\": 49269",
-        )
 
     private fun contractFile(relativePath: String): File =
         generateSequence(File(requireNotNull(System.getProperty("user.dir")))) { it.parentFile }
