@@ -1,0 +1,136 @@
+package com.example.calmmoment.domain.daily
+
+import com.example.calmmoment.core.model.BreathingItem
+import com.example.calmmoment.core.model.ContentDecoder
+import com.example.calmmoment.core.model.ContentFormat
+import com.example.calmmoment.core.model.ContentItem
+import com.example.calmmoment.core.model.ContentPack
+import com.example.calmmoment.core.model.DailyPoolPolicy
+import com.example.calmmoment.core.model.GuidedItem
+import com.example.calmmoment.core.model.MediaItem
+import java.io.File
+import java.time.LocalDate
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class DailyPoolGeneratorTest {
+    private val date = LocalDate.of(2026, 9, 29)
+    private val base = ContentDecoder.decodePack(contractFile("fixtures/pack.v3.json").readBytes())
+
+    @Test
+    fun `same input is stable while install or date changes selection`() {
+        val pack = expandedPack(20)
+        val first = DailyPoolGenerator.generate(pack, "install-a", date)
+        assertEquals(first, DailyPoolGenerator.generate(pack, "install-a", date))
+        assertNotEquals(first.itemIds, DailyPoolGenerator.generate(pack, "install-b", date).itemIds)
+        assertNotEquals(first.itemIds, DailyPoolGenerator.generate(pack, "install-a", date.plusDays(1)).itemIds)
+    }
+
+    @Test
+    fun `target is inclusive three to seven and shortage never duplicates`() {
+        repeat(500) { seed ->
+            val pool = DailyPoolGenerator.generate(expandedPack(16), "install-$seed", date.plusDays(seed.toLong()))
+            assertTrue(pool.targetSize in 3..7)
+            assertEquals(pool.itemIds.size, pool.itemIds.distinct().size)
+            assertEquals(pool.itemIds.toSet(), pool.displayOrder.toSet())
+        }
+        val short = DailyPoolGenerator.generate(base.copy(items = base.items.take(2)), "short", date)
+        assertEquals(2, short.targetSize)
+        assertEquals(2, short.itemIds.distinct().size)
+    }
+
+    @Test
+    fun `weights normalize exclude zero and preserve diversity when supply allows`() {
+        val pack = expandedPack(20).copy(
+            dailyPool = requireNotNull(base.dailyPool).copy(
+                formatWeights = mapOf(
+                    ContentFormat.BREATHING to 250.0,
+                    ContentFormat.TEXT to 450.0,
+                    ContentFormat.VIDEO to 0.0,
+                    ContentFormat.AUDIO to 150.0,
+                ),
+            ),
+        )
+        repeat(100) { seed ->
+            val pool = DailyPoolGenerator.generate(pack, "weighted-$seed", date)
+            val selected = pool.itemIds.map { id -> pack.items.single { it.id == id } }
+            assertTrue(selected.none { it.format == ContentFormat.VIDEO })
+            assertTrue(selected.map { it.format }.distinct().size >= 2)
+        }
+    }
+
+    @Test
+    fun `single format supply is an allowed fallback`() {
+        val onlyText = expandedPack(10).copy(items = expandedPack(10).items.filter { it.format == ContentFormat.TEXT })
+        val pool = DailyPoolGenerator.generate(onlyText, "one-format", date)
+        assertTrue(pool.itemIds.isNotEmpty())
+        assertTrue(pool.itemIds.all { id -> onlyText.items.single { it.id == id }.format == ContentFormat.TEXT })
+    }
+
+    @Test
+    fun `advance exhausts order before deterministic reshuffle without boundary repeat`() {
+        val initial = DailyPoolGenerator.generate(expandedPack(16), "advance", date)
+        var current = initial
+        repeat(initial.displayOrder.lastIndex) {
+            val before = current
+            current = DailyPoolGenerator.advance(current)
+            assertEquals(before.round, current.round)
+            assertEquals(before.cursor + 1, current.cursor)
+            assertEquals(before.displayOrder, current.displayOrder)
+        }
+        val previousLast = current.displayOrder[current.cursor]
+        val next = DailyPoolGenerator.advance(current)
+        assertEquals(initial.round + 1, next.round)
+        assertEquals(0, next.cursor)
+        if (next.displayOrder.size > 1) assertNotEquals(previousLast, next.displayOrder.first())
+        assertEquals(initial.itemIds.toSet(), next.displayOrder.toSet())
+    }
+
+    @Test
+    fun `same day reconcile preserves valid order removes disabled and fills only vacancies`() {
+        val pack = expandedPack(16)
+        val existing = DailyPoolGenerator.generate(pack, "reconcile", date)
+        val removed = existing.displayOrder[existing.displayOrder.lastIndex / 2]
+        val changed = pack.copy(
+            packId = "replacement-pack",
+            items = pack.items.map { item -> if (item.id == removed) disabled(item) else item } + clone(pack.items.first(), "new-item"),
+        )
+        val reconciled = DailyPoolGenerator.reconcile(existing, changed, "reconcile")
+        val survivors = existing.displayOrder.filterNot { it == removed }
+
+        assertEquals(existing.targetSize, reconciled.targetSize)
+        assertTrue(removed !in reconciled.itemIds)
+        assertEquals(survivors, reconciled.displayOrder.filter { it in survivors })
+        assertEquals(reconciled.itemIds.size, reconciled.itemIds.distinct().size)
+
+        val unchanged = DailyPoolGenerator.reconcile(existing, pack.copy(packId = "new-pack-id"), "reconcile")
+        assertEquals(existing.itemIds, unchanged.itemIds)
+        assertEquals(existing.displayOrder, unchanged.displayOrder)
+    }
+
+    private fun expandedPack(count: Int): ContentPack {
+        val items = List(count) { index -> clone(base.items[index % base.items.size], "item-${index.toString().padStart(2, '0')}") }
+        return base.copy(items = items)
+    }
+
+    private fun clone(item: ContentItem, id: String): ContentItem = when (item) {
+        is BreathingItem -> item.copy(id = id)
+        is GuidedItem -> item.copy(id = id)
+        is MediaItem -> item.copy(id = id)
+        else -> error("unsupported test item")
+    }
+
+    private fun disabled(item: ContentItem): ContentItem = when (item) {
+        is BreathingItem -> item.copy(enabled = false)
+        is GuidedItem -> item.copy(enabled = false)
+        is MediaItem -> item.copy(enabled = false)
+        else -> error("unsupported test item")
+    }
+
+    private fun contractFile(relativePath: String): File =
+        generateSequence(File(requireNotNull(System.getProperty("user.dir")))) { it.parentFile }
+            .map { File(it, "contracts/$relativePath") }
+            .first { it.isFile }
+}
