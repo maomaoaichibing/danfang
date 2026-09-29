@@ -4,6 +4,7 @@ import com.example.calmmoment.core.model.BreathingItem
 import com.example.calmmoment.core.model.ContentItem
 import com.example.calmmoment.core.model.GuidedItem
 import com.example.calmmoment.core.model.MediaItem
+import com.example.calmmoment.core.model.ContentFormat
 import com.example.calmmoment.core.model.MomentTemplate
 import com.example.calmmoment.core.model.UnsupportedItem
 
@@ -13,6 +14,7 @@ enum class RendererKind {
     BODY_RELEASE,
     REFLECTION,
     WISDOM,
+    VIDEO,
     UNSUPPORTED,
 }
 
@@ -33,7 +35,11 @@ object RendererRegistry {
             MomentTemplate.AUDIO_PLAYER,
             -> RendererKind.UNSUPPORTED
         }
-        is MediaItem -> RendererKind.UNSUPPORTED
+        is MediaItem -> if (item.template == MomentTemplate.VIDEO_PLAYER && item.format == ContentFormat.VIDEO) {
+            RendererKind.VIDEO
+        } else {
+            RendererKind.UNSUPPORTED
+        }
         is UnsupportedItem -> RendererKind.UNSUPPORTED
     }
 }

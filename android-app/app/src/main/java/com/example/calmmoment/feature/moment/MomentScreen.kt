@@ -15,16 +15,20 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.example.calmmoment.core.model.BreathingItem
 import com.example.calmmoment.core.model.ReflectionItem
+import com.example.calmmoment.core.model.MediaItem
 import com.example.calmmoment.feature.body.BodyReleaseMoment
 import com.example.calmmoment.feature.breathing.BreathingMoment
 import com.example.calmmoment.feature.grounding.SensoryFocusMoment
 import com.example.calmmoment.feature.reflection.ReflectionMoment
 import com.example.calmmoment.feature.wisdom.WisdomMoment
+import com.example.calmmoment.feature.media.VideoMoment
+import com.example.calmmoment.media.MediaPlaybackController
 
 @Composable
 fun MomentScreen(
     state: MomentUiState,
     reduceMotion: Boolean = false,
+    mediaController: MediaPlaybackController? = null,
     modifier: Modifier = Modifier,
 ) {
     when (state) {
@@ -65,6 +69,15 @@ fun MomentScreen(
                         RendererKind.WISDOM -> WisdomMoment(
                             item = state.item as ReflectionItem,
                         )
+                        RendererKind.VIDEO -> if (mediaController != null) {
+                            VideoMoment(
+                                item = state.item as MediaItem,
+                                controller = mediaController,
+                                isActive = true,
+                            )
+                        } else {
+                            QuietFallback("这一刻，先停一下。视频正在准备。")
+                        }
                         RendererKind.UNSUPPORTED -> Unit
                     }
                 }

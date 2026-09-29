@@ -50,7 +50,11 @@ class MainActivity : ComponentActivity() {
                     )
                 } else {
                     val state by viewModel.uiState.collectAsStateWithLifecycle()
-                    MomentScreen(state = state, reduceMotion = animationScaleState.reduceMotion)
+                    MomentScreen(
+                        state = state,
+                        reduceMotion = animationScaleState.reduceMotion,
+                        mediaController = graph.mediaPlaybackController,
+                    )
                 }
             }
         }

@@ -25,7 +25,7 @@ class ExoMediaPlaybackController(
     private var current: MediaItem? = null
     private var automaticallyRetried = false
 
-    val platformPlayer: Any? get() = engine.platformPlayer
+    override val platformPlayer: Any? get() = engine.platformPlayer
 
     override fun prepare(item: MediaItem) {
         current = item

@@ -31,6 +31,7 @@ data class MediaPlaybackState(
 
 interface MediaPlaybackController {
     val state: StateFlow<MediaPlaybackState>
+    val platformPlayer: Any? get() = null
     fun prepare(item: MediaItem)
     fun play()
     fun pause()
