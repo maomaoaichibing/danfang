@@ -37,7 +37,7 @@ class ContentDecoderDeviceCompatibilityTest {
         val pack = ContentDecoder.decodePack(bytes)
 
         assertEquals(3, pack.schemaVersion)
-        assertEquals(4, pack.items.size)
-        assertEquals(Instant.parse("2026-09-29T01:00:00Z"), pack.generatedAt)
+        assertEquals(199, pack.items.size)
+        assertEquals(Instant.parse("2026-09-29T11:30:00Z"), pack.generatedAt)
     }
 }

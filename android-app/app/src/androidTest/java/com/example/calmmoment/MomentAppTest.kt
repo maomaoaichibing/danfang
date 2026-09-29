@@ -125,14 +125,21 @@ class MomentAppTest {
     }
 
     @Test
-    fun installedManifestRequestsOnlyInternet() {
+    fun installedManifestRequestsOnlyPlaybackNetworkPermissions() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val info = context.packageManager.getPackageInfo(
             context.packageName,
             PackageManager.GET_PERMISSIONS,
         )
 
-        assertEquals(listOf(Manifest.permission.INTERNET), info.requestedPermissions?.toList())
+        assertEquals(
+            setOf(
+                Manifest.permission.INTERNET,
+                Manifest.permission.ACCESS_NETWORK_STATE,
+                Manifest.permission.WAKE_LOCK,
+            ),
+            info.requestedPermissions?.toSet(),
+        )
     }
 
     @Test

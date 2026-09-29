@@ -80,3 +80,5 @@ def test_local_fixture_generates_playable_v3_media_and_real_digests(tmp_path: Pa
         assert media["byteSize"] == media_path.stat().st_size
         assert media["sha256"] == hashlib.sha256(media_path.read_bytes()).hexdigest()
         assert media["mediaUrl"].startswith("http://10.0.2.2:18088/media/")
+        assert "clipStartMs" not in media
+        assert "clipEndMs" not in media

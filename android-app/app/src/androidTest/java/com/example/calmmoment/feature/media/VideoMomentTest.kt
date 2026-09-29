@@ -1,7 +1,6 @@
 package com.example.calmmoment.feature.media
 
 import androidx.compose.ui.test.junit4.createComposeRule
-import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -30,7 +29,7 @@ class VideoMomentTest {
 
         compose.onNodeWithTag("video_poster").assertExists()
         compose.onNodeWithTag("video_surface").assertDoesNotExist()
-        compose.onNodeWithContentDescription("播放视频").performClick()
+        compose.onNodeWithText("播放视频").performClick()
         compose.waitForIdle()
 
         assertEquals(1, controller.prepareCalls)

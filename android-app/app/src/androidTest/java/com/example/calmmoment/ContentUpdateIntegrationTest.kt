@@ -36,14 +36,25 @@ class ContentUpdateIntegrationTest {
         try {
             val store = CachedPackStore(cacheDirectory.toPath())
             val oldBundled = BundledContentSource { oldPackBytes() }
-            val repository = ContentRepository(store, oldBundled, appVersion = 3)
+            val allowedDebugMediaHosts = setOf(baseUrl.toHttpUrl().host)
+            val repository = ContentRepository(
+                store,
+                oldBundled,
+                appVersion = 3,
+                allowedCleartextMediaHosts = allowedDebugMediaHosts,
+            )
             val manifestClient = ManifestClient(
                 client = OkHttpClient(),
                 manifestUrl = "$baseUrl/v1/manifest.json",
                 allowedHosts = setOf(baseUrl.toHttpUrl().host),
                 allowCleartextForTests = true,
             )
-            val updater = ContentUpdater(manifestClient, store, appVersion = 3)
+            val updater = ContentUpdater(
+                manifestClient,
+                store,
+                appVersion = 3,
+                allowedCleartextMediaHosts = allowedDebugMediaHosts,
+            )
             val sessions = MemorySessionStore()
             val coordinator = MomentCoordinator(
                 repository = repository,

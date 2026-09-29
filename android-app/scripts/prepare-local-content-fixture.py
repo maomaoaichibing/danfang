@@ -129,6 +129,8 @@ def _generate_media_fixture(pack: dict, public_dir: Path, base_url: str) -> None
         media["mediaUrl"] = f"{media_base}/{target.name}"
         media["durationSeconds"] = 4
         item["durationSeconds"] = 4
+        media.pop("clipStartMs", None)
+        media.pop("clipEndMs", None)
         media["byteSize"] = target.stat().st_size
         media["sha256"] = hashlib.sha256(target.read_bytes()).hexdigest()
         if content_format == "video":

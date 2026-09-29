@@ -1,7 +1,6 @@
 package com.example.calmmoment.feature.media
 
 import androidx.compose.ui.test.junit4.createComposeRule
-import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -31,7 +30,7 @@ class AudioMomentTest {
         assertEquals(0, controller.prepareCalls)
         assertEquals(0, controller.playCalls)
 
-        compose.onNodeWithContentDescription("播放音频").performClick()
+        compose.onNodeWithText("播放音频").performClick()
         compose.waitForIdle()
         assertEquals(1, controller.prepareCalls)
         assertEquals(1, controller.playCalls)
