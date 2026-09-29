@@ -12,7 +12,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.testTag
@@ -46,43 +45,7 @@ fun VisualAnchor(
         .semantics { contentDescription = "视觉引导" }
     when (anchorId.takeIf { known }) {
         "breath-orb" -> Canvas(taggedModifier) {
-            val path = Path().apply {
-                moveTo(size.width * 0.50f, size.height * 0.05f)
-                cubicTo(
-                    size.width * 0.82f,
-                    size.height * 0.05f,
-                    size.width * 0.96f,
-                    size.height * 0.36f,
-                    size.width * 0.86f,
-                    size.height * 0.68f,
-                )
-                cubicTo(
-                    size.width * 0.78f,
-                    size.height * 0.92f,
-                    size.width * 0.62f,
-                    size.height * 0.98f,
-                    size.width * 0.50f,
-                    size.height * 0.98f,
-                )
-                cubicTo(
-                    size.width * 0.38f,
-                    size.height * 0.98f,
-                    size.width * 0.22f,
-                    size.height * 0.92f,
-                    size.width * 0.14f,
-                    size.height * 0.68f,
-                )
-                cubicTo(
-                    size.width * 0.04f,
-                    size.height * 0.36f,
-                    size.width * 0.18f,
-                    size.height * 0.05f,
-                    size.width * 0.50f,
-                    size.height * 0.05f,
-                )
-                close()
-            }
-            drawPath(path, color)
+            drawCircle(color = color, radius = size.minDimension * 0.46f)
         }
         "three-soft-dots" -> Row(
             modifier = taggedModifier,

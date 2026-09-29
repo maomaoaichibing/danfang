@@ -40,10 +40,11 @@ fun ContentReviewScreen(
                 .fillMaxSize()
                 .testTag("content-review-pager"),
         ) { page ->
-            MomentScreen(
-                state = MomentUiState.Ready(items[page]),
+            MomentPage(
+                item = items[page],
                 reduceMotion = reduceMotion,
                 mediaController = mediaController,
+                isActive = page == pagerState.settledPage && !pagerState.isScrollInProgress,
             )
         }
 

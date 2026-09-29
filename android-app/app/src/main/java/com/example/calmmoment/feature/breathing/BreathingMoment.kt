@@ -41,6 +41,7 @@ import com.example.calmmoment.ui.theme.PaletteRegistry
 fun BreathingMoment(
     item: BreathingItem,
     reduceMotion: Boolean,
+    isActive: Boolean = true,
     modifier: Modifier = Modifier,
 ) {
     val palette = PaletteRegistry.require(item.paletteId)
@@ -58,8 +59,8 @@ fun BreathingMoment(
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
 
-    LaunchedEffect(item.id, isResumed) {
-        if (!isResumed) return@LaunchedEffect
+    LaunchedEffect(item.id, isResumed, isActive) {
+        if (!isResumed || !isActive) return@LaunchedEffect
         var previousFrame = withFrameMillis { it }
         while (true) {
             val frame = withFrameMillis { it }
@@ -147,6 +148,8 @@ fun BreathingMoment(
                         .then(
                             if (reduceMotion) {
                                 Modifier.testTag("breathing-circle-static")
+                            } else if (!isActive) {
+                                Modifier.testTag("breathing-circle-inactive")
                             } else {
                                 Modifier
                                     .graphicsLayer(scaleX = scale, scaleY = scale)

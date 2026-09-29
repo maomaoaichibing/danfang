@@ -128,7 +128,7 @@ private fun DailyDeckPager(
 }
 
 @Composable
-private fun MomentPage(
+internal fun MomentPage(
     item: com.example.calmmoment.core.model.ContentItem,
     reduceMotion: Boolean,
     mediaController: MediaPlaybackController?,
@@ -140,7 +140,7 @@ private fun MomentPage(
     }
     MomentFrame(itemId = item.id, paletteId = requireNotNull(item.paletteId)) {
         when (RendererRegistry.rendererFor(item)) {
-            RendererKind.BREATH_ORB -> BreathingMoment(item as BreathingItem, reduceMotion)
+            RendererKind.BREATH_ORB -> BreathingMoment(item as BreathingItem, reduceMotion, isActive)
             RendererKind.SENSORY_FOCUS -> SensoryFocusMoment(item as ReflectionItem, reduceMotion)
             RendererKind.BODY_RELEASE -> BodyReleaseMoment(item as ReflectionItem, reduceMotion)
             RendererKind.REFLECTION -> ReflectionMoment(item as ReflectionItem)

@@ -14,6 +14,7 @@ import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onAllNodesWithText
+import org.junit.Assert.assertEquals
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.LifecycleRegistry
@@ -111,6 +112,32 @@ class BreathingMomentTest {
         composeRule.onNodeWithTag("breathing-circle").assertIsDisplayed()
         composeRule.onNodeWithTag("breathing-phase").assertIsDisplayed()
         composeRule.onNodeWithText("如果不舒服，就停下，回到自然呼吸。").assertIsDisplayed()
+    }
+
+    @Test
+    fun breathingCueUsesSquareBounds() {
+        composeRule.setContent {
+            CalmMomentTheme { BreathingMoment(item = item(), reduceMotion = true) }
+        }
+
+        val bounds = composeRule.onNodeWithTag("breathing-circle", useUnmergedTree = true)
+            .fetchSemanticsNode().boundsInRoot
+        assertEquals(bounds.width, bounds.height, 0.5f)
+    }
+
+    @Test
+    fun inactivePageDoesNotRunItsBreathingClock() {
+        composeRule.mainClock.autoAdvance = false
+        composeRule.setContent {
+            CalmMomentTheme {
+                BreathingMoment(item = item(), reduceMotion = false, isActive = false)
+            }
+        }
+
+        composeRule.onNodeWithTag("breathing-circle-inactive").assertExists()
+        composeRule.onNodeWithTag("breathing-circle-animated").assertDoesNotExist()
+        composeRule.mainClock.advanceTimeBy(6_000)
+        composeRule.onNodeWithText("吸气").assertExists()
     }
 
     private fun item() = BreathingItem(

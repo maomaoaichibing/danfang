@@ -3,6 +3,8 @@ package com.example.calmmoment
 import android.os.ParcelFileDescriptor.AutoCloseInputStream
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertTextEquals
+import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
@@ -36,20 +38,22 @@ class DebugContentReviewTest {
     @Test
     fun debugReviewMovesSequentiallyThroughBundledContent() {
         composeRule.onNodeWithTag("content-review-progress")
-            .assertTextEquals("1 / 4")
+            .assertTextEquals("1 / 199")
+        composeRule.onAllNodesWithTag("daily-deck-pager", useUnmergedTree = true)
+            .assertCountEquals(0)
         composeRule.onNodeWithText("先让这一口气走完。")
             .assertIsDisplayed()
 
         composeRule.onNodeWithTag("content-review-pager").performTouchInput { swipeUp() }
         composeRule.waitUntil(timeoutMillis = 5_000) {
-            composeRule.onAllNodesWithText("2 / 4").fetchSemanticsNodes().isNotEmpty()
+            composeRule.onAllNodesWithText("2 / 199").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithText("不必让心停在一个结论里。")
             .assertIsDisplayed()
 
         composeRule.onNodeWithTag("content-review-pager").performTouchInput { swipeDown() }
         composeRule.onNodeWithTag("content-review-progress")
-            .assertTextEquals("1 / 4")
+            .assertTextEquals("1 / 199")
     }
 
     private fun setAnimatorScale(scale: String) {
