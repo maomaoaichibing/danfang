@@ -13,9 +13,13 @@ import com.example.calmmoment.data.content.PackOrigin
 import com.example.calmmoment.data.content.PackRepository
 import com.example.calmmoment.data.content.UpdateResult
 import com.example.calmmoment.data.session.SessionStore
+import com.example.calmmoment.data.daily.DailyPoolStore
+import com.example.calmmoment.domain.daily.DailyPoolSnapshot
 import com.example.calmmoment.domain.selection.ContentSelector
 import com.example.calmmoment.domain.session.SessionSnapshot
 import java.time.Instant
+import java.time.LocalDate
+import java.time.ZoneId
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
@@ -171,6 +175,54 @@ class MomentCoordinatorTest {
         assertEquals("r1", item.id)
     }
 
+    @Test
+    fun `v3 same local day restores pool and page while next local day rebuilds`() = runTest {
+        val daily = MemoryDailyPoolStore("install-stable")
+        val v3 = v3Pack()
+        val coordinator = dailyCoordinator(v3, daily)
+        val openedAt = Instant.parse("2026-09-29T04:00:00Z")
+
+        val first = coordinator.open(openedAt, ZoneId.of("Asia/Shanghai"))
+        coordinator.onPageChanged(first.items.lastIndex)
+        val restored = coordinator.open(openedAt.plusSeconds(60), ZoneId.of("Asia/Shanghai"))
+        assertEquals(first.snapshot.itemIds, restored.snapshot.itemIds)
+        assertEquals(first.items.lastIndex, restored.currentIndex)
+
+        val next = coordinator.open(openedAt.plusSeconds(24 * 60 * 60), ZoneId.of("Asia/Shanghai"))
+        assertEquals(LocalDate.of(2026, 9, 30), next.snapshot.localDate)
+        assertEquals(0, next.currentIndex)
+    }
+
+    @Test
+    fun `supplied timezone controls date without background advancing`() = runTest {
+        val daily = MemoryDailyPoolStore("zone-install")
+        val coordinator = dailyCoordinator(v3Pack(), daily)
+        val edge = Instant.parse("2026-09-29T23:30:00Z")
+        val utc = coordinator.open(edge, ZoneId.of("UTC"))
+        coordinator.onBackgrounded(edge.plusSeconds(5))
+        val shanghai = coordinator.open(edge.plusSeconds(10), ZoneId.of("Asia/Shanghai"))
+
+        assertEquals(LocalDate.of(2026, 9, 29), utc.snapshot.localDate)
+        assertEquals(LocalDate.of(2026, 9, 30), shanghai.snapshot.localDate)
+        assertEquals(0, shanghai.currentIndex)
+    }
+
+    private fun dailyCoordinator(pack: ContentPack, store: MemoryDailyPoolStore) = MomentCoordinator(
+        repository = FixedRepository(LoadedPack(pack, PackOrigin.ACTIVE, emptyList())),
+        emergencyBundledSource = BundledContentSource { packBytes() },
+        sessionStore = MemorySessionStore(),
+        selector = RecordingSelector(),
+        updater = FakeUpdater(UpdateResult.NoChange),
+        dailyPoolStore = store,
+    )
+
+    private fun v3Pack(): ContentPack = com.example.calmmoment.core.model.ContentDecoder.decodePack(
+        generateSequence(java.io.File(requireNotNull(System.getProperty("user.dir")))) { it.parentFile }
+            .map { java.io.File(it, "contracts/fixtures/pack.v3.json") }
+            .first { it.isFile }
+            .readBytes(),
+    )
+
     private fun coordinator(
         store: MemorySessionStore = MemorySessionStore(),
         selector: RecordingSelector = RecordingSelector(),
@@ -220,6 +272,13 @@ class MomentCoordinatorTest {
           ]
         }
     """.trimIndent().encodeToByteArray()
+}
+
+private class MemoryDailyPoolStore(private val id: String) : DailyPoolStore {
+    var value: DailyPoolSnapshot? = null
+    override suspend fun installId(): String = id
+    override suspend fun load(): DailyPoolSnapshot? = value
+    override suspend fun save(snapshot: DailyPoolSnapshot) { value = snapshot }
 }
 
 private class FixedRepository(private val loadedPack: LoadedPack) : PackRepository {

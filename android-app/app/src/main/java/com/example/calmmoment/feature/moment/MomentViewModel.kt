@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.calmmoment.core.model.ContentItem
 import java.time.Instant
+import java.time.ZoneId
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
@@ -17,7 +18,19 @@ import kotlinx.coroutines.sync.withLock
 
 sealed interface MomentUiState {
     data object Loading : MomentUiState
-    data class Ready(val item: ContentItem) : MomentUiState
+    data class Ready(val deck: DailyDeck) : MomentUiState {
+        constructor(item: ContentItem) : this(
+            DailyDeck(
+                items = listOf(item),
+                currentIndex = 0,
+                snapshot = com.example.calmmoment.domain.daily.DailyPoolSnapshot(
+                    java.time.LocalDate.MIN, "preview", 0, 1,
+                    listOf(item.id), listOf(item.id), 0, 0,
+                ),
+            ),
+        )
+        val item: ContentItem get() = deck.items[deck.currentIndex]
+    }
     data class Error(val message: String) : MomentUiState
 }
 
@@ -25,6 +38,7 @@ class MomentViewModel(
     private val coordinator: MomentCoordinator,
     private val nowProvider: () -> Instant = Instant::now,
     private val workDispatcher: CoroutineDispatcher = Dispatchers.IO,
+    private val zoneProvider: () -> ZoneId = ZoneId::systemDefault,
 ) : ViewModel() {
     private val mutableUiState = MutableStateFlow<MomentUiState>(MomentUiState.Loading)
     val uiState: StateFlow<MomentUiState> = mutableUiState.asStateFlow()
@@ -40,13 +54,13 @@ class MomentViewModel(
         val observedAt = nowProvider()
         viewModelScope.launch(workDispatcher) {
             sessionEventMutex.withLock {
-                val item = try {
-                    coordinator.open(observedAt)
+                val deck = try {
+                    coordinator.open(observedAt, zoneProvider())
                 } catch (error: Exception) {
                     mutableUiState.value = MomentUiState.Error(error.message ?: "content_unavailable")
                     return@withLock
                 }
-                mutableUiState.value = MomentUiState.Ready(item)
+                mutableUiState.value = MomentUiState.Ready(deck)
             }
             startRefresh(observedAt)
         }
@@ -60,6 +74,21 @@ class MomentViewModel(
         val observedAt = nowProvider()
         viewModelScope.launch(workDispatcher) {
             sessionEventMutex.withLock { coordinator.onBackgrounded(observedAt) }
+        }
+    }
+
+    fun onPageChanged(index: Int) {
+        viewModelScope.launch(workDispatcher) {
+            sessionEventMutex.withLock {
+                coordinator.onPageChanged(index)
+                val ready = mutableUiState.value as? MomentUiState.Ready ?: return@withLock
+                val deck = ready.deck
+                if (index in deck.items.indices) {
+                    mutableUiState.value = MomentUiState.Ready(
+                        deck.copy(currentIndex = index, snapshot = deck.snapshot.copy(cursor = index)),
+                    )
+                }
+            }
         }
     }
 

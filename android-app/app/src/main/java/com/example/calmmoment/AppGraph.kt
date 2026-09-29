@@ -10,6 +10,7 @@ import com.example.calmmoment.data.content.ContentRepository
 import com.example.calmmoment.data.content.ContentUpdater
 import com.example.calmmoment.data.content.ManifestClient
 import com.example.calmmoment.data.session.DataStoreSessionStore
+import com.example.calmmoment.data.daily.DataStoreDailyPoolStore
 import com.example.calmmoment.domain.selection.RandomSelector
 import com.example.calmmoment.feature.moment.MomentCoordinator
 import com.example.calmmoment.feature.moment.MomentViewModel
@@ -60,6 +61,7 @@ class AppGraph private constructor(
                 sessionStore = DataStoreSessionStore(applicationContext.momentSessionDataStore),
                 selector = RandomSelector(),
                 updater = updater,
+                dailyPoolStore = DataStoreDailyPoolStore(applicationContext.momentSessionDataStore),
             )
             val factory = object : ViewModelProvider.Factory {
                 @Suppress("UNCHECKED_CAST")
