@@ -2,12 +2,15 @@ package com.example.calmmoment.core.validation
 
 import com.example.calmmoment.core.model.BreathingItem
 import com.example.calmmoment.core.model.ContentItem
+import com.example.calmmoment.core.model.ContentFormat
 import com.example.calmmoment.core.model.ContentMethod
 import com.example.calmmoment.core.model.ContentPack
 import com.example.calmmoment.core.model.MomentTemplate
+import com.example.calmmoment.core.model.MediaItem
 import com.example.calmmoment.core.model.ReflectionItem
 import com.example.calmmoment.core.model.UnsupportedItem
 import java.time.Instant
+import java.net.URI
 import kotlin.math.abs
 
 data class ValidationError(
@@ -29,7 +32,8 @@ object ContentValidator {
         "warm-paper-stone",
         "warm-paper-mist",
     )
-    private val allowedRights = setOf("public_domain", "licensed", "original")
+    private val allowedRights = setOf("public_domain", "licensed", "original", "owned")
+    private val sha256Pattern = Regex("^[0-9a-f]{64}$")
     private val allowedStates = setOf(
         "tension",
         "rumination",
@@ -49,6 +53,8 @@ object ContentValidator {
         "small-clear-space",
         "soft-ripple",
         "quiet-line",
+        "video-frame",
+        "brand-breath-ring",
     )
 
     fun validatePack(
@@ -62,8 +68,8 @@ object ContentValidator {
             errors += ValidationError(code, path, message)
         }
 
-        if (pack.schemaVersion !in setOf(1, 2)) {
-            add("unsupported_schema", "\$pack.schemaVersion", "must be 1 or 2")
+        if (pack.schemaVersion !in setOf(1, 2, 3)) {
+            add("unsupported_schema", "\$pack.schemaVersion", "must be 1, 2, or 3")
         }
         if (!versionPattern.matches(pack.contentVersion)) {
             add("invalid_content_version", "\$pack.contentVersion", "invalid version")
@@ -76,7 +82,12 @@ object ContentValidator {
         if (pack.schemaVersion == 2 && appVersion < 2) {
             add("incompatible_app_version", "\$appVersion", "schema 2 requires app version 2")
         }
-        if (pack.schemaVersion == 2) {
+        if (pack.schemaVersion == 3 && appVersion < 3) {
+            add("incompatible_app_version", "\$appVersion", "schema 3 requires app version 3")
+        }
+        if (pack.schemaVersion == 3) {
+            validateV3Pack(pack, now, ::add)
+        } else if (pack.schemaVersion == 2) {
             validateV2Pack(pack, now, ::add)
         } else if (pack.schemaVersion == 1) {
             validateV1Pack(pack, now, ::add)
@@ -107,6 +118,7 @@ object ContentValidator {
             when (item) {
                 is BreathingItem -> validateBreathing(item, path, add)
                 is ReflectionItem -> validateReflection(item, path, add)
+                is MediaItem -> Unit
                 is UnsupportedItem -> Unit
             }
         }
@@ -173,6 +185,95 @@ object ContentValidator {
         }
     }
 
+    private fun validateV3Pack(
+        pack: ContentPack,
+        now: Instant,
+        add: (String, String, String) -> Unit,
+    ) {
+        if (pack.packId.isNullOrBlank()) add("invalid_pack_id", "\$pack.packId", "must not be empty")
+        if (pack.generatedAt == null) add("invalid_generated_at", "\$pack.generatedAt", "is required")
+        val policy = pack.dailyPool
+        if (policy == null) {
+            add("missing_daily_pool", "\$pack.dailyPool", "is required")
+        } else {
+            if (policy.minItems !in 3..7 || policy.maxItems !in 3..7 || policy.minItems > policy.maxItems) {
+                add("invalid_daily_pool_range", "\$pack.dailyPool", "must satisfy 3 <= min <= max <= 7")
+            }
+            if (policy.policyVersion < 1) {
+                add("invalid_policy_version", "\$pack.dailyPool.policyVersion", "must be positive")
+            }
+            if (
+                policy.formatWeights.keys != ContentFormat.entries.toSet() ||
+                policy.formatWeights.values.any { !it.isFinite() || it < 0.0 } ||
+                policy.formatWeights.values.none { it > 0.0 }
+            ) {
+                add("invalid_format_weights", "\$pack.dailyPool.formatWeights", "invalid weights")
+            }
+        }
+        if (pack.items.isEmpty()) add("empty_pack", "\$pack.items", "must contain items")
+        val seen = mutableSetOf<String>()
+        var eligible = 0
+        pack.items.forEachIndexed { index, item ->
+            val path = "\$pack.items[$index]"
+            if (!seen.add(item.id)) add("duplicate_item_id", "$path.id", item.id)
+            if (item.id.isBlank()) add("invalid_item_id", "$path.id", "must not be empty")
+            when (item) {
+                is UnsupportedItem -> add("unsupported_template", "$path.template", item.remoteType)
+                is MediaItem -> validateV3Media(item, path, now, add)
+                else -> validateV2Item(item, path, now, add)
+            }
+            if (item !is UnsupportedItem && item.enabled && item.randomSafe && !item.validFrom.isAfter(now) && (item.validUntil == null || item.validUntil!!.isAfter(now))) {
+                eligible += 1
+            }
+        }
+        if (eligible == 0) add("no_random_safe_items", "\$pack.items", "no eligible random-safe items")
+    }
+
+    private fun validateV3Media(
+        item: MediaItem,
+        path: String,
+        now: Instant,
+        add: (String, String, String) -> Unit,
+    ) {
+        if (item.revision < 1) add("invalid_revision", "$path.revision", "must be positive")
+        if (item.states.size !in 1..3 || item.states.any { it !in allowedStates }) add("invalid_states", "$path.states", "invalid states")
+        if (item.intensity != "gentle") add("invalid_intensity", "$path.intensity", "must be gentle")
+        if (item.durationSeconds <= 0) add("invalid_duration", "$path.durationSeconds", "must be positive")
+        if (item.validUntil != null && !item.validFrom.isBefore(item.validUntil)) add("invalid_validity_window", path, "invalid window")
+        if (item.validUntil != null && !item.validUntil!!.isAfter(now)) add("item_expired", "$path.validUntil", "item expired")
+        validatePalette(item, path, add)
+        if (item.visualAnchorId !in allowedVisualAnchors) add("unknown_visual_anchor", "$path.presentation.visualAnchorId", item.visualAnchorId)
+        if (item.title.isBlank()) add("empty_media_title", "$path.content.title", "must not be empty")
+        if (item.lead != null && item.lead.isBlank()) add("empty_media_lead", "$path.content.lead", "must be null or non-empty")
+        if (item.rights !in allowedRights) add("invalid_media_rights", "$path.content.rights", item.rights)
+        item.source?.let { if (it.title.isBlank() || !isHttps(it.url)) add("incomplete_media_source", "$path.content.source", "title and https url required") }
+        val media = item.media
+        if (!isHttps(media.mediaUrl)) add("invalid_media_url", "$path.content.media.mediaUrl", "must be HTTPS")
+        if (media.durationSeconds <= 0) add("invalid_media_duration", "$path.content.media.durationSeconds", "must be positive")
+        if (media.byteSize <= 0) add("invalid_media_size", "$path.content.media.byteSize", "must be positive")
+        if (!sha256Pattern.matches(media.sha256)) add("invalid_media_sha256", "$path.content.media.sha256", "invalid sha")
+        if (item.durationSeconds != media.durationSeconds) add("media_duration_mismatch", "$path.content.media.durationSeconds", "must match")
+        listOf(media.posterUrl, media.artworkUrl, media.subtitleUrl).filterNotNull().forEach {
+            if (!isHttps(it)) add("invalid_media_url", "$path.content.media", "must be HTTPS")
+        }
+        if (item.format == ContentFormat.VIDEO) {
+            if (item.template != MomentTemplate.VIDEO_PLAYER) add("template_format_mismatch", "$path.template", "video")
+            if (media.mimeType != "video/mp4") add("unsupported_media_mime", "$path.content.media.mimeType", media.mimeType)
+            if (media.posterUrl == null) add("missing_video_poster", "$path.content.media.posterUrl", "required")
+            if (media.width == null || media.height == null) add("missing_video_dimensions", "$path.content.media", "required")
+            else if (media.width <= 0 || media.height <= 0) add("invalid_video_dimensions", "$path.content.media", "must be positive")
+        } else if (item.format == ContentFormat.AUDIO) {
+            if (item.template != MomentTemplate.AUDIO_PLAYER) add("template_format_mismatch", "$path.template", "audio")
+            if (media.mimeType !in setOf("audio/mp4", "audio/mpeg")) add("unsupported_media_mime", "$path.content.media.mimeType", media.mimeType)
+        }
+    }
+
+    private fun isHttps(value: String?): Boolean = try {
+        value != null && URI(value).scheme == "https" && !URI(value).host.isNullOrBlank()
+    } catch (_: Exception) {
+        false
+    }
+
     private fun validateV2Item(
         item: ContentItem,
         path: String,
@@ -202,6 +303,7 @@ object ContentValidator {
         when (item) {
             is BreathingItem -> validateV2Breathing(item, path, add)
             is ReflectionItem -> validateV2Guided(item, path, add)
+            is MediaItem -> Unit
             is UnsupportedItem -> Unit
         }
     }

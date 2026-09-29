@@ -3,6 +3,7 @@ package com.example.calmmoment.feature.moment
 import com.example.calmmoment.core.model.BreathingItem
 import com.example.calmmoment.core.model.ContentItem
 import com.example.calmmoment.core.model.GuidedItem
+import com.example.calmmoment.core.model.MediaItem
 import com.example.calmmoment.core.model.MomentTemplate
 import com.example.calmmoment.core.model.UnsupportedItem
 
@@ -28,7 +29,11 @@ object RendererRegistry {
             MomentTemplate.REFLECTION -> RendererKind.REFLECTION
             MomentTemplate.WISDOM -> RendererKind.WISDOM
             MomentTemplate.BREATH_ORB -> RendererKind.UNSUPPORTED
+            MomentTemplate.VIDEO_PLAYER,
+            MomentTemplate.AUDIO_PLAYER,
+            -> RendererKind.UNSUPPORTED
         }
+        is MediaItem -> RendererKind.UNSUPPORTED
         is UnsupportedItem -> RendererKind.UNSUPPORTED
     }
 }

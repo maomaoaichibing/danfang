@@ -20,7 +20,16 @@ class ContentContractV2Test {
         assertEquals(2, pack.schemaVersion)
         assertEquals(ContentMethod.entries.toSet(), pack.methodWeights.values.keys)
         assertEquals(ContentMethod.entries.toSet(), pack.items.map { it.method }.toSet())
-        assertEquals(MomentTemplate.entries.toSet(), pack.items.map { it.template }.toSet())
+        assertEquals(
+            setOf(
+                MomentTemplate.BREATH_ORB,
+                MomentTemplate.SENSORY_FOCUS,
+                MomentTemplate.BODY_RELEASE,
+                MomentTemplate.REFLECTION,
+                MomentTemplate.WISDOM,
+            ),
+            pack.items.map { it.template }.toSet(),
+        )
 
         val breathing = pack.items.filterIsInstance<BreathingItem>().single()
         assertEquals(1, breathing.revision)

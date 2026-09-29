@@ -12,6 +12,7 @@ import kotlinx.serialization.json.booleanOrNull
 import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.doubleOrNull
 import kotlinx.serialization.json.intOrNull
+import kotlinx.serialization.json.longOrNull
 
 class ContentDecodingException(
     val code: String,
@@ -39,10 +40,11 @@ object ContentDecoder {
         return when (val schemaVersion = root.requiredInt("schemaVersion", "\$pack")) {
             1 -> decodeV1Pack(root)
             2 -> decodeV2Pack(root)
+            3 -> decodeV3Pack(root)
             else -> throw ContentDecodingException(
                 "unsupported_schema",
                 "\$pack.schemaVersion",
-                "must be 1 or 2, received $schemaVersion",
+                "must be 1, 2, or 3, received $schemaVersion",
             )
         }
     }
@@ -233,12 +235,118 @@ object ContentDecoder {
         }
     }
 
+    private fun decodeV3Pack(root: JsonObject): ContentPack {
+        val policy = root.requiredObject("dailyPool", "\$pack")
+        val rawWeights = policy.requiredObject("formatWeights", "\$pack.dailyPool")
+        return ContentPack(
+            schemaVersion = 3,
+            contentVersion = root.requiredString("contentVersion", "\$pack"),
+            typeWeights = TypeWeights(0.0, 1.0),
+            items = root.requiredArray("items", "\$pack").mapIndexed(::decodeV3Item),
+            methodWeights = MethodWeights(emptyMap()),
+            packId = root.requiredString("packId", "\$pack"),
+            generatedAt = root.requiredInstant("generatedAt", "\$pack"),
+            dailyPool = DailyPoolPolicy(
+                minItems = policy.requiredInt("minItems", "\$pack.dailyPool"),
+                maxItems = policy.requiredInt("maxItems", "\$pack.dailyPool"),
+                formatWeights = ContentFormat.entries.associateWith { format ->
+                    rawWeights.requiredDouble(format.wireName, "\$pack.dailyPool.formatWeights")
+                },
+                avoidSingleFormat = policy.requiredBoolean("avoidSingleFormat", "\$pack.dailyPool"),
+                policyVersion = policy.requiredInt("policyVersion", "\$pack.dailyPool"),
+            ),
+        )
+    }
+
+    private fun decodeV3Item(index: Int, element: JsonElement): ContentItem {
+        val path = "\$pack.items[$index]"
+        val item = element as? JsonObject ?: invalidType(path, "must be an object")
+        val formatText = item.requiredString("format", path)
+        val format = ContentFormat.fromWireName(formatText)
+            ?: throw ContentDecodingException("unsupported_format", "$path.format", formatText)
+        if (format == ContentFormat.BREATHING || format == ContentFormat.TEXT) {
+            val decoded = decodeV2Item(index, element)
+            if (decoded.format != format) {
+                throw ContentDecodingException(
+                    "template_format_mismatch",
+                    "$path.format",
+                    "$formatText does not match ${decoded.template}",
+                )
+            }
+            return decoded
+        }
+
+        val methodText = item.requiredString("method", path)
+        val method = ContentMethod.fromWireName(methodText)
+            ?: throw ContentDecodingException("unsupported_method", "$path.method", methodText)
+        val expectedTemplate = if (format == ContentFormat.VIDEO) {
+            MomentTemplate.VIDEO_PLAYER
+        } else {
+            MomentTemplate.AUDIO_PLAYER
+        }
+        val templateText = item.requiredString("template", path)
+        if (templateText != expectedTemplate.wireName) {
+            throw ContentDecodingException(
+                "template_format_mismatch",
+                "$path.template",
+                "$templateText does not match $formatText",
+            )
+        }
+        val presentation = item.requiredObject("presentation", path)
+        val content = item.requiredObject("content", path)
+        val media = content.requiredObject("media", "$path.content")
+        val rights = content.requiredString("rights", "$path.content", allowEmpty = true)
+        return MediaItem(
+            id = item.requiredString("id", path),
+            enabled = item.requiredBoolean("enabled", path),
+            validFrom = item.requiredInstant("validFrom", path),
+            validUntil = item.optionalInstant("validUntil", path),
+            tags = item.requiredStringList("states", path),
+            paletteId = presentation.requiredString("paletteId", "$path.presentation"),
+            revision = item.requiredInt("revision", path),
+            template = expectedTemplate,
+            method = method,
+            format = format,
+            intensity = item.requiredString("intensity", path),
+            durationSeconds = item.requiredInt("durationSeconds", path),
+            randomSafe = item.requiredBoolean("randomSafe", path),
+            visualAnchorId = presentation.requiredString("visualAnchorId", "$path.presentation"),
+            title = content.requiredString("title", "$path.content"),
+            lead = content.optionalString("lead", "$path.content"),
+            media = MediaAsset(
+                mediaUrl = media.requiredString("mediaUrl", "$path.content.media"),
+                mimeType = media.requiredString("mimeType", "$path.content.media"),
+                durationSeconds = media.requiredInt("durationSeconds", "$path.content.media"),
+                byteSize = media.requiredLong("byteSize", "$path.content.media"),
+                sha256 = media.requiredString("sha256", "$path.content.media", allowEmpty = true),
+                posterUrl = media.optionalString("posterUrl", "$path.content.media"),
+                artworkUrl = media.optionalString("artworkUrl", "$path.content.media"),
+                width = media.optionalInt("width", "$path.content.media"),
+                height = media.optionalInt("height", "$path.content.media"),
+                subtitleUrl = media.optionalString("subtitleUrl", "$path.content.media"),
+                transcript = media.optionalString("transcript", "$path.content.media"),
+            ),
+            source = content.optionalObject("source", "$path.content")?.let { source ->
+                Source(
+                    title = source.requiredString("title", "$path.content.source"),
+                    originalText = "",
+                    citation = "",
+                    rights = rights,
+                    url = source.requiredString("url", "$path.content.source"),
+                )
+            },
+            rights = rights,
+            modernNote = content.optionalString("modernNote", "$path.content"),
+        )
+    }
+
     private fun decodeSource(source: JsonObject, path: String) = Source(
         title = source.requiredString("title", path, allowEmpty = true),
         originalText = source.requiredString("originalText", path, allowEmpty = true),
         citation = source.requiredString("citation", path, allowEmpty = true),
         rights = source.requiredString("rights", path, allowEmpty = true),
         modernNote = source.optionalString("modernNote", path),
+        url = source.optionalString("url", path),
     )
 
     private fun parseObject(bytes: ByteArray, path: String): JsonObject =
@@ -289,6 +397,17 @@ private fun JsonObject.requiredInt(key: String, path: String): Int {
     val primitive = requiredPrimitive(key, path)
     if (primitive.isString) invalidType("$path.$key", "must be an integer")
     return primitive.intOrNull ?: invalidType("$path.$key", "must be an integer")
+}
+
+private fun JsonObject.optionalInt(key: String, path: String): Int? = when (this[key]) {
+    null, JsonNull -> null
+    else -> requiredInt(key, path)
+}
+
+private fun JsonObject.requiredLong(key: String, path: String): Long {
+    val primitive = requiredPrimitive(key, path)
+    if (primitive.isString) invalidType("$path.$key", "must be an integer")
+    return primitive.longOrNull ?: invalidType("$path.$key", "must be an integer")
 }
 
 private fun JsonObject.requiredDouble(key: String, path: String): Double {

@@ -165,6 +165,23 @@ class ContentUpdaterTest {
     }
 
     @Test
+    fun `semantically invalid v3 candidate preserves active and previous bytes`() {
+        val previous = versionedPack("2026.09.27.2")
+        val active = versionedPack("2026.09.27.3")
+        store.promote(candidate(previous))
+        store.promote(candidate(active))
+        val invalid = contractFile("fixtures/invalid/v3-invalid-media.json").readBytes()
+        enqueueManifest(version = "2026.09.29.2", pack = invalid, minAppVersion = 3)
+        server.enqueue(MockResponse().setResponseCode(200).setBody(invalid.decodeToString()))
+
+        val result = updater(appVersion = 3).refresh("2026.09.27.3", now)
+
+        assertEquals(UpdateResult.Rejected("invalid_media_url"), result)
+        assertArrayEquals(active, store.loadActive())
+        assertArrayEquals(previous, store.loadPrevious())
+    }
+
+    @Test
     fun `unknown type remains inert when supported content is valid`() {
         val pack = versionedPack("2026.09.27.2").decodeToString().replaceFirst(
             "\"items\": [",

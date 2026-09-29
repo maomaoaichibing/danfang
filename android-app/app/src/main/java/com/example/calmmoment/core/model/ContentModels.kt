@@ -38,12 +38,48 @@ enum class MomentTemplate(val wireName: String) {
     BODY_RELEASE("body_release"),
     REFLECTION("reflection"),
     WISDOM("wisdom"),
+    VIDEO_PLAYER("video_player"),
+    AUDIO_PLAYER("audio_player"),
     ;
 
     companion object {
         fun fromWireName(value: String): MomentTemplate? = entries.firstOrNull { it.wireName == value }
     }
 }
+
+enum class ContentFormat(val wireName: String) {
+    BREATHING("breathing"),
+    TEXT("text"),
+    VIDEO("video"),
+    AUDIO("audio"),
+    ;
+
+    companion object {
+        fun fromWireName(value: String): ContentFormat? = entries.firstOrNull { it.wireName == value }
+    }
+}
+
+data class DailyPoolPolicy(
+    val minItems: Int,
+    val maxItems: Int,
+    val formatWeights: Map<ContentFormat, Double>,
+    val avoidSingleFormat: Boolean,
+    val policyVersion: Int,
+)
+
+data class MediaAsset(
+    val mediaUrl: String,
+    val mimeType: String,
+    val durationSeconds: Int,
+    val byteSize: Long,
+    val sha256: String,
+    val posterUrl: String?,
+    val artworkUrl: String?,
+    val width: Int?,
+    val height: Int?,
+    val subtitleUrl: String?,
+    val transcript: String?,
+)
 
 data class MethodWeights(val values: Map<ContentMethod, Double>) {
     operator fun get(method: ContentMethod): Double = values[method] ?: 0.0
@@ -60,6 +96,9 @@ data class ContentPack(
             ContentMethod.COGNITIVE_CALIBRATION to typeWeights.reflection,
         ),
     ),
+    val packId: String? = null,
+    val generatedAt: Instant? = null,
+    val dailyPool: DailyPoolPolicy? = null,
 )
 
 data class Source(
@@ -68,11 +107,13 @@ data class Source(
     val citation: String,
     val rights: String,
     val modernNote: String? = null,
+    val url: String? = null,
 )
 
 sealed interface ContentItem {
     val id: String
     val type: String
+    val format: ContentFormat
     val enabled: Boolean
     val validFrom: Instant
     val validUntil: Instant?
@@ -113,6 +154,7 @@ data class BreathingItem(
     val cycles: Int = 4,
 ) : ContentItem {
     override val type: String = "breathing"
+    override val format: ContentFormat = ContentFormat.BREATHING
 }
 
 data class GuidedItem(
@@ -137,9 +179,35 @@ data class GuidedItem(
     val supportText: String? = null,
 ) : ContentItem {
     override val type: String = "reflection"
+    override val format: ContentFormat = ContentFormat.TEXT
 }
 
 typealias ReflectionItem = GuidedItem
+
+data class MediaItem(
+    override val id: String,
+    override val enabled: Boolean,
+    override val validFrom: Instant,
+    override val validUntil: Instant?,
+    override val tags: List<String>,
+    override val paletteId: String,
+    override val revision: Int,
+    override val template: MomentTemplate,
+    override val method: ContentMethod,
+    override val format: ContentFormat,
+    override val intensity: String,
+    override val durationSeconds: Int,
+    override val randomSafe: Boolean,
+    override val visualAnchorId: String,
+    val title: String,
+    val lead: String?,
+    val media: MediaAsset,
+    val source: Source?,
+    val rights: String,
+    val modernNote: String?,
+) : ContentItem {
+    override val type: String = format.wireName
+}
 
 data class UnsupportedItem(
     override val id: String,
@@ -158,4 +226,5 @@ data class UnsupportedItem(
     override val visualAnchorId: String? = null,
 ) : ContentItem {
     override val type: String = remoteType
+    override val format: ContentFormat = ContentFormat.TEXT
 }
