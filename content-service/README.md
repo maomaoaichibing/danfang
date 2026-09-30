@@ -34,6 +34,31 @@ work/content-public/
 
 The manifest is replaced only after the immutable, version-named pack exists. `/v1/manifest.json` uses `Cache-Control: no-store`; versioned packs use `public, max-age=31536000, immutable`.
 
+## Upload immutable media to Tencent COS
+
+Install the optional COS adapter, then provide credentials and bucket identity through environment variables only:
+
+```bash
+python3.14 -m pip install -e 'content-service[cos]'
+export TENCENT_SECRET_ID='...'
+export TENCENT_SECRET_KEY='...'
+export TENCENT_COS_BUCKET='bucket-appid'
+export TENCENT_COS_REGION='ap-beijing'
+```
+
+Upload one reviewed asset. The command derives the object key from the file SHA-256, refuses an existing key with different metadata, uses an atomic create-if-absent request, and verifies the public URL before printing pack-ready JSON metadata:
+
+```bash
+PYTHONPATH=content-service/src python3.14 -m calm_content.cli upload-media \
+  work/reviewed/impermanence.mp4 \
+  --kind video \
+  --prefix danfang/production \
+  --public-base-url https://media.example.cn \
+  --mime-type video/mp4
+```
+
+The CLI has no credential arguments and never prints credential values. A successful local fake-client test proves key construction, immutability behavior, and readback validation only; it does not prove the real bucket, permissions, domain, CDN, or public object access.
+
 ## Serve and inspect locally
 
 ```bash

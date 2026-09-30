@@ -3,12 +3,20 @@ from __future__ import annotations
 import argparse
 from collections import Counter
 from datetime import datetime, timezone
+import json
+import os
 from pathlib import Path
 import sys
 from typing import Sequence
 
 from .compiler import DEFAULT_METHOD_WEIGHTS, compile_ready, load_editorial_files, render_review_packet
 from .contract import ContentMethod, ContractError, decode_pack
+from .cos_media import (
+    MediaUploadError,
+    MediaUploadSpec,
+    TencentCosClient,
+    upload_immutable_media,
+)
 from .editorial import EditorialRecord
 from .publication import PublicationError, publish_pack
 from .media_validation import HttpMediaProbe
@@ -49,6 +57,14 @@ def build_parser() -> argparse.ArgumentParser:
     review_command = commands.add_parser("review-packet", help="render editorial review packet")
     review_command.add_argument("source_dir", type=Path)
     review_command.add_argument("--output", type=Path, required=True)
+
+    upload_command = commands.add_parser("upload-media", help="upload immutable media to Tencent COS")
+    upload_command.add_argument("file", type=Path)
+    upload_command.add_argument("--kind", required=True)
+    upload_command.add_argument("--prefix", required=True)
+    upload_command.add_argument("--public-base-url", required=True)
+    upload_command.add_argument("--mime-type", required=True)
+    upload_command.add_argument("--media-probe-timeout", type=float, default=30.0)
     return parser
 
 
@@ -114,6 +130,39 @@ def main(argv: list[str] | None = None) -> int:
             print(f"review-packet itemCount={len(records)}")
             return 0
 
+        if arguments.command == "upload-media":
+            environment = _required_cos_environment()
+            result = upload_immutable_media(
+                MediaUploadSpec(
+                    path=arguments.file,
+                    kind=arguments.kind,
+                    object_prefix=arguments.prefix,
+                    public_base_url=arguments.public_base_url,
+                    mime_type=arguments.mime_type,
+                ),
+                TencentCosClient(
+                    secret_id=environment["TENCENT_SECRET_ID"],
+                    secret_key=environment["TENCENT_SECRET_KEY"],
+                    bucket=environment["TENCENT_COS_BUCKET"],
+                    region=environment["TENCENT_COS_REGION"],
+                ),
+                HttpMediaProbe(arguments.media_probe_timeout),
+            )
+            print(
+                json.dumps(
+                    {
+                        "objectKey": result.object_key,
+                        "mediaUrl": result.public_url,
+                        "mimeType": result.mime_type,
+                        "byteSize": result.byte_size,
+                        "sha256": result.sha256,
+                        "uploaded": result.uploaded,
+                    },
+                    ensure_ascii=False,
+                )
+            )
+            return 0
+
         server = create_server(
             ServerConfig(
                 public_dir=arguments.public_dir,
@@ -135,6 +184,9 @@ def main(argv: list[str] | None = None) -> int:
     except PublicationError as error:
         print(f"error {error.code}: {error.message}", file=sys.stderr)
         return 2
+    except MediaUploadError as error:
+        print(f"error {error.code}: {error.message}", file=sys.stderr)
+        return 2
     except OSError as error:
         print(f"error io_error: {error}", file=sys.stderr)
         return 2
@@ -151,6 +203,22 @@ def _editorial_paths(source_dir: Path) -> list[Path]:
     if not paths:
         raise ContractError("empty_source_dir", str(source_dir), "no JSON source files found")
     return paths
+
+
+def _required_cos_environment() -> dict[str, str]:
+    names = (
+        "TENCENT_SECRET_ID",
+        "TENCENT_SECRET_KEY",
+        "TENCENT_COS_BUCKET",
+        "TENCENT_COS_REGION",
+    )
+    missing = [name for name in names if not os.environ.get(name)]
+    if missing:
+        raise MediaUploadError(
+            "missing_cos_environment",
+            f"missing environment variables: {', '.join(missing)}",
+        )
+    return {name: os.environ[name] for name in names}
 
 
 def _weights_for_present_methods(
