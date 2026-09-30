@@ -14,12 +14,14 @@ import com.example.calmmoment.data.content.ContentUpdater
 import com.example.calmmoment.data.content.ManifestClient
 import com.example.calmmoment.data.session.DataStoreSessionStore
 import com.example.calmmoment.data.daily.DataStoreDailyPoolStore
+import com.example.calmmoment.domain.daily.DailyPoolOpenPolicy
 import com.example.calmmoment.domain.selection.RandomSelector
 import com.example.calmmoment.feature.moment.MomentCoordinator
 import com.example.calmmoment.feature.moment.MomentViewModel
 import com.example.calmmoment.media.ExoMediaPlaybackController
 import com.example.calmmoment.media.MediaPlaybackController
 import java.util.concurrent.TimeUnit
+import java.util.UUID
 import okhttp3.OkHttpClient
 
 private val Context.momentSessionDataStore by preferencesDataStore(name = "moment_session")
@@ -82,6 +84,13 @@ class AppGraph private constructor(
                 selector = RandomSelector(),
                 updater = updater,
                 dailyPoolStore = DataStoreDailyPoolStore(applicationContext.momentSessionDataStore),
+                dailyPoolOpenPolicy = if (
+                    BuildConfig.DEBUG && remoteContent != RemoteContentConfig.ProductionPlaceholder
+                ) {
+                    DailyPoolOpenPolicy.debug(UUID.randomUUID().toString())
+                } else {
+                    DailyPoolOpenPolicy.Release
+                },
             )
             val factory = object : ViewModelProvider.Factory {
                 @Suppress("UNCHECKED_CAST")

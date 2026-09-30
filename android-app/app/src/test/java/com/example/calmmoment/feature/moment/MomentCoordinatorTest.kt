@@ -15,6 +15,8 @@ import com.example.calmmoment.data.content.UpdateResult
 import com.example.calmmoment.data.session.SessionStore
 import com.example.calmmoment.data.daily.DailyPoolStore
 import com.example.calmmoment.domain.daily.DailyPoolSnapshot
+import com.example.calmmoment.domain.daily.DailyPoolGenerator
+import com.example.calmmoment.domain.daily.DailyPoolOpenPolicy
 import com.example.calmmoment.domain.selection.ContentSelector
 import com.example.calmmoment.domain.session.SessionSnapshot
 import java.time.Instant
@@ -22,6 +24,7 @@ import java.time.LocalDate
 import java.time.ZoneId
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Test
@@ -194,6 +197,31 @@ class MomentCoordinatorTest {
     }
 
     @Test
+    fun `debug policy regenerates only first open in one coordinator process`() = runTest {
+        val v3 = v3Pack()
+        val openedAt = Instant.parse("2026-09-29T04:00:00Z")
+        val zone = ZoneId.of("Asia/Shanghai")
+        val date = openedAt.atZone(zone).toLocalDate()
+        val stored = DailyPoolGenerator.generate(v3, "debug-install", date).copy(cursor = 2)
+        val daily = MemoryDailyPoolStore("debug-install").also { it.value = stored }
+        val coordinator = dailyCoordinator(
+            v3,
+            daily,
+            DailyPoolOpenPolicy.debug("process-a"),
+        )
+
+        val first = coordinator.open(openedAt, zone)
+        assertEquals(0, first.currentIndex)
+        assertNotEquals(stored, first.snapshot)
+        coordinator.onPageChanged(first.items.lastIndex)
+
+        val resumed = coordinator.open(openedAt.plusSeconds(60), zone)
+
+        assertEquals(first.snapshot.itemIds, resumed.snapshot.itemIds)
+        assertEquals(first.items.lastIndex, resumed.currentIndex)
+    }
+
+    @Test
     fun `supplied timezone controls date without background advancing`() = runTest {
         val daily = MemoryDailyPoolStore("zone-install")
         val coordinator = dailyCoordinator(v3Pack(), daily)
@@ -222,13 +250,18 @@ class MomentCoordinatorTest {
         if (next.items.size > 1) assertEquals(false, first.items.last().id == next.items.first().id)
     }
 
-    private fun dailyCoordinator(pack: ContentPack, store: MemoryDailyPoolStore) = MomentCoordinator(
+    private fun dailyCoordinator(
+        pack: ContentPack,
+        store: MemoryDailyPoolStore,
+        openPolicy: DailyPoolOpenPolicy = DailyPoolOpenPolicy.Release,
+    ) = MomentCoordinator(
         repository = FixedRepository(LoadedPack(pack, PackOrigin.ACTIVE, emptyList())),
         emergencyBundledSource = BundledContentSource { packBytes() },
         sessionStore = MemorySessionStore(),
         selector = RecordingSelector(),
         updater = FakeUpdater(UpdateResult.NoChange),
         dailyPoolStore = store,
+        dailyPoolOpenPolicy = openPolicy,
     )
 
     private fun v3Pack(): ContentPack = com.example.calmmoment.core.model.ContentDecoder.decodePack(

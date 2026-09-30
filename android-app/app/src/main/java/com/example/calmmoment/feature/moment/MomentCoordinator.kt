@@ -12,6 +12,7 @@ import com.example.calmmoment.data.content.UpdateResult
 import com.example.calmmoment.data.session.SessionStore
 import com.example.calmmoment.data.daily.DailyPoolStore
 import com.example.calmmoment.domain.daily.DailyPoolGenerator
+import com.example.calmmoment.domain.daily.DailyPoolOpenPolicy
 import com.example.calmmoment.domain.daily.DailyPoolSnapshot
 import com.example.calmmoment.domain.selection.ContentSelector
 import com.example.calmmoment.domain.session.SessionDecision
@@ -30,6 +31,7 @@ class MomentCoordinator(
     private val selector: ContentSelector,
     private val updater: ContentUpdateGateway,
     private val dailyPoolStore: DailyPoolStore? = null,
+    private val dailyPoolOpenPolicy: DailyPoolOpenPolicy = DailyPoolOpenPolicy.Release,
 ) {
     var currentItem: ContentItem? = null
         private set
@@ -39,6 +41,7 @@ class MomentCoordinator(
     private var currentDeck: DailyDeck? = null
     private var inMemoryDailySnapshot: DailyPoolSnapshot? = null
     private var currentZoneId: ZoneId = ZoneId.systemDefault()
+    private var dailyPoolFirstOpenConsumed = false
 
     suspend fun open(now: Instant): ContentItem = operationMutex.withLock {
         openLegacyLocked(now)
@@ -53,16 +56,29 @@ class MomentCoordinator(
         }
         val installId = runCatching { store.installId() }.getOrElse { "memory-install" }
         val date = now.atZone(zoneId).toLocalDate()
-        val existing = loadDailySnapshotSafely()
+        val regenerateForProcess = !dailyPoolFirstOpenConsumed &&
+            dailyPoolOpenPolicy.regenerateOnFirstOpen
+        dailyPoolFirstOpenConsumed = true
+        val existing = if (regenerateForProcess) null else loadDailySnapshotSafely()
         val snapshot = if (existing == null || existing.localDate != date) {
-            DailyPoolGenerator.generate(loaded.pack, installId, date)
+            DailyPoolGenerator.generate(
+                loaded.pack,
+                installId,
+                date,
+                seedSalt = dailyPoolOpenPolicy.seedSalt,
+            )
         } else {
             DailyPoolGenerator.reconcile(existing, loaded.pack, installId)
         }
         val byId = loaded.pack.items.associateBy(ContentItem::id)
         val items = snapshot.displayOrder.mapNotNull(byId::get)
         val safeSnapshot = if (items.size == snapshot.displayOrder.size) snapshot else {
-            DailyPoolGenerator.generate(loaded.pack, installId, date)
+            DailyPoolGenerator.generate(
+                loaded.pack,
+                installId,
+                date,
+                seedSalt = dailyPoolOpenPolicy.seedSalt,
+            )
         }
         val finalItems = safeSnapshot.displayOrder.mapNotNull(byId::get)
         val deck = DailyDeck(finalItems, safeSnapshot.cursor.coerceIn(0, (finalItems.lastIndex).coerceAtLeast(0)), safeSnapshot)

@@ -29,6 +29,18 @@ class DailyPoolGeneratorTest {
     }
 
     @Test
+    fun `release seed is stable while debug process nonce changes selection`() {
+        val pack = expandedPack(20)
+        val releaseA = DailyPoolGenerator.generate(pack, "install-a", date)
+        val releaseB = DailyPoolGenerator.generate(pack, "install-a", date)
+        val debugProcessA = DailyPoolGenerator.generate(pack, "install-a", date, seedSalt = "process-a")
+        val debugProcessB = DailyPoolGenerator.generate(pack, "install-a", date, seedSalt = "process-b")
+
+        assertEquals(releaseA, releaseB)
+        assertNotEquals(debugProcessA.itemIds, debugProcessB.itemIds)
+    }
+
+    @Test
     fun `target is inclusive three to seven and shortage never duplicates`() {
         repeat(500) { seed ->
             val pool = DailyPoolGenerator.generate(expandedPack(16), "install-$seed", date.plusDays(seed.toLong()))

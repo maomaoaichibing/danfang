@@ -13,10 +13,17 @@ import java.time.ZoneOffset
 import java.util.Random
 
 object DailyPoolGenerator {
-    fun generate(pack: ContentPack, installId: String, localDate: LocalDate): DailyPoolSnapshot {
+    fun generate(
+        pack: ContentPack,
+        installId: String,
+        localDate: LocalDate,
+        seedSalt: String? = null,
+    ): DailyPoolSnapshot {
         val policy = requireNotNull(pack.dailyPool) { "schema v3 dailyPool is required" }
         val packId = requireNotNull(pack.packId) { "schema v3 packId is required" }
-        val random = randomFor(installId, localDate, packId, policy.policyVersion)
+        val seedParts = mutableListOf<Any>(installId, localDate, packId, policy.policyVersion)
+        seedSalt?.let(seedParts::add)
+        val random = randomFor(*seedParts.toTypedArray())
         val candidates = eligible(pack, localDate, policy)
         val requested = if (policy.minItems == policy.maxItems) {
             policy.minItems
