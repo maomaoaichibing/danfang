@@ -1,9 +1,21 @@
+import java.net.URI
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.kotlin.serialization)
 }
+
+fun String.asBuildConfigString(): String =
+    "\"${replace("\\", "\\\\").replace("\"", "\\\"")}\""
+
+val danfangContentManifestUrl = providers.gradleProperty("danfangContentManifestUrl")
+    .orElse("https://content.danfang.invalid/v1/manifest.json")
+val danfangContentHosts = providers.gradleProperty("danfangContentHosts")
+    .orElse("content.danfang.invalid")
+val danfangMediaHosts = providers.gradleProperty("danfangMediaHosts")
+    .orElse("media.danfang.invalid")
 
 android {
     namespace = "com.example.calmmoment"
@@ -16,6 +28,9 @@ android {
         versionCode = 3
         versionName = "0.3.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        buildConfigField("String", "DANFANG_CONTENT_MANIFEST_URL", danfangContentManifestUrl.get().asBuildConfigString())
+        buildConfigField("String", "DANFANG_CONTENT_HOSTS", danfangContentHosts.get().asBuildConfigString())
+        buildConfigField("String", "DANFANG_MEDIA_HOSTS", danfangMediaHosts.get().asBuildConfigString())
     }
 
     sourceSets {
@@ -34,6 +49,35 @@ android {
 
     testOptions {
         unitTests.isIncludeAndroidResources = true
+    }
+}
+
+val verifyProductionIdentity by tasks.registering {
+    group = "verification"
+    description = "Rejects placeholder identity or incomplete production content configuration."
+    doLast {
+        check(android.defaultConfig.applicationId != "com.example.calmmoment") {
+            "Production applicationId is still the placeholder com.example.calmmoment"
+        }
+        val manifest = runCatching { URI(danfangContentManifestUrl.get()) }.getOrNull()
+        check(manifest?.scheme == "https" && !manifest.host.isNullOrBlank()) {
+            "danfangContentManifestUrl must be an HTTPS URL"
+        }
+        check(!manifest!!.host.endsWith(".invalid")) {
+            "danfangContentManifestUrl must not use the safe invalid default"
+        }
+        check(danfangContentHosts.get().split(',').any { it.isNotBlank() }) {
+            "danfangContentHosts must not be empty"
+        }
+        check(danfangMediaHosts.get().split(',').any { it.isNotBlank() }) {
+            "danfangMediaHosts must not be empty"
+        }
+    }
+}
+
+tasks.configureEach {
+    if (name in setOf("assembleRelease", "bundleRelease", "installRelease", "packageRelease")) {
+        dependsOn(verifyProductionIdentity)
     }
 }
 

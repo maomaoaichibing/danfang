@@ -24,6 +24,7 @@ class ContentUpdater(
     private val store: PackCache,
     private val appVersion: Int,
     private val allowedCleartextMediaHosts: Set<String> = emptySet(),
+    private val allowedMediaHosts: Set<String> = emptySet(),
 ) : ContentUpdateGateway {
     override fun refresh(activeVersion: String, now: Instant): UpdateResult = try {
         refreshValidated(activeVersion, now)
@@ -70,6 +71,7 @@ class ContentUpdater(
                 appVersion = appVersion,
                 now = now,
                 allowedCleartextMediaHosts = allowedCleartextMediaHosts,
+                allowedMediaHosts = allowedMediaHosts,
             )
         ) {
             ValidationResult.Valid -> Unit

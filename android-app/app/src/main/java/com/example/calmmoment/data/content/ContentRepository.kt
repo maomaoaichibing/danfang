@@ -31,6 +31,7 @@ class ContentRepository(
     private val bundledSource: BundledContentSource,
     private val appVersion: Int,
     private val allowedCleartextMediaHosts: Set<String> = emptySet(),
+    private val allowedMediaHosts: Set<String> = emptySet(),
 ) : PackRepository {
     override fun loadBestAvailable(now: Instant): LoadedPack {
         val diagnostics = mutableListOf<String>()
@@ -67,7 +68,16 @@ class ContentRepository(
     }
 
     private fun requireValid(pack: ContentPack, now: Instant) {
-        when (val result = ContentValidator.validatePack(pack, pack.contentVersion, appVersion, now, allowedCleartextMediaHosts)) {
+        when (
+            val result = ContentValidator.validatePack(
+                pack,
+                pack.contentVersion,
+                appVersion,
+                now,
+                allowedCleartextMediaHosts,
+                allowedMediaHosts,
+            )
+        ) {
             ValidationResult.Valid -> Unit
             is ValidationResult.Invalid -> throw InvalidPackException(result.errors.first().code)
         }

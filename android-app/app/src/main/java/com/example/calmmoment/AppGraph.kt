@@ -7,6 +7,7 @@ import androidx.media3.common.util.UnstableApi
 import androidx.datastore.preferences.preferencesDataStore
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
+import com.example.calmmoment.config.ProductionContentConfig
 import com.example.calmmoment.data.content.BundledContentSource
 import com.example.calmmoment.data.content.CachedPackStore
 import com.example.calmmoment.data.content.ContentRepository
@@ -28,16 +29,10 @@ private val Context.momentSessionDataStore by preferencesDataStore(name = "momen
 
 data class RemoteContentConfig(
     val manifestUrl: String,
-    val allowedHosts: Set<String>,
+    val contentHosts: Set<String>,
+    val mediaHosts: Set<String>,
     val allowCleartextForTests: Boolean = false,
-) {
-    companion object {
-        val ProductionPlaceholder = RemoteContentConfig(
-            manifestUrl = "https://content.calmmoment.invalid/manifest.v1.json",
-            allowedHosts = setOf("content.calmmoment.invalid"),
-        )
-    }
-}
+)
 
 class AppGraph private constructor(
     val momentViewModelFactory: ViewModelProvider.Factory,
@@ -49,7 +44,7 @@ class AppGraph private constructor(
         @androidx.annotation.OptIn(markerClass = [UnstableApi::class])
         fun get(
             context: Context,
-            remoteContent: RemoteContentConfig = RemoteContentConfig.ProductionPlaceholder,
+            remoteContent: RemoteContentConfig = ProductionContentConfig.fromBuildConfig(),
         ): AppGraph = instance ?: synchronized(this) {
             instance ?: create(context, remoteContent).also { instance = it }
         }
@@ -57,10 +52,16 @@ class AppGraph private constructor(
         @androidx.annotation.OptIn(markerClass = [UnstableApi::class])
         private fun create(context: Context, remoteContent: RemoteContentConfig): AppGraph {
             val applicationContext = context.applicationContext
-            val debugCleartextHosts = if (remoteContent.allowCleartextForTests) remoteContent.allowedHosts else emptySet()
+            val debugCleartextHosts = if (remoteContent.allowCleartextForTests) remoteContent.mediaHosts else emptySet()
             val bundled = BundledContentSource.fromAssets(applicationContext.assets)
             val cache = CachedPackStore(applicationContext.filesDir.toPath().resolve("content"))
-            val repository = ContentRepository(cache, bundled, BuildConfig.VERSION_CODE, debugCleartextHosts)
+            val repository = ContentRepository(
+                cache,
+                bundled,
+                BuildConfig.VERSION_CODE,
+                debugCleartextHosts,
+                remoteContent.mediaHosts,
+            )
             val client = OkHttpClient.Builder()
                 .connectTimeout(3, TimeUnit.SECONDS)
                 .readTimeout(5, TimeUnit.SECONDS)
@@ -68,10 +69,16 @@ class AppGraph private constructor(
             val manifestClient = ManifestClient(
                 client = client,
                 manifestUrl = remoteContent.manifestUrl,
-                allowedHosts = remoteContent.allowedHosts,
+                allowedHosts = remoteContent.contentHosts,
                 allowCleartextForTests = remoteContent.allowCleartextForTests,
             )
-            val updater = ContentUpdater(manifestClient, cache, BuildConfig.VERSION_CODE, debugCleartextHosts)
+            val updater = ContentUpdater(
+                manifestClient,
+                cache,
+                BuildConfig.VERSION_CODE,
+                debugCleartextHosts,
+                remoteContent.mediaHosts,
+            )
             val connectivity = applicationContext.getSystemService(ConnectivityManager::class.java)
             val mediaController = ExoMediaPlaybackController.create(applicationContext, client) {
                 val network = connectivity.activeNetwork ?: return@create false
@@ -85,7 +92,7 @@ class AppGraph private constructor(
                 updater = updater,
                 dailyPoolStore = DataStoreDailyPoolStore(applicationContext.momentSessionDataStore),
                 dailyPoolOpenPolicy = if (
-                    BuildConfig.DEBUG && remoteContent != RemoteContentConfig.ProductionPlaceholder
+                    BuildConfig.DEBUG && remoteContent.allowCleartextForTests
                 ) {
                     DailyPoolOpenPolicy.debug(UUID.randomUUID().toString())
                 } else {

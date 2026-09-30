@@ -67,6 +67,20 @@ class ContentValidatorV3Test {
     }
 
     @Test
+    fun `v3 rejects https media from unapproved host`() {
+        val result = ContentValidator.validatePack(
+            decode(),
+            "2026.09.29.1",
+            3,
+            now,
+            allowedMediaHosts = setOf("media.example.cn"),
+        )
+
+        assertTrue(result is ValidationResult.Invalid)
+        assertEquals("unapproved_media_host", (result as ValidationResult.Invalid).errors.first().code)
+    }
+
+    @Test
     fun `chapter clip requires a complete ordered range inside the full asset`() {
         assertEquals(ValidationResult.Valid, ContentValidator.validatePack(decode(clippedAudioRaw()), "2026.09.29.1", 3, now))
         assertEquals("invalid_media_clip", primaryCode(decode(clippedAudioRaw().replaceFirst("\"clipEndMs\": 49269", "\"clipEndMs\": 21000"))))

@@ -11,6 +11,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.calmmoment.config.ProductionContentConfig
 import com.example.calmmoment.core.model.ContentDecoder
 import com.example.calmmoment.core.model.ContentItem
 import com.example.calmmoment.feature.moment.ContentReviewScreen
@@ -24,12 +25,22 @@ class MainActivity : ComponentActivity() {
         intent.getStringExtra("localContentBaseUrl")?.trim()?.trimEnd('/')?.takeIf(String::isNotEmpty)?.let { base ->
             runCatching {
                 val host = requireNotNull(URI(base).host)
-                RemoteContentConfig("$base/v1/manifest.json", setOf(host), allowCleartextForTests = true)
+                RemoteContentConfig(
+                    manifestUrl = "$base/v1/manifest.json",
+                    contentHosts = setOf(host),
+                    mediaHosts = setOf(host),
+                    allowCleartextForTests = true,
+                )
             }.onFailure { Log.e("LocalContent", "Invalid localContentBaseUrl", it) }.getOrNull()
         }
     }
     private val showDebugReview by lazy { BuildConfig.DEBUG && localContentConfig == null }
-    private val graph by lazy { AppGraph.get(applicationContext, localContentConfig ?: RemoteContentConfig.ProductionPlaceholder) }
+    private val graph by lazy {
+        AppGraph.get(
+            applicationContext,
+            localContentConfig ?: ProductionContentConfig.fromBuildConfig(),
+        )
+    }
     private val viewModel by viewModels<MomentViewModel> { graph.momentViewModelFactory }
     private val animationScaleState by lazy { AnimationScaleState(::animationScale) }
     private val debugReviewItems by lazy {
