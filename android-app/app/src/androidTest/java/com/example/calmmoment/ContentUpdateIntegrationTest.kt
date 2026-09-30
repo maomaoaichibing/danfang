@@ -11,12 +11,16 @@ import com.example.calmmoment.data.content.ContentRepository
 import com.example.calmmoment.data.content.ContentUpdater
 import com.example.calmmoment.data.content.ManifestClient
 import com.example.calmmoment.data.content.UpdateResult
+import com.example.calmmoment.data.daily.DailyPoolStore
 import com.example.calmmoment.data.session.SessionStore
+import com.example.calmmoment.domain.daily.DailyPoolOpenPolicy
+import com.example.calmmoment.domain.daily.DailyPoolSnapshot
 import com.example.calmmoment.domain.selection.ContentSelector
 import com.example.calmmoment.domain.session.SessionSnapshot
 import com.example.calmmoment.feature.moment.MomentCoordinator
 import java.security.MessageDigest
 import java.time.Instant
+import java.time.ZoneId
 import kotlinx.coroutines.runBlocking
 import okhttp3.OkHttpClient
 import okhttp3.HttpUrl.Companion.toHttpUrl
@@ -34,63 +38,85 @@ class ContentUpdateIntegrationTest {
         val context = instrumentation.targetContext
         val cacheDirectory = context.cacheDir.resolve("content-integration-${System.nanoTime()}")
         try {
-            val store = CachedPackStore(cacheDirectory.toPath())
-            val oldBundled = BundledContentSource { oldPackBytes() }
             val allowedDebugMediaHosts = setOf(baseUrl.toHttpUrl().host)
-            val repository = ContentRepository(
-                store,
-                oldBundled,
-                appVersion = 3,
-                allowedCleartextMediaHosts = allowedDebugMediaHosts,
-            )
             val manifestClient = ManifestClient(
                 client = OkHttpClient(),
                 manifestUrl = "$baseUrl/v1/manifest.json",
                 allowedHosts = setOf(baseUrl.toHttpUrl().host),
                 allowCleartextForTests = true,
             )
+            val manifest = manifestClient.fetch().manifest
+            val downloaded = manifestClient.fetchPack(manifest.packUrl)
+            val decoded = ContentDecoder.decodePack(downloaded)
+            val oldVersion = "2026.09.28.98"
+            val oldPackId = "${decoded.packId}-previous"
+            val oldPackBytes = downloaded.decodeToString()
+                .replaceFirst(manifest.contentVersion, oldVersion)
+                .replaceFirst(requireNotNull(decoded.packId), oldPackId)
+                .encodeToByteArray()
+            val store = CachedPackStore(cacheDirectory.toPath())
+            val oldBundled = BundledContentSource { oldPackBytes }
+            val repository = ContentRepository(
+                store,
+                oldBundled,
+                appVersion = 3,
+                allowedCleartextMediaHosts = allowedDebugMediaHosts,
+                allowedMediaHosts = allowedDebugMediaHosts,
+            )
             val updater = ContentUpdater(
                 manifestClient,
                 store,
                 appVersion = 3,
                 allowedCleartextMediaHosts = allowedDebugMediaHosts,
+                allowedMediaHosts = allowedDebugMediaHosts,
             )
             val sessions = MemorySessionStore()
+            val daily = MemoryDailyPoolStore("integration-install")
             val coordinator = MomentCoordinator(
                 repository = repository,
                 emergencyBundledSource = oldBundled,
                 sessionStore = sessions,
                 selector = FirstEligibleSelector,
                 updater = updater,
+                dailyPoolStore = daily,
+                dailyPoolOpenPolicy = DailyPoolOpenPolicy.debug("integration-process-a"),
             )
             val now = Instant.parse("2026-09-29T08:00:00Z")
-            val original = coordinator.open(now)
-            assertEquals("old-reflection", original.id)
+            val zone = ZoneId.of("Asia/Shanghai")
+            val first = coordinator.open(now, zone)
+            assertTrue(first.items.size in 3..7)
+            val sameProcessRestart = coordinator.open(now.plusSeconds(1), zone)
+            assertEquals(first.snapshot, sameProcessRestart.snapshot)
 
-            val manifest = manifestClient.fetch().manifest
-            val downloaded = manifestClient.fetchPack(manifest.packUrl)
-            val decoded = ContentDecoder.decodePack(downloaded)
             assertEquals("2026.09.29.1", manifest.contentVersion)
             assertEquals(3, manifest.minAppVersion)
-            assertEquals(4, decoded.items.size)
+            assertTrue(decoded.items.size >= 7)
+            assertEquals(4, decoded.items.map { it.format }.distinct().size)
             assertEquals(manifest.sha256, sha256(downloaded))
 
             assertEquals(
                 UpdateResult.Activated("2026.09.29.1"),
-                coordinator.refreshInBackground(now.plusSeconds(1)),
+                coordinator.refreshInBackground(now.plusSeconds(2)),
             )
-            assertEquals(original, coordinator.currentItem)
-            assertEquals(4, ContentDecoder.decodePack(store.loadActive()!!).items.size)
+            assertTrue(ContentDecoder.decodePack(store.loadActive()!!).items.size >= 7)
+            val reconciled = requireNotNull(daily.value)
+            assertEquals(first.snapshot.displayOrder, reconciled.displayOrder)
 
-            coordinator.onBackgrounded(now.plusSeconds(2))
-            val shortReturn = coordinator.open(now.plusSeconds(3))
-            assertEquals(original, shortReturn)
-
-            coordinator.onBackgrounded(now.plusSeconds(4))
-            val next = coordinator.open(now.plusSeconds(604))
-
-            assertNotEquals(original.id, next.id)
-            assertTrue(decoded.items.any { it.id == next.id })
+            val nextProcessStore = MemoryDailyPoolStore("integration-install").also {
+                it.value = reconciled.copy(cursor = reconciled.displayOrder.lastIndex)
+            }
+            val nextProcess = MomentCoordinator(
+                repository = repository,
+                emergencyBundledSource = oldBundled,
+                sessionStore = MemorySessionStore(),
+                selector = FirstEligibleSelector,
+                updater = updater,
+                dailyPoolStore = nextProcessStore,
+                dailyPoolOpenPolicy = DailyPoolOpenPolicy.debug("integration-process-b"),
+            )
+            val regenerated = nextProcess.open(now.plusSeconds(3), zone)
+            assertEquals(0, regenerated.currentIndex)
+            assertNotEquals(reconciled.copy(cursor = reconciled.displayOrder.lastIndex), regenerated.snapshot)
         } finally {
             cacheDirectory.deleteRecursively()
         }
@@ -101,27 +127,6 @@ class ContentUpdateIntegrationTest {
             .digest(bytes)
             .joinToString("") { "%02x".format(it.toInt() and 0xff) }
 
-    private fun oldPackBytes() = """
-        {
-          "schemaVersion": 1,
-          "contentVersion": "2026.09.26.0",
-          "selectionPolicy": {"typeWeights": {"breathing": 0.0, "reflection": 1.0}},
-          "items": [{
-            "id": "old-reflection",
-            "type": "reflection",
-            "enabled": true,
-            "validFrom": "2026-09-01T00:00:00Z",
-            "validUntil": null,
-            "tags": [],
-            "presentation": {"paletteId": "warm-paper-ink"},
-            "payload": {
-              "conceptMark": null,
-              "mainText": "先停在这里。",
-              "groundingText": "感受双脚。"
-            }
-          }]
-        }
-    """.trimIndent().encodeToByteArray()
 }
 
 private object FirstEligibleSelector : ContentSelector {
@@ -143,5 +148,17 @@ private class MemorySessionStore : SessionStore {
 
     override suspend fun markBackgrounded(at: Instant) {
         snapshot = snapshot?.copy(backgroundedAt = at)
+    }
+}
+
+private class MemoryDailyPoolStore(private val id: String) : DailyPoolStore {
+    var value: DailyPoolSnapshot? = null
+
+    override suspend fun installId(): String = id
+
+    override suspend fun load(): DailyPoolSnapshot? = value
+
+    override suspend fun save(snapshot: DailyPoolSnapshot) {
+        value = snapshot
     }
 }
