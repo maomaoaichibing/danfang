@@ -59,6 +59,31 @@ PYTHONPATH=content-service/src python3.14 -m calm_content.cli upload-media \
 
 The CLI has no credential arguments and never prints credential values. A successful local fake-client test proves key construction, immutability behavior, and readback validation only; it does not prove the real bucket, permissions, domain, CDN, or public object access.
 
+## Prepare an auditable CVM release
+
+Turn an already-published local `v1` tree into an immutable release directory:
+
+```bash
+PYTHONPATH=content-service/src python3.14 -m calm_content.cli prepare-release \
+  --public-root work/content-public \
+  --release-root work/content-releases \
+  --release-id 20261001T040000Z
+```
+
+Each bundle contains only the current manifest, its referenced pack, and `release.json` with content hashes, item count, build time, and media hosts. It contains no credentials or local absolute paths. Reusing a release ID with different bytes is rejected.
+
+The files under `ops/content-platform/` are the production templates for Nginx, upload, atomic `current`/`previous` symlink switching, public digest and media-Range verification, rollback, and bounded log rotation. The deployment script requires these explicit variables at execution time:
+
+```text
+DANFANG_RELEASE_ID
+DANFANG_SERVER
+DANFANG_RELEASE_ROOT
+DANFANG_PUBLIC_BASE_URL
+DANFANG_BUNDLE_DIR
+```
+
+Preparing a bundle does not authorize or prove SSH upload, Nginx changes, DNS/TLS, public switching, or rollback. Bind those actions to the exact server, release ID, paths, and public URL immediately before execution.
+
 ## Serve and inspect locally
 
 ```bash

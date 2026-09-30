@@ -1,0 +1,40 @@
+server {
+    listen 443 ssl http2;
+    server_name ${DANFANG_CONTENT_HOST};
+
+    ssl_certificate ${DANFANG_TLS_CERTIFICATE};
+    ssl_certificate_key ${DANFANG_TLS_CERTIFICATE_KEY};
+
+    root ${DANFANG_RELEASE_ROOT}/current/public;
+    access_log /var/log/nginx/danfang-content.access.log;
+    error_log /var/log/nginx/danfang-content.error.log warn;
+
+    location = /healthz {
+        default_type application/json;
+        add_header Cache-Control "no-store" always;
+        return 200 '{"ok":true}\n';
+    }
+
+    location = /readyz {
+        if (!-f $document_root/v1/manifest.json) { return 503; }
+        default_type application/json;
+        add_header Cache-Control "no-store" always;
+        return 200 '{"ready":true}\n';
+    }
+
+    location = /v1/manifest.json {
+        try_files $uri =404;
+        default_type application/json;
+        add_header Cache-Control "no-store" always;
+    }
+
+    location ~ ^/v1/packs/[0-9]{4}\.[0-9]{2}\.[0-9]{2}\.[0-9]+\.json$ {
+        try_files $uri =404;
+        default_type application/json;
+        add_header Cache-Control "public, max-age=31536000, immutable" always;
+    }
+
+    location / {
+        return 404;
+    }
+}

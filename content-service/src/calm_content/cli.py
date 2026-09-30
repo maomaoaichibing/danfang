@@ -19,6 +19,7 @@ from .cos_media import (
 )
 from .editorial import EditorialRecord
 from .publication import PublicationError, publish_pack
+from .release_bundle import ReleaseBundleError, build_release_bundle
 from .media_validation import HttpMediaProbe
 from .self_check import check_service
 from .server import ServerConfig, create_server
@@ -65,6 +66,11 @@ def build_parser() -> argparse.ArgumentParser:
     upload_command.add_argument("--public-base-url", required=True)
     upload_command.add_argument("--mime-type", required=True)
     upload_command.add_argument("--media-probe-timeout", type=float, default=30.0)
+
+    release_command = commands.add_parser("prepare-release", help="build an immutable CVM release bundle")
+    release_command.add_argument("--public-root", type=Path, required=True)
+    release_command.add_argument("--release-root", type=Path, required=True)
+    release_command.add_argument("--release-id", required=True)
     return parser
 
 
@@ -163,6 +169,19 @@ def main(argv: list[str] | None = None) -> int:
             )
             return 0
 
+        if arguments.command == "prepare-release":
+            bundle = build_release_bundle(
+                arguments.public_root,
+                arguments.release_root,
+                arguments.release_id,
+                now,
+            )
+            print(
+                f"prepared releaseId={bundle.release_id} "
+                f"contentVersion={bundle.metadata['contentVersion']}"
+            )
+            return 0
+
         server = create_server(
             ServerConfig(
                 public_dir=arguments.public_dir,
@@ -185,6 +204,9 @@ def main(argv: list[str] | None = None) -> int:
         print(f"error {error.code}: {error.message}", file=sys.stderr)
         return 2
     except MediaUploadError as error:
+        print(f"error {error.code}: {error.message}", file=sys.stderr)
+        return 2
+    except ReleaseBundleError as error:
         print(f"error {error.code}: {error.message}", file=sys.stderr)
         return 2
     except OSError as error:
