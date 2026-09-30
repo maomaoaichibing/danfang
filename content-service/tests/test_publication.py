@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from copy import deepcopy
 from datetime import datetime, timezone
 import json
 import os
@@ -29,6 +30,16 @@ def write_candidate(directory: Path, payload: dict | None = None) -> Path:
 
 def fixture_payload() -> dict:
     return json.loads(VALID_PACK.read_bytes())
+
+
+def publishable_v3_payload() -> dict:
+    payload = json.loads(VALID_V3_PACK.read_bytes())
+    template = next(item for item in payload["items"] if item["format"] == "text")
+    for sequence in range(2, 6):
+        clone = deepcopy(template)
+        clone["id"] = f"text-v3-{sequence:03d}"
+        payload["items"].append(clone)
+    return payload
 
 
 def test_publish_writes_version_named_pack_then_manifest(tmp_path: Path) -> None:
@@ -239,9 +250,11 @@ def test_v3_media_probe_failure_preserves_previous_manifest(tmp_path: Path) -> N
         def probe(self, asset):
             return MediaProbeResult(404, asset.mime_type, asset.byte_size, True, asset.sha256)
 
+    candidate = write_candidate(tmp_path, publishable_v3_payload())
+
     with pytest.raises(PublicationError) as caught:
         publish_pack(
-            VALID_V3_PACK,
+            candidate,
             releases,
             public,
             base_url="https://content.example.invalid",
@@ -253,3 +266,31 @@ def test_v3_media_probe_failure_preserves_previous_manifest(tmp_path: Path) -> N
     assert caught.value.code == "invalid_candidate"
     assert (public / "manifest.json").read_bytes() == previous
     assert not releases.exists()
+
+
+def test_v3_supply_gate_preserves_previous_manifest_and_releases(tmp_path: Path) -> None:
+    releases = tmp_path / "public" / "v1" / "packs"
+    public = tmp_path / "public" / "v1"
+    releases.mkdir(parents=True)
+    public.mkdir(parents=True, exist_ok=True)
+    previous_manifest = b'{"contentVersion":"2026.09.28.9"}'
+    previous_release = b'{"previous":true}'
+    (public / "manifest.json").write_bytes(previous_manifest)
+    (releases / "2026.09.28.9.json").write_bytes(previous_release)
+    before_release_names = sorted(path.name for path in releases.iterdir())
+
+    with pytest.raises(PublicationError) as caught:
+        publish_pack(
+            VALID_V3_PACK,
+            releases,
+            public,
+            base_url="https://content.example.invalid",
+            min_app_version=3,
+            now=datetime(2026, 9, 29, 4, 0, tzinfo=timezone.utc),
+        )
+
+    assert caught.value.code == "invalid_candidate"
+    assert "insufficient_publishable_items" in caught.value.message
+    assert (public / "manifest.json").read_bytes() == previous_manifest
+    assert sorted(path.name for path in releases.iterdir()) == before_release_names
+    assert (releases / "2026.09.28.9.json").read_bytes() == previous_release

@@ -11,7 +11,7 @@ import tempfile
 
 from .contract import ContractError, Manifest, decode_pack
 from .media_validation import MediaProbe, validate_media_assets
-from .validation import validate_manifest, validate_pack
+from .validation import validate_manifest, validate_pack, validate_publishable_v3
 
 
 @dataclass(frozen=True)
@@ -48,6 +48,7 @@ def publish_pack(
             now=now,
         )
         if pack.schema_version == 3:
+            validate_publishable_v3(pack, now)
             if media_probe is None:
                 raise ContractError(
                     "media_probe_required",

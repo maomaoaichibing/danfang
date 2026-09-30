@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 
 from calm_content import contract
-from calm_content.validation import ContractError, validate_pack
+from calm_content.validation import ContractError, validate_pack, validate_publishable_v3
 
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -29,6 +29,22 @@ def decode_and_validate(value: dict) -> contract.ContentPack:
     pack = contract.decode_pack(json.dumps(value, ensure_ascii=False).encode())
     validate_pack(pack, pack.content_version, app_version=3, now=NOW)
     return pack
+
+
+def publishable_payload(eligible_count: int) -> dict:
+    value = payload()
+    positive_weight_items = [
+        item
+        for item in value["items"]
+        if value["dailyPool"]["formatWeights"][item["format"]] > 0
+    ]
+    template = next(item for item in positive_weight_items if item["format"] == "text")
+    while len(positive_weight_items) < eligible_count:
+        clone = deepcopy(template)
+        clone["id"] = f"text-v3-{len(positive_weight_items) + 1:03d}"
+        value["items"].append(clone)
+        positive_weight_items.append(clone)
+    return value
 
 
 def test_v3_decodes_daily_policy_and_video_audio_items() -> None:
@@ -234,3 +250,31 @@ def test_v3_disabled_or_random_unsafe_items_remain_structurally_valid() -> None:
     pack = decode_and_validate(value)
 
     assert len(pack.items) == 4
+
+
+def test_publishable_v3_requires_seven_eligible_positive_weight_items() -> None:
+    pack = decode_and_validate(publishable_payload(6))
+
+    with pytest.raises(ContractError) as caught:
+        validate_publishable_v3(pack, NOW)
+
+    assert caught.value.code == "insufficient_publishable_items"
+
+
+def test_disabled_expired_and_zero_weight_items_do_not_satisfy_threshold() -> None:
+    value = publishable_payload(7)
+    value["items"][0]["enabled"] = False
+    value["items"][1]["validUntil"] = "2026-09-29T03:59:59+00:00"
+    value["items"][3]["randomSafe"] = False
+    pack = contract.decode_pack(json.dumps(value, ensure_ascii=False).encode())
+
+    with pytest.raises(ContractError) as caught:
+        validate_publishable_v3(pack, NOW)
+
+    assert caught.value.code == "insufficient_publishable_items"
+
+
+def test_publishable_v3_accepts_seven_eligible_positive_weight_items() -> None:
+    pack = decode_and_validate(publishable_payload(7))
+
+    validate_publishable_v3(pack, NOW)

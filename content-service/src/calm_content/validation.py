@@ -208,6 +208,29 @@ def _validate_v3_pack(pack: ContentPack, now: datetime) -> None:
         raise ContractError("no_random_safe_items", "$pack.items", "no eligible random-safe items")
 
 
+def validate_publishable_v3(pack: ContentPack, now: datetime) -> None:
+    """Enforce production supply without making small v3 fixtures invalid."""
+    policy = pack.daily_pool
+    eligible_count = 0
+    if policy is not None:
+        eligible_count = sum(
+            1
+            for item in pack.items
+            if not isinstance(item, UnsupportedItem)
+            and item.enabled
+            and item.random_safe
+            and item.valid_from <= now
+            and (item.valid_until is None or item.valid_until > now)
+            and policy.format_weights.get(item.format, 0.0) > 0
+        )
+    if eligible_count < 7:
+        raise ContractError(
+            "insufficient_publishable_items",
+            "$pack.items",
+            "production publication requires at least 7 eligible items",
+        )
+
+
 def validate_daily_pool_policy(policy: DailyPoolPolicy) -> None:
     if not 3 <= policy.min_items <= policy.max_items <= 7:
         raise ContractError(
