@@ -12,8 +12,11 @@
       "video": 0,
       "audio": 15
     },
+    "maxPerFormat": {
+      "breathing": 1
+    },
     "avoidSingleFormat": true,
-    "policyVersion": 1
+    "policyVersion": 2
   },
   "items": [
     {

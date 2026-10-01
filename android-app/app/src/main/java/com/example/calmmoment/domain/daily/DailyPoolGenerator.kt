@@ -30,7 +30,7 @@ object DailyPoolGenerator {
         } else {
             policy.minItems + random.nextInt(policy.maxItems - policy.minItems + 1)
         }
-        val target = requested.coerceAtMost(candidates.size)
+        val target = requested.coerceAtMost(selectableCapacity(candidates, policy))
         val sampled = weightedSample(candidates, target, policy, random).toMutableList()
         ensureDiversity(sampled, candidates, policy, random)
         val itemIds = sampled.map(ContentItem::id)
@@ -50,17 +50,24 @@ object DailyPoolGenerator {
     fun reconcile(existing: DailyPoolSnapshot, pack: ContentPack, installId: String): DailyPoolSnapshot {
         val policy = requireNotNull(pack.dailyPool) { "schema v3 dailyPool is required" }
         val packId = requireNotNull(pack.packId) { "schema v3 packId is required" }
+        if (existing.targetSize !in policy.minItems..policy.maxItems || existing.policyVersion != policy.policyVersion) {
+            return generate(pack, installId, existing.localDate)
+        }
         val candidates = eligible(pack, existing.localDate, policy)
         val byId = candidates.associateBy(ContentItem::id)
-        val survivorOrder = existing.displayOrder.filter(byId::containsKey)
-        val desiredSize = existing.targetSize.coerceAtMost(candidates.size)
+        val survivorOrder = applyCaps(existing.displayOrder.filter(byId::containsKey), byId, policy)
+        val desiredSize = existing.targetSize.coerceAtMost(selectableCapacity(candidates, policy))
         val generated = generate(pack, installId, existing.localDate)
-        val fill = (generated.displayOrder + candidates.map(ContentItem::id).sorted())
-            .asSequence()
-            .filterNot { it in survivorOrder }
-            .distinct()
-            .take((desiredSize - survivorOrder.size).coerceAtLeast(0))
-            .toList()
+        val counts = survivorOrder.mapNotNull(byId::get).groupingBy(ContentItem::format).eachCount().toMutableMap()
+        val fill = mutableListOf<String>()
+        for (id in (generated.displayOrder + candidates.map(ContentItem::id).sorted()).distinct()) {
+            if (fill.size >= (desiredSize - survivorOrder.size).coerceAtLeast(0)) break
+            if (id in survivorOrder) continue
+            val item = byId[id] ?: continue
+            if (!canAdd(item.format, counts, policy)) continue
+            fill += id
+            counts[item.format] = (counts[item.format] ?: 0) + 1
+        }
         val order = (survivorOrder + fill).take(desiredSize)
         val priorCurrent = existing.displayOrder.getOrNull(existing.cursor)
         val cursor = priorCurrent?.let(order::indexOf)?.takeIf { it >= 0 }
@@ -117,21 +124,24 @@ object DailyPoolGenerator {
         val remaining = candidates.sortedBy(ContentItem::id).toMutableList()
         val result = mutableListOf<ContentItem>()
         repeat(count) {
-            val remainingPerFormat = remaining.groupingBy(ContentItem::format).eachCount()
+            val selectedCounts = result.groupingBy(ContentItem::format).eachCount()
+            val selectable = remaining.filter { canAdd(it.format, selectedCounts, policy) }
+            val remainingPerFormat = selectable.groupingBy(ContentItem::format).eachCount()
             fun itemWeight(item: ContentItem): Double =
                 (policy.formatWeights[item.format] ?: 0.0) / (remainingPerFormat[item.format] ?: 1)
-            val total = remaining.sumOf(::itemWeight)
+            val total = selectable.sumOf(::itemWeight)
             if (total <= 0.0) return@repeat
             var point = random.nextDouble() * total
-            var selectedIndex = remaining.lastIndex
-            for ((index, item) in remaining.withIndex()) {
+            var selected = selectable.last()
+            for (item in selectable) {
                 point -= itemWeight(item)
                 if (point < 0.0) {
-                    selectedIndex = index
+                    selected = item
                     break
                 }
             }
-            result += remaining.removeAt(selectedIndex)
+            result += selected
+            remaining.remove(selected)
         }
         return result
     }
@@ -144,11 +154,38 @@ object DailyPoolGenerator {
     ) {
         if (!policy.avoidSingleFormat || selected.size < 2 || selected.map { it.format }.distinct().size > 1) return
         val firstFormat = selected.first().format
+        val countsWithoutReplacement = selected.dropLast(1).groupingBy(ContentItem::format).eachCount()
         val alternatives = candidates.filter {
             it.format != firstFormat && it !in selected && (policy.formatWeights[it.format] ?: 0.0) > 0.0
+                && canAdd(it.format, countsWithoutReplacement, policy)
         }.sortedBy(ContentItem::id)
         if (alternatives.isNotEmpty()) selected[selected.lastIndex] = alternatives[random.nextInt(alternatives.size)]
     }
+
+    private fun selectableCapacity(candidates: List<ContentItem>, policy: DailyPoolPolicy): Int =
+        candidates.groupingBy(ContentItem::format).eachCount().entries.sumOf { (format, count) ->
+            minOf(count, policy.maxPerFormat[format] ?: count)
+        }
+
+    private fun applyCaps(
+        ids: List<String>,
+        byId: Map<String, ContentItem>,
+        policy: DailyPoolPolicy,
+    ): List<String> {
+        val counts = mutableMapOf<ContentFormat, Int>()
+        return ids.distinct().filter { id ->
+            val item = byId[id] ?: return@filter false
+            if (!canAdd(item.format, counts, policy)) return@filter false
+            counts[item.format] = (counts[item.format] ?: 0) + 1
+            true
+        }
+    }
+
+    private fun canAdd(
+        format: ContentFormat,
+        counts: Map<ContentFormat, Int>,
+        policy: DailyPoolPolicy,
+    ): Boolean = (counts[format] ?: 0) < (policy.maxPerFormat[format] ?: Int.MAX_VALUE)
 
     private fun shuffled(values: List<String>, random: Random): List<String> {
         val result = values.toMutableList()

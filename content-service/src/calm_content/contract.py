@@ -79,6 +79,7 @@ class DailyPoolPolicy:
     min_items: int
     max_items: int
     format_weights: Mapping[ContentFormat, float]
+    max_per_format: Mapping[ContentFormat, int]
     avoid_single_format: bool
     policy_version: int
 
@@ -418,6 +419,30 @@ def _decode_v2_item(value: Any, index: int) -> RuntimeContentItem:
 def _decode_v3_pack(root: Mapping[str, Any]) -> ContentPack:
     raw_policy = _require_object(root, "dailyPool", "$pack")
     raw_weights = _require_object(raw_policy, "formatWeights", "$pack.dailyPool")
+    raw_caps_value = raw_policy.get("maxPerFormat", {})
+    if not isinstance(raw_caps_value, Mapping):
+        raise ContractError(
+            "invalid_format_cap",
+            "$pack.dailyPool.maxPerFormat",
+            "must be an object",
+        )
+    max_per_format: dict[ContentFormat, int] = {}
+    for raw_format, raw_cap in raw_caps_value.items():
+        try:
+            content_format = ContentFormat(raw_format)
+        except (TypeError, ValueError) as error:
+            raise ContractError(
+                "invalid_format_cap",
+                "$pack.dailyPool.maxPerFormat",
+                f"unsupported format: {raw_format}",
+            ) from error
+        if isinstance(raw_cap, bool) or not isinstance(raw_cap, int):
+            raise ContractError(
+                "invalid_format_cap",
+                f"$pack.dailyPool.maxPerFormat.{raw_format}",
+                "must be an integer",
+            )
+        max_per_format[content_format] = raw_cap
     raw_items = root.get("items")
     if not isinstance(raw_items, list):
         raise ContractError("invalid_type", "$pack.items", "must be an array")
@@ -439,6 +464,7 @@ def _decode_v3_pack(root: Mapping[str, Any]) -> ContentPack:
                 )
                 for content_format in ContentFormat
             },
+            max_per_format=max_per_format,
             avoid_single_format=_require_bool(
                 raw_policy,
                 "avoidSingleFormat",

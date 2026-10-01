@@ -74,6 +74,29 @@ class DailyPoolGeneratorTest {
     }
 
     @Test
+    fun `per format cap limits breathing to one even under dominant breathing weight`() {
+        val pack = expandedPack(24).copy(
+            dailyPool = requireNotNull(base.dailyPool).copy(
+                minItems = 7,
+                maxItems = 7,
+                formatWeights = mapOf(
+                    ContentFormat.BREATHING to 1_000_000.0,
+                    ContentFormat.TEXT to 1.0,
+                    ContentFormat.VIDEO to 0.0,
+                    ContentFormat.AUDIO to 1.0,
+                ),
+            ),
+        )
+
+        repeat(100) { seed ->
+            val pool = DailyPoolGenerator.generate(pack, "breathing-cap-$seed", date)
+            val selected = pool.itemIds.map { id -> pack.items.single { it.id == id } }
+            assertTrue(selected.count { it.format == ContentFormat.BREATHING } <= 1)
+            assertEquals(7, pool.targetSize)
+        }
+    }
+
+    @Test
     fun `format weights are not multiplied by the number of items in a format`() {
         val text = base.items.single { it.format == ContentFormat.TEXT }
         val audio = base.items.single { it.format == ContentFormat.AUDIO }
@@ -142,6 +165,29 @@ class DailyPoolGeneratorTest {
         val unchanged = DailyPoolGenerator.reconcile(existing, pack.copy(packId = "new-pack-id"), "reconcile")
         assertEquals(existing.itemIds, unchanged.itemIds)
         assertEquals(existing.displayOrder, unchanged.displayOrder)
+    }
+
+    @Test
+    fun `reconcile replaces a legacy one item pool with the current three to seven range`() {
+        val pack = expandedPack(20)
+        val generated = DailyPoolGenerator.generate(pack, "legacy-pool", date)
+        val legacy = generated.copy(
+            policyVersion = 1,
+            targetSize = 1,
+            itemIds = listOf(generated.itemIds.first()),
+            displayOrder = listOf(generated.displayOrder.first()),
+            cursor = 0,
+        )
+
+        val reconciled = DailyPoolGenerator.reconcile(legacy, pack, "legacy-pool")
+
+        assertTrue(reconciled.targetSize in 3..7)
+        assertEquals(reconciled.targetSize, reconciled.itemIds.size)
+        assertTrue(
+            reconciled.itemIds
+                .map { id -> pack.items.single { it.id == id } }
+                .count { it.format == ContentFormat.BREATHING } <= 1,
+        )
     }
 
     private fun expandedPack(count: Int): ContentPack {

@@ -24,6 +24,8 @@ class ContentContractV3Test {
         assertEquals(setOf(ContentFormat.BREATHING, ContentFormat.TEXT, ContentFormat.VIDEO, ContentFormat.AUDIO), pack.items.map { it.format }.toSet())
         assertEquals(25.0, pack.dailyPool?.formatWeights?.get(ContentFormat.BREATHING) ?: -1.0, 0.0)
         assertEquals(45.0, pack.dailyPool?.formatWeights?.get(ContentFormat.TEXT) ?: -1.0, 0.0)
+        assertEquals(1, pack.dailyPool?.maxPerFormat?.get(ContentFormat.BREATHING))
+        assertEquals(2, pack.dailyPool?.policyVersion)
         val video = pack.items.filterIsInstance<MediaItem>().single { it.format == ContentFormat.VIDEO }
         val audio = pack.items.filterIsInstance<MediaItem>().single { it.format == ContentFormat.AUDIO }
         assertEquals("video/mp4", video.media.mimeType)

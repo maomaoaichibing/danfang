@@ -118,6 +118,8 @@ def test_pre_video_candidate_preserves_the_reviewed_sixty_item_library(tmp_path:
     )
     assert pack.daily_pool is not None
     assert pack.daily_pool.format_weights[ContentFormat.VIDEO] == 0
+    assert pack.daily_pool.max_per_format == {ContentFormat.BREATHING: 1}
+    assert pack.daily_pool.policy_version == 2
 
 
 def test_formal_candidate_refuses_to_substitute_an_unapproved_video(tmp_path: Path) -> None:

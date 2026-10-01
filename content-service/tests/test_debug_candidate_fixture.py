@@ -142,3 +142,36 @@ def test_preparer_rejects_video_bytes_that_do_not_match_candidate(tmp_path: Path
     assert result.returncode != 0
     assert "video SHA-256 mismatch" in result.stderr
     assert not (public / "v1" / "manifest.json").exists()
+
+
+def test_preparer_accepts_a_zero_video_candidate_without_video_arguments(tmp_path: Path) -> None:
+    candidate, audio_root, _, _ = _inputs(tmp_path, status="pre_video")
+    payload = json.loads(candidate.read_text(encoding="utf-8"))
+    payload.pop("candidateStatus")
+    payload["items"] = [item for item in payload["items"] if item["format"] != "video"]
+    payload["dailyPool"]["formatWeights"]["video"] = 0
+    candidate.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+    public = tmp_path / "public-no-video"
+
+    result = subprocess.run(
+        [
+            sys.executable,
+            str(PREPARER),
+            "--candidate",
+            str(candidate),
+            "--audio-root",
+            str(audio_root),
+            "--public-dir",
+            str(public),
+            "--base-url",
+            "http://127.0.0.1:18088",
+        ],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+
+    assert result.returncode == 0, result.stderr
+    pack = json.loads((public / "v1" / "packs" / "2026.10.01.1.json").read_bytes())
+    assert {item["format"] for item in pack["items"]} == {"audio"}
+    assert sum(path.is_file() for path in (public / "media").rglob("*")) == 1

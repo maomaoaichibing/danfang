@@ -1,19 +1,21 @@
 {
-  "candidateStatus": "test_only",
-  "contentVersion": "2026.10.01.1",
+  "contentVersion": "2026.10.01.2",
   "dailyPool": {
     "avoidSingleFormat": true,
     "formatWeights": {
       "audio": 15,
       "breathing": 25,
       "text": 45,
-      "video": 15
+      "video": 0
     },
     "maxItems": 7,
+    "maxPerFormat": {
+      "breathing": 1
+    },
     "minItems": 3,
-    "policyVersion": 1
+    "policyVersion": 2
   },
-  "generatedAt": "2026-10-01T21:00:00+09:00",
+  "generatedAt": "2026-10-01T23:00:00+09:00",
   "items": [
     {
       "content": {
@@ -9921,48 +9923,8 @@
       "template": "audio_player",
       "validFrom": "2026-09-28T00:00:00+08:00",
       "validUntil": null
-    },
-    {
-      "content": {
-        "lead": "临时测试素材 · 点击播放",
-        "media": {
-          "byteSize": 8261304,
-          "durationSeconds": 9,
-          "height": 1080,
-          "mediaUrl": "https://danfang-media-1392341443.cos.ap-beijing.myqcloud.com/production/video/7e9d4826ee1cb29f5029ee32bc9f739c92b8815dd2c8089b222a3cc6dcca64d0.mp4",
-          "mimeType": "video/mp4",
-          "posterUrl": "https://danfang-media-1392341443.cos.ap-beijing.myqcloud.com/production/image/1b9ad89661aa239466633ac46b60ea53c8da292afcf7a15480e750b966c1fd4a.webp",
-          "sha256": "7e9d4826ee1cb29f5029ee32bc9f739c92b8815dd2c8089b222a3cc6dcca64d0",
-          "subtitleUrl": null,
-          "transcript": null,
-          "width": 1920
-        },
-        "modernNote": "仅用于播放器、横屏比例与上下滑动体验测试，不作为正式内容发布。",
-        "rights": "owned",
-        "source": null,
-        "title": "视频播放测试"
-      },
-      "durationSeconds": 9,
-      "enabled": true,
-      "format": "video",
-      "id": "video-test-img-7201",
-      "intensity": "gentle",
-      "method": "sensory_grounding",
-      "presentation": {
-        "paletteId": "warm-paper-ink",
-        "visualAnchorId": "video-frame"
-      },
-      "randomSafe": true,
-      "revision": 1,
-      "states": [
-        "tension"
-      ],
-      "template": "video_player",
-      "testingOnly": true,
-      "validFrom": "2026-10-01T00:00:00+09:00",
-      "validUntil": null
     }
   ],
-  "packId": "danfang-cn-2026-10-01-01-test-video",
+  "packId": "danfang-cn-2026-10-01-02",
   "schemaVersion": 3
 }

@@ -68,6 +68,10 @@ def test_v3_decodes_daily_policy_and_video_audio_items() -> None:
         contract.ContentFormat.VIDEO: 0.0,
         contract.ContentFormat.AUDIO: 30.0,
     }
+    assert pack.daily_pool.max_per_format == {
+        contract.ContentFormat.BREATHING: 1,
+    }
+    assert pack.daily_pool.policy_version == 2
     assert {item.format for item in pack.items} == set(contract.ContentFormat)
     video = next(item for item in pack.items if item.format is contract.ContentFormat.VIDEO)
     audio = next(item for item in pack.items if item.format is contract.ContentFormat.AUDIO)
@@ -202,6 +206,17 @@ def test_v3_accepts_positive_non_normalized_format_weights() -> None:
     pack = decode_and_validate(value)
 
     assert sum(pack.daily_pool.format_weights.values()) == 17
+
+
+@pytest.mark.parametrize("cap", [0, -1, 8, 1.5, True])
+def test_v3_rejects_invalid_per_format_caps(cap) -> None:
+    value = payload()
+    value["dailyPool"]["maxPerFormat"]["breathing"] = cap
+
+    with pytest.raises(ContractError) as caught:
+        decode_and_validate(value)
+
+    assert caught.value.code == "invalid_format_cap"
 
 
 def test_v3_structural_invalid_fixture_is_rejected() -> None:

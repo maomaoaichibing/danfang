@@ -12,7 +12,7 @@
 
 默认模式必须显式提供一条已经审核且具有完整媒体元数据的 `--video-item`；缺少视频时拒绝生成正式候选。`--allow-missing-video` 只用于生成本地“待视频版”审计候选，此时视频权重固定为 0，不能进入正式发布。
 
-临时视频联调必须同时传入 `--test-video`。输出会携带 `candidateStatus: test_only`，正式发布器会在媒体探测和 manifest 变更之前拒绝该候选。
+临时视频联调仍可同时传入 `--test-video`。输出会携带 `candidateStatus: test_only`，正式发布器会在媒体探测和 manifest 变更之前拒绝该候选。仓库当前不保留任何测试视频候选或附件衍生视频。
 
 当前待视频候选的生成方式：
 
@@ -23,31 +23,29 @@ PYTHONPATH=content-service/src python3 content-source/v3/compose_production_cand
   --audio-root /absolute/path/to/reviewed/audio \
   --media-base-url https://danfang-media-1392341443.cos.ap-beijing.myqcloud.com/production \
   --allow-missing-video \
-  --output contracts/candidates/danfang-production-2026.10.01.1.pre-video.v3.json \
-  --content-version 2026.10.01.1 \
-  --pack-id danfang-cn-2026-10-01-01 \
-  --generated-at 2026-10-01T20:00:00+09:00
+  --output contracts/candidates/danfang-production-2026.10.01.2.pre-video.v3.json \
+  --content-version 2026.10.01.2 \
+  --pack-id danfang-cn-2026-10-01-02 \
+  --generated-at 2026-10-01T23:00:00+09:00
 ```
 
 输出中的 COS URL 只是待上传对象的确定性目标，不代表对象已经存在或已通过公网读回。
 
-## Debug 四格式真机夹具
+## Debug 本地真机夹具
 
-`prepare_test_candidate_fixture.py` 只接受根节点为 `candidateStatus: test_only` 的候选。它会核对视频、封面和北小河音频的真实 SHA-256/文件大小，将媒体以内容摘要命名写入本地 public 目录，并把候选中的媒体地址改写为 Debug loopback HTTP 地址。它不会上传 COS、切换线上 manifest，也不能把测试视频提升为正式内容。
+`prepare_test_candidate_fixture.py` 可以把当前不含视频的候选与北小河音频组装为本地真机夹具；此时要求视频权重为 0，且不得传入视频或封面参数。它会核对北小河音频的真实 SHA-256/文件大小，将媒体以内容摘要命名写入本地 public 目录，并把媒体地址改写为 Debug loopback HTTP 地址。若未来需要专门联调正式视频能力，脚本也只接受根节点为 `candidateStatus: test_only`、且恰有一条视频的测试候选。它不会上传 COS 或切换线上 manifest。
 
 示例：
 
 ```bash
 PYTHONPATH=content-service/src python3 content-source/v3/prepare_test_candidate_fixture.py \
-  --candidate contracts/candidates/danfang-production-2026.10.01.1.test-video.v3.json \
+  --candidate contracts/candidates/danfang-production-2026.10.01.2.pre-video.v3.json \
   --audio-root /absolute/path/to/reviewed/audio \
-  --video-file /absolute/path/to/android-compatible-test.mp4 \
-  --poster-file /absolute/path/to/test-poster.webp \
-  --public-dir build/danfang-test-video-fixture/public \
+  --public-dir build/danfang-formal-no-video-fixture/public \
   --base-url http://127.0.0.1:18088
 
 PYTHONPATH=content-service/src python3 -m calm_content.cli serve \
-  --public-dir build/danfang-test-video-fixture/public \
+  --public-dir build/danfang-formal-no-video-fixture/public \
   --host 127.0.0.1 \
   --port 18088
 ```

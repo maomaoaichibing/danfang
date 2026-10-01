@@ -213,6 +213,9 @@ object ContentValidator {
             ) {
                 add("invalid_format_weights", "\$pack.dailyPool.formatWeights", "invalid weights")
             }
+            if (policy.maxPerFormat.values.any { it !in 1..policy.maxItems }) {
+                add("invalid_format_cap", "\$pack.dailyPool.maxPerFormat", "invalid caps")
+            }
         }
         if (pack.items.isEmpty()) add("empty_pack", "\$pack.items", "must contain items")
         val seen = mutableSetOf<String>()

@@ -263,6 +263,12 @@ def validate_daily_pool_policy(policy: DailyPoolPolicy) -> None:
             "$pack.dailyPool.formatWeights",
             "at least one weight must be positive",
         )
+    if any(cap < 1 or cap > policy.max_items for cap in policy.max_per_format.values()):
+        raise ContractError(
+            "invalid_format_cap",
+            "$pack.dailyPool.maxPerFormat",
+            "caps must satisfy 1 <= cap <= maxItems",
+        )
 
 
 def _validate_v3_media_item(item: RuntimeMediaItem, path: str, now: datetime) -> None:

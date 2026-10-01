@@ -65,6 +65,7 @@ data class DailyPoolPolicy(
     val formatWeights: Map<ContentFormat, Double>,
     val avoidSingleFormat: Boolean,
     val policyVersion: Int,
+    val maxPerFormat: Map<ContentFormat, Int> = emptyMap(),
 )
 
 data class MediaAsset(

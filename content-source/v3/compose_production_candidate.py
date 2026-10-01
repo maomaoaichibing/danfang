@@ -143,8 +143,9 @@ def build_candidate(
             "minItems": 3,
             "maxItems": 7,
             "formatWeights": weights,
+            "maxPerFormat": {"breathing": 1},
             "avoidSingleFormat": True,
-            "policyVersion": 1,
+            "policyVersion": 2,
         },
         "items": items,
     }

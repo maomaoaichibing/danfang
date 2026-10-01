@@ -88,31 +88,40 @@ def prepare_fixture(
     *,
     candidate: dict[str, Any],
     audio_root: Path,
-    video_file: Path,
-    poster_file: Path,
+    video_file: Path | None,
+    poster_file: Path | None,
     public_dir: Path,
     base_url: str,
 ) -> tuple[Path, Path]:
-    if candidate.get("candidateStatus") != "test_only":
-        raise ValueError("candidateStatus must be test_only")
     base_url = _debug_base_url(base_url)
     items = candidate.get("items")
     if not isinstance(items, list):
         raise ValueError("candidate items must be an array")
     video_items = [item for item in items if isinstance(item, dict) and item.get("format") == "video"]
-    if len(video_items) != 1:
-        raise ValueError("test candidate must contain exactly one video")
+    candidate_status = candidate.get("candidateStatus")
+    video_weight = candidate.get("dailyPool", {}).get("formatWeights", {}).get("video", 0)
+    if video_items:
+        if candidate_status != "test_only":
+            raise ValueError("candidateStatus must be test_only")
+        if len(video_items) != 1:
+            raise ValueError("test candidate must contain exactly one video")
+        if video_file is None or poster_file is None:
+            raise ValueError("video and poster files are required for a video candidate")
+    elif video_weight != 0:
+        raise ValueError("candidate without video must set video weight to zero")
+    elif video_file is not None or poster_file is not None:
+        raise ValueError("video and poster files are not allowed without a video item")
 
-    video_media = video_items[0]["content"]["media"]
-    video_digest = video_media["sha256"]
-    video_source = _verified_file(
-        video_file,
-        video_digest,
-        int(video_media["byteSize"]),
-        "video",
-    )
-    poster_digest = _expected_digest_from_url(video_media.get("posterUrl"), "poster")
-    poster_source = _verified_file(poster_file, poster_digest, None, "poster")
+    video_digest: str | None = None
+    poster_digest: str | None = None
+    video_source: Path | None = None
+    poster_source: Path | None = None
+    if video_items:
+        video_media = video_items[0]["content"]["media"]
+        video_digest = video_media["sha256"]
+        video_source = _verified_file(video_file, video_digest, int(video_media["byteSize"]), "video")
+        poster_digest = _expected_digest_from_url(video_media.get("posterUrl"), "poster")
+        poster_source = _verified_file(poster_file, poster_digest, None, "poster")
 
     audio_files = _audio_index(audio_root)
     audio_sources: dict[str, Path] = {}
@@ -130,10 +139,9 @@ def prepare_fixture(
 
     local_pack = deepcopy(candidate)
     media_root = public_dir / "media"
-    video_destination = media_root / "video" / f"{video_digest}.mp4"
-    poster_destination = media_root / "image" / f"{poster_digest}.webp"
-    _materialize(video_source, video_destination)
-    _materialize(poster_source, poster_destination)
+    if video_source is not None and poster_source is not None:
+        _materialize(video_source, media_root / "video" / f"{video_digest}.mp4")
+        _materialize(poster_source, media_root / "image" / f"{poster_digest}.webp")
     for digest, source in audio_sources.items():
         _materialize(source, media_root / "audio" / f"{digest}.m4a")
 
@@ -141,6 +149,7 @@ def prepare_fixture(
         content_format = item.get("format")
         if content_format == "video":
             media = item["content"]["media"]
+            assert video_digest is not None and poster_digest is not None
             media["mediaUrl"] = f"{base_url}/media/video/{video_digest}.mp4"
             media["posterUrl"] = f"{base_url}/media/image/{poster_digest}.webp"
         elif content_format == "audio":
@@ -174,8 +183,8 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Prepare a Debug-only local fixture from a test candidate")
     parser.add_argument("--candidate", type=Path, required=True)
     parser.add_argument("--audio-root", type=Path, required=True)
-    parser.add_argument("--video-file", type=Path, required=True)
-    parser.add_argument("--poster-file", type=Path, required=True)
+    parser.add_argument("--video-file", type=Path)
+    parser.add_argument("--poster-file", type=Path)
     parser.add_argument("--public-dir", type=Path, required=True)
     parser.add_argument("--base-url", required=True)
     return parser.parse_args()

@@ -254,6 +254,24 @@ object ContentDecoder {
                 },
                 avoidSingleFormat = policy.requiredBoolean("avoidSingleFormat", "\$pack.dailyPool"),
                 policyVersion = policy.requiredInt("policyVersion", "\$pack.dailyPool"),
+                maxPerFormat = policy.optionalObject("maxPerFormat", "\$pack.dailyPool")
+                    ?.map { (wireName, rawCap) ->
+                        val format = ContentFormat.fromWireName(wireName)
+                            ?: throw ContentDecodingException(
+                                "invalid_format_cap",
+                                "\$pack.dailyPool.maxPerFormat.$wireName",
+                                "unsupported format",
+                            )
+                        val cap = (rawCap as? JsonPrimitive)?.intOrNull
+                            ?: throw ContentDecodingException(
+                                "invalid_format_cap",
+                                "\$pack.dailyPool.maxPerFormat.$wireName",
+                                "must be an integer",
+                            )
+                        format to cap
+                    }
+                    ?.toMap()
+                    .orEmpty(),
             ),
         )
     }
