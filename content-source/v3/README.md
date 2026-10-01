@@ -30,3 +30,26 @@ PYTHONPATH=content-service/src python3 content-source/v3/compose_production_cand
 ```
 
 输出中的 COS URL 只是待上传对象的确定性目标，不代表对象已经存在或已通过公网读回。
+
+## Debug 四格式真机夹具
+
+`prepare_test_candidate_fixture.py` 只接受根节点为 `candidateStatus: test_only` 的候选。它会核对视频、封面和北小河音频的真实 SHA-256/文件大小，将媒体以内容摘要命名写入本地 public 目录，并把候选中的媒体地址改写为 Debug loopback HTTP 地址。它不会上传 COS、切换线上 manifest，也不能把测试视频提升为正式内容。
+
+示例：
+
+```bash
+PYTHONPATH=content-service/src python3 content-source/v3/prepare_test_candidate_fixture.py \
+  --candidate contracts/candidates/danfang-production-2026.10.01.1.test-video.v3.json \
+  --audio-root /absolute/path/to/reviewed/audio \
+  --video-file /absolute/path/to/android-compatible-test.mp4 \
+  --poster-file /absolute/path/to/test-poster.webp \
+  --public-dir build/danfang-test-video-fixture/public \
+  --base-url http://127.0.0.1:18088
+
+PYTHONPATH=content-service/src python3 -m calm_content.cli serve \
+  --public-dir build/danfang-test-video-fixture/public \
+  --host 127.0.0.1 \
+  --port 18088
+```
+
+本夹具故意使用只在 Debug 版允许的 loopback HTTP。服务端的生产 `/readyz` 会按 HTTPS 合同返回 `503 invalid_pack_url`，不能把它当作生产就绪；本地验收应分别核对 manifest/pack 摘要闭环、媒体 `200/206`、Debug App 拉取和真机播放。
