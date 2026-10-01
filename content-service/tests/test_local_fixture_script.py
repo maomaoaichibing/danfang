@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import json
 from pathlib import Path
 import subprocess
@@ -64,21 +65,25 @@ def test_local_fixture_generates_playable_v3_media_and_real_digests(tmp_path: Pa
     assert pack["packId"].endswith("-local-2026.09.29.99")
     media_dir = public_dir / "media"
     assert manifest["minAppVersion"] == 3
-    assert {path.name for path in media_dir.iterdir()} == {
-        "sample-video.mp4",
-        "sample-audio.m4a",
-        "sample-poster.webp",
-        "sample-subtitles.vtt",
+    media_files = {path for path in media_dir.rglob("*") if path.is_file()}
+    assert {(path.parent.name, path.suffix) for path in media_files} == {
+        ("video", ".mp4"),
+        ("audio", ".m4a"),
+        ("image", ".webp"),
+        ("subtitle", ".vtt"),
     }
+    assert all(path.stem == hashlib.sha256(path.read_bytes()).hexdigest() for path in media_files)
     for item in pack["items"]:
         if item["format"] not in {"video", "audio"}:
             continue
         media = item["content"]["media"]
-        media_path = media_dir / ("sample-video.mp4" if item["format"] == "video" else "sample-audio.m4a")
-        import hashlib
+        media_url_prefix = "http://10.0.2.2:18088/media/"
+        assert media["mediaUrl"].startswith(media_url_prefix)
+        media_path = media_dir / media["mediaUrl"].removeprefix(media_url_prefix)
 
+        assert media_path.parent.name == item["format"]
+        assert media_path.stem == media["sha256"]
         assert media["byteSize"] == media_path.stat().st_size
         assert media["sha256"] == hashlib.sha256(media_path.read_bytes()).hexdigest()
-        assert media["mediaUrl"].startswith("http://10.0.2.2:18088/media/")
         assert "clipStartMs" not in media
         assert "clipEndMs" not in media
