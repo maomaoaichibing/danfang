@@ -294,3 +294,29 @@ def test_v3_supply_gate_preserves_previous_manifest_and_releases(tmp_path: Path)
     assert (public / "manifest.json").read_bytes() == previous_manifest
     assert sorted(path.name for path in releases.iterdir()) == before_release_names
     assert (releases / "2026.09.28.9.json").read_bytes() == previous_release
+
+
+def test_test_only_candidate_can_never_replace_the_manifest(tmp_path: Path) -> None:
+    releases = tmp_path / "public" / "v1" / "packs"
+    public = tmp_path / "public" / "v1"
+    public.mkdir(parents=True)
+    previous_manifest = b'{"contentVersion":"2026.09.28.9"}'
+    (public / "manifest.json").write_bytes(previous_manifest)
+    payload = publishable_v3_payload()
+    payload["candidateStatus"] = "test_only"
+    candidate = write_candidate(tmp_path, payload)
+
+    with pytest.raises(PublicationError) as caught:
+        publish_pack(
+            candidate,
+            releases,
+            public,
+            base_url="https://content.example.invalid",
+            min_app_version=3,
+            now=datetime(2026, 9, 29, 4, 0, tzinfo=timezone.utc),
+        )
+
+    assert caught.value.code == "invalid_candidate"
+    assert "test_only_candidate" in caught.value.message
+    assert (public / "manifest.json").read_bytes() == previous_manifest
+    assert not releases.exists()

@@ -58,6 +58,7 @@ def _run_composer(
     *,
     allow_missing_video: bool = False,
     video_item: Path | None = None,
+    test_video: bool = False,
 ) -> tuple[subprocess.CompletedProcess[str], Path]:
     catalog_path, audio_root = _source_inputs(tmp_path)
     output = tmp_path / "candidate.json"
@@ -85,6 +86,8 @@ def _run_composer(
         command.append("--allow-missing-video")
     if video_item is not None:
         command.extend(["--video-item", str(video_item)])
+    if test_video:
+        command.append("--test-video")
     env = dict(os.environ)
     env["PYTHONPATH"] = str(REPO_ROOT / "content-service" / "src")
     return (
@@ -159,4 +162,43 @@ def test_formal_candidate_rejects_video_outside_the_danfang_media_base(tmp_path:
 
     assert result.returncode != 0
     assert "video media URLs must be inside the configured media base" in result.stderr
+    assert not output.exists()
+
+
+def test_test_video_candidate_is_marked_non_publishable(tmp_path: Path) -> None:
+    fixture = json.loads(V3_FIXTURE.read_text(encoding="utf-8"))
+    video = next(item for item in fixture["items"] if item["format"] == "video")
+    media = video["content"]["media"]
+    media["mediaUrl"] = (
+        f"https://media.example/production/video/{media['sha256']}.mp4"
+    )
+    media["posterUrl"] = "https://media.example/production/poster/video.webp"
+    media["subtitleUrl"] = "https://media.example/production/subtitle/video.vtt"
+    video_item = tmp_path / "video-item.json"
+    video_item.write_text(json.dumps(video, ensure_ascii=False), encoding="utf-8")
+
+    result, output = _run_composer(tmp_path, video_item=video_item, test_video=True)
+
+    assert result.returncode == 0, result.stderr
+    assert json.loads(output.read_text(encoding="utf-8"))["candidateStatus"] == "test_only"
+    assert "mode=test-video" in result.stdout
+
+
+def test_testing_only_video_requires_test_video_mode(tmp_path: Path) -> None:
+    fixture = json.loads(V3_FIXTURE.read_text(encoding="utf-8"))
+    video = next(item for item in fixture["items"] if item["format"] == "video")
+    media = video["content"]["media"]
+    media["mediaUrl"] = (
+        f"https://media.example/production/video/{media['sha256']}.mp4"
+    )
+    media["posterUrl"] = "https://media.example/production/poster/video.webp"
+    media["subtitleUrl"] = "https://media.example/production/subtitle/video.vtt"
+    video["testingOnly"] = True
+    video_item = tmp_path / "video-item.json"
+    video_item.write_text(json.dumps(video, ensure_ascii=False), encoding="utf-8")
+
+    result, output = _run_composer(tmp_path, video_item=video_item)
+
+    assert result.returncode != 0
+    assert "testing-only video requires --test-video" in result.stderr
     assert not output.exists()

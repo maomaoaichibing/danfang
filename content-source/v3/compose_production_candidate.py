@@ -109,12 +109,17 @@ def build_candidate(
     generated_at: str,
     video_item: dict[str, Any] | None,
     allow_missing_video: bool,
+    test_video: bool,
 ) -> dict[str, Any]:
     media_base_url = _validate_media_base_url(media_base_url)
     if video_item is None and not allow_missing_video:
         raise ValueError("approved video item is required for a formal candidate")
+    if test_video and video_item is None:
+        raise ValueError("test-video mode requires a video item")
     if video_item is not None and video_item.get("format") != "video":
         raise ValueError("approved video item must have format=video")
+    if video_item is not None and video_item.get("testingOnly") is True and not test_video:
+        raise ValueError("testing-only video requires --test-video")
     if video_item is not None:
         _validate_video_urls(video_item, media_base_url)
 
@@ -143,6 +148,8 @@ def build_candidate(
         },
         "items": items,
     }
+    if test_video:
+        candidate["candidateStatus"] = "test_only"
     raw = (json.dumps(candidate, ensure_ascii=False, sort_keys=True, indent=2) + "\n").encode(
         "utf-8"
     )
@@ -164,6 +171,11 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--audio-root", type=Path, required=True)
     parser.add_argument("--media-base-url", required=True)
     parser.add_argument("--video-item", type=Path)
+    parser.add_argument(
+        "--test-video",
+        action="store_true",
+        help="mark the output test_only so publication must reject it",
+    )
     parser.add_argument("--allow-missing-video", action="store_true")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--content-version", required=True)
@@ -186,6 +198,7 @@ def main() -> int:
             generated_at=args.generated_at,
             video_item=video_item,
             allow_missing_video=args.allow_missing_video,
+            test_video=args.test_video,
         )
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(
@@ -199,7 +212,7 @@ def main() -> int:
     counts: dict[str, int] = {key: 0 for key in FORMAT_WEIGHTS_WITH_VIDEO}
     for item in candidate["items"]:
         counts[item["format"]] += 1
-    mode = "formal" if video_item is not None else "pre-video"
+    mode = "test-video" if args.test_video else "formal" if video_item is not None else "pre-video"
     print(
         f"wrote {args.output} mode={mode} items={len(candidate['items'])} "
         + " ".join(f"{key}={value}" for key, value in counts.items())

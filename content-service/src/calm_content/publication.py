@@ -40,6 +40,13 @@ def publish_pack(
 ) -> Manifest:
     try:
         raw = candidate.read_bytes()
+        raw_root = json.loads(raw)
+        if isinstance(raw_root, dict) and raw_root.get("candidateStatus") == "test_only":
+            raise ContractError(
+                "test_only_candidate",
+                "$pack.candidateStatus",
+                "test-only content can never be published",
+            )
         pack = decode_pack(raw)
         validate_pack(
             pack,
@@ -56,7 +63,7 @@ def publish_pack(
                     "schema 3 publication requires a media probe",
                 )
             validate_media_assets(pack, media_probe)
-    except (OSError, ContractError) as error:
+    except (OSError, ContractError, json.JSONDecodeError) as error:
         raise PublicationError("invalid_candidate", str(error)) from error
 
     digest = sha256_bytes(raw)
