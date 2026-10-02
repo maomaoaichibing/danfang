@@ -75,17 +75,13 @@ fun BreathingMoment(
         exhaleSeconds = item.exhaleSeconds,
         holdSeconds = item.holdSeconds,
     )
-    val phaseProgress = BreathingPhaseController.phaseProgressAt(
+    val scale = BreathingPhaseController.renderScaleAt(
         elapsedMillis = elapsedMillis,
         inhaleSeconds = item.inhaleSeconds,
         exhaleSeconds = item.exhaleSeconds,
         holdSeconds = item.holdSeconds,
+        isActive = isActive,
     )
-    val scale = when (phase) {
-        BreathingPhase.INHALE -> 0.68f + (0.32f * phaseProgress)
-        BreathingPhase.HOLD -> 1f
-        BreathingPhase.EXHALE -> 1f - (0.32f * phaseProgress)
-    }
     val phaseText = when (phase) {
         BreathingPhase.INHALE -> "吸气"
         BreathingPhase.HOLD -> "屏息"
@@ -138,12 +134,16 @@ fun BreathingMoment(
                         .then(
                             if (reduceMotion) {
                                 Modifier.testTag("breathing-circle-static")
-                            } else if (!isActive) {
-                                Modifier.testTag("breathing-circle-inactive")
                             } else {
                                 Modifier
                                     .graphicsLayer(scaleX = scale, scaleY = scale)
-                                    .testTag("breathing-circle-animated")
+                                    .testTag(
+                                        if (isActive) {
+                                            "breathing-circle-animated"
+                                        } else {
+                                            "breathing-circle-inactive"
+                                        },
+                                    )
                             },
                         ),
                 )

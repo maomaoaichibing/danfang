@@ -7,6 +7,22 @@ enum class BreathingPhase {
 }
 
 object BreathingPhaseController {
+    fun renderScaleAt(
+        elapsedMillis: Long,
+        inhaleSeconds: Int,
+        exhaleSeconds: Int,
+        holdSeconds: Int = 0,
+        @Suppress("UNUSED_PARAMETER") isActive: Boolean,
+    ): Float {
+        val phase = phaseAt(elapsedMillis, inhaleSeconds, exhaleSeconds, holdSeconds)
+        val progress = phaseProgressAt(elapsedMillis, inhaleSeconds, exhaleSeconds, holdSeconds)
+        return when (phase) {
+            BreathingPhase.INHALE -> 0.68f + (0.32f * progress)
+            BreathingPhase.HOLD -> 1f
+            BreathingPhase.EXHALE -> 1f - (0.32f * progress)
+        }
+    }
+
     fun phaseAt(
         elapsedMillis: Long,
         inhaleSeconds: Int,

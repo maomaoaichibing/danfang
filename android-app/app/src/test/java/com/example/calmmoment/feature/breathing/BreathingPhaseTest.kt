@@ -30,4 +30,25 @@ class BreathingPhaseTest {
         assertEquals(BreathingPhase.INHALE, BreathingPhaseController.phaseAt(12_000, 4, 6, 2))
         assertEquals(1f, BreathingPhaseController.phaseProgressAt(4_500, 4, 6, 2), 0f)
     }
+
+    @Test
+    fun inactivePreloadedPageKeepsTheSameInitialVisualScale() {
+        val activeScale = BreathingPhaseController.renderScaleAt(
+            elapsedMillis = 0,
+            inhaleSeconds = 4,
+            exhaleSeconds = 6,
+            holdSeconds = 0,
+            isActive = true,
+        )
+        val preloadedScale = BreathingPhaseController.renderScaleAt(
+            elapsedMillis = 0,
+            inhaleSeconds = 4,
+            exhaleSeconds = 6,
+            holdSeconds = 0,
+            isActive = false,
+        )
+
+        assertEquals(0.68f, activeScale, 0f)
+        assertEquals(activeScale, preloadedScale, 0f)
+    }
 }
