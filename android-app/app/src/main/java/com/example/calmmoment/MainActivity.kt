@@ -34,7 +34,13 @@ class MainActivity : ComponentActivity() {
             }.onFailure { Log.e("LocalContent", "Invalid localContentBaseUrl", it) }.getOrNull()
         }
     }
-    private val showDebugReview by lazy { BuildConfig.DEBUG && localContentConfig == null }
+    private val showDebugReview by lazy {
+        LaunchModePolicy.showAllContentReview(
+            isDebugBuild = BuildConfig.DEBUG,
+            reviewAllContentRequested = intent.getBooleanExtra("reviewAllContent", false),
+            hasLocalContentConfig = localContentConfig != null,
+        )
+    }
     private val graph by lazy {
         AppGraph.get(
             applicationContext,
