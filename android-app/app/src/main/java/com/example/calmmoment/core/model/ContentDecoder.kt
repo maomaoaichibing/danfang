@@ -193,6 +193,7 @@ object ContentDecoder {
                 tags = states,
                 paletteId = paletteId,
                 inhaleSeconds = content.requiredInt("inhaleSeconds", "$path.content"),
+                holdSeconds = content.optionalInt("holdSeconds", "$path.content") ?: 0,
                 exhaleSeconds = content.requiredInt("exhaleSeconds", "$path.content"),
                 inhaleText = content.requiredString("inhaleText", "$path.content"),
                 exhaleText = content.requiredString("exhaleText", "$path.content"),

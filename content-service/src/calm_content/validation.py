@@ -451,6 +451,12 @@ def validate_v2_breathing_item(item: RuntimeBreathingItem, path: str) -> None:
             f"{path}.content.exhaleSeconds",
             "out of range",
         )
+    if not 0 <= item.hold_seconds <= 2:
+        raise ContractError(
+            "invalid_breathing_hold",
+            f"{path}.content.holdSeconds",
+            "must be 0..2",
+        )
     if not 1 <= item.cycles <= 12:
         raise ContractError("invalid_cycles", f"{path}.content.cycles", "must be 1..12")
     if not item.inhale_text.strip() or not item.exhale_text.strip():
@@ -470,6 +476,8 @@ def validate_breathing_item(item: BreathingItem, path: str) -> None:
         raise ContractError("invalid_breathing_duration", f"{path}.payload.inhaleSeconds", "out of range")
     if not 4 <= item.exhale_seconds <= 8 or item.exhale_seconds < item.inhale_seconds:
         raise ContractError("invalid_breathing_duration", f"{path}.payload.exhaleSeconds", "out of range")
+    if item.hold_seconds != 0:
+        raise ContractError("invalid_breathing_hold", f"{path}.payload.holdSeconds", "v1 does not support holds")
     for field_name, text in (
         ("inhaleText", item.inhale_text),
         ("exhaleText", item.exhale_text),

@@ -14,7 +14,7 @@
 
 - 一条内容只承担一个目的，并只邀请一个动作或一段连续引导。
 - 所有条目都必须能脱离上下文随机出现；不能诊断、治疗、承诺效果或责怪用户。
-- 呼吸条目不屏息、不快速深呼吸，并明确写出不舒服时停止或回到自然呼吸。
+- 呼吸条目允许 0–2 秒的可选短屏息，但不做长时间屏息或快速深呼吸；不舒服时应停止并回到自然呼吸。
 - 东方思想不能用“空”“无我”“放下”否定现实处境；编辑主句、现代解释、古籍原文分别存储。
 - 严重困扰和现实危险不进入随机内容池，由客户端“需要更多帮助”入口承接。
 - `public_domain` 仅描述古籍原文本身；所采用数字底本的使用条款仍需来源审核人确认。
@@ -50,7 +50,7 @@ PYTHONPATH=content-service/src python3 -m calm_content.cli review-packet content
 人工审核完成后，用下面的命令生成正式运行时包：
 
 ```bash
-PYTHONPATH=content-service/src python3 -m calm_content.cli compile content-source/v2 --output contracts/bundled/initial-pack.v2.json --content-version 2026.09.28.2
+PYTHONPATH=content-service/src python3 -m calm_content.cli compile content-source/v2 --output contracts/bundled/initial-pack.v2.json --content-version 2026.10.02.1
 ```
 
 ## 佛学原典来源核对

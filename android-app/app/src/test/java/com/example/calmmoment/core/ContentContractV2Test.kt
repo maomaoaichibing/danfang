@@ -38,6 +38,7 @@ class ContentContractV2Test {
         assertTrue(breathing.randomSafe)
         assertEquals("breath-orb", breathing.visualAnchorId)
         assertEquals(4, breathing.cycles)
+        assertEquals(2, breathing.holdSeconds)
 
         val sourced = pack.items.filterIsInstance<GuidedItem>().single { it.source != null }
         assertEquals("不必被眼前的一个念头困住。", sourced.source?.modernNote)

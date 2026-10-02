@@ -23,10 +23,10 @@ PYTHONPATH=content-service/src python3 content-source/v3/compose_production_cand
   --audio-root /absolute/path/to/reviewed/audio \
   --media-base-url https://danfang-media-1392341443.cos.ap-beijing.myqcloud.com/production \
   --allow-missing-video \
-  --output contracts/candidates/danfang-production-2026.10.01.2.pre-video.v3.json \
-  --content-version 2026.10.01.2 \
-  --pack-id danfang-cn-2026-10-01-02 \
-  --generated-at 2026-10-01T23:00:00+09:00
+  --output contracts/candidates/danfang-production-2026.10.02.1.pre-video.v3.json \
+  --content-version 2026.10.02.1 \
+  --pack-id danfang-cn-2026-10-02-01 \
+  --generated-at 2026-10-02T01:00:00+09:00
 ```
 
 输出中的 COS URL 只是待上传对象的确定性目标，不代表对象已经存在或已通过公网读回。
@@ -39,7 +39,7 @@ PYTHONPATH=content-service/src python3 content-source/v3/compose_production_cand
 
 ```bash
 PYTHONPATH=content-service/src python3 content-source/v3/prepare_test_candidate_fixture.py \
-  --candidate contracts/candidates/danfang-production-2026.10.01.2.pre-video.v3.json \
+  --candidate contracts/candidates/danfang-production-2026.10.02.1.pre-video.v3.json \
   --audio-root /absolute/path/to/reviewed/audio \
   --public-dir build/danfang-formal-no-video-fixture/public \
   --base-url http://127.0.0.1:18088

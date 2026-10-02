@@ -1,5 +1,5 @@
 {
-  "contentVersion": "2026.10.01.2",
+  "contentVersion": "2026.10.02.1",
   "dailyPool": {
     "avoidSingleFormat": true,
     "formatWeights": {
@@ -15,16 +15,17 @@
     "minItems": 3,
     "policyVersion": 2
   },
-  "generatedAt": "2026-10-01T23:00:00+09:00",
+  "generatedAt": "2026-10-02T01:00:00+09:00",
   "items": [
     {
       "content": {
         "cycles": 4,
         "exhaleSeconds": 6,
         "exhaleText": "呼气",
+        "holdSeconds": 0,
         "inhaleSeconds": 4,
         "inhaleText": "吸气",
-        "instructionText": "跟着圆：吸气四秒，呼气六秒。",
+        "instructionText": "跟着圆形的变化呼吸。",
         "mainText": "不用把自己调好，先让这一口气走完。",
         "supportText": "不舒服就停下，回到自然呼吸。"
       },
@@ -39,7 +40,7 @@
         "visualAnchorId": "breath-orb"
       },
       "randomSafe": true,
-      "revision": 1,
+      "revision": 2,
       "states": [
         "tension"
       ],
@@ -52,9 +53,10 @@
         "cycles": 5,
         "exhaleSeconds": 5,
         "exhaleText": "呼气",
+        "holdSeconds": 0,
         "inhaleSeconds": 3,
         "inhaleText": "吸气",
-        "instructionText": "吸气三秒，再用五秒呼气。",
+        "instructionText": "跟着圆形的变化呼吸。",
         "mainText": "先不追赶，跟着圆慢一点。",
         "supportText": "按舒服的幅度呼吸，不用吸得更深。"
       },
@@ -69,7 +71,7 @@
         "visualAnchorId": "breath-orb"
       },
       "randomSafe": true,
-      "revision": 1,
+      "revision": 2,
       "states": [
         "rumination",
         "tension"
@@ -83,13 +85,14 @@
         "cycles": 5,
         "exhaleSeconds": 5,
         "exhaleText": "呼气",
+        "holdSeconds": 1,
         "inhaleSeconds": 4,
         "inhaleText": "吸气",
-        "instructionText": "吸气四秒，呼气五秒。",
+        "instructionText": "跟着圆形的变化呼吸。",
         "mainText": "让呼气比吸气多一点时间。",
         "supportText": "不用勉强；任何不舒服都可以停下。"
       },
-      "durationSeconds": 45,
+      "durationSeconds": 50,
       "enabled": true,
       "format": "breathing",
       "id": "breathing-003",
@@ -100,7 +103,7 @@
         "visualAnchorId": "breath-orb"
       },
       "randomSafe": true,
-      "revision": 1,
+      "revision": 2,
       "states": [
         "loss_of_control"
       ],
@@ -113,13 +116,14 @@
         "cycles": 4,
         "exhaleSeconds": 6,
         "exhaleText": "呼气",
+        "holdSeconds": 2,
         "inhaleSeconds": 4,
         "inhaleText": "吸气",
-        "instructionText": "跟随圆，吸气四秒，呼气六秒。",
+        "instructionText": "跟着圆形的变化呼吸。",
         "mainText": "只照顾眼前这一轮呼吸。",
         "supportText": "如果节奏不合适，就回到自然呼吸。"
       },
-      "durationSeconds": 40,
+      "durationSeconds": 48,
       "enabled": true,
       "format": "breathing",
       "id": "breathing-004",
@@ -130,7 +134,7 @@
         "visualAnchorId": "breath-orb"
       },
       "randomSafe": true,
-      "revision": 1,
+      "revision": 2,
       "states": [
         "uncertainty"
       ],
@@ -143,13 +147,14 @@
         "cycles": 4,
         "exhaleSeconds": 6,
         "exhaleText": "呼气",
+        "holdSeconds": 1,
         "inhaleSeconds": 3,
         "inhaleText": "吸气",
-        "instructionText": "吸气三秒，呼气六秒。",
+        "instructionText": "跟着圆形的变化呼吸。",
         "mainText": "圆在变小，你也可以少用一点力。",
         "supportText": "呼吸不用做对；不舒服就停下。"
       },
-      "durationSeconds": 36,
+      "durationSeconds": 40,
       "enabled": true,
       "format": "breathing",
       "id": "breathing-005",
@@ -160,7 +165,7 @@
         "visualAnchorId": "breath-orb"
       },
       "randomSafe": true,
-      "revision": 1,
+      "revision": 2,
       "states": [
         "self_criticism",
         "tension"
@@ -174,9 +179,10 @@
         "cycles": 4,
         "exhaleSeconds": 6,
         "exhaleText": "呼气",
+        "holdSeconds": 0,
         "inhaleSeconds": 4,
         "inhaleText": "吸气",
-        "instructionText": "吸气四秒，再缓缓呼气六秒。",
+        "instructionText": "跟着圆形的变化呼吸。",
         "mainText": "不求深，只求舒服地来回。",
         "supportText": "疲惫时不用勉强，保持自然呼吸也可以。"
       },
@@ -191,7 +197,7 @@
         "visualAnchorId": "breath-orb"
       },
       "randomSafe": true,
-      "revision": 1,
+      "revision": 2,
       "states": [
         "fatigue"
       ],
@@ -204,9 +210,10 @@
         "cycles": 4,
         "exhaleSeconds": 7,
         "exhaleText": "呼气",
+        "holdSeconds": 0,
         "inhaleSeconds": 5,
         "inhaleText": "吸气",
-        "instructionText": "吸气五秒，呼气七秒。",
+        "instructionText": "跟着圆形的变化呼吸。",
         "mainText": "把注意力交给这一呼一吸。",
         "supportText": "按舒服的速度来；不适时立即停止。"
       },
@@ -221,7 +228,7 @@
         "visualAnchorId": "breath-orb"
       },
       "randomSafe": true,
-      "revision": 1,
+      "revision": 2,
       "states": [
         "loneliness",
         "tension"
@@ -235,9 +242,10 @@
         "cycles": 5,
         "exhaleSeconds": 5,
         "exhaleText": "呼气",
+        "holdSeconds": 0,
         "inhaleSeconds": 3,
         "inhaleText": "吸气",
-        "instructionText": "吸气三秒，呼气五秒。",
+        "instructionText": "跟着圆形的变化呼吸。",
         "mainText": "这一刻，只让气息经过。",
         "supportText": "不用控制得很准；不舒服就回到自然呼吸。"
       },
@@ -252,7 +260,7 @@
         "visualAnchorId": "breath-orb"
       },
       "randomSafe": true,
-      "revision": 1,
+      "revision": 2,
       "states": [
         "rumination"
       ],
@@ -265,13 +273,14 @@
         "cycles": 4,
         "exhaleSeconds": 7,
         "exhaleText": "呼气",
+        "holdSeconds": 2,
         "inhaleSeconds": 4,
         "inhaleText": "吸气",
-        "instructionText": "吸气四秒，呼气七秒。",
+        "instructionText": "跟着圆形的变化呼吸。",
         "mainText": "不用马上平静，先慢一口。",
         "supportText": "若有头晕或不舒服，请停下并自然呼吸。"
       },
-      "durationSeconds": 44,
+      "durationSeconds": 52,
       "enabled": true,
       "format": "breathing",
       "id": "breathing-009",
@@ -282,7 +291,7 @@
         "visualAnchorId": "breath-orb"
       },
       "randomSafe": true,
-      "revision": 1,
+      "revision": 2,
       "states": [
         "uncertainty",
         "loss_of_control"
@@ -296,13 +305,14 @@
         "cycles": 5,
         "exhaleSeconds": 6,
         "exhaleText": "呼气",
+        "holdSeconds": 1,
         "inhaleSeconds": 4,
         "inhaleText": "吸气",
-        "instructionText": "吸气四秒，再用六秒呼气。",
+        "instructionText": "跟着圆形的变化呼吸。",
         "mainText": "给身体一段不赶时间的呼吸。",
         "supportText": "按舒服的程度来；不舒服就停下。"
       },
-      "durationSeconds": 50,
+      "durationSeconds": 55,
       "enabled": true,
       "format": "breathing",
       "id": "breathing-010",
@@ -313,7 +323,7 @@
         "visualAnchorId": "breath-orb"
       },
       "randomSafe": true,
-      "revision": 1,
+      "revision": 2,
       "states": [
         "fatigue",
         "self_criticism"
@@ -667,7 +677,8 @@
         "modernNote": "結果隨條件成立或止息；這描述關係，並不宣告宿命。",
         "originalText": "此有故彼有，此生故彼生……此無故彼無，此滅故彼滅。",
         "rights": "public_domain",
-        "title": "《雜阿含經》"
+        "title": "《雜阿含經》",
+        "url": null
       },
       "states": [
         "loss_of_control",
@@ -700,7 +711,8 @@
         "modernNote": "空指沒有脫離條件的獨立自性；假名仍有溝通與行動的功能。",
         "originalText": "眾因緣生法，我說即是空……以假名說，離有無二邊，故名為中道。",
         "rights": "public_domain",
-        "title": "《中論》"
+        "title": "《中論》",
+        "url": null
       },
       "states": [
         "self_criticism",
@@ -733,7 +745,8 @@
         "modernNote": "結果不能被還原成一個具有絕對自性的原因；條件之間彼此限定。",
         "originalText": "若果從緣生，是緣無自性；從無自性生，何得從緣生？",
         "rights": "public_domain",
-        "title": "《中論》"
+        "title": "《中論》",
+        "url": null
       },
       "states": [
         "fatigue",
@@ -766,7 +779,8 @@
         "modernNote": "經驗像影與回聲，由多重條件顯現，不能只歸因於一個孤立因素。",
         "originalText": "是身如影，從業緣現；是身如響，屬諸因緣。",
         "rights": "public_domain",
-        "title": "《維摩詰所說經》"
+        "title": "《維摩詰所說經》",
+        "url": null
       },
       "states": [
         "loneliness",
@@ -799,7 +813,8 @@
         "modernNote": "找不到完全不依條件成立的事物；因此條件的調整具有意義。",
         "originalText": "未曾有一法，不從因緣生，是故一切法，無不是空者。",
         "rights": "public_domain",
-        "title": "《中論》"
+        "title": "《中論》",
+        "url": null
       },
       "states": [
         "tension"
@@ -831,7 +846,8 @@
         "modernNote": "結果隨條件成立或止息；這描述關係，並不宣告宿命。",
         "originalText": "此有故彼有，此生故彼生……此無故彼無，此滅故彼滅。",
         "rights": "public_domain",
-        "title": "《雜阿含經》"
+        "title": "《雜阿含經》",
+        "url": null
       },
       "states": [
         "uncertainty"
@@ -863,7 +879,8 @@
         "modernNote": "人會把身心模型誤認成固定實體；模型有用，但仍是模型。",
         "originalText": "一切眾生從無始來種種顛倒……妄認四大為自身相，六塵緣影為自心相。",
         "rights": "public_domain",
-        "title": "《大方廣圓覺修多羅了義經》"
+        "title": "《大方廣圓覺修多羅了義經》",
+        "url": null
       },
       "states": [
         "rumination",
@@ -896,7 +913,8 @@
         "modernNote": "非固定自我與因果責任可以同時成立；無我不是行為無後果。",
         "originalText": "說法不有亦不無，以因緣故諸法生；無我無造無受者，善惡之業亦不亡。",
         "rights": "public_domain",
-        "title": "《維摩詰所說經》"
+        "title": "《維摩詰所說經》",
+        "url": null
       },
       "states": [
         "loss_of_control",
@@ -929,7 +947,8 @@
         "modernNote": "空指沒有脫離條件的獨立自性；假名仍有溝通與行動的功能。",
         "originalText": "眾因緣生法，我說即是空……以假名說，離有無二邊，故名為中道。",
         "rights": "public_domain",
-        "title": "《中論》"
+        "title": "《中論》",
+        "url": null
       },
       "states": [
         "loneliness",
@@ -962,7 +981,8 @@
         "modernNote": "文字是理解工具；不著文字，是不让描述替代它所描述的经验。",
         "originalText": "一切諸法如幻化相……至於智者，不著文字故無所懼。",
         "rights": "public_domain",
-        "title": "《維摩詰所說經》"
+        "title": "《維摩詰所說經》",
+        "url": null
       },
       "states": [
         "tension"
@@ -994,7 +1014,8 @@
         "modernNote": "现象与无自性不是两层世界；具体经验正因为依条件而成，才是空。",
         "originalText": "色不異空，空不異色，色即是空，空即是色；受、想、行、識，亦復如是。",
         "rights": "public_domain",
-        "title": "《般若波羅蜜多心經》"
+        "title": "《般若波羅蜜多心經》",
+        "url": null
       },
       "states": [
         "uncertainty"
@@ -1026,7 +1047,8 @@
         "modernNote": "八不中道阻止语言把流动关系压成互斥且绝对的二元。",
         "originalText": "不生亦不滅，不常亦不斷，不一亦不異，不來亦不出。",
         "rights": "public_domain",
-        "title": "《中論》"
+        "title": "《中論》",
+        "url": null
       },
       "states": [
         "rumination",
@@ -1059,7 +1081,8 @@
         "modernNote": "空指沒有脫離條件的獨立自性；假名仍有溝通與行動的功能。",
         "originalText": "眾因緣生法，我說即是空……以假名說，離有無二邊，故名為中道。",
         "rights": "public_domain",
-        "title": "《中論》"
+        "title": "《中論》",
+        "url": null
       },
       "states": [
         "loss_of_control",
@@ -1092,7 +1115,8 @@
         "modernNote": "现象不能由一个完全独立的自因、他因或无因充分说明。",
         "originalText": "諸法不自生，亦不從他生，不共不無因，是故知無生。",
         "rights": "public_domain",
-        "title": "《中論》"
+        "title": "《中論》",
+        "url": null
       },
       "states": [
         "self_criticism",
@@ -1125,7 +1149,8 @@
         "modernNote": "可以回應經驗，但不必把心固定在某個感官、概念或結果上。",
         "originalText": "不應住色生心，不應住聲、香、味、觸、法生心，應生無所住心。若心有住，則為非住。",
         "rights": "public_domain",
-        "title": "《金剛般若波羅蜜經》"
+        "title": "《金剛般若波羅蜜經》",
+        "url": null
       },
       "states": [
         "fatigue",
@@ -1158,7 +1183,8 @@
         "modernNote": "不取相并非停止行動，而是不让行动的意义只依附一个固定结果。",
         "originalText": "不取於相，如如不動。何以故？一切有為法，如夢、幻、泡、影。",
         "rights": "public_domain",
-        "title": "《金剛般若波羅蜜經》"
+        "title": "《金剛般若波羅蜜經》",
+        "url": null
       },
       "states": [
         "loneliness",
@@ -1191,7 +1217,8 @@
         "modernNote": "无所住不是不生心，而是在不固着中继续发心与行动。",
         "originalText": "不應住色生心，不應住聲、香、味、觸、法生心，應無所住而生其心。",
         "rights": "public_domain",
-        "title": "《金剛般若波羅蜜經》"
+        "title": "《金剛般若波羅蜜經》",
+        "url": null
       },
       "states": [
         "tension"
@@ -1223,7 +1250,8 @@
         "modernNote": "最高概念也不能被固化成可占有的唯一答案。",
         "originalText": "無有定法名阿耨多羅三藐三菩提，亦無有定法如來可說。",
         "rights": "public_domain",
-        "title": "《金剛般若波羅蜜經》"
+        "title": "《金剛般若波羅蜜經》",
+        "url": null
       },
       "states": [
         "uncertainty"
@@ -1255,7 +1283,8 @@
         "modernNote": "可以回應經驗，但不必把心固定在某個感官、概念或結果上。",
         "originalText": "不應住色生心，不應住聲、香、味、觸、法生心，應生無所住心。若心有住，則為非住。",
         "rights": "public_domain",
-        "title": "《金剛般若波羅蜜經》"
+        "title": "《金剛般若波羅蜜經》",
+        "url": null
       },
       "states": [
         "rumination",
@@ -1288,7 +1317,8 @@
         "modernNote": "表象与标签可以指示经验，却不等于经验的全部实况。",
         "originalText": "凡所有相，皆是虛妄；若見諸相非相，則見如來。",
         "rights": "public_domain",
-        "title": "《金剛般若波羅蜜經》"
+        "title": "《金剛般若波羅蜜經》",
+        "url": null
       },
       "states": [
         "loss_of_control",
@@ -1321,7 +1351,8 @@
         "modernNote": "身体真实存在并需要照料，但不构成可永久占有的我与我所。",
         "originalText": "是身無我，為如火；是身無壽，為如風；是身無人，為如水；是身不實，四大為家；是身為空，離我、我所。",
         "rights": "public_domain",
-        "title": "《維摩詰所說經》"
+        "title": "《維摩詰所說經》",
+        "url": null
       },
       "states": [
         "self_criticism",
@@ -1354,7 +1385,8 @@
         "modernNote": "投入行动与不执着回报并不冲突。",
         "originalText": "菩薩於法應無所住行於布施……菩薩應如是布施，不住於相。",
         "rights": "public_domain",
-        "title": "《金剛般若波羅蜜經》"
+        "title": "《金剛般若波羅蜜經》",
+        "url": null
       },
       "states": [
         "fatigue",
@@ -1387,7 +1419,8 @@
         "modernNote": "凡依條件成立的事物，都不具備永遠保持原狀的能力。",
         "originalText": "一切有為法從眾緣生，若住法自住，則不名有為。",
         "rights": "public_domain",
-        "title": "《中論》"
+        "title": "《中論》",
+        "url": null
       },
       "states": [
         "rumination",
@@ -1420,7 +1453,8 @@
         "modernNote": "原文把條件所成之物比作短暫現象，不是否認它們正在發生。",
         "originalText": "一切有為法，如夢、幻、泡、影，如露亦如電，應作如是觀。",
         "rights": "public_domain",
-        "title": "《金剛般若波羅蜜經》"
+        "title": "《金剛般若波羅蜜經》",
+        "url": null
       },
       "states": [
         "loss_of_control",
@@ -1453,7 +1487,8 @@
         "modernNote": "心並不是可被固定持有的實體；過去、現在、未來也不能被抓成一物。",
         "originalText": "如來說諸心，皆為非心，是名為心。……過去心不可得，現在心不可得，未來心不可得。",
         "rights": "public_domain",
-        "title": "《金剛般若波羅蜜經》"
+        "title": "《金剛般若波羅蜜經》",
+        "url": null
       },
       "states": [
         "self_criticism",
@@ -1486,7 +1521,8 @@
         "modernNote": "身體是持續變化的過程，而不是永不改變的所有物。",
         "originalText": "是身如浮雲，須臾變滅；是身如電，念念不住。",
         "rights": "public_domain",
-        "title": "《維摩詰所說經》"
+        "title": "《維摩詰所說經》",
+        "url": null
       },
       "states": [
         "fatigue",
@@ -1519,7 +1555,8 @@
         "modernNote": "感受受條件影響而變易；把它當作固定命令，會增加受制於它的程度。",
         "originalText": "我以一切行無常故，一切諸行變易法故，說諸所有受悉皆是苦。",
         "rights": "public_domain",
-        "title": "《雜阿含經》"
+        "title": "《雜阿含經》",
+        "url": null
       },
       "states": [
         "loneliness",
@@ -1552,7 +1589,8 @@
         "modernNote": "身體、感受、辨識、意向與意識都在變化，不能單獨充當固定身份。",
         "originalText": "當觀色無常……如是觀受、想、行、識無常。",
         "rights": "public_domain",
-        "title": "《雜阿含經》"
+        "title": "《雜阿含經》",
+        "url": null
       },
       "states": [
         "tension"
@@ -1584,7 +1622,8 @@
         "modernNote": "凡依條件成立的事物，都不具備永遠保持原狀的能力。",
         "originalText": "一切有為法從眾緣生，若住法自住，則不名有為。",
         "rights": "public_domain",
-        "title": "《中論》"
+        "title": "《中論》",
+        "url": null
       },
       "states": [
         "uncertainty"
@@ -1616,7 +1655,8 @@
         "modernNote": "身體是持續變化的過程，而不是永不改變的所有物。",
         "originalText": "是身如浮雲，須臾變滅；是身如電，念念不住。",
         "rights": "public_domain",
-        "title": "《維摩詰所說經》"
+        "title": "《維摩詰所說經》",
+        "url": null
       },
       "states": [
         "rumination",
@@ -1649,7 +1689,8 @@
         "modernNote": "把自我等同於身心組成或置於其外，都會遇到概念上的困難。",
         "originalText": "若我是五陰，我即為生滅；若我異五陰，則非五陰相。若無有我者，何得有我所？",
         "rights": "public_domain",
-        "title": "《中論》"
+        "title": "《中論》",
+        "url": null
       },
       "states": [
         "self_criticism",
@@ -1682,7 +1723,8 @@
         "modernNote": "變動的身心經驗不能被當作永遠受控的我或我所有。",
         "originalText": "色無常，無常即苦，苦即非我，非我者亦非我所。……如是受、想、行、識無常。",
         "rights": "public_domain",
-        "title": "《雜阿含經》"
+        "title": "《雜阿含經》",
+        "url": null
       },
       "states": [
         "fatigue",
@@ -1715,7 +1757,8 @@
         "modernNote": "概念不必圍繞一個固定自我組織，經驗仍可被如實處理。",
         "originalText": "法無眾生，離眾生垢故；法無有我，離我垢故；法無壽命，離生死故。",
         "rights": "public_domain",
-        "title": "《維摩詰所說經》"
+        "title": "《維摩詰所說經》",
+        "url": null
       },
       "states": [
         "loneliness",
@@ -1748,7 +1791,8 @@
         "modernNote": "心並不是可被固定持有的實體；過去、現在、未來也不能被抓成一物。",
         "originalText": "如來說諸心，皆為非心，是名為心。……過去心不可得，現在心不可得，未來心不可得。",
         "rights": "public_domain",
-        "title": "《金剛般若波羅蜜經》"
+        "title": "《金剛般若波羅蜜經》",
+        "url": null
       },
       "states": [
         "tension"
@@ -1780,7 +1824,8 @@
         "modernNote": "自我既不能簡單等同於經驗，也不能被證成為經驗之外的固定物。",
         "originalText": "一切色不是我、不異我、不相在，是名如實知。如是受、想、行、識……亦復如是。",
         "rights": "public_domain",
-        "title": "《雜阿含經》"
+        "title": "《雜阿含經》",
+        "url": null
       },
       "states": [
         "uncertainty"
@@ -1812,7 +1857,8 @@
         "modernNote": "五蘊沒有獨立不變的自性；這是分析框架，不是說經驗不存在。",
         "originalText": "照見五蘊皆空，度一切苦厄。",
         "rights": "public_domain",
-        "title": "《般若波羅蜜多心經》"
+        "title": "《般若波羅蜜多心經》",
+        "url": null
       },
       "states": [
         "rumination",
@@ -1845,7 +1891,8 @@
         "modernNote": "非固定自我與因果責任可以同時成立；無我不是行為無後果。",
         "originalText": "說法不有亦不無，以因緣故諸法生；無我無造無受者，善惡之業亦不亡。",
         "rights": "public_domain",
-        "title": "《維摩詰所說經》"
+        "title": "《維摩詰所說經》",
+        "url": null
       },
       "states": [
         "loss_of_control",
@@ -1878,7 +1925,8 @@
         "modernNote": "人會把身心模型誤認成固定實體；模型有用，但仍是模型。",
         "originalText": "一切眾生從無始來種種顛倒……妄認四大為自身相，六塵緣影為自心相。",
         "rights": "public_domain",
-        "title": "《大方廣圓覺修多羅了義經》"
+        "title": "《大方廣圓覺修多羅了義經》",
+        "url": null
       },
       "states": [
         "self_criticism",
@@ -9925,6 +9973,6 @@
       "validUntil": null
     }
   ],
-  "packId": "danfang-cn-2026-10-01-02",
+  "packId": "danfang-cn-2026-10-02-01",
   "schemaVersion": 3
 }

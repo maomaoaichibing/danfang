@@ -91,7 +91,7 @@ DNS、证书和 Nginx 已按“新主机准备完成 → DNS 生效 → 签发�
 | 字段 | 绑定值 / 状态 |
 | --- | --- |
 | Release ID | `danfang-20261001-01` |
-| Content version | `2026.10.01.2` |
+| Content version | `2026.10.02.1` |
 | 当前线上版本 | 无；新环境尚未部署 |
 | Release root | `/srv/danfang-content` |
 | Content base URL | `https://content.danfang.bsl.xn--fiqs8s` |
@@ -110,12 +110,13 @@ DNS、证书和 Nginx 已按“新主机准备完成 → DNS 生效 → 签发�
 
 已使用审核通过的 v2 内容库和北小河解释音频生成：
 
-- 路径：`contracts/candidates/danfang-production-2026.10.01.2.pre-video.v3.json`
-- SHA-256：`a117afc9dc3c7c3c6dd6ae548a55380b7c07f44bc07ada450bcbf70c9343eb3e`
+- 路径：`contracts/candidates/danfang-production-2026.10.02.1.pre-video.v3.json`
+- SHA-256：`7640596f246f2eab4328d58fb36f0a62e411ee53198af45a8a50c92c496d43de`
 - 总计 256 条：呼吸 10、文字 50、音频片段 196、视频 0；ID 256/256 唯一；
 - 音频片段复用 13 个北小河源音频，本地文件摘要均与 catalog 声明一致；
 - 格式权重：呼吸 25、文字 45、音频 15、视频 0；
 - 每位用户每天生成 3–7 条；同一日期、同一安装、同一内容版本保持不变；呼吸类最多 1 条；
+- 10 条呼吸内容覆盖 8 种节奏组合，屏息为可选阶段且仅允许 0–2 秒；客户端只显示“吸气 / 屏息 / 呼气”，不显示秒数或说明文案；
 - 音频 URL 已按 `production/audio/<sha256>.m4a` 生成，但 COS 尚无这些对象，未做公网 MIME、长度、摘要或 Range 读回。
 
 该文件只用于内容结构、数量、来源与待上传对象清单审计。正式组装器在缺少经审核的视频条目时会拒绝正式模式；测试用 `IMG_7201.MOV` 不会被自动提升为正式内容。待用户确定正式视频后，需生成带正视频权重的新候选，并以新候选 SHA-256 重新绑定阶段 B 确认。

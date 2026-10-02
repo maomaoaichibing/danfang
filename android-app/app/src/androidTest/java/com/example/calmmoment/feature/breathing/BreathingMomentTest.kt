@@ -32,7 +32,7 @@ class BreathingMomentTest {
     val composeRule = createComposeRule()
 
     @Test
-    fun rendersOneCirclePhaseAndOnePracticeAnnouncement() {
+    fun rendersOnlyOneCircleAndTheCurrentPhaseCue() {
         composeRule.mainClock.autoAdvance = false
         composeRule.setContent {
             CalmMomentTheme { BreathingMoment(item = item(), reduceMotion = false) }
@@ -45,9 +45,9 @@ class BreathingMomentTest {
         composeRule.onNodeWithTag("breathing-practice")
             .assertContentDescriptionEquals("呼吸练习")
         composeRule.onNodeWithTag("breathing-circle-animated").assertExists()
-        composeRule.onAllNodesWithText("先把这一口气放慢。").assertCountEquals(1)
-        composeRule.onAllNodesWithText("跟着圆圈，舒服地呼吸。").assertCountEquals(1)
-        composeRule.onNodeWithText("如果不舒服，就停下，回到自然呼吸。").assertIsDisplayed()
+        composeRule.onAllNodesWithText("先把这一口气放慢。").assertCountEquals(0)
+        composeRule.onAllNodesWithText("跟着圆圈，舒服地呼吸。").assertCountEquals(0)
+        composeRule.onAllNodesWithText("如果不舒服，就停下，回到自然呼吸。").assertCountEquals(0)
         listOf("完成", "得分", "进度").forEach { label ->
             composeRule.onAllNodesWithText(label, substring = true).assertCountEquals(0)
         }
@@ -68,6 +68,19 @@ class BreathingMomentTest {
 
         composeRule.onNodeWithText("呼气").assertExists()
         composeRule.onNodeWithTag("breathing-circle-static").assertExists()
+    }
+
+    @Test
+    fun shortHoldShowsOnlyTheHoldCueWhileTheCircleStaysFull() {
+        composeRule.mainClock.autoAdvance = false
+        composeRule.setContent {
+            CalmMomentTheme { BreathingMoment(item = item().copy(holdSeconds = 2), reduceMotion = false) }
+        }
+
+        composeRule.mainClock.advanceTimeBy(4_100)
+
+        composeRule.onNodeWithText("屏息").assertExists()
+        composeRule.onAllNodesWithText("2", substring = true).assertCountEquals(0)
     }
 
     @Test
@@ -111,7 +124,7 @@ class BreathingMomentTest {
 
         composeRule.onNodeWithTag("breathing-circle").assertIsDisplayed()
         composeRule.onNodeWithTag("breathing-phase").assertIsDisplayed()
-        composeRule.onNodeWithText("如果不舒服，就停下，回到自然呼吸。").assertIsDisplayed()
+        composeRule.onNodeWithText("吸气").assertIsDisplayed()
     }
 
     @Test

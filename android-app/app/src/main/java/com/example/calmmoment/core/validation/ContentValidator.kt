@@ -395,6 +395,9 @@ object ContentValidator {
         if (item.exhaleSeconds !in 4..8 || item.exhaleSeconds < item.inhaleSeconds) {
             add("invalid_breathing_duration", "$path.content.exhaleSeconds", "out of range")
         }
+        if (item.holdSeconds !in 0..2) {
+            add("invalid_breathing_hold", "$path.content.holdSeconds", "must be 0..2")
+        }
         if (item.cycles !in 1..12) add("invalid_cycles", "$path.content.cycles", "must be 1..12")
         if (item.inhaleText.isBlank() || item.exhaleText.isBlank()) {
             add("empty_breathing_text", "$path.content", "phase text is required")
@@ -431,6 +434,9 @@ object ContentValidator {
         }
         if (item.exhaleSeconds !in 4..8 || item.exhaleSeconds < item.inhaleSeconds) {
             add("invalid_breathing_duration", "$path.payload.exhaleSeconds", "out of range")
+        }
+        if (item.holdSeconds != 0) {
+            add("invalid_breathing_hold", "$path.payload.holdSeconds", "v1 does not support holds")
         }
         listOf(
             "inhaleText" to item.inhaleText,

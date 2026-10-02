@@ -31,6 +31,7 @@
         "instructionText": "跟着圆圈，舒服地呼吸四轮。",
         "supportText": "不舒服时，回到平常呼吸。",
         "inhaleSeconds": 4,
+        "holdSeconds": 2,
         "exhaleSeconds": 6,
         "inhaleText": "轻轻吸气",
         "exhaleText": "自然呼气",

@@ -141,6 +141,7 @@ data class BreathingItem(
     override val tags: List<String>,
     override val paletteId: String,
     val inhaleSeconds: Int,
+    val holdSeconds: Int = 0,
     val exhaleSeconds: Int,
     val inhaleText: String,
     val exhaleText: String,

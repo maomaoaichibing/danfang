@@ -3,9 +3,9 @@
     {
       "status": "ready",
       "author": "蛋房内容组",
-      "methodRationale": "用舒适且呼气略长的节律配合视觉圆形，暂时收拢注意力，不要求深呼吸或屏息。",
+      "methodRationale": "用舒适、不过度控制的多种节律配合视觉圆形；部分模型只含一到两秒短屏息。",
       "riskNotes": [
-        "不要求屏息或快速深呼吸",
+        "屏息最多两秒，不要求快速或过深呼吸",
         "不舒服时立即停止并回到自然呼吸",
         "不替代医疗或心理治疗"
       ],
@@ -13,12 +13,12 @@
         "editorialDecision": "approved",
         "safetyDecision": "approved",
         "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
-        "reviewDate": "2026-09-28T16:00:00+08:00",
+        "reviewDate": "2026-10-02T00:00:00+09:00",
         "sourceDecision": null
       },
       "runtime": {
         "id": "breathing-001",
-        "revision": 1,
+        "revision": 2,
         "template": "breath_orb",
         "method": "breathing",
         "states": [
@@ -36,9 +36,10 @@
         },
         "content": {
           "mainText": "不用把自己调好，先让这一口气走完。",
-          "instructionText": "跟着圆：吸气四秒，呼气六秒。",
+          "instructionText": "跟着圆形的变化呼吸。",
           "supportText": "不舒服就停下，回到自然呼吸。",
           "inhaleSeconds": 4,
+          "holdSeconds": 0,
           "exhaleSeconds": 6,
           "inhaleText": "吸气",
           "exhaleText": "呼气",
@@ -49,9 +50,9 @@
     {
       "status": "ready",
       "author": "蛋房内容组",
-      "methodRationale": "用舒适且呼气略长的节律配合视觉圆形，暂时收拢注意力，不要求深呼吸或屏息。",
+      "methodRationale": "用舒适、不过度控制的多种节律配合视觉圆形；部分模型只含一到两秒短屏息。",
       "riskNotes": [
-        "不要求屏息或快速深呼吸",
+        "屏息最多两秒，不要求快速或过深呼吸",
         "不舒服时立即停止并回到自然呼吸",
         "不替代医疗或心理治疗"
       ],
@@ -59,12 +60,12 @@
         "editorialDecision": "approved",
         "safetyDecision": "approved",
         "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
-        "reviewDate": "2026-09-28T16:00:00+08:00",
+        "reviewDate": "2026-10-02T00:00:00+09:00",
         "sourceDecision": null
       },
       "runtime": {
         "id": "breathing-002",
-        "revision": 1,
+        "revision": 2,
         "template": "breath_orb",
         "method": "breathing",
         "states": [
@@ -83,9 +84,10 @@
         },
         "content": {
           "mainText": "先不追赶，跟着圆慢一点。",
-          "instructionText": "吸气三秒，再用五秒呼气。",
+          "instructionText": "跟着圆形的变化呼吸。",
           "supportText": "按舒服的幅度呼吸，不用吸得更深。",
           "inhaleSeconds": 3,
+          "holdSeconds": 0,
           "exhaleSeconds": 5,
           "inhaleText": "吸气",
           "exhaleText": "呼气",
@@ -96,9 +98,9 @@
     {
       "status": "ready",
       "author": "蛋房内容组",
-      "methodRationale": "用舒适且呼气略长的节律配合视觉圆形，暂时收拢注意力，不要求深呼吸或屏息。",
+      "methodRationale": "用舒适、不过度控制的多种节律配合视觉圆形；部分模型只含一到两秒短屏息。",
       "riskNotes": [
-        "不要求屏息或快速深呼吸",
+        "屏息最多两秒，不要求快速或过深呼吸",
         "不舒服时立即停止并回到自然呼吸",
         "不替代医疗或心理治疗"
       ],
@@ -106,19 +108,19 @@
         "editorialDecision": "approved",
         "safetyDecision": "approved",
         "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
-        "reviewDate": "2026-09-28T16:00:00+08:00",
+        "reviewDate": "2026-10-02T00:00:00+09:00",
         "sourceDecision": null
       },
       "runtime": {
         "id": "breathing-003",
-        "revision": 1,
+        "revision": 2,
         "template": "breath_orb",
         "method": "breathing",
         "states": [
           "loss_of_control"
         ],
         "intensity": "gentle",
-        "durationSeconds": 45,
+        "durationSeconds": 50,
         "randomSafe": true,
         "enabled": true,
         "validFrom": "2026-09-28T00:00:00+08:00",
@@ -129,9 +131,10 @@
         },
         "content": {
           "mainText": "让呼气比吸气多一点时间。",
-          "instructionText": "吸气四秒，呼气五秒。",
+          "instructionText": "跟着圆形的变化呼吸。",
           "supportText": "不用勉强；任何不舒服都可以停下。",
           "inhaleSeconds": 4,
+          "holdSeconds": 1,
           "exhaleSeconds": 5,
           "inhaleText": "吸气",
           "exhaleText": "呼气",
@@ -142,9 +145,9 @@
     {
       "status": "ready",
       "author": "蛋房内容组",
-      "methodRationale": "用舒适且呼气略长的节律配合视觉圆形，暂时收拢注意力，不要求深呼吸或屏息。",
+      "methodRationale": "用舒适、不过度控制的多种节律配合视觉圆形；部分模型只含一到两秒短屏息。",
       "riskNotes": [
-        "不要求屏息或快速深呼吸",
+        "屏息最多两秒，不要求快速或过深呼吸",
         "不舒服时立即停止并回到自然呼吸",
         "不替代医疗或心理治疗"
       ],
@@ -152,19 +155,19 @@
         "editorialDecision": "approved",
         "safetyDecision": "approved",
         "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
-        "reviewDate": "2026-09-28T16:00:00+08:00",
+        "reviewDate": "2026-10-02T00:00:00+09:00",
         "sourceDecision": null
       },
       "runtime": {
         "id": "breathing-004",
-        "revision": 1,
+        "revision": 2,
         "template": "breath_orb",
         "method": "breathing",
         "states": [
           "uncertainty"
         ],
         "intensity": "gentle",
-        "durationSeconds": 40,
+        "durationSeconds": 48,
         "randomSafe": true,
         "enabled": true,
         "validFrom": "2026-09-28T00:00:00+08:00",
@@ -175,9 +178,10 @@
         },
         "content": {
           "mainText": "只照顾眼前这一轮呼吸。",
-          "instructionText": "跟随圆，吸气四秒，呼气六秒。",
+          "instructionText": "跟着圆形的变化呼吸。",
           "supportText": "如果节奏不合适，就回到自然呼吸。",
           "inhaleSeconds": 4,
+          "holdSeconds": 2,
           "exhaleSeconds": 6,
           "inhaleText": "吸气",
           "exhaleText": "呼气",
@@ -188,9 +192,9 @@
     {
       "status": "ready",
       "author": "蛋房内容组",
-      "methodRationale": "用舒适且呼气略长的节律配合视觉圆形，暂时收拢注意力，不要求深呼吸或屏息。",
+      "methodRationale": "用舒适、不过度控制的多种节律配合视觉圆形；部分模型只含一到两秒短屏息。",
       "riskNotes": [
-        "不要求屏息或快速深呼吸",
+        "屏息最多两秒，不要求快速或过深呼吸",
         "不舒服时立即停止并回到自然呼吸",
         "不替代医疗或心理治疗"
       ],
@@ -198,12 +202,12 @@
         "editorialDecision": "approved",
         "safetyDecision": "approved",
         "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
-        "reviewDate": "2026-09-28T16:00:00+08:00",
+        "reviewDate": "2026-10-02T00:00:00+09:00",
         "sourceDecision": null
       },
       "runtime": {
         "id": "breathing-005",
-        "revision": 1,
+        "revision": 2,
         "template": "breath_orb",
         "method": "breathing",
         "states": [
@@ -211,7 +215,7 @@
           "tension"
         ],
         "intensity": "gentle",
-        "durationSeconds": 36,
+        "durationSeconds": 40,
         "randomSafe": true,
         "enabled": true,
         "validFrom": "2026-09-28T00:00:00+08:00",
@@ -222,9 +226,10 @@
         },
         "content": {
           "mainText": "圆在变小，你也可以少用一点力。",
-          "instructionText": "吸气三秒，呼气六秒。",
+          "instructionText": "跟着圆形的变化呼吸。",
           "supportText": "呼吸不用做对；不舒服就停下。",
           "inhaleSeconds": 3,
+          "holdSeconds": 1,
           "exhaleSeconds": 6,
           "inhaleText": "吸气",
           "exhaleText": "呼气",
@@ -235,9 +240,9 @@
     {
       "status": "ready",
       "author": "蛋房内容组",
-      "methodRationale": "用舒适且呼气略长的节律配合视觉圆形，暂时收拢注意力，不要求深呼吸或屏息。",
+      "methodRationale": "用舒适、不过度控制的多种节律配合视觉圆形；部分模型只含一到两秒短屏息。",
       "riskNotes": [
-        "不要求屏息或快速深呼吸",
+        "屏息最多两秒，不要求快速或过深呼吸",
         "不舒服时立即停止并回到自然呼吸",
         "不替代医疗或心理治疗"
       ],
@@ -245,12 +250,12 @@
         "editorialDecision": "approved",
         "safetyDecision": "approved",
         "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
-        "reviewDate": "2026-09-28T16:00:00+08:00",
+        "reviewDate": "2026-10-02T00:00:00+09:00",
         "sourceDecision": null
       },
       "runtime": {
         "id": "breathing-006",
-        "revision": 1,
+        "revision": 2,
         "template": "breath_orb",
         "method": "breathing",
         "states": [
@@ -268,9 +273,10 @@
         },
         "content": {
           "mainText": "不求深，只求舒服地来回。",
-          "instructionText": "吸气四秒，再缓缓呼气六秒。",
+          "instructionText": "跟着圆形的变化呼吸。",
           "supportText": "疲惫时不用勉强，保持自然呼吸也可以。",
           "inhaleSeconds": 4,
+          "holdSeconds": 0,
           "exhaleSeconds": 6,
           "inhaleText": "吸气",
           "exhaleText": "呼气",
@@ -281,9 +287,9 @@
     {
       "status": "ready",
       "author": "蛋房内容组",
-      "methodRationale": "用舒适且呼气略长的节律配合视觉圆形，暂时收拢注意力，不要求深呼吸或屏息。",
+      "methodRationale": "用舒适、不过度控制的多种节律配合视觉圆形；部分模型只含一到两秒短屏息。",
       "riskNotes": [
-        "不要求屏息或快速深呼吸",
+        "屏息最多两秒，不要求快速或过深呼吸",
         "不舒服时立即停止并回到自然呼吸",
         "不替代医疗或心理治疗"
       ],
@@ -291,12 +297,12 @@
         "editorialDecision": "approved",
         "safetyDecision": "approved",
         "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
-        "reviewDate": "2026-09-28T16:00:00+08:00",
+        "reviewDate": "2026-10-02T00:00:00+09:00",
         "sourceDecision": null
       },
       "runtime": {
         "id": "breathing-007",
-        "revision": 1,
+        "revision": 2,
         "template": "breath_orb",
         "method": "breathing",
         "states": [
@@ -315,9 +321,10 @@
         },
         "content": {
           "mainText": "把注意力交给这一呼一吸。",
-          "instructionText": "吸气五秒，呼气七秒。",
+          "instructionText": "跟着圆形的变化呼吸。",
           "supportText": "按舒服的速度来；不适时立即停止。",
           "inhaleSeconds": 5,
+          "holdSeconds": 0,
           "exhaleSeconds": 7,
           "inhaleText": "吸气",
           "exhaleText": "呼气",
@@ -328,9 +335,9 @@
     {
       "status": "ready",
       "author": "蛋房内容组",
-      "methodRationale": "用舒适且呼气略长的节律配合视觉圆形，暂时收拢注意力，不要求深呼吸或屏息。",
+      "methodRationale": "用舒适、不过度控制的多种节律配合视觉圆形；部分模型只含一到两秒短屏息。",
       "riskNotes": [
-        "不要求屏息或快速深呼吸",
+        "屏息最多两秒，不要求快速或过深呼吸",
         "不舒服时立即停止并回到自然呼吸",
         "不替代医疗或心理治疗"
       ],
@@ -338,12 +345,12 @@
         "editorialDecision": "approved",
         "safetyDecision": "approved",
         "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
-        "reviewDate": "2026-09-28T16:00:00+08:00",
+        "reviewDate": "2026-10-02T00:00:00+09:00",
         "sourceDecision": null
       },
       "runtime": {
         "id": "breathing-008",
-        "revision": 1,
+        "revision": 2,
         "template": "breath_orb",
         "method": "breathing",
         "states": [
@@ -361,9 +368,10 @@
         },
         "content": {
           "mainText": "这一刻，只让气息经过。",
-          "instructionText": "吸气三秒，呼气五秒。",
+          "instructionText": "跟着圆形的变化呼吸。",
           "supportText": "不用控制得很准；不舒服就回到自然呼吸。",
           "inhaleSeconds": 3,
+          "holdSeconds": 0,
           "exhaleSeconds": 5,
           "inhaleText": "吸气",
           "exhaleText": "呼气",
@@ -374,9 +382,9 @@
     {
       "status": "ready",
       "author": "蛋房内容组",
-      "methodRationale": "用舒适且呼气略长的节律配合视觉圆形，暂时收拢注意力，不要求深呼吸或屏息。",
+      "methodRationale": "用舒适、不过度控制的多种节律配合视觉圆形；部分模型只含一到两秒短屏息。",
       "riskNotes": [
-        "不要求屏息或快速深呼吸",
+        "屏息最多两秒，不要求快速或过深呼吸",
         "不舒服时立即停止并回到自然呼吸",
         "不替代医疗或心理治疗"
       ],
@@ -384,12 +392,12 @@
         "editorialDecision": "approved",
         "safetyDecision": "approved",
         "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
-        "reviewDate": "2026-09-28T16:00:00+08:00",
+        "reviewDate": "2026-10-02T00:00:00+09:00",
         "sourceDecision": null
       },
       "runtime": {
         "id": "breathing-009",
-        "revision": 1,
+        "revision": 2,
         "template": "breath_orb",
         "method": "breathing",
         "states": [
@@ -397,7 +405,7 @@
           "loss_of_control"
         ],
         "intensity": "gentle",
-        "durationSeconds": 44,
+        "durationSeconds": 52,
         "randomSafe": true,
         "enabled": true,
         "validFrom": "2026-09-28T00:00:00+08:00",
@@ -408,9 +416,10 @@
         },
         "content": {
           "mainText": "不用马上平静，先慢一口。",
-          "instructionText": "吸气四秒，呼气七秒。",
+          "instructionText": "跟着圆形的变化呼吸。",
           "supportText": "若有头晕或不舒服，请停下并自然呼吸。",
           "inhaleSeconds": 4,
+          "holdSeconds": 2,
           "exhaleSeconds": 7,
           "inhaleText": "吸气",
           "exhaleText": "呼气",
@@ -421,9 +430,9 @@
     {
       "status": "ready",
       "author": "蛋房内容组",
-      "methodRationale": "用舒适且呼气略长的节律配合视觉圆形，暂时收拢注意力，不要求深呼吸或屏息。",
+      "methodRationale": "用舒适、不过度控制的多种节律配合视觉圆形；部分模型只含一到两秒短屏息。",
       "riskNotes": [
-        "不要求屏息或快速深呼吸",
+        "屏息最多两秒，不要求快速或过深呼吸",
         "不舒服时立即停止并回到自然呼吸",
         "不替代医疗或心理治疗"
       ],
@@ -431,12 +440,12 @@
         "editorialDecision": "approved",
         "safetyDecision": "approved",
         "reviewerRole": "产品负责人+内容安全审核人+来源审核人（用户确认）",
-        "reviewDate": "2026-09-28T16:00:00+08:00",
+        "reviewDate": "2026-10-02T00:00:00+09:00",
         "sourceDecision": null
       },
       "runtime": {
         "id": "breathing-010",
-        "revision": 1,
+        "revision": 2,
         "template": "breath_orb",
         "method": "breathing",
         "states": [
@@ -444,7 +453,7 @@
           "self_criticism"
         ],
         "intensity": "gentle",
-        "durationSeconds": 50,
+        "durationSeconds": 55,
         "randomSafe": true,
         "enabled": true,
         "validFrom": "2026-09-28T00:00:00+08:00",
@@ -455,9 +464,10 @@
         },
         "content": {
           "mainText": "给身体一段不赶时间的呼吸。",
-          "instructionText": "吸气四秒，再用六秒呼气。",
+          "instructionText": "跟着圆形的变化呼吸。",
           "supportText": "按舒服的程度来；不舒服就停下。",
           "inhaleSeconds": 4,
+          "holdSeconds": 1,
           "exhaleSeconds": 6,
           "inhaleText": "吸气",
           "exhaleText": "呼气",

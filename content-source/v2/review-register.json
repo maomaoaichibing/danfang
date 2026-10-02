@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "libraryRevision": "danfang-v2-high-cognition-2026-09-28",
+  "libraryRevision": "danfang-v2-breathing-models-2026-10-02",
   "gateStatus": "approved",
   "requiredHumanEvidence": [
     "editorialDecision",
@@ -12,11 +12,11 @@
   "sourceItemsAlsoRequire": [
     "sourceDecision"
   ],
-  "warning": "本批方向经用户确认；任何正文、出处或 revision 变更都需要重新审核。",
+  "warning": "高认知内容与呼吸 revision 2 方向经用户确认；呼吸仅允许 0–2 秒短屏息。任何正文、出处或 revision 变更都需要重新审核。",
   "items": [
     {
       "itemId": "breathing-001",
-      "revision": 1,
+      "revision": 2,
       "sourceFile": "01-breathing.json",
       "currentStatus": "ready",
       "automatedReview": {
@@ -42,7 +42,7 @@
     },
     {
       "itemId": "breathing-002",
-      "revision": 1,
+      "revision": 2,
       "sourceFile": "01-breathing.json",
       "currentStatus": "ready",
       "automatedReview": {
@@ -68,7 +68,7 @@
     },
     {
       "itemId": "breathing-003",
-      "revision": 1,
+      "revision": 2,
       "sourceFile": "01-breathing.json",
       "currentStatus": "ready",
       "automatedReview": {
@@ -94,7 +94,7 @@
     },
     {
       "itemId": "breathing-004",
-      "revision": 1,
+      "revision": 2,
       "sourceFile": "01-breathing.json",
       "currentStatus": "ready",
       "automatedReview": {
@@ -120,7 +120,7 @@
     },
     {
       "itemId": "breathing-005",
-      "revision": 1,
+      "revision": 2,
       "sourceFile": "01-breathing.json",
       "currentStatus": "ready",
       "automatedReview": {
@@ -146,7 +146,7 @@
     },
     {
       "itemId": "breathing-006",
-      "revision": 1,
+      "revision": 2,
       "sourceFile": "01-breathing.json",
       "currentStatus": "ready",
       "automatedReview": {
@@ -172,7 +172,7 @@
     },
     {
       "itemId": "breathing-007",
-      "revision": 1,
+      "revision": 2,
       "sourceFile": "01-breathing.json",
       "currentStatus": "ready",
       "automatedReview": {
@@ -198,7 +198,7 @@
     },
     {
       "itemId": "breathing-008",
-      "revision": 1,
+      "revision": 2,
       "sourceFile": "01-breathing.json",
       "currentStatus": "ready",
       "automatedReview": {
@@ -224,7 +224,7 @@
     },
     {
       "itemId": "breathing-009",
-      "revision": 1,
+      "revision": 2,
       "sourceFile": "01-breathing.json",
       "currentStatus": "ready",
       "automatedReview": {
@@ -250,7 +250,7 @@
     },
     {
       "itemId": "breathing-010",
-      "revision": 1,
+      "revision": 2,
       "sourceFile": "01-breathing.json",
       "currentStatus": "ready",
       "automatedReview": {

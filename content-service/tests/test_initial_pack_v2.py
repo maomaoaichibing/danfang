@@ -5,7 +5,13 @@ import json
 from pathlib import Path
 
 from calm_content.compiler import DEFAULT_METHOD_WEIGHTS, compile_ready, load_editorial_files
-from calm_content.contract import ContentMethod, MomentTemplate, RuntimeGuidedItem, decode_pack
+from calm_content.contract import (
+    ContentMethod,
+    MomentTemplate,
+    RuntimeBreathingItem,
+    RuntimeGuidedItem,
+    decode_pack,
+)
 from calm_content.editorial import EditorialStatus
 from calm_content.editorial import validate_editorial
 from calm_content.language_lint import lint_record
@@ -96,6 +102,30 @@ def test_non_breathing_library_implements_the_approved_high_cognition_contract()
     assert all(record.item.source is None for record in inquiries)
 
 
+def test_breathing_library_offers_multiple_gentle_models_with_optional_short_holds() -> None:
+    records = load_editorial_files(SOURCE_FILES)
+    breathing = [
+        record.item for record in records if isinstance(record.item, RuntimeBreathingItem)
+    ]
+    models = {
+        (item.inhale_seconds, item.hold_seconds, item.exhale_seconds)
+        for item in breathing
+    }
+
+    assert len(breathing) == 10
+    assert len(models) >= 6
+    assert {item.hold_seconds for item in breathing} == {0, 1, 2}
+    assert all(item.inhale_text == "吸气" and item.exhale_text == "呼气" for item in breathing)
+
+    compiled = decode_pack(compile_ready(records, "2026.10.02.1", DEFAULT_METHOD_WEIGHTS))
+    compiled_models = {
+        (item.inhale_seconds, item.hold_seconds, item.exhale_seconds)
+        for item in compiled.items
+        if isinstance(item, RuntimeBreathingItem)
+    }
+    assert compiled_models == models
+
+
 def test_reviewed_library_compiles_deterministically_without_editorial_metadata() -> None:
     records = load_editorial_files(SOURCE_FILES)
 
@@ -127,9 +157,12 @@ def test_reviewed_library_compiles_deterministically_without_editorial_metadata(
 
 def test_review_register_contains_human_decisions_for_every_revision() -> None:
     register = json.loads((SOURCE_DIR / "review-register.json").read_bytes())
+    records = load_editorial_files(SOURCE_FILES)
+    expected_revisions = {record.item.id: record.item.revision for record in records}
 
     assert register["gateStatus"] == "approved"
     assert len(register["items"]) == 60
+    assert {item["itemId"]: item["revision"] for item in register["items"]} == expected_revisions
     assert all(item["currentStatus"] == "ready" for item in register["items"])
     assert all(item["humanReview"]["editorialDecision"] == "approved" for item in register["items"])
     assert all(item["humanReview"]["safetyDecision"] == "approved" for item in register["items"])

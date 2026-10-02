@@ -20,4 +20,14 @@ class BreathingPhaseTest {
         assertEquals(BreathingPhase.INHALE, BreathingPhaseController.phaseAt(8_000, 3, 5))
         assertEquals(BreathingPhase.EXHALE, BreathingPhaseController.phaseAt(19_000, 3, 5))
     }
+
+    @Test
+    fun shortHoldKeepsTheCircleFullBeforeExhale() {
+        assertEquals(BreathingPhase.INHALE, BreathingPhaseController.phaseAt(3_999, 4, 6, 2))
+        assertEquals(BreathingPhase.HOLD, BreathingPhaseController.phaseAt(4_000, 4, 6, 2))
+        assertEquals(BreathingPhase.HOLD, BreathingPhaseController.phaseAt(5_999, 4, 6, 2))
+        assertEquals(BreathingPhase.EXHALE, BreathingPhaseController.phaseAt(6_000, 4, 6, 2))
+        assertEquals(BreathingPhase.INHALE, BreathingPhaseController.phaseAt(12_000, 4, 6, 2))
+        assertEquals(1f, BreathingPhaseController.phaseProgressAt(4_500, 4, 6, 2), 0f)
+    }
 }

@@ -251,6 +251,7 @@ def _encode_runtime_item(item: RuntimeContentItem) -> dict[str, Any]:
             "instructionText": item.instruction_text,
             "supportText": item.support_text,
             "inhaleSeconds": item.inhale_seconds,
+            "holdSeconds": item.hold_seconds,
             "exhaleSeconds": item.exhale_seconds,
             "inhaleText": item.inhale_text,
             "exhaleText": item.exhale_text,

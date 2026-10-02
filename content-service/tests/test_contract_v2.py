@@ -37,6 +37,7 @@ def test_v2_decodes_all_eight_methods_and_five_templates() -> None:
 
 def test_v2_retains_runtime_fields_and_source_separation() -> None:
     pack = contract.decode_pack(fixture("pack.v2.json"))
+    breathing = next(item for item in pack.items if isinstance(item, contract.RuntimeBreathingItem))
     wisdom = next(
         item for item in pack.items if item.method is contract.ContentMethod.EASTERN_THOUGHT
     )
@@ -49,6 +50,7 @@ def test_v2_retains_runtime_fields_and_source_separation() -> None:
     assert wisdom.source is not None
     assert wisdom.source.original_text == "应无所住，而生其心。"
     assert wisdom.source.modern_note == "不必被眼前的一个念头困住。"
+    assert breathing.hold_seconds == 2
 
 
 def test_v1_still_decodes_into_internal_runtime_model() -> None:
@@ -87,6 +89,7 @@ def test_pack_with_only_random_unsafe_items_is_rejected() -> None:
         (lambda item: item["content"].update(mainText="长" * 49), "main_text_too_long"),
         (lambda item: item["source"].update(citation=""), "incomplete_source"),
         (lambda item: item["content"].update(inhaleSeconds=2), "invalid_breathing_duration"),
+        (lambda item: item["content"].update(holdSeconds=3), "invalid_breathing_hold"),
         (lambda item: item["content"].update(cycles=13), "invalid_cycles"),
     ],
 )

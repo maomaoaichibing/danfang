@@ -33,7 +33,7 @@ def test_local_fixture_uses_schema_compatible_minimum_app_version(tmp_path: Path
     )
 
     manifest = json.loads((public_dir / "v1" / "manifest.json").read_bytes())
-    assert manifest["contentVersion"] == "2026.09.28.2"
+    assert manifest["contentVersion"] == "2026.10.02.1"
     assert manifest["minAppVersion"] == 2
 
 

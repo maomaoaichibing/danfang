@@ -148,6 +148,7 @@ class RuntimeBreathingItem(RuntimeContentItem):
     inhale_text: str
     exhale_text: str
     cycles: int
+    hold_seconds: int = 0
 
 
 @dataclass(frozen=True)
@@ -314,6 +315,7 @@ def _decode_v1_item(value: Any, index: int) -> RuntimeContentItem:
             instruction_text=support_text,
             support_text=support_text,
             inhale_seconds=inhale_seconds,
+            hold_seconds=0,
             exhale_seconds=exhale_seconds,
             inhale_text=_require_string(payload, "inhaleText", f"{path}.payload"),
             exhale_text=_require_string(payload, "exhaleText", f"{path}.payload"),
@@ -403,6 +405,7 @@ def _decode_v2_item(value: Any, index: int) -> RuntimeContentItem:
             **common,
             **text_fields,
             inhale_seconds=_require_int(content, "inhaleSeconds", f"{path}.content"),
+            hold_seconds=_optional_int(content, "holdSeconds", f"{path}.content") or 0,
             exhale_seconds=_require_int(content, "exhaleSeconds", f"{path}.content"),
             inhale_text=_require_string(content, "inhaleText", f"{path}.content"),
             exhale_text=_require_string(content, "exhaleText", f"{path}.content"),

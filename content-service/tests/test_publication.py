@@ -82,8 +82,8 @@ def test_publish_v2_uses_minimum_app_version_two(tmp_path: Path) -> None:
     )
 
     assert manifest.min_app_version == 2
-    assert manifest.content_version == "2026.09.28.2"
-    assert (releases / "2026.09.28.2.json").read_bytes() == VALID_V2_PACK.read_bytes()
+    assert manifest.content_version == "2026.10.02.1"
+    assert (releases / "2026.10.02.1.json").read_bytes() == VALID_V2_PACK.read_bytes()
     assert json.loads((public / "manifest.json").read_bytes())["minAppVersion"] == 2
 
 
