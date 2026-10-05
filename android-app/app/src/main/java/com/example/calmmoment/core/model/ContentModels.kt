@@ -40,6 +40,7 @@ enum class MomentTemplate(val wireName: String) {
     WISDOM("wisdom"),
     VIDEO_PLAYER("video_player"),
     AUDIO_PLAYER("audio_player"),
+    GUIDED_EXPERIENCE("guided_experience"),
     ;
 
     companion object {
@@ -52,12 +53,21 @@ enum class ContentFormat(val wireName: String) {
     TEXT("text"),
     VIDEO("video"),
     AUDIO("audio"),
+    EXPERIENCE("experience"),
     ;
 
     companion object {
         fun fromWireName(value: String): ContentFormat? = entries.firstOrNull { it.wireName == value }
     }
 }
+
+val V3_FORMATS: Set<ContentFormat> = setOf(
+    ContentFormat.BREATHING,
+    ContentFormat.TEXT,
+    ContentFormat.VIDEO,
+    ContentFormat.AUDIO,
+)
+val V4_FORMATS: Set<ContentFormat> = V3_FORMATS + ContentFormat.EXPERIENCE
 
 data class DailyPoolPolicy(
     val minItems: Int,

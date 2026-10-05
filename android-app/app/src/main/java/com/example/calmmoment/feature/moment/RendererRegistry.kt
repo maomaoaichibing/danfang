@@ -3,6 +3,7 @@ package com.example.calmmoment.feature.moment
 import com.example.calmmoment.core.model.BreathingItem
 import com.example.calmmoment.core.model.ContentItem
 import com.example.calmmoment.core.model.GuidedItem
+import com.example.calmmoment.core.model.ExperienceItem
 import com.example.calmmoment.core.model.MediaItem
 import com.example.calmmoment.core.model.ContentFormat
 import com.example.calmmoment.core.model.MomentTemplate
@@ -34,6 +35,7 @@ object RendererRegistry {
             MomentTemplate.BREATH_ORB -> RendererKind.UNSUPPORTED
             MomentTemplate.VIDEO_PLAYER,
             MomentTemplate.AUDIO_PLAYER,
+            MomentTemplate.GUIDED_EXPERIENCE,
             -> RendererKind.UNSUPPORTED
         }
         is MediaItem -> when {
@@ -41,6 +43,7 @@ object RendererRegistry {
             item.template == MomentTemplate.AUDIO_PLAYER && item.format == ContentFormat.AUDIO -> RendererKind.AUDIO
             else -> RendererKind.UNSUPPORTED
         }
+        is ExperienceItem -> RendererKind.UNSUPPORTED
         is UnsupportedItem -> RendererKind.UNSUPPORTED
     }
 }

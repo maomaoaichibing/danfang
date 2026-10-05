@@ -8,6 +8,7 @@ import com.example.calmmoment.core.model.ContentPack
 import com.example.calmmoment.core.model.DailyPoolPolicy
 import com.example.calmmoment.core.model.GuidedItem
 import com.example.calmmoment.core.model.MediaItem
+import com.example.calmmoment.core.model.ExperienceItem
 import java.io.File
 import java.time.LocalDate
 import org.junit.Assert.assertEquals
@@ -18,6 +19,40 @@ import org.junit.Test
 class DailyPoolGeneratorTest {
     private val date = LocalDate.of(2026, 9, 29)
     private val base = ContentDecoder.decodePack(contractFile("fixtures/pack.v3.json").readBytes())
+    private val v4 = ContentDecoder.decodePack(contractFile("fixtures/pack.v4.json").readBytes())
+
+    @Test
+    fun `v4 experience weight participates but cap keeps at most one experience`() {
+        val text = base.items.single { it.format == ContentFormat.TEXT }
+        val pack = v4.copy(items = v4.items + List(12) { clone(text, "v4-text-$it") })
+
+        repeat(200) { seed ->
+            val pool = DailyPoolGenerator.generate(pack, "v4-cap-$seed", date)
+            val selected = pool.itemIds.map { id -> pack.items.single { it.id == id } }
+            assertTrue(selected.count { it.format == ContentFormat.EXPERIENCE } <= 1)
+        }
+    }
+
+    @Test
+    fun `zero experience weight excludes experience and v3 keeps four historical keys`() {
+        val text = base.items.single { it.format == ContentFormat.TEXT }
+        val pack = v4.copy(
+            items = v4.items + List(12) { clone(text, "zero-text-$it") },
+            dailyPool = requireNotNull(v4.dailyPool).copy(
+                formatWeights = requireNotNull(v4.dailyPool).formatWeights +
+                    (ContentFormat.EXPERIENCE to 0.0),
+            ),
+        )
+        val selected = DailyPoolGenerator.generate(pack, "zero-experience", date)
+            .itemIds
+            .map { id -> pack.items.single { it.id == id } }
+
+        assertTrue(selected.none { it.format == ContentFormat.EXPERIENCE })
+        assertEquals(
+            setOf(ContentFormat.BREATHING, ContentFormat.TEXT, ContentFormat.VIDEO, ContentFormat.AUDIO),
+            base.dailyPool?.formatWeights?.keys,
+        )
+    }
 
     @Test
     fun `same input is stable while install or date changes selection`() {
@@ -199,6 +234,7 @@ class DailyPoolGeneratorTest {
         is BreathingItem -> item.copy(id = id)
         is GuidedItem -> item.copy(id = id)
         is MediaItem -> item.copy(id = id)
+        is ExperienceItem -> item.copy(id = id)
         else -> error("unsupported test item")
     }
 
@@ -206,6 +242,7 @@ class DailyPoolGeneratorTest {
         is BreathingItem -> item.copy(enabled = false)
         is GuidedItem -> item.copy(enabled = false)
         is MediaItem -> item.copy(enabled = false)
+        is ExperienceItem -> item.copy(enabled = false)
         else -> error("unsupported test item")
     }
 

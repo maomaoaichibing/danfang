@@ -5,10 +5,14 @@ import com.example.calmmoment.core.model.ContentItem
 import com.example.calmmoment.core.model.ContentFormat
 import com.example.calmmoment.core.model.ContentMethod
 import com.example.calmmoment.core.model.ContentPack
+import com.example.calmmoment.core.model.DailyPoolPolicy
+import com.example.calmmoment.core.model.ExperienceItem
 import com.example.calmmoment.core.model.MomentTemplate
 import com.example.calmmoment.core.model.MediaItem
 import com.example.calmmoment.core.model.ReflectionItem
 import com.example.calmmoment.core.model.UnsupportedItem
+import com.example.calmmoment.core.model.V3_FORMATS
+import com.example.calmmoment.core.model.V4_FORMATS
 import java.time.Instant
 import java.net.URI
 import kotlin.math.abs
@@ -70,8 +74,8 @@ object ContentValidator {
             errors += ValidationError(code, path, message)
         }
 
-        if (pack.schemaVersion !in setOf(1, 2, 3)) {
-            add("unsupported_schema", "\$pack.schemaVersion", "must be 1, 2, or 3")
+        if (pack.schemaVersion !in setOf(1, 2, 3, 4)) {
+            add("unsupported_schema", "\$pack.schemaVersion", "must be 1, 2, 3, or 4")
         }
         if (!versionPattern.matches(pack.contentVersion)) {
             add("invalid_content_version", "\$pack.contentVersion", "invalid version")
@@ -87,7 +91,12 @@ object ContentValidator {
         if (pack.schemaVersion == 3 && appVersion < 3) {
             add("incompatible_app_version", "\$appVersion", "schema 3 requires app version 3")
         }
-        if (pack.schemaVersion == 3) {
+        if (pack.schemaVersion == 4 && appVersion < 4) {
+            add("incompatible_app_version", "\$appVersion", "schema 4 requires app version 4")
+        }
+        if (pack.schemaVersion == 4) {
+            validateV4Pack(pack, now, allowedCleartextMediaHosts, allowedMediaHosts, ::add)
+        } else if (pack.schemaVersion == 3) {
             validateV3Pack(pack, now, allowedCleartextMediaHosts, allowedMediaHosts, ::add)
         } else if (pack.schemaVersion == 2) {
             validateV2Pack(pack, now, ::add)
@@ -121,6 +130,7 @@ object ContentValidator {
                 is BreathingItem -> validateBreathing(item, path, add)
                 is ReflectionItem -> validateReflection(item, path, add)
                 is MediaItem -> Unit
+                is ExperienceItem -> Unit
                 is UnsupportedItem -> Unit
             }
         }
@@ -200,22 +210,7 @@ object ContentValidator {
         if (policy == null) {
             add("missing_daily_pool", "\$pack.dailyPool", "is required")
         } else {
-            if (policy.minItems !in 3..7 || policy.maxItems !in 3..7 || policy.minItems > policy.maxItems) {
-                add("invalid_daily_pool_range", "\$pack.dailyPool", "must satisfy 3 <= min <= max <= 7")
-            }
-            if (policy.policyVersion < 1) {
-                add("invalid_policy_version", "\$pack.dailyPool.policyVersion", "must be positive")
-            }
-            if (
-                policy.formatWeights.keys != ContentFormat.entries.toSet() ||
-                policy.formatWeights.values.any { !it.isFinite() || it < 0.0 } ||
-                policy.formatWeights.values.none { it > 0.0 }
-            ) {
-                add("invalid_format_weights", "\$pack.dailyPool.formatWeights", "invalid weights")
-            }
-            if (policy.maxPerFormat.values.any { it !in 1..policy.maxItems }) {
-                add("invalid_format_cap", "\$pack.dailyPool.maxPerFormat", "invalid caps")
-            }
+            validateDailyPoolPolicy(policy, V3_FORMATS, add)
         }
         if (pack.items.isEmpty()) add("empty_pack", "\$pack.items", "must contain items")
         val seen = mutableSetOf<String>()
@@ -234,6 +229,7 @@ object ContentValidator {
                     allowedMediaHosts,
                     add,
                 )
+                is ExperienceItem -> add("unsupported_template", "$path.template", item.template.wireName)
                 else -> validateV2Item(item, path, now, add)
             }
             if (item !is UnsupportedItem && item.enabled && item.randomSafe && !item.validFrom.isAfter(now) && (item.validUntil == null || item.validUntil!!.isAfter(now))) {
@@ -241,6 +237,80 @@ object ContentValidator {
             }
         }
         if (eligible == 0) add("no_random_safe_items", "\$pack.items", "no eligible random-safe items")
+    }
+
+    private fun validateV4Pack(
+        pack: ContentPack,
+        now: Instant,
+        allowedCleartextMediaHosts: Set<String>,
+        allowedMediaHosts: Set<String>,
+        add: (String, String, String) -> Unit,
+    ) {
+        if (pack.packId.isNullOrBlank()) add("invalid_pack_id", "\$pack.packId", "must not be empty")
+        if (pack.generatedAt == null) add("invalid_generated_at", "\$pack.generatedAt", "is required")
+        val policy = pack.dailyPool
+        if (policy == null) {
+            add("missing_daily_pool", "\$pack.dailyPool", "is required")
+        } else {
+            validateDailyPoolPolicy(policy, V4_FORMATS, add)
+        }
+        if (pack.items.isEmpty()) add("empty_pack", "\$pack.items", "must contain items")
+        val seen = mutableSetOf<String>()
+        var eligible = 0
+        pack.items.forEachIndexed { index, item ->
+            val path = "\$pack.items[$index]"
+            if (!seen.add(item.id)) add("duplicate_item_id", "$path.id", item.id)
+            if (item.id.isBlank()) add("invalid_item_id", "$path.id", "must not be empty")
+            when (item) {
+                is UnsupportedItem -> add("unsupported_template", "$path.template", item.remoteType)
+                is ExperienceItem -> {
+                    if (item.validUntil != null && !item.validUntil.isAfter(now)) {
+                        add("item_expired", "$path.validUntil", "item expired")
+                    }
+                    ExperienceValidator.validate(item, path, add)
+                }
+                is MediaItem -> validateV3Media(
+                    item,
+                    path,
+                    now,
+                    allowedCleartextMediaHosts,
+                    allowedMediaHosts,
+                    add,
+                )
+                else -> validateV2Item(item, path, now, add)
+            }
+            if (
+                item !is UnsupportedItem && item.enabled && item.randomSafe &&
+                !item.validFrom.isAfter(now) &&
+                (item.validUntil == null || item.validUntil!!.isAfter(now))
+            ) {
+                eligible += 1
+            }
+        }
+        if (eligible == 0) add("no_random_safe_items", "\$pack.items", "no eligible random-safe items")
+    }
+
+    private fun validateDailyPoolPolicy(
+        policy: DailyPoolPolicy,
+        expectedFormats: Set<ContentFormat>,
+        add: (String, String, String) -> Unit,
+    ) {
+        if (policy.minItems !in 3..7 || policy.maxItems !in 3..7 || policy.minItems > policy.maxItems) {
+            add("invalid_daily_pool_range", "\$pack.dailyPool", "must satisfy 3 <= min <= max <= 7")
+        }
+        if (policy.policyVersion < 1) {
+            add("invalid_policy_version", "\$pack.dailyPool.policyVersion", "must be positive")
+        }
+        if (
+            policy.formatWeights.keys != expectedFormats ||
+            policy.formatWeights.values.any { !it.isFinite() || it < 0.0 } ||
+            policy.formatWeights.values.none { it > 0.0 }
+        ) {
+            add("invalid_format_weights", "\$pack.dailyPool.formatWeights", "invalid weights")
+        }
+        if (policy.maxPerFormat.values.any { it !in 1..policy.maxItems }) {
+            add("invalid_format_cap", "\$pack.dailyPool.maxPerFormat", "invalid caps")
+        }
     }
 
     private fun validateV3Media(
@@ -359,6 +429,7 @@ object ContentValidator {
             is BreathingItem -> validateV2Breathing(item, path, add)
             is ReflectionItem -> validateV2Guided(item, path, add)
             is MediaItem -> Unit
+            is ExperienceItem -> Unit
             is UnsupportedItem -> Unit
         }
     }

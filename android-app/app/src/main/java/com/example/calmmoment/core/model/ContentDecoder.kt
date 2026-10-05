@@ -41,10 +41,11 @@ object ContentDecoder {
             1 -> decodeV1Pack(root)
             2 -> decodeV2Pack(root)
             3 -> decodeV3Pack(root)
+            4 -> decodeV4Pack(root)
             else -> throw ContentDecodingException(
                 "unsupported_schema",
                 "\$pack.schemaVersion",
-                "must be 1, 2, or 3, received $schemaVersion",
+                "must be 1, 2, 3, or 4, received $schemaVersion",
             )
         }
     }
@@ -238,7 +239,6 @@ object ContentDecoder {
 
     private fun decodeV3Pack(root: JsonObject): ContentPack {
         val policy = root.requiredObject("dailyPool", "\$pack")
-        val rawWeights = policy.requiredObject("formatWeights", "\$pack.dailyPool")
         return ContentPack(
             schemaVersion = 3,
             contentVersion = root.requiredString("contentVersion", "\$pack"),
@@ -247,33 +247,72 @@ object ContentDecoder {
             methodWeights = MethodWeights(emptyMap()),
             packId = root.requiredString("packId", "\$pack"),
             generatedAt = root.requiredInstant("generatedAt", "\$pack"),
-            dailyPool = DailyPoolPolicy(
-                minItems = policy.requiredInt("minItems", "\$pack.dailyPool"),
-                maxItems = policy.requiredInt("maxItems", "\$pack.dailyPool"),
-                formatWeights = ContentFormat.entries.associateWith { format ->
-                    rawWeights.requiredDouble(format.wireName, "\$pack.dailyPool.formatWeights")
-                },
-                avoidSingleFormat = policy.requiredBoolean("avoidSingleFormat", "\$pack.dailyPool"),
-                policyVersion = policy.requiredInt("policyVersion", "\$pack.dailyPool"),
-                maxPerFormat = policy.optionalObject("maxPerFormat", "\$pack.dailyPool")
-                    ?.map { (wireName, rawCap) ->
-                        val format = ContentFormat.fromWireName(wireName)
-                            ?: throw ContentDecodingException(
-                                "invalid_format_cap",
-                                "\$pack.dailyPool.maxPerFormat.$wireName",
-                                "unsupported format",
-                            )
-                        val cap = (rawCap as? JsonPrimitive)?.intOrNull
-                            ?: throw ContentDecodingException(
-                                "invalid_format_cap",
-                                "\$pack.dailyPool.maxPerFormat.$wireName",
-                                "must be an integer",
-                            )
-                        format to cap
-                    }
-                    ?.toMap()
-                    .orEmpty(),
-            ),
+            dailyPool = decodeDailyPool(policy, V3_FORMATS),
+        )
+    }
+
+    private fun decodeV4Pack(root: JsonObject): ContentPack {
+        val policy = root.requiredObject("dailyPool", "\$pack")
+        val items = root.requiredArray("items", "\$pack").mapIndexed { index, element ->
+            val path = "\$pack.items[$index]"
+            val item = element as? JsonObject ?: invalidType(path, "must be an object")
+            if (item.requiredString("format", path) == ContentFormat.EXPERIENCE.wireName) {
+                ExperienceDecoder.decode(item, path)
+            } else {
+                decodeV3Item(index, element)
+            }
+        }
+        return ContentPack(
+            schemaVersion = 4,
+            contentVersion = root.requiredString("contentVersion", "\$pack"),
+            typeWeights = TypeWeights(0.0, 1.0),
+            items = items,
+            methodWeights = MethodWeights(emptyMap()),
+            packId = root.requiredString("packId", "\$pack"),
+            generatedAt = root.requiredInstant("generatedAt", "\$pack"),
+            dailyPool = decodeDailyPool(policy, V4_FORMATS),
+        )
+    }
+
+    private fun decodeDailyPool(
+        policy: JsonObject,
+        formats: Set<ContentFormat>,
+    ): DailyPoolPolicy {
+        val rawWeights = policy.requiredObject("formatWeights", "\$pack.dailyPool")
+        if (rawWeights.keys != formats.map(ContentFormat::wireName).toSet()) {
+            throw ContentDecodingException(
+                "invalid_format_weights",
+                "\$pack.dailyPool.formatWeights",
+                "must contain exactly the formats supported by this schema",
+            )
+        }
+        return DailyPoolPolicy(
+            minItems = policy.requiredInt("minItems", "\$pack.dailyPool"),
+            maxItems = policy.requiredInt("maxItems", "\$pack.dailyPool"),
+            formatWeights = formats.associateWith { format ->
+                rawWeights.requiredDouble(format.wireName, "\$pack.dailyPool.formatWeights")
+            },
+            avoidSingleFormat = policy.requiredBoolean("avoidSingleFormat", "\$pack.dailyPool"),
+            policyVersion = policy.requiredInt("policyVersion", "\$pack.dailyPool"),
+            maxPerFormat = policy.optionalObject("maxPerFormat", "\$pack.dailyPool")
+                ?.map { (wireName, rawCap) ->
+                    val format = ContentFormat.fromWireName(wireName)
+                        ?.takeIf(formats::contains)
+                        ?: throw ContentDecodingException(
+                            "invalid_format_cap",
+                            "\$pack.dailyPool.maxPerFormat.$wireName",
+                            "unsupported format",
+                        )
+                    val cap = (rawCap as? JsonPrimitive)?.intOrNull
+                        ?: throw ContentDecodingException(
+                            "invalid_format_cap",
+                            "\$pack.dailyPool.maxPerFormat.$wireName",
+                            "must be an integer",
+                        )
+                    format to cap
+                }
+                ?.toMap()
+                .orEmpty(),
         )
     }
 
@@ -283,6 +322,9 @@ object ContentDecoder {
         val formatText = item.requiredString("format", path)
         val format = ContentFormat.fromWireName(formatText)
             ?: throw ContentDecodingException("unsupported_format", "$path.format", formatText)
+        if (format == ContentFormat.EXPERIENCE) {
+            throw ContentDecodingException("unsupported_format", "$path.format", formatText)
+        }
         if (format == ContentFormat.BREATHING || format == ContentFormat.TEXT) {
             val decoded = decodeV2Item(index, element)
             if (decoded.format != format) {

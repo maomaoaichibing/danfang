@@ -19,8 +19,8 @@ object DailyPoolGenerator {
         localDate: LocalDate,
         seedSalt: String? = null,
     ): DailyPoolSnapshot {
-        val policy = requireNotNull(pack.dailyPool) { "schema v3 dailyPool is required" }
-        val packId = requireNotNull(pack.packId) { "schema v3 packId is required" }
+        val policy = requireNotNull(pack.dailyPool) { "schema v3 or v4 dailyPool is required" }
+        val packId = requireNotNull(pack.packId) { "schema v3 or v4 packId is required" }
         val seedParts = mutableListOf<Any>(installId, localDate, packId, policy.policyVersion)
         seedSalt?.let(seedParts::add)
         val random = randomFor(*seedParts.toTypedArray())
@@ -48,8 +48,8 @@ object DailyPoolGenerator {
     }
 
     fun reconcile(existing: DailyPoolSnapshot, pack: ContentPack, installId: String): DailyPoolSnapshot {
-        val policy = requireNotNull(pack.dailyPool) { "schema v3 dailyPool is required" }
-        val packId = requireNotNull(pack.packId) { "schema v3 packId is required" }
+        val policy = requireNotNull(pack.dailyPool) { "schema v3 or v4 dailyPool is required" }
+        val packId = requireNotNull(pack.packId) { "schema v3 or v4 packId is required" }
         if (existing.targetSize !in policy.minItems..policy.maxItems || existing.policyVersion != policy.policyVersion) {
             return generate(pack, installId, existing.localDate)
         }
