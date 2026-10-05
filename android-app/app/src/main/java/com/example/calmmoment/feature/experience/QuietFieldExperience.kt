@@ -27,7 +27,12 @@ internal fun QuietFieldExperienceView(
     static: Boolean,
 ) {
     val palette = PaletteRegistry.require(item.paletteId)
-    val scale = if (static) 1f else 0.96f + 0.05f * sin(elapsedMillis / 2_800f)
+    val slowLight = experience.visualPresetId == "slow-light-field"
+    val scale = if (static) 1f else if (slowLight) {
+        0.94f + 0.09f * sin(elapsedMillis / 5_600f)
+    } else {
+        0.96f + 0.05f * sin(elapsedMillis / 2_800f)
+    }
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -36,18 +41,30 @@ internal fun QuietFieldExperienceView(
             .semantics { contentDescription = "静默观察" },
         contentAlignment = Alignment.Center,
     ) {
-        Canvas(
-            Modifier
-                .size(190.dp)
-                .graphicsLayer(scaleX = scale, scaleY = scale)
-                .testTag(if (static) "quiet-field-static" else "quiet-field-active"),
-        ) {
-            drawCircle(palette.circle.copy(alpha = 0.16f), radius = size.minDimension * 0.46f)
-            drawCircle(
-                palette.accent.copy(alpha = 0.38f),
-                radius = size.minDimension * 0.28f,
-                style = Stroke(width = size.minDimension * 0.025f),
-            )
+        Box(Modifier.testTag(if (slowLight) "quiet-field-slow-light" else "quiet-field-single-ripple")) {
+            Canvas(
+                Modifier
+                    .size(if (slowLight) 220.dp else 190.dp)
+                    .graphicsLayer(scaleX = scale, scaleY = scale)
+                    .testTag(if (static) "quiet-field-static" else "quiet-field-active"),
+            ) {
+                drawCircle(
+                    palette.circle.copy(alpha = if (slowLight) 0.11f else 0.16f),
+                    radius = size.minDimension * 0.46f,
+                )
+                if (!slowLight) {
+                    drawCircle(
+                        palette.accent.copy(alpha = 0.38f),
+                        radius = size.minDimension * 0.28f,
+                        style = Stroke(width = size.minDimension * 0.025f),
+                    )
+                } else {
+                    drawCircle(
+                        palette.accent.copy(alpha = 0.08f),
+                        radius = size.minDimension * 0.32f,
+                    )
+                }
+            }
         }
     }
 }

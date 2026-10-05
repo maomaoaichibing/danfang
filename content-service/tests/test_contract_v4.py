@@ -142,6 +142,18 @@ def test_v4_rejects_non_whitelisted_runtime_ids(item_index: int, field: str, val
     assert caught.value.code == "unsupported_experience_asset"
 
 
+def test_v4_accepts_both_documented_quiet_field_presets() -> None:
+    raw = payload()
+    raw["items"][3]["experience"]["visualPresetId"] = "slow-light-field"
+
+    pack = decode_and_validate(raw)
+
+    item = pack.items[3]
+    assert isinstance(item, contract.RuntimeExperienceItem)
+    assert isinstance(item.experience, contract.QuietFieldExperience)
+    assert item.experience.visual_preset_id == "slow-light-field"
+
+
 def test_v4_requires_item_and_payload_duration_to_match() -> None:
     value = payload()
     value["items"][0]["experience"]["durationSeconds"] = 41

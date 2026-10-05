@@ -4,6 +4,7 @@ import com.example.calmmoment.core.model.ContentDecoder
 import com.example.calmmoment.core.model.ExperienceItem
 import com.example.calmmoment.core.model.HapticGroundExperience
 import com.example.calmmoment.core.model.ProgressiveTextExperience
+import com.example.calmmoment.core.model.QuietFieldExperience
 import com.example.calmmoment.core.validation.ContentValidator
 import com.example.calmmoment.core.validation.ValidationResult
 import java.io.File
@@ -50,6 +51,20 @@ class ContentValidatorV4Test {
         )
 
         assertEquals("unsupported_experience_asset", primaryCode(hostile))
+    }
+
+    @Test
+    fun `v4 accepts both documented quiet field presets`() {
+        val pack = ContentDecoder.decodePack(contractFile("fixtures/pack.v4.json").readBytes())
+        val item = pack.items[3] as ExperienceItem
+        val payload = item.experience as QuietFieldExperience
+        val slowLight = pack.copy(
+            items = pack.items.toMutableList().also {
+                it[3] = item.copy(experience = payload.copy(visualPresetId = "slow-light-field"))
+            },
+        )
+
+        assertEquals(ValidationResult.Valid, ContentValidator.validatePack(slowLight, slowLight.contentVersion, 4, now))
     }
 
     @Test

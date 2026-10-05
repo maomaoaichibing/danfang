@@ -247,6 +247,7 @@ def render_review_packet(records: Sequence[EditorialRecord]) -> bytes:
             )
         if isinstance(item, RuntimeExperienceItem):
             lines.append(f"- 体验类型：{item.experience.kind.value}")
+            lines.append(f"- 体验内容：{_experience_review_summary(item)}")
         lines.append("")
     return ("\n".join(lines).rstrip() + "\n").encode("utf-8")
 
@@ -424,6 +425,23 @@ def _encode_experience(item: RuntimeExperienceItem) -> dict[str, Any]:
     elif isinstance(experience, QuietFieldExperience):
         result["visualPresetId"] = experience.visual_preset_id
     return result
+
+
+def _experience_review_summary(item: RuntimeExperienceItem) -> str:
+    experience = item.experience
+    if isinstance(experience, (ProgressiveTextExperience, PhenomenologyProbeExperience)):
+        return " / ".join(f"{beat.at_seconds}秒 {beat.text}" for beat in experience.beats)
+    if isinstance(experience, CausalLoopExperience):
+        labels = " → ".join(node.label for node in experience.nodes)
+        return f"节点 {labels}；淡出连线 {experience.fade_edge_index}"
+    if isinstance(experience, HapticGroundExperience):
+        return (
+            f"内置触觉 {experience.pattern_id}；"
+            f"静态替代 {experience.fallback_visual_id}；需点击启动"
+        )
+    if isinstance(experience, QuietFieldExperience):
+        return f"内置视觉 {experience.visual_preset_id}；静态降级；后台停止"
+    raise AssertionError(f"unsupported experience type: {type(experience).__name__}")
 
 
 def _format_datetime(value: datetime) -> str:

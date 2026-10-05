@@ -145,6 +145,7 @@ def test_review_packet_describes_experience_kind_and_cognitive_load() -> None:
 
     assert "- 认知负荷：low" in packet
     assert "- 体验类型：progressive_text" in packet
+    assert "- 体验内容：0秒 先看见念头出现。 / 18秒 再看见它自行变化。" in packet
 
 
 def test_cli_compile_review_v4_writes_candidate_without_publication(tmp_path: Path) -> None:

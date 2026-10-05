@@ -147,6 +147,20 @@ class ExperienceMomentTest {
     }
 
     @Test
+    fun documentedQuietFieldPresetsRenderDistinctBuiltInVisuals() {
+        val currentPayload = mutableStateOf<ExperiencePayload>(quiet())
+        compose.setContent {
+            CalmMomentTheme {
+                ExperienceMoment(item(currentPayload.value), reduceMotion = true, isActive = true)
+            }
+        }
+
+        compose.onNodeWithTag("quiet-field-single-ripple").assertIsDisplayed()
+        compose.runOnIdle { currentPayload.value = QuietFieldExperience(45, "slow-light-field") }
+        compose.onNodeWithTag("quiet-field-slow-light").assertIsDisplayed()
+    }
+
+    @Test
     fun mergedTalkBackDescriptionPreservesVisibleReadingOrder() {
         compose.setContent {
             CalmMomentTheme { ExperienceMoment(item(phenomenology()), reduceMotion = true, isActive = true) }

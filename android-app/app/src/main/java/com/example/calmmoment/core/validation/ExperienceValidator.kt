@@ -8,6 +8,7 @@ import com.example.calmmoment.core.model.ProgressiveTextExperience
 import com.example.calmmoment.core.model.QuietFieldExperience
 
 object ExperienceValidator {
+    private val allowedQuietFieldPresets = setOf("single-ripple", "slow-light-field")
     private val allowedPalettes = setOf(
         "warm-paper-sage",
         "warm-paper-ink",
@@ -85,7 +86,7 @@ object ExperienceValidator {
             ) {
                 add("unsupported_experience_asset", "$path.experience", "must use built-in assets")
             }
-            is QuietFieldExperience -> if (experience.visualPresetId != "single-ripple") {
+            is QuietFieldExperience -> if (experience.visualPresetId !in allowedQuietFieldPresets) {
                 add(
                     "unsupported_experience_asset",
                     "$path.experience.visualPresetId",

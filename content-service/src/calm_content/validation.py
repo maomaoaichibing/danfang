@@ -68,7 +68,7 @@ VERSION_RE = re.compile(r"^[0-9]{4}\.[0-9]{2}\.[0-9]{2}\.[0-9]+$")
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 ALLOWED_HAPTIC_PATTERNS = {"ground-pulse-01"}
 ALLOWED_FALLBACK_VISUALS = {"soft-ground-dot"}
-ALLOWED_QUIET_FIELD_PRESETS = {"single-ripple"}
+ALLOWED_QUIET_FIELD_PRESETS = {"single-ripple", "slow-light-field"}
 
 
 def validate_manifest(manifest: Manifest) -> None:
