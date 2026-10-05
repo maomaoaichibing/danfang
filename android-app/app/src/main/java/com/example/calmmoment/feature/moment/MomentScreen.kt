@@ -21,6 +21,7 @@ import androidx.compose.ui.unit.dp
 import com.example.calmmoment.core.model.BreathingItem
 import com.example.calmmoment.core.model.ReflectionItem
 import com.example.calmmoment.core.model.MediaItem
+import com.example.calmmoment.core.model.ExperienceItem
 import com.example.calmmoment.feature.body.BodyReleaseMoment
 import com.example.calmmoment.feature.breathing.BreathingMoment
 import com.example.calmmoment.feature.grounding.SensoryFocusMoment
@@ -28,6 +29,7 @@ import com.example.calmmoment.feature.reflection.ReflectionMoment
 import com.example.calmmoment.feature.wisdom.WisdomMoment
 import com.example.calmmoment.feature.media.VideoMoment
 import com.example.calmmoment.feature.media.AudioMoment
+import com.example.calmmoment.feature.experience.ExperienceMoment
 import com.example.calmmoment.media.MediaPlaybackController
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filter
@@ -151,6 +153,11 @@ internal fun MomentPage(
             RendererKind.AUDIO -> if (mediaController != null) {
                 AudioMoment(item as MediaItem, mediaController, isActive)
             } else QuietFallback("这一刻，先停一下。音频正在准备。")
+            RendererKind.EXPERIENCE -> ExperienceMoment(
+                item = item as ExperienceItem,
+                reduceMotion = reduceMotion,
+                isActive = isActive,
+            )
             RendererKind.UNSUPPORTED -> Unit
         }
     }

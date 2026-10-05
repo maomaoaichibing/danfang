@@ -17,6 +17,7 @@ enum class RendererKind {
     WISDOM,
     VIDEO,
     AUDIO,
+    EXPERIENCE,
     UNSUPPORTED,
 }
 
@@ -43,7 +44,11 @@ object RendererRegistry {
             item.template == MomentTemplate.AUDIO_PLAYER && item.format == ContentFormat.AUDIO -> RendererKind.AUDIO
             else -> RendererKind.UNSUPPORTED
         }
-        is ExperienceItem -> RendererKind.UNSUPPORTED
+        is ExperienceItem -> if (item.template == MomentTemplate.GUIDED_EXPERIENCE) {
+            RendererKind.EXPERIENCE
+        } else {
+            RendererKind.UNSUPPORTED
+        }
         is UnsupportedItem -> RendererKind.UNSUPPORTED
     }
 }
