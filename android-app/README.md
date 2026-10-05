@@ -26,9 +26,59 @@ ANDROID_HOME="$HOME/Library/Android/sdk" ./gradlew :app:testDebugUnitTest :app:l
 
 调试 APK 输出到 `app/build/outputs/apk/debug/app-debug.apk`。应用标识 `com.example.calmmoment` 仍是调试占位符，正式发布前必须确定包名、签名与生产内容域名。
 
+### 正式逻辑侧载版
+
+`formalDelivery` 构建类型用于向非开发设备交付当前正式产品逻辑：读取正式内置内容包、使用生产内容配置和每日 3–7 条随机池，不合并 Debug 候选资源，也不能进入候选审阅模式。它沿用当前应用标识并使用 Android Debug 签名，便于直接侧载验证；它不是应用商店发布包，不能替代正式包名和发布签名。
+
+```bash
+cd android-app
+ANDROID_HOME="$HOME/Library/Android/sdk" \
+  ./gradlew :app:testFormalDeliveryUnitTest :app:lintFormalDelivery :app:assembleFormalDelivery
+```
+
+APK 输出到 `app/build/outputs/apk/formalDelivery/app-formalDelivery.apk`。
+
 ### Debug 内容审阅模式
 
-Debug 构建会加载全部 60 条内容，并按“无常、缘起、无我、执取、空性、认识论、慈悲、呼吸”的审阅顺序排列：向上滑看下一条，向下滑看上一条，首尾停止且不循环；右上角以轻量 `N / 60` 标记当前位置。此模式仅用于逐条审阅内容，Release 构建仍保持每次有意义的打开只随机呈现一件事，也没有“换一个”入口。
+Debug 构建在显式请求全部内容审阅后，会加载正式内置包：向上滑看下一条，向下滑看上一条，首尾停止且不循环；右上角以轻量 `当前位置 / 总数` 标记进度。此模式仅用于逐条审阅内容，Release 构建仍保持每次有意义的打开只随机呈现一件事，也没有“换一个”入口。
+
+内容 2.0 的 12 条候选稿使用独立 Debug 资源 `content-v2-pilot.v3.json`，不会替换正式内置包。安装 Debug APK 后可用下面的命令进入候选审阅页：
+
+```bash
+adb shell am force-stop com.example.calmmoment
+adb shell am start \
+  -n com.example.calmmoment/.MainActivity \
+  --ez reviewAllContent true \
+  --ez reviewContentV2Pilot true
+```
+
+候选模式显示 `1 / 12` 至 `12 / 12`；缺少任一显式参数时都不会加载候选包。Release 构建和携带 `localContentBaseUrl` 的本地服务联调也不能进入候选模式。
+
+### 无数据线的独立候选审阅版
+
+`pilotReview` 构建类型生成独立包名 `com.example.calmmoment.pilot`，可以与普通蛋房同时安装。点击图标“蛋房 内容2.0审阅”后会直接进入 12 条候选内容，不需要 ADB 参数，也不会访问正式随机池：
+
+```bash
+cd android-app
+ANDROID_HOME=/Users/zhangxiaohei/Library/Android/sdk \
+  ./gradlew :app:testPilotReviewUnitTest :app:lintPilotReview :app:assemblePilotReview
+```
+
+APK 输出到 `app/build/outputs/apk/pilotReview/app-pilotReview.apk`。该包使用 Android Debug 签名，只用于内容审阅，不是正式发布包。
+
+### 高认知体验独立审阅版
+
+`experienceReview` 构建类型生成独立包名 `com.example.calmmoment.experience`，可与普通蛋房及内容 2.0 审阅版同时安装。点击图标“蛋房 高认知体验审阅”后直接进入隔离的 20 条候选：10 条文字、10 条受限程序化体验，不需要 ADB 参数，也不访问正式每日随机池。
+
+```bash
+cd android-app
+ANDROID_HOME=/Users/zhangxiaohei/Library/Android/sdk \
+  ./gradlew :app:testExperienceReviewUnitTest \
+  :app:lintExperienceReview \
+  :app:assembleExperienceReview
+```
+
+APK 输出到 `app/build/outputs/apk/experienceReview/app-experienceReview.apk`。候选资产只存在于 `src/experienceReview/assets`；`formalDelivery` 与 `release` 不合并它。本包使用 Android Debug 签名，仅用于内容、节奏、无障碍与真机体验审核，不是正式发布包。
 
 若用 `MainActivity` 的 `localContentBaseUrl` intent extra 启动调试 App，它会退出静态审阅模式，直接走与正式版相同的远端 manifest、每日 3–7 条内容池和多媒体播放路径，便于验证真实 App，而不只是测试进程。
 

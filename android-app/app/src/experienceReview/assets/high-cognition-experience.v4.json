@@ -1,0 +1,704 @@
+{
+  "contentVersion": "2026.10.05.3",
+  "dailyPool": {
+    "avoidSingleFormat": true,
+    "formatWeights": {
+      "audio": 0,
+      "breathing": 0,
+      "experience": 50,
+      "text": 50,
+      "video": 0
+    },
+    "maxItems": 7,
+    "maxPerFormat": {
+      "breathing": 1,
+      "experience": 1
+    },
+    "minItems": 3,
+    "policyVersion": 3
+  },
+  "generatedAt": "2026-10-05T09:00:00Z",
+  "items": [
+    {
+      "durationSeconds": 48,
+      "enabled": true,
+      "experience": {
+        "beats": [
+          {
+            "atSeconds": 0,
+            "text": "暂不用“焦虑”或“难受”。"
+          },
+          {
+            "atSeconds": 16,
+            "text": "只观察：压力、温度、节律、位置。"
+          },
+          {
+            "atSeconds": 34,
+            "text": "标签拿走后，经验还剩下哪些可辨认部分？"
+          }
+        ],
+        "durationSeconds": 48,
+        "kind": "phenomenology_probe"
+      },
+      "format": "experience",
+      "id": "hc3-before-naming-001",
+      "intensity": "gentle",
+      "method": "emotion_labeling",
+      "presentation": {
+        "paletteId": "warm-paper-mist",
+        "visualAnchorId": "three-soft-dots"
+      },
+      "randomSafe": true,
+      "revision": 1,
+      "states": [
+        "tension",
+        "uncertainty"
+      ],
+      "template": "guided_experience",
+      "validFrom": "2026-10-05T00:00:00+09:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "只辨认哪一句在增加第二层痛苦。暂不解决第一层，也不再用这句话处罚自己。",
+        "mainText": "第一层是已经发生的痛；第二层常是“我不该痛成这样”的惩罚。",
+        "supportText": "减少第二箭，不是否认损失、症状或责任。"
+      },
+      "durationSeconds": 40,
+      "enabled": true,
+      "format": "text",
+      "id": "hc3-compassion-second-arrow-001",
+      "intensity": "gentle",
+      "method": "self_compassion",
+      "presentation": {
+        "paletteId": "warm-paper-stone",
+        "visualAnchorId": "warm-glow"
+      },
+      "randomSafe": true,
+      "revision": 1,
+      "source": {
+        "citation": "《大正新脩大藏經》T02 no.99，卷17，CBETA 行號 T02n0099_p0119c28–p0120a04。",
+        "modernNote": "现实痛苦可能仍在；练习针对的是随之增加的心受，不是要求身体或处境立即无痛。",
+        "originalText": "當於爾時，增長二受：若身受、若心受。譬如士夫身被雙毒箭，極生苦痛。",
+        "rights": "public_domain",
+        "title": "《雜阿含經》第四七〇經",
+        "url": null
+      },
+      "states": [
+        "self_criticism",
+        "tension"
+      ],
+      "template": "wisdom",
+      "validFrom": "2026-10-05T00:00:00+09:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "把当前问题各放一项：我能控制什么、能影响什么、目前只能观察什么？",
+        "mainText": "控制、影响和观察，是三种不同的关系；混在一起时，每一项都像失败。",
+        "supportText": "承认边界，是为了把行动放回有效位置。"
+      },
+      "durationSeconds": 42,
+      "enabled": true,
+      "format": "text",
+      "id": "hc3-control-influence-observe-001",
+      "intensity": "gentle",
+      "method": "cognitive_calibration",
+      "presentation": {
+        "paletteId": "warm-paper-mist",
+        "visualAnchorId": "three-soft-dots"
+      },
+      "randomSafe": true,
+      "revision": 1,
+      "source": null,
+      "states": [
+        "loss_of_control",
+        "uncertainty"
+      ],
+      "template": "reflection",
+      "validFrom": "2026-10-05T00:00:00+09:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "只辨认三个仍在起作用的条件：事件、解释、反应。哪一个最可能先改变？",
+        "mainText": "一个困境通常不是由一个原因制造，也不会只靠一个解释维持。",
+        "supportText": "条件可以被理解和干预；缘起不是宿命。"
+      },
+      "durationSeconds": 42,
+      "enabled": true,
+      "format": "text",
+      "id": "hc3-dependent-conditions-001",
+      "intensity": "gentle",
+      "method": "eastern_thought",
+      "presentation": {
+        "paletteId": "warm-paper-ink",
+        "visualAnchorId": "split-lines"
+      },
+      "randomSafe": true,
+      "revision": 1,
+      "source": {
+        "citation": "《大正新脩大藏經》T02 no.99，卷12，CBETA 行號 T02n0099_p0067a05–08。",
+        "modernNote": "现象随条件成立或止息；这支持检查条件，不支持把结果说成注定。",
+        "originalText": "此有故彼有，此生故彼生……此無故彼無，此滅故彼滅。",
+        "rights": "public_domain",
+        "title": "《雜阿含經》卷十二",
+        "url": null
+      },
+      "states": [
+        "rumination",
+        "loss_of_control"
+      ],
+      "template": "wisdom",
+      "validFrom": "2026-10-05T00:00:00+09:00",
+      "validUntil": null
+    },
+    {
+      "durationSeconds": 48,
+      "enabled": true,
+      "experience": {
+        "beats": [
+          {
+            "atSeconds": 0,
+            "text": "事实：摄像机能够记录什么？"
+          },
+          {
+            "atSeconds": 16,
+            "text": "解释：你给事实加了什么含义？"
+          },
+          {
+            "atSeconds": 32,
+            "text": "预测：哪些尚未发生，却已被当作结论？"
+          }
+        ],
+        "durationSeconds": 48,
+        "kind": "progressive_text"
+      },
+      "format": "experience",
+      "id": "hc3-fact-inference-forecast-001",
+      "intensity": "gentle",
+      "method": "cognitive_calibration",
+      "presentation": {
+        "paletteId": "warm-paper-ink",
+        "visualAnchorId": "split-lines"
+      },
+      "randomSafe": true,
+      "revision": 1,
+      "states": [
+        "rumination",
+        "uncertainty"
+      ],
+      "template": "guided_experience",
+      "validFrom": "2026-10-05T00:00:00+09:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "说出一种具体结果：如果它出现，你愿意降低当前预测的可信度。",
+        "mainText": "一个能解释所有结果的预测，也可能根本没有允许自己被现实修正。",
+        "supportText": "允许模型更新，不等于取消风险判断。"
+      },
+      "durationSeconds": 36,
+      "enabled": true,
+      "format": "text",
+      "id": "hc3-falsifiable-model-001",
+      "intensity": "gentle",
+      "method": "cognitive_calibration",
+      "presentation": {
+        "paletteId": "warm-paper-stone",
+        "visualAnchorId": "quiet-line"
+      },
+      "randomSafe": true,
+      "revision": 1,
+      "source": null,
+      "states": [
+        "rumination",
+        "uncertainty"
+      ],
+      "template": "reflection",
+      "validFrom": "2026-10-05T00:00:00+09:00",
+      "validUntil": null
+    },
+    {
+      "durationSeconds": 50,
+      "enabled": true,
+      "experience": {
+        "durationSeconds": 50,
+        "edges": [
+          {
+            "from": "event",
+            "to": "forecast"
+          },
+          {
+            "from": "forecast",
+            "to": "tension"
+          },
+          {
+            "from": "tension",
+            "to": "more"
+          },
+          {
+            "from": "more",
+            "to": "forecast"
+          }
+        ],
+        "fadeEdgeIndex": 3,
+        "kind": "causal_loop",
+        "nodes": [
+          {
+            "id": "event",
+            "label": "事件"
+          },
+          {
+            "id": "forecast",
+            "label": "预测"
+          },
+          {
+            "id": "tension",
+            "label": "身体紧张"
+          },
+          {
+            "id": "more",
+            "label": "更多预测"
+          }
+        ]
+      },
+      "format": "experience",
+      "id": "hc3-feedback-loop-001",
+      "intensity": "gentle",
+      "method": "cognitive_calibration",
+      "presentation": {
+        "paletteId": "warm-paper-stone",
+        "visualAnchorId": "split-lines"
+      },
+      "randomSafe": true,
+      "revision": 1,
+      "states": [
+        "rumination",
+        "tension"
+      ],
+      "template": "guided_experience",
+      "validFrom": "2026-10-05T00:00:00+09:00",
+      "validUntil": null
+    },
+    {
+      "durationSeconds": 58,
+      "enabled": true,
+      "experience": {
+        "beats": [
+          {
+            "atSeconds": 0,
+            "text": "现在被威胁照亮的前景是什么？"
+          },
+          {
+            "atSeconds": 20,
+            "text": "哪些背景事实仍在，却暂时没有被注意？"
+          },
+          {
+            "atSeconds": 42,
+            "text": "前景没有消失；注意场是否比它更大？"
+          }
+        ],
+        "durationSeconds": 58,
+        "kind": "phenomenology_probe"
+      },
+      "format": "experience",
+      "id": "hc3-foreground-background-001",
+      "intensity": "gentle",
+      "method": "cognitive_calibration",
+      "presentation": {
+        "paletteId": "warm-paper-stone",
+        "visualAnchorId": "small-clear-space"
+      },
+      "randomSafe": true,
+      "revision": 1,
+      "states": [
+        "loss_of_control",
+        "rumination"
+      ],
+      "template": "guided_experience",
+      "validFrom": "2026-10-05T00:00:00+09:00",
+      "validUntil": null
+    },
+    {
+      "durationSeconds": 60,
+      "enabled": true,
+      "experience": {
+        "beats": [
+          {
+            "atSeconds": 0,
+            "text": "选一个不太强烈的感觉，记住它此刻的样子。"
+          },
+          {
+            "atSeconds": 24,
+            "text": "只比较强度、位置或节律，有没有一项略微不同？"
+          },
+          {
+            "atSeconds": 46,
+            "text": "无需它消失；只确认经验是不是完全静止。"
+          }
+        ],
+        "durationSeconds": 60,
+        "kind": "phenomenology_probe"
+      },
+      "format": "experience",
+      "id": "hc3-moment-change-001",
+      "intensity": "gentle",
+      "method": "sensory_grounding",
+      "presentation": {
+        "paletteId": "warm-paper-ink",
+        "visualAnchorId": "quiet-line"
+      },
+      "randomSafe": true,
+      "revision": 1,
+      "states": [
+        "tension",
+        "fatigue"
+      ],
+      "template": "guided_experience",
+      "validFrom": "2026-10-05T00:00:00+09:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "让当前念头完整出现一次；不要反驳，只留意它下一刻是否仍以完全相同的形式存在。",
+        "mainText": "念头可以被听见，而不必被授予永久居所。",
+        "supportText": "不住不是压抑，也不是停止判断。"
+      },
+      "durationSeconds": 38,
+      "enabled": true,
+      "format": "text",
+      "id": "hc3-nonabiding-thought-001",
+      "intensity": "gentle",
+      "method": "eastern_thought",
+      "presentation": {
+        "paletteId": "warm-paper-sage",
+        "visualAnchorId": "soft-ripple"
+      },
+      "randomSafe": true,
+      "revision": 1,
+      "source": {
+        "citation": "《大正新脩大藏經》T08 no.235，CBETA 行號 T08n0235_p0749c20–22。",
+        "modernNote": "心仍然生起并回应，只是不把所缘对象固定为必须停驻的唯一立场。",
+        "originalText": "應無所住而生其心。",
+        "rights": "public_domain",
+        "title": "《金剛般若波羅蜜經》",
+        "url": null
+      },
+      "states": [
+        "rumination",
+        "tension"
+      ],
+      "template": "wisdom",
+      "validFrom": "2026-10-05T00:00:00+09:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "把此刻的“我”暂分为身体反应、旧记忆、未来预测和下一步行动。只看它们是否相同。",
+        "mainText": "“我就是这样”常把许多过程压成一个结论。",
+        "supportText": "分析构成，不是否认你的连续性与责任。"
+      },
+      "durationSeconds": 44,
+      "enabled": true,
+      "format": "text",
+      "id": "hc3-nonself-process-001",
+      "intensity": "gentle",
+      "method": "eastern_thought",
+      "presentation": {
+        "paletteId": "warm-paper-mist",
+        "visualAnchorId": "quiet-line"
+      },
+      "randomSafe": true,
+      "revision": 1,
+      "source": {
+        "citation": "《大正新脩大藏經》T02 no.99，卷13，CBETA 行號 T02n0099_p0087a18–24。",
+        "modernNote": "经验的各个成分会生灭，不能把任何一个暂时成分直接等同为完整而固定的自我。",
+        "originalText": "眼非我……眼觸因緣生受，內覺若苦、若樂、不苦不樂，彼亦觀察非我。",
+        "rights": "public_domain",
+        "title": "《雜阿含經》卷十三",
+        "url": null
+      },
+      "states": [
+        "self_criticism",
+        "rumination"
+      ],
+      "template": "wisdom",
+      "validFrom": "2026-10-05T00:00:00+09:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "只改一个语法：把它说成“焦虑正在发生，而我正在决定下一步”。",
+        "mainText": "“我是焦虑的”把一次正在发生的过程写成了身份。",
+        "supportText": "拉开一点距离，不取消感受与责任。"
+      },
+      "durationSeconds": 34,
+      "enabled": true,
+      "format": "text",
+      "id": "hc3-observer-language-001",
+      "intensity": "gentle",
+      "method": "emotion_labeling",
+      "presentation": {
+        "paletteId": "warm-paper-ink",
+        "visualAnchorId": "small-clear-space"
+      },
+      "randomSafe": true,
+      "revision": 1,
+      "source": null,
+      "states": [
+        "self_criticism",
+        "rumination"
+      ],
+      "template": "reflection",
+      "validFrom": "2026-10-05T00:00:00+09:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "确认这件事是否可逆；若可逆，只设计下一次能带回信息的小动作。",
+        "mainText": "许多决定被焦虑包装成一次性定局，其实可以先做一个保留撤回权的试探。",
+        "supportText": "不可逆或高风险决定，不用这个练习简化。"
+      },
+      "durationSeconds": 38,
+      "enabled": true,
+      "format": "text",
+      "id": "hc3-reversible-decision-001",
+      "intensity": "gentle",
+      "method": "micro_action_connection",
+      "presentation": {
+        "paletteId": "warm-paper-sage",
+        "visualAnchorId": "quiet-line"
+      },
+      "randomSafe": true,
+      "revision": 1,
+      "source": null,
+      "states": [
+        "uncertainty",
+        "loss_of_control"
+      ],
+      "template": "reflection",
+      "validFrom": "2026-10-05T00:00:00+09:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "回看一次最近的担忧：实际结果让原先的概率上升、下降，还是不变？",
+        "mainText": "如果坏结果算证据，坏结果没有发生也应当进入模型——即使权重较小。",
+        "supportText": "证据更新不是“以后一定安全”。"
+      },
+      "durationSeconds": 39,
+      "enabled": true,
+      "format": "text",
+      "id": "hc3-safety-evidence-update-001",
+      "intensity": "gentle",
+      "method": "cognitive_calibration",
+      "presentation": {
+        "paletteId": "warm-paper-mist",
+        "visualAnchorId": "small-clear-space"
+      },
+      "randomSafe": true,
+      "revision": 1,
+      "source": null,
+      "states": [
+        "rumination",
+        "tension"
+      ],
+      "template": "reflection",
+      "validFrom": "2026-10-05T00:00:00+09:00",
+      "validUntil": null
+    },
+    {
+      "durationSeconds": 54,
+      "enabled": true,
+      "experience": {
+        "beats": [
+          {
+            "atSeconds": 0,
+            "text": "不解释，只找这一感觉最明显的位置。"
+          },
+          {
+            "atSeconds": 18,
+            "text": "它的边界是清楚的、模糊的，还是断续的？"
+          },
+          {
+            "atSeconds": 38,
+            "text": "十秒后，边界仍完全相同吗？"
+          }
+        ],
+        "durationSeconds": 54,
+        "kind": "phenomenology_probe"
+      },
+      "format": "experience",
+      "id": "hc3-sensation-boundary-001",
+      "intensity": "gentle",
+      "method": "sensory_grounding",
+      "presentation": {
+        "paletteId": "warm-paper-sage",
+        "visualAnchorId": "soft-ripple"
+      },
+      "randomSafe": true,
+      "revision": 1,
+      "states": [
+        "tension"
+      ],
+      "template": "guided_experience",
+      "validFrom": "2026-10-05T00:00:00+09:00",
+      "validUntil": null
+    },
+    {
+      "durationSeconds": 54,
+      "enabled": true,
+      "experience": {
+        "beats": [
+          {
+            "atSeconds": 0,
+            "text": "用今天的尺度：什么必须处理？"
+          },
+          {
+            "atSeconds": 18,
+            "text": "用三个月的尺度：什么仍会重要？"
+          },
+          {
+            "atSeconds": 36,
+            "text": "用三年的尺度：你会怎样描述这段时期，而不是这一个瞬间？"
+          }
+        ],
+        "durationSeconds": 54,
+        "kind": "progressive_text"
+      },
+      "format": "experience",
+      "id": "hc3-temporal-distance-001",
+      "intensity": "gentle",
+      "method": "cognitive_calibration",
+      "presentation": {
+        "paletteId": "warm-paper-sage",
+        "visualAnchorId": "quiet-line"
+      },
+      "randomSafe": true,
+      "revision": 1,
+      "states": [
+        "loss_of_control",
+        "uncertainty"
+      ],
+      "template": "guided_experience",
+      "validFrom": "2026-10-05T00:00:00+09:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "instructionText": "先写下眼前要处理的事实；再删去其中把一次处境写成永久属性的词。",
+        "mainText": "处境需要被认真处理，不等于它已经成为你或世界的固定本质。",
+        "supportText": "现实责任仍成立；被松开的只是本质化。"
+      },
+      "durationSeconds": 45,
+      "enabled": true,
+      "format": "text",
+      "id": "hc3-two-truths-action-001",
+      "intensity": "gentle",
+      "method": "eastern_thought",
+      "presentation": {
+        "paletteId": "warm-paper-stone",
+        "visualAnchorId": "small-clear-space"
+      },
+      "randomSafe": true,
+      "revision": 1,
+      "source": {
+        "citation": "《大正新脩大藏經》T30 no.1564，卷4，CBETA 行號 T30n1564_p0032c16–19。",
+        "modernNote": "二谛不能被用来跳过世俗层面的因果与行动；它同时拒绝把暂时处境当作固定自性。",
+        "originalText": "諸佛依二諦，為眾生說法：一以世俗諦，二第一義諦。",
+        "rights": "public_domain",
+        "title": "《中論》卷四〈觀四諦品第二十四〉",
+        "url": null
+      },
+      "states": [
+        "uncertainty",
+        "loss_of_control"
+      ],
+      "template": "wisdom",
+      "validFrom": "2026-10-05T00:00:00+09:00",
+      "validUntil": null
+    },
+    {
+      "durationSeconds": 30,
+      "enabled": true,
+      "experience": {
+        "durationSeconds": 30,
+        "fallbackVisualId": "soft-ground-dot",
+        "kind": "haptic_ground",
+        "patternId": "ground-pulse-01"
+      },
+      "format": "experience",
+      "id": "xp3-haptic-ground-001",
+      "intensity": "gentle",
+      "method": "sensory_grounding",
+      "presentation": {
+        "paletteId": "warm-paper-sage",
+        "visualAnchorId": "three-soft-dots"
+      },
+      "randomSafe": true,
+      "revision": 1,
+      "states": [
+        "tension",
+        "loss_of_control"
+      ],
+      "template": "guided_experience",
+      "validFrom": "2026-10-05T00:00:00+09:00",
+      "validUntil": null
+    },
+    {
+      "durationSeconds": 45,
+      "enabled": true,
+      "experience": {
+        "durationSeconds": 45,
+        "kind": "quiet_field",
+        "visualPresetId": "slow-light-field"
+      },
+      "format": "experience",
+      "id": "xp3-quiet-field-001",
+      "intensity": "gentle",
+      "method": "sensory_grounding",
+      "presentation": {
+        "paletteId": "warm-paper-stone",
+        "visualAnchorId": "warm-glow"
+      },
+      "randomSafe": true,
+      "revision": 1,
+      "states": [
+        "fatigue",
+        "uncertainty"
+      ],
+      "template": "guided_experience",
+      "validFrom": "2026-10-05T00:00:00+09:00",
+      "validUntil": null
+    },
+    {
+      "durationSeconds": 36,
+      "enabled": true,
+      "experience": {
+        "durationSeconds": 36,
+        "kind": "quiet_field",
+        "visualPresetId": "single-ripple"
+      },
+      "format": "experience",
+      "id": "xp3-ripple-decay-001",
+      "intensity": "gentle",
+      "method": "sensory_grounding",
+      "presentation": {
+        "paletteId": "warm-paper-mist",
+        "visualAnchorId": "soft-ripple"
+      },
+      "randomSafe": true,
+      "revision": 1,
+      "states": [
+        "rumination",
+        "tension"
+      ],
+      "template": "guided_experience",
+      "validFrom": "2026-10-05T00:00:00+09:00",
+      "validUntil": null
+    }
+  ],
+  "packId": "danfang-high-cognition-experience-review",
+  "schemaVersion": 4
+}

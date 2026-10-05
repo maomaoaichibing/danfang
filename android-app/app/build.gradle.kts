@@ -25,16 +25,52 @@ android {
         applicationId = "com.example.calmmoment"
         minSdk = 26
         targetSdk = 36
-        versionCode = 3
-        versionName = "0.3.0"
+        versionCode = 4
+        versionName = "0.4.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField("String", "DANFANG_CONTENT_MANIFEST_URL", danfangContentManifestUrl.get().asBuildConfigString())
         buildConfigField("String", "DANFANG_CONTENT_HOSTS", danfangContentHosts.get().asBuildConfigString())
         buildConfigField("String", "DANFANG_MEDIA_HOSTS", danfangMediaHosts.get().asBuildConfigString())
+        buildConfigField("String", "DANFANG_DEFAULT_REVIEW_ASSET", "".asBuildConfigString())
+    }
+
+    buildTypes {
+        create("formalDelivery") {
+            initWith(getByName("release"))
+            signingConfig = signingConfigs.getByName("debug")
+            matchingFallbacks += listOf("release")
+            buildConfigField("String", "DANFANG_DEFAULT_REVIEW_ASSET", "".asBuildConfigString())
+        }
+        create("pilotReview") {
+            initWith(getByName("debug"))
+            applicationIdSuffix = ".pilot"
+            versionNameSuffix = "-content-v2-pilot"
+            matchingFallbacks += listOf("debug")
+            buildConfigField(
+                "String",
+                "DANFANG_DEFAULT_REVIEW_ASSET",
+                "content-v2-pilot.v3.json".asBuildConfigString(),
+            )
+            resValue("string", "app_name", "蛋房 内容2.0审阅")
+        }
+        create("experienceReview") {
+            initWith(getByName("debug"))
+            applicationIdSuffix = ".experience"
+            versionNameSuffix = "-high-cognition-review"
+            matchingFallbacks += listOf("debug")
+            buildConfigField(
+                "String",
+                "DANFANG_DEFAULT_REVIEW_ASSET",
+                "high-cognition-experience.v4.json".asBuildConfigString(),
+            )
+            resValue("string", "app_name", "蛋房 高认知体验审阅")
+        }
     }
 
     sourceSets {
         getByName("main").assets.srcDir("../../contracts/bundled")
+        getByName("pilotReview").assets.srcDir("src/debug/assets")
+        getByName("experienceReview").assets.srcDir("src/experienceReview/assets")
     }
 
     compileOptions {

@@ -34,13 +34,16 @@ class MainActivity : ComponentActivity() {
             }.onFailure { Log.e("LocalContent", "Invalid localContentBaseUrl", it) }.getOrNull()
         }
     }
-    private val showDebugReview by lazy {
-        LaunchModePolicy.showAllContentReview(
+    private val debugReviewAssetName by lazy {
+        LaunchModePolicy.reviewAssetName(
             isDebugBuild = BuildConfig.DEBUG,
             reviewAllContentRequested = intent.getBooleanExtra("reviewAllContent", false),
             hasLocalContentConfig = localContentConfig != null,
+            contentV2PilotRequested = intent.getBooleanExtra("reviewContentV2Pilot", false),
+            defaultReviewAssetName = BuildConfig.DANFANG_DEFAULT_REVIEW_ASSET,
         )
     }
+    private val showDebugReview by lazy { debugReviewAssetName != null }
     private val graph by lazy {
         AppGraph.get(
             applicationContext,
@@ -51,7 +54,7 @@ class MainActivity : ComponentActivity() {
     private val animationScaleState by lazy { AnimationScaleState(::animationScale) }
     private val debugReviewItems by lazy {
         runCatching {
-            assets.open("initial-pack.v3.json").use { stream ->
+            assets.open(requireNotNull(debugReviewAssetName)).use { stream ->
                 ContentDecoder.decodePack(stream.readBytes()).items
             }
         }.onFailure { error ->
