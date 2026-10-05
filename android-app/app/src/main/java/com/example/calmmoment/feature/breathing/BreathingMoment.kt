@@ -110,16 +110,30 @@ fun BreathingMoment(
         }
         val verticalPadding = if (compact) 12.dp else 40.dp
         val circleGap = if (compact) 14.dp else 30.dp
+        val supportGap = if (compact) 6.dp else 14.dp
         val phaseStyle = if (compact) {
             MaterialTheme.typography.titleLarge.copy(fontSize = 20.sp, lineHeight = 28.sp)
         } else {
             MaterialTheme.typography.displaySmall
+        }
+        val supportStyle = if (compact) {
+            MaterialTheme.typography.labelLarge.copy(fontSize = 13.sp, lineHeight = 18.sp)
+        } else {
+            MaterialTheme.typography.bodyMedium
         }
         Column(
             modifier = Modifier.padding(horizontal = 24.dp, vertical = verticalPadding),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
         ) {
+            Text(
+                text = item.mainText,
+                color = palette.primaryText,
+                style = supportStyle,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.testTag("breathing-main"),
+            )
+            Spacer(Modifier.height(if (compact) 8.dp else 18.dp))
             Box(
                 modifier = Modifier
                     .size(circleContainerSize)
@@ -155,6 +169,22 @@ fun BreathingMoment(
                 style = phaseStyle,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.testTag("breathing-phase"),
+            )
+            Spacer(Modifier.height(supportGap))
+            Text(
+                text = item.instructionText,
+                color = palette.secondaryText,
+                style = supportStyle,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.testTag("breathing-instruction"),
+            )
+            Spacer(Modifier.height(supportGap))
+            Text(
+                text = item.supportText,
+                color = palette.secondaryText,
+                style = supportStyle,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.testTag("breathing-support"),
             )
         }
     }

@@ -25,7 +25,7 @@
 | Android JVM | 五个变体各 145 tests，0 failure | debug、pilotReview、experienceReview、formalDelivery、release 均可运行单元合同；候选专属断言只在 experienceReview 执行 | Compose 在物理设备上的实际表现 |
 | Android Lint | 四个被要求的变体均 0 issue | Debug、pilotReview、experienceReview、formalDelivery 静态检查通过 | 商店审核 |
 | 静态 APK | 通过 | 包名、标签、版本、签名、资产数量与内容分布符合审阅版要求 | 安装、启动、滑动、触觉与大字体体验 |
-| 连接设备 | 仅识别 | `TAS-AN00`，Android 12，API 31 在线 | 未安装、未运行 connected tests、未做人工验收 |
+| 连接设备 | 部分通过 | `TAS-AN00`，Android 12，API 31 已安装并启动上一构建的审阅 APK，文字内容 `10 / 20` 正常渲染 | 最新呼吸恢复构建未安装；呼吸、滑动、触觉、大字体与 TalkBack 未做真机验收 |
 | 云端 | 未执行 | 无 | COS 上传、服务端下发、生产 manifest 更新与手机公网拉取 |
 | 正式发布 | 未执行 | 正式 v3 未改变 | 候选晋升、生产激活、商店签名、审核与发布 |
 
@@ -81,7 +81,7 @@ versionName    0.4.0-high-cognition-review
 minSdk         26
 targetSdk      36
 size           20,107,577 bytes
-SHA-256        79c1fe845dab0daa41038a786d71c823b86ea11cf788f435eae728fc7b065016
+SHA-256        a0d7beeffe2e62971ccac2d40c71a9bcd45348ffc26205433adefdaebd6b81ef
 signature      APK Signature Scheme v2, Android Debug, 1 signer
 ```
 
@@ -106,6 +106,16 @@ APK 资产检查：
 
 该值与实施前基线一致。候选没有进入 `main`、formalDelivery 或 release 资产，也没有上传云端。
 
+## 2026-10-06 呼吸体验恢复补充验证
+
+- 恢复旧版“主句—正圆呼吸引导—阶段文字—说明—安全提示”层次；仍只显示“吸气 / 屏息 / 呼气”，不显示秒数。
+- 保留多种呼吸模型、翻页预加载时的圆圈比例、防闪、离页暂停和后台暂停。
+- 模拟器 TDD：新断言先稳定失败于 `breathing-main` 缺失；实现后单项通过，随后 `BreathingMomentTest` 7 项全部通过。
+- Android 五个变体 JVM 测试均为 145 项、0 failure；Debug、experienceReview、formalDelivery Lint 与两个 APK 构建通过。
+- 当前 formalDelivery APK：`d6339ac965ae39497a392ef053fc2f6a573c10edfbc88623ff8a4b07f77d08f0`，16,226,279 bytes，包名 `com.example.calmmoment`，版本 `0.4.0`。
+- 当前 experienceReview APK：`a0d7beeffe2e62971ccac2d40c71a9bcd45348ffc26205433adefdaebd6b81ef`，20,107,577 bytes。
+- 真机已安装并启动的是本次呼吸恢复之前的 experienceReview 构建；最新两个 APK 均未覆盖安装，因此不能宣称呼吸真机体验已通过。
+
 ## 人工审核清单
 
 在任何候选晋升前，仍需逐条完成：
@@ -116,4 +126,4 @@ APK 资产检查：
 4. 真机检查渐显节奏、两种静默视觉、触觉启动/停止、后台停止、大字体、TalkBack 与降低动态；
 5. 只为明确通过的子集补齐具名审核证据，并另行确认是否晋升正式池。
 
-本阶段明确停止在 APK 与审核材料交接之前：没有安装到设备、没有云端上传、没有 manifest 更新、没有正式内容晋升、没有商店发布。
+本阶段没有安装最新呼吸恢复构建、没有云端上传、没有 manifest 更新、没有正式内容晋升、没有商店发布。

@@ -32,7 +32,7 @@ class BreathingMomentTest {
     val composeRule = createComposeRule()
 
     @Test
-    fun rendersOnlyOneCircleAndTheCurrentPhaseCue() {
+    fun restoresTheGuidanceHierarchyAroundOneCircleAndTheCurrentPhaseCue() {
         composeRule.mainClock.autoAdvance = false
         composeRule.setContent {
             CalmMomentTheme { BreathingMoment(item = item(), reduceMotion = false) }
@@ -45,9 +45,12 @@ class BreathingMomentTest {
         composeRule.onNodeWithTag("breathing-practice")
             .assertContentDescriptionEquals("呼吸练习")
         composeRule.onNodeWithTag("breathing-circle-animated").assertExists()
-        composeRule.onAllNodesWithText("先把这一口气放慢。").assertCountEquals(0)
-        composeRule.onAllNodesWithText("跟着圆圈，舒服地呼吸。").assertCountEquals(0)
-        composeRule.onAllNodesWithText("如果不舒服，就停下，回到自然呼吸。").assertCountEquals(0)
+        composeRule.onNodeWithTag("breathing-main").assertIsDisplayed()
+        composeRule.onNodeWithText("先把这一口气放慢。").assertIsDisplayed()
+        composeRule.onNodeWithTag("breathing-instruction").assertIsDisplayed()
+        composeRule.onNodeWithText("跟着圆圈，舒服地呼吸。").assertIsDisplayed()
+        composeRule.onNodeWithTag("breathing-support").assertIsDisplayed()
+        composeRule.onNodeWithText("如果不舒服，就停下，回到自然呼吸。").assertIsDisplayed()
         listOf("完成", "得分", "进度").forEach { label ->
             composeRule.onAllNodesWithText(label, substring = true).assertCountEquals(0)
         }
