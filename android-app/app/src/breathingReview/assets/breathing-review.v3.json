@@ -1,0 +1,338 @@
+{
+  "contentVersion": "2026.10.03.1",
+  "dailyPool": {
+    "avoidSingleFormat": true,
+    "formatWeights": {
+      "audio": 0,
+      "breathing": 100,
+      "text": 0,
+      "video": 0
+    },
+    "maxItems": 7,
+    "maxPerFormat": {
+      "breathing": 1
+    },
+    "minItems": 3,
+    "policyVersion": 2
+  },
+  "generatedAt": "2026-10-03T07:00:00+09:00",
+  "items": [
+    {
+      "content": {
+        "cycles": 4,
+        "exhaleSeconds": 6,
+        "exhaleText": "呼气",
+        "holdSeconds": 0,
+        "inhaleSeconds": 4,
+        "inhaleText": "吸气",
+        "instructionText": "跟着圆形的变化呼吸。",
+        "mainText": "不用把自己调好，先让这一口气走完。",
+        "supportText": "不舒服就停下，回到自然呼吸。"
+      },
+      "durationSeconds": 40,
+      "enabled": true,
+      "format": "breathing",
+      "id": "breathing-001",
+      "intensity": "gentle",
+      "method": "breathing",
+      "presentation": {
+        "paletteId": "warm-paper-sage",
+        "visualAnchorId": "breath-orb"
+      },
+      "randomSafe": true,
+      "revision": 2,
+      "states": [
+        "tension"
+      ],
+      "template": "breath_orb",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "cycles": 5,
+        "exhaleSeconds": 5,
+        "exhaleText": "呼气",
+        "holdSeconds": 0,
+        "inhaleSeconds": 3,
+        "inhaleText": "吸气",
+        "instructionText": "跟着圆形的变化呼吸。",
+        "mainText": "先不追赶，跟着圆慢一点。",
+        "supportText": "按舒服的幅度呼吸，不用吸得更深。"
+      },
+      "durationSeconds": 40,
+      "enabled": true,
+      "format": "breathing",
+      "id": "breathing-002",
+      "intensity": "gentle",
+      "method": "breathing",
+      "presentation": {
+        "paletteId": "warm-paper-mist",
+        "visualAnchorId": "breath-orb"
+      },
+      "randomSafe": true,
+      "revision": 2,
+      "states": [
+        "rumination",
+        "tension"
+      ],
+      "template": "breath_orb",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "cycles": 5,
+        "exhaleSeconds": 5,
+        "exhaleText": "呼气",
+        "holdSeconds": 1,
+        "inhaleSeconds": 4,
+        "inhaleText": "吸气",
+        "instructionText": "跟着圆形的变化呼吸。",
+        "mainText": "让呼气比吸气多一点时间。",
+        "supportText": "不用勉强；任何不舒服都可以停下。"
+      },
+      "durationSeconds": 50,
+      "enabled": true,
+      "format": "breathing",
+      "id": "breathing-003",
+      "intensity": "gentle",
+      "method": "breathing",
+      "presentation": {
+        "paletteId": "warm-paper-sage",
+        "visualAnchorId": "breath-orb"
+      },
+      "randomSafe": true,
+      "revision": 2,
+      "states": [
+        "loss_of_control"
+      ],
+      "template": "breath_orb",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "cycles": 4,
+        "exhaleSeconds": 6,
+        "exhaleText": "呼气",
+        "holdSeconds": 2,
+        "inhaleSeconds": 4,
+        "inhaleText": "吸气",
+        "instructionText": "跟着圆形的变化呼吸。",
+        "mainText": "只照顾眼前这一轮呼吸。",
+        "supportText": "如果节奏不合适，就回到自然呼吸。"
+      },
+      "durationSeconds": 48,
+      "enabled": true,
+      "format": "breathing",
+      "id": "breathing-004",
+      "intensity": "gentle",
+      "method": "breathing",
+      "presentation": {
+        "paletteId": "warm-paper-ink",
+        "visualAnchorId": "breath-orb"
+      },
+      "randomSafe": true,
+      "revision": 2,
+      "states": [
+        "uncertainty"
+      ],
+      "template": "breath_orb",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "cycles": 4,
+        "exhaleSeconds": 6,
+        "exhaleText": "呼气",
+        "holdSeconds": 1,
+        "inhaleSeconds": 3,
+        "inhaleText": "吸气",
+        "instructionText": "跟着圆形的变化呼吸。",
+        "mainText": "圆在变小，你也可以少用一点力。",
+        "supportText": "呼吸不用做对；不舒服就停下。"
+      },
+      "durationSeconds": 40,
+      "enabled": true,
+      "format": "breathing",
+      "id": "breathing-005",
+      "intensity": "gentle",
+      "method": "breathing",
+      "presentation": {
+        "paletteId": "warm-paper-sage",
+        "visualAnchorId": "breath-orb"
+      },
+      "randomSafe": true,
+      "revision": 2,
+      "states": [
+        "self_criticism",
+        "tension"
+      ],
+      "template": "breath_orb",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "cycles": 4,
+        "exhaleSeconds": 6,
+        "exhaleText": "呼气",
+        "holdSeconds": 0,
+        "inhaleSeconds": 4,
+        "inhaleText": "吸气",
+        "instructionText": "跟着圆形的变化呼吸。",
+        "mainText": "不求深，只求舒服地来回。",
+        "supportText": "疲惫时不用勉强，保持自然呼吸也可以。"
+      },
+      "durationSeconds": 40,
+      "enabled": true,
+      "format": "breathing",
+      "id": "breathing-006",
+      "intensity": "gentle",
+      "method": "breathing",
+      "presentation": {
+        "paletteId": "warm-paper-stone",
+        "visualAnchorId": "breath-orb"
+      },
+      "randomSafe": true,
+      "revision": 2,
+      "states": [
+        "fatigue"
+      ],
+      "template": "breath_orb",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "cycles": 4,
+        "exhaleSeconds": 7,
+        "exhaleText": "呼气",
+        "holdSeconds": 0,
+        "inhaleSeconds": 5,
+        "inhaleText": "吸气",
+        "instructionText": "跟着圆形的变化呼吸。",
+        "mainText": "把注意力交给这一呼一吸。",
+        "supportText": "按舒服的速度来；不适时立即停止。"
+      },
+      "durationSeconds": 48,
+      "enabled": true,
+      "format": "breathing",
+      "id": "breathing-007",
+      "intensity": "gentle",
+      "method": "breathing",
+      "presentation": {
+        "paletteId": "warm-paper-sage",
+        "visualAnchorId": "breath-orb"
+      },
+      "randomSafe": true,
+      "revision": 2,
+      "states": [
+        "loneliness",
+        "tension"
+      ],
+      "template": "breath_orb",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "cycles": 5,
+        "exhaleSeconds": 5,
+        "exhaleText": "呼气",
+        "holdSeconds": 0,
+        "inhaleSeconds": 3,
+        "inhaleText": "吸气",
+        "instructionText": "跟着圆形的变化呼吸。",
+        "mainText": "这一刻，只让气息经过。",
+        "supportText": "不用控制得很准；不舒服就回到自然呼吸。"
+      },
+      "durationSeconds": 40,
+      "enabled": true,
+      "format": "breathing",
+      "id": "breathing-008",
+      "intensity": "gentle",
+      "method": "breathing",
+      "presentation": {
+        "paletteId": "warm-paper-mist",
+        "visualAnchorId": "breath-orb"
+      },
+      "randomSafe": true,
+      "revision": 2,
+      "states": [
+        "rumination"
+      ],
+      "template": "breath_orb",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "cycles": 4,
+        "exhaleSeconds": 7,
+        "exhaleText": "呼气",
+        "holdSeconds": 2,
+        "inhaleSeconds": 4,
+        "inhaleText": "吸气",
+        "instructionText": "跟着圆形的变化呼吸。",
+        "mainText": "不用马上平静，先慢一口。",
+        "supportText": "若有头晕或不舒服，请停下并自然呼吸。"
+      },
+      "durationSeconds": 52,
+      "enabled": true,
+      "format": "breathing",
+      "id": "breathing-009",
+      "intensity": "gentle",
+      "method": "breathing",
+      "presentation": {
+        "paletteId": "warm-paper-ink",
+        "visualAnchorId": "breath-orb"
+      },
+      "randomSafe": true,
+      "revision": 2,
+      "states": [
+        "uncertainty",
+        "loss_of_control"
+      ],
+      "template": "breath_orb",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    },
+    {
+      "content": {
+        "cycles": 5,
+        "exhaleSeconds": 6,
+        "exhaleText": "呼气",
+        "holdSeconds": 1,
+        "inhaleSeconds": 4,
+        "inhaleText": "吸气",
+        "instructionText": "跟着圆形的变化呼吸。",
+        "mainText": "给身体一段不赶时间的呼吸。",
+        "supportText": "按舒服的程度来；不舒服就停下。"
+      },
+      "durationSeconds": 55,
+      "enabled": true,
+      "format": "breathing",
+      "id": "breathing-010",
+      "intensity": "gentle",
+      "method": "breathing",
+      "presentation": {
+        "paletteId": "warm-paper-stone",
+        "visualAnchorId": "breath-orb"
+      },
+      "randomSafe": true,
+      "revision": 2,
+      "states": [
+        "fatigue",
+        "self_criticism"
+      ],
+      "template": "breath_orb",
+      "validFrom": "2026-09-28T00:00:00+08:00",
+      "validUntil": null
+    }
+  ],
+  "packId": "danfang-breathing-review",
+  "schemaVersion": 3
+}
