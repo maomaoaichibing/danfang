@@ -11,6 +11,7 @@ class EditorialStatus(str, Enum):
     DRAFT = "draft"
     EDITORIAL_REVIEW = "editorial_review"
     SAFETY_REVIEW = "safety_review"
+    SOURCE_REVIEW = "source_review"
     READY = "ready"
     PUBLISHED = "published"
     WITHDRAWN = "withdrawn"
@@ -33,6 +34,7 @@ class EditorialRecord:
     method_rationale: str
     risk_notes: tuple[str, ...]
     review_evidence: ReviewEvidence
+    cognitive_load: str | None = None
 
 
 def validate_editorial(record: EditorialRecord) -> ContractError | None:

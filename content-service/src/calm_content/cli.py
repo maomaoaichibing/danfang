@@ -9,7 +9,13 @@ from pathlib import Path
 import sys
 from typing import Sequence
 
-from .compiler import DEFAULT_METHOD_WEIGHTS, compile_ready, load_editorial_files, render_review_packet
+from .compiler import (
+    DEFAULT_METHOD_WEIGHTS,
+    compile_ready,
+    compile_review_v4,
+    load_editorial_files,
+    render_review_packet,
+)
 from .contract import ContentMethod, ContractError, decode_pack
 from .cos_media import (
     MediaUploadError,
@@ -54,6 +60,16 @@ def build_parser() -> argparse.ArgumentParser:
     compile_command.add_argument("source_dir", type=Path)
     compile_command.add_argument("--output", type=Path, required=True)
     compile_command.add_argument("--content-version", required=True)
+
+    compile_review_v4_command = commands.add_parser(
+        "compile-review-v4",
+        help="compile editorial records into an isolated schema-v4 review pack",
+    )
+    compile_review_v4_command.add_argument("source_dir", type=Path)
+    compile_review_v4_command.add_argument("--output", type=Path, required=True)
+    compile_review_v4_command.add_argument("--content-version", required=True)
+    compile_review_v4_command.add_argument("--pack-id", required=True)
+    compile_review_v4_command.add_argument("--generated-at", required=True)
 
     review_command = commands.add_parser("review-packet", help="render editorial review packet")
     review_command.add_argument("source_dir", type=Path)
@@ -127,6 +143,30 @@ def main(argv: list[str] | None = None) -> int:
             arguments.output.parent.mkdir(parents=True, exist_ok=True)
             arguments.output.write_bytes(payload)
             print(f"compiled contentVersion={arguments.content_version} itemCount={len(records)}")
+            return 0
+
+        if arguments.command == "compile-review-v4":
+            try:
+                generated_at = datetime.fromisoformat(arguments.generated_at.replace("Z", "+00:00"))
+            except ValueError as error:
+                raise ContractError(
+                    "invalid_generated_at",
+                    "$pack.generatedAt",
+                    "must be an ISO timestamp",
+                ) from error
+            records = load_editorial_files(_editorial_paths(arguments.source_dir))
+            payload = compile_review_v4(
+                records,
+                arguments.content_version,
+                arguments.pack_id,
+                generated_at,
+            )
+            arguments.output.parent.mkdir(parents=True, exist_ok=True)
+            arguments.output.write_bytes(payload)
+            print(
+                f"compiled-review-v4 contentVersion={arguments.content_version} "
+                f"itemCount={len(records)}"
+            )
             return 0
 
         if arguments.command == "review-packet":

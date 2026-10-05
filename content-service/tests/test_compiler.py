@@ -35,6 +35,8 @@ def test_only_ready_records_are_compilable() -> None:
 def test_identical_input_compiles_to_identical_sorted_runtime_bytes() -> None:
     records = list(reversed(load_editorial_files([FIXTURE])))
 
+    assert [record.cognitive_load for record in records] == [None, None]
+
     first = compile_ready(records, "2026.09.28.2", WEIGHTS)
     second = compile_ready(records, "2026.09.28.2", WEIGHTS)
 

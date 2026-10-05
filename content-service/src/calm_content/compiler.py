@@ -6,10 +6,17 @@ from pathlib import Path
 from typing import Any, Mapping, Sequence
 
 from .contract import (
+    CausalLoopExperience,
+    ContentFormat,
     ContentMethod,
     ContractError,
+    HapticGroundExperience,
+    PhenomenologyProbeExperience,
+    ProgressiveTextExperience,
+    QuietFieldExperience,
     RuntimeBreathingItem,
     RuntimeContentItem,
+    RuntimeExperienceItem,
     RuntimeGuidedItem,
     decode_pack,
 )
@@ -99,6 +106,82 @@ def compile_ready(
     return result
 
 
+def compile_review_v4(
+    records: Sequence[EditorialRecord],
+    content_version: str,
+    pack_id: str,
+    generated_at: datetime,
+) -> bytes:
+    if not records:
+        raise ContractError("empty_editorial_input", "$editorial", "at least one record is required")
+    if generated_at.tzinfo is None:
+        raise ContractError("invalid_generated_at", "$pack.generatedAt", "timezone is required")
+    allowed_statuses = {
+        EditorialStatus.EDITORIAL_REVIEW,
+        EditorialStatus.SAFETY_REVIEW,
+        EditorialStatus.SOURCE_REVIEW,
+        EditorialStatus.READY,
+    }
+    for index, record in enumerate(records):
+        if record.status not in allowed_statuses:
+            raise ContractError(
+                "invalid_review_status",
+                f"$editorial[{index}].status",
+                f"{record.item.id} is {record.status.value}",
+            )
+        if record.cognitive_load not in {"low", "medium"}:
+            raise ContractError(
+                "invalid_cognitive_load",
+                f"$editorial[{index}].cognitiveLoad",
+                "must be low or medium",
+            )
+        editorial_error = validate_editorial(record)
+        if editorial_error is not None:
+            raise editorial_error
+        if not isinstance(record.item, RuntimeExperienceItem):
+            findings = lint_record(record)
+            if findings:
+                finding = findings[0]
+                raise ContractError(finding.code, finding.path, finding.message)
+
+    root = {
+        "schemaVersion": 4,
+        "contentVersion": content_version,
+        "packId": pack_id,
+        "generatedAt": _format_datetime(generated_at),
+        "dailyPool": {
+            "minItems": 3,
+            "maxItems": 7,
+            "formatWeights": {
+                ContentFormat.BREATHING.value: 0,
+                ContentFormat.TEXT.value: 50,
+                ContentFormat.VIDEO.value: 0,
+                ContentFormat.AUDIO.value: 0,
+                ContentFormat.EXPERIENCE.value: 50,
+            },
+            "maxPerFormat": {
+                ContentFormat.BREATHING.value: 1,
+                ContentFormat.EXPERIENCE.value: 1,
+            },
+            "avoidSingleFormat": True,
+            "policyVersion": 3,
+        },
+        "items": [
+            _encode_runtime_item(record.item, include_format=True)
+            for record in sorted(records, key=lambda value: value.item.id)
+        ],
+    }
+    result = (json.dumps(root, ensure_ascii=False, sort_keys=True, indent=2) + "\n").encode("utf-8")
+    compiled = decode_pack(result)
+    validate_pack(
+        compiled,
+        expected_version=content_version,
+        app_version=4,
+        now=generated_at,
+    )
+    return result
+
+
 def render_review_packet(records: Sequence[EditorialRecord]) -> bytes:
     lines = [
         "# 蛋房内容审核包",
@@ -111,7 +194,7 @@ def render_review_packet(records: Sequence[EditorialRecord]) -> bytes:
     for record in sorted(records, key=lambda value: value.item.id):
         item = record.item
         template = item.template.value if hasattr(item.template, "value") else str(item.template)
-        findings = lint_record(record)
+        findings = () if isinstance(item, RuntimeExperienceItem) else lint_record(record)
         editorial_error = validate_editorial(record)
         checks = [finding.code for finding in findings]
         if editorial_error is not None:
@@ -142,6 +225,7 @@ def render_review_packet(records: Sequence[EditorialRecord]) -> bytes:
                 f"- 轻提示：{getattr(item, 'support_text', None) or '无'}",
                 f"- 方法依据：{record.method_rationale}",
                 f"- 风险提示：{'；'.join(record.risk_notes)}",
+                f"- 认知负荷：{record.cognitive_load or '未标注'}",
                 f"- 自动检查：{'通过' if not checks else '阻断：' + ', '.join(checks)}",
                 f"- 人工审核：{human_review}",
             ]
@@ -161,6 +245,8 @@ def render_review_packet(records: Sequence[EditorialRecord]) -> bytes:
                     ),
                 ]
             )
+        if isinstance(item, RuntimeExperienceItem):
+            lines.append(f"- 体验类型：{item.experience.kind.value}")
         lines.append("")
     return ("\n".join(lines).rstrip() + "\n").encode("utf-8")
 
@@ -171,14 +257,37 @@ def _decode_editorial_record(value: Any, path: str) -> EditorialRecord:
     runtime = value.get("runtime")
     if not isinstance(runtime, dict):
         raise ContractError("invalid_editorial_record", f"{path}.runtime", "runtime is required")
-    wrapper = {
-        "schemaVersion": 2,
-        "contentVersion": "2000.01.01.1",
-        "selectionPolicy": {
-            "methodWeights": {method.value: 1 / len(ContentMethod) for method in ContentMethod}
-        },
-        "items": [runtime],
-    }
+    if runtime.get("format") == ContentFormat.EXPERIENCE.value:
+        wrapper = {
+            "schemaVersion": 4,
+            "contentVersion": "2000.01.01.1",
+            "packId": "editorial-runtime-decode",
+            "generatedAt": "2000-01-01T00:00:00Z",
+            "dailyPool": {
+                "minItems": 3,
+                "maxItems": 7,
+                "formatWeights": {
+                    ContentFormat.BREATHING.value: 0,
+                    ContentFormat.TEXT.value: 0,
+                    ContentFormat.VIDEO.value: 0,
+                    ContentFormat.AUDIO.value: 0,
+                    ContentFormat.EXPERIENCE.value: 1,
+                },
+                "maxPerFormat": {ContentFormat.EXPERIENCE.value: 1},
+                "avoidSingleFormat": True,
+                "policyVersion": 3,
+            },
+            "items": [runtime],
+        }
+    else:
+        wrapper = {
+            "schemaVersion": 2,
+            "contentVersion": "2000.01.01.1",
+            "selectionPolicy": {
+                "methodWeights": {method.value: 1 / len(ContentMethod) for method in ContentMethod}
+            },
+            "items": [runtime],
+        }
     item = decode_pack(json.dumps(wrapper, ensure_ascii=False).encode("utf-8")).items[0]
     status_text = _required_string(value, "status", path)
     try:
@@ -223,10 +332,15 @@ def _decode_editorial_record(value: Any, path: str) -> EditorialRecord:
             review_date=review_date,
             source_decision=_optional_string(raw_evidence, "sourceDecision", path),
         ),
+        cognitive_load=_optional_string(value, "cognitiveLoad", path),
     )
 
 
-def _encode_runtime_item(item: RuntimeContentItem) -> dict[str, Any]:
+def _encode_runtime_item(
+    item: RuntimeContentItem,
+    *,
+    include_format: bool = False,
+) -> dict[str, Any]:
     template = item.template.value if hasattr(item.template, "value") else str(item.template)
     result: dict[str, Any] = {
         "id": item.id,
@@ -245,6 +359,8 @@ def _encode_runtime_item(item: RuntimeContentItem) -> dict[str, Any]:
             "visualAnchorId": item.visual_anchor_id,
         },
     }
+    if include_format:
+        result["format"] = item.format.value
     if isinstance(item, RuntimeBreathingItem):
         result["content"] = {
             "mainText": item.main_text,
@@ -271,6 +387,42 @@ def _encode_runtime_item(item: RuntimeContentItem) -> dict[str, Any]:
             "modernNote": item.source.modern_note,
             "url": item.source.url,
         }
+    elif isinstance(item, RuntimeExperienceItem):
+        result["experience"] = _encode_experience(item)
+    return result
+
+
+def _encode_experience(item: RuntimeExperienceItem) -> dict[str, Any]:
+    experience = item.experience
+    result: dict[str, Any] = {
+        "kind": experience.kind.value,
+        "durationSeconds": experience.duration_seconds,
+    }
+    if isinstance(experience, (ProgressiveTextExperience, PhenomenologyProbeExperience)):
+        result["beats"] = [
+            {"atSeconds": beat.at_seconds, "text": beat.text}
+            for beat in experience.beats
+        ]
+    elif isinstance(experience, CausalLoopExperience):
+        result.update(
+            {
+                "nodes": [{"id": node.id, "label": node.label} for node in experience.nodes],
+                "edges": [
+                    {"from": edge.source_id, "to": edge.target_id}
+                    for edge in experience.edges
+                ],
+                "fadeEdgeIndex": experience.fade_edge_index,
+            }
+        )
+    elif isinstance(experience, HapticGroundExperience):
+        result.update(
+            {
+                "patternId": experience.pattern_id,
+                "fallbackVisualId": experience.fallback_visual_id,
+            }
+        )
+    elif isinstance(experience, QuietFieldExperience):
+        result["visualPresetId"] = experience.visual_preset_id
     return result
 
 
