@@ -43,3 +43,13 @@
 3. 来源审核人逐条核对五处原典行号、断句、上下文与现代解释边界。
 4. 真机检查渐显节奏、触觉、静态降级、大字体、TalkBack 与后台停止。
 5. 只有通过上述门槛的子集，才可另行提议晋升正式池；本批 20 条不会自动发布。
+
+## 2026-10-06 自动验证记录
+
+- 内容服务全量测试：191 项通过，0 失败。
+- 候选源审计：20 个唯一 ID、主题配额 5 / 5 / 4 / 3 / 3、10 条文字与 10 条体验全部通过。
+- Android 五个构建变体的 JVM 测试均通过；`experienceReview` 的 145 项无跳过，其余变体各有 1 项候选专属断言按设计跳过。
+- Debug、pilotReview、experienceReview、formalDelivery 四组 Lint 均为 0 issue；`experienceReview` APK 构建成功。
+- APK 中恰有一个 v4 候选资产、没有内容 2.0 候选资产；候选解码为 20 条，格式为 10 `text` + 10 `experience`。
+- formalDelivery 与 release 合并资产均不存在该 v4 候选；正式 v3 文件 SHA-256 保持 `6750ddfb2df0d68c718b2a17d47ab796bce49b3b4c2135229fddb869671d5cfe`。
+- 上述自动结果不改变任何人工决定字段；编辑、安全、来源与真机体验仍未批准。
