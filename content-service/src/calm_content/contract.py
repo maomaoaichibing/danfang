@@ -529,6 +529,13 @@ def _decode_daily_pool_pack(
 ) -> ContentPack:
     raw_policy = _require_object(root, "dailyPool", "$pack")
     raw_weights = _require_object(raw_policy, "formatWeights", "$pack.dailyPool")
+    expected_weight_keys = {content_format.value for content_format in formats}
+    if set(raw_weights) != expected_weight_keys:
+        raise ContractError(
+            "invalid_format_weights",
+            "$pack.dailyPool.formatWeights",
+            "must contain exactly the formats supported by this schema",
+        )
     raw_caps_value = raw_policy.get("maxPerFormat", {})
     if not isinstance(raw_caps_value, Mapping):
         raise ContractError(
@@ -546,6 +553,12 @@ def _decode_daily_pool_pack(
                 "$pack.dailyPool.maxPerFormat",
                 f"unsupported format: {raw_format}",
             ) from error
+        if content_format not in formats:
+            raise ContractError(
+                "invalid_format_cap",
+                f"$pack.dailyPool.maxPerFormat.{raw_format}",
+                "unsupported format",
+            )
         if isinstance(raw_cap, bool) or not isinstance(raw_cap, int):
             raise ContractError(
                 "invalid_format_cap",

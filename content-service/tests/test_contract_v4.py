@@ -58,6 +58,16 @@ def test_v4_decodes_exact_weights_and_all_five_experience_kinds() -> None:
     assert isinstance(experiences[4].experience, contract.PhenomenologyProbeExperience)
 
 
+def test_v4_rejects_extra_format_weight_keys_like_android() -> None:
+    raw = payload()
+    raw["dailyPool"]["formatWeights"]["remote_experiment"] = 1
+
+    with pytest.raises(ContractError) as caught:
+        contract.decode_pack(json.dumps(raw, ensure_ascii=False).encode())
+
+    assert caught.value.code == "invalid_format_weights"
+
+
 @pytest.mark.parametrize(
     ("relative", "expected_code"),
     [

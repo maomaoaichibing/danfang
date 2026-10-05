@@ -224,6 +224,16 @@ def test_v3_rejects_invalid_per_format_caps(cap) -> None:
     assert caught.value.code == "invalid_format_cap"
 
 
+def test_v3_rejects_v4_only_experience_cap() -> None:
+    value = payload()
+    value["dailyPool"]["maxPerFormat"]["experience"] = 1
+
+    with pytest.raises(ContractError) as caught:
+        contract.decode_pack(json.dumps(value, ensure_ascii=False).encode())
+
+    assert caught.value.code == "invalid_format_cap"
+
+
 def test_v3_structural_invalid_fixture_is_rejected() -> None:
     pack = contract.decode_pack(fixture("invalid/v3-invalid-media.json"))
 
