@@ -35,7 +35,7 @@
 
 ```text
 PYTHONPATH=content-service/src python3 -m pytest -q content-service/tests
-191 passed in 16.46s
+191 passed in 16.92s
 ```
 
 ### Android
@@ -57,7 +57,7 @@ PYTHONPATH=content-service/src python3 -m pytest -q content-service/tests
 :app:mergeReleaseAssets
 ```
 
-结果：`BUILD SUCCESSFUL`，191 个 Gradle task 中 73 个执行、118 个复用缓存。
+结果：`BUILD SUCCESSFUL`，191 个 Gradle task 中 42 个执行、149 个复用缓存。
 
 单元测试统计：
 
@@ -80,8 +80,8 @@ versionCode    4
 versionName    0.4.0-high-cognition-review
 minSdk         26
 targetSdk      36
-size           20,051,446 bytes
-SHA-256        a9a8ecb7c8c39b32d8a3661eb5997fb259f308440467616650600b8c51641d15
+size           20,107,577 bytes
+SHA-256        79c1fe845dab0daa41038a786d71c823b86ea11cf788f435eae728fc7b065016
 signature      APK Signature Scheme v2, Android Debug, 1 signer
 ```
 
@@ -93,6 +93,8 @@ APK 资产检查：
 - formalDelivery 与 release 的合并资产：0 份该 v4 候选。
 
 审阅 APK 仍包含主应用的正式内置 v3 作为主 source set 资源，但启动策略的默认审阅资产固定为 v4 候选；本点已有 JVM 测试，没有用真机启动来冒充验收。
+
+最终分支自审还修正了体验页面的 Compose 语义标签覆盖：页面身份标签与 TalkBack/状态标签现在位于不同节点，相关 Kotlin 与 AndroidTest 源码重新编译通过。该结果仍只是编译证据，不代替真机上的 TalkBack 与交互验收。
 
 ## 正式内容完整性
 

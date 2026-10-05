@@ -2,6 +2,7 @@ package com.example.calmmoment.feature.experience
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -30,30 +31,36 @@ internal fun PhenomenologyProbeExperienceView(
     val palette = PaletteRegistry.require(item.paletteId)
     val timeline = rememberExperienceTimeline(item.id, experience.beats.map { it.atSeconds })
     val visible = experience.beats.take(timeline.visibleBeatCount(elapsedMillis, revealAll))
-    Column(
+    Box(
         modifier = Modifier
             .fillMaxSize()
             .background(palette.background)
-            .padding(horizontal = 34.dp, vertical = 42.dp)
-            .testTag("experience-phenomenology-probe")
-            .testTag("experience-reading-order")
-            .semantics(mergeDescendants = true) {
-                contentDescription = visible.joinToString(" ") { it.text }
-            },
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(22.dp, Alignment.CenterVertically),
+            .testTag("experience-phenomenology-probe"),
+        contentAlignment = Alignment.Center,
     ) {
-        visible.forEachIndexed { index, beat ->
-            Text(
-                text = beat.text,
-                color = if (index == 0) palette.primaryText else palette.secondaryText,
-                style = if (index == 0) {
-                    MaterialTheme.typography.headlineMedium.copy(fontSize = 28.sp, lineHeight = 40.sp)
-                } else {
-                    MaterialTheme.typography.titleMedium.copy(lineHeight = 30.sp)
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(horizontal = 34.dp, vertical = 42.dp)
+                .testTag("experience-reading-order")
+                .semantics(mergeDescendants = true) {
+                    contentDescription = visible.joinToString(" ") { it.text }
                 },
-                textAlign = TextAlign.Center,
-            )
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(22.dp, Alignment.CenterVertically),
+        ) {
+            visible.forEachIndexed { index, beat ->
+                Text(
+                    text = beat.text,
+                    color = if (index == 0) palette.primaryText else palette.secondaryText,
+                    style = if (index == 0) {
+                        MaterialTheme.typography.headlineMedium.copy(fontSize = 28.sp, lineHeight = 40.sp)
+                    } else {
+                        MaterialTheme.typography.titleMedium.copy(lineHeight = 30.sp)
+                    },
+                    textAlign = TextAlign.Center,
+                )
+            }
         }
     }
 }
