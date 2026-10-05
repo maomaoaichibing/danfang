@@ -1,0 +1,108 @@
+{
+  "records": [
+    {
+      "status": "editorial_review",
+      "author": "蛋房内容组（候选）",
+      "methodRationale": "把高压叙事拆成可观察的事实、解释和预测，防止三者在意识中被压成同一个确定事实。",
+      "riskNotes": ["不否认解释可能正确", "不把真实危险改写为认知偏差", "只做分类，不强迫乐观"],
+      "cognitiveLoad": "low",
+      "reviewEvidence": {"editorialDecision": null, "safetyDecision": null, "reviewerRole": null, "reviewDate": null, "sourceDecision": null},
+      "runtime": {
+        "id": "hc3-fact-inference-forecast-001", "revision": 1, "template": "guided_experience", "method": "cognitive_calibration", "format": "experience",
+        "states": ["rumination", "uncertainty"], "intensity": "gentle", "durationSeconds": 48,
+        "randomSafe": true, "enabled": true, "validFrom": "2026-10-05T00:00:00+09:00", "validUntil": null,
+        "presentation": {"paletteId": "warm-paper-ink", "visualAnchorId": "split-lines"},
+        "experience": {
+          "kind": "progressive_text", "durationSeconds": 48,
+          "beats": [
+            {"atSeconds": 0, "text": "事实：摄像机能够记录什么？"},
+            {"atSeconds": 16, "text": "解释：你给事实加了什么含义？"},
+            {"atSeconds": 32, "text": "预测：哪些尚未发生，却已被当作结论？"}
+          ]
+        }
+      }
+    },
+    {
+      "status": "editorial_review",
+      "author": "蛋房内容组（候选）",
+      "methodRationale": "用可证伪条件打开封闭预测，让焦虑模型承担更新义务而不是吸收所有相反证据。",
+      "riskNotes": ["不把高风险判断简单称为非理性", "不要求忽略预警信号", "反证条件不能替代专业评估"],
+      "cognitiveLoad": "medium",
+      "reviewEvidence": {"editorialDecision": null, "safetyDecision": null, "reviewerRole": null, "reviewDate": null, "sourceDecision": null},
+      "runtime": {
+        "id": "hc3-falsifiable-model-001", "revision": 1, "template": "reflection", "method": "cognitive_calibration",
+        "states": ["rumination", "uncertainty"], "intensity": "gentle", "durationSeconds": 36,
+        "randomSafe": true, "enabled": true, "validFrom": "2026-10-05T00:00:00+09:00", "validUntil": null,
+        "presentation": {"paletteId": "warm-paper-stone", "visualAnchorId": "quiet-line"},
+        "content": {
+          "mainText": "一个能解释所有结果的预测，也可能根本没有允许自己被现实修正。",
+          "instructionText": "说出一种具体结果：如果它出现，你愿意降低当前预测的可信度。",
+          "supportText": "允许模型更新，不等于取消风险判断。"
+        },
+        "source": null
+      }
+    },
+    {
+      "status": "editorial_review",
+      "author": "蛋房内容组（候选）",
+      "methodRationale": "把未发生的坏结果纳入证据更新，修正焦虑只编码威胁、不编码安全反馈的单向学习。",
+      "riskNotes": ["过去安全不保证未来安全", "不忽视新的危险证据", "只更新概率，不作安全承诺"],
+      "cognitiveLoad": "medium",
+      "reviewEvidence": {"editorialDecision": null, "safetyDecision": null, "reviewerRole": null, "reviewDate": null, "sourceDecision": null},
+      "runtime": {
+        "id": "hc3-safety-evidence-update-001", "revision": 1, "template": "reflection", "method": "cognitive_calibration",
+        "states": ["rumination", "tension"], "intensity": "gentle", "durationSeconds": 39,
+        "randomSafe": true, "enabled": true, "validFrom": "2026-10-05T00:00:00+09:00", "validUntil": null,
+        "presentation": {"paletteId": "warm-paper-mist", "visualAnchorId": "small-clear-space"},
+        "content": {
+          "mainText": "如果坏结果算证据，坏结果没有发生也应当进入模型——即使权重较小。",
+          "instructionText": "回看一次最近的担忧：实际结果让原先的概率上升、下降，还是不变？",
+          "supportText": "证据更新不是“以后一定安全”。"
+        },
+        "source": null
+      }
+    },
+    {
+      "status": "editorial_review",
+      "author": "蛋房内容组（候选）",
+      "methodRationale": "通过不同时间尺度的渐显描述，削弱此刻叙事对全部未来的垄断，但不要求用户积极想象。",
+      "riskNotes": ["不承诺时间会解决问题", "不缩小当前真实损失", "不要求乐观或宏大意义"],
+      "cognitiveLoad": "low",
+      "reviewEvidence": {"editorialDecision": null, "safetyDecision": null, "reviewerRole": null, "reviewDate": null, "sourceDecision": null},
+      "runtime": {
+        "id": "hc3-temporal-distance-001", "revision": 1, "template": "guided_experience", "method": "cognitive_calibration", "format": "experience",
+        "states": ["loss_of_control", "uncertainty"], "intensity": "gentle", "durationSeconds": 54,
+        "randomSafe": true, "enabled": true, "validFrom": "2026-10-05T00:00:00+09:00", "validUntil": null,
+        "presentation": {"paletteId": "warm-paper-sage", "visualAnchorId": "quiet-line"},
+        "experience": {
+          "kind": "progressive_text", "durationSeconds": 54,
+          "beats": [
+            {"atSeconds": 0, "text": "用今天的尺度：什么必须处理？"},
+            {"atSeconds": 18, "text": "用三个月的尺度：什么仍会重要？"},
+            {"atSeconds": 36, "text": "用三年的尺度：你会怎样描述这段时期，而不是这一个瞬间？"}
+          ]
+        }
+      }
+    },
+    {
+      "status": "editorial_review",
+      "author": "蛋房内容组（候选）",
+      "methodRationale": "用过程语言替代身份语言，在不逃避主体责任的前提下为经验和行动留出距离。",
+      "riskNotes": ["不否认感受属于本人", "不以旁观语言逃避责任", "若产生疏离或不真实感应停止"],
+      "cognitiveLoad": "low",
+      "reviewEvidence": {"editorialDecision": null, "safetyDecision": null, "reviewerRole": null, "reviewDate": null, "sourceDecision": null},
+      "runtime": {
+        "id": "hc3-observer-language-001", "revision": 1, "template": "reflection", "method": "emotion_labeling",
+        "states": ["self_criticism", "rumination"], "intensity": "gentle", "durationSeconds": 34,
+        "randomSafe": true, "enabled": true, "validFrom": "2026-10-05T00:00:00+09:00", "validUntil": null,
+        "presentation": {"paletteId": "warm-paper-ink", "visualAnchorId": "small-clear-space"},
+        "content": {
+          "mainText": "“我是焦虑的”把一次正在发生的过程写成了身份。",
+          "instructionText": "只改一个语法：把它说成“焦虑正在发生，而我正在决定下一步”。",
+          "supportText": "拉开一点距离，不取消感受与责任。"
+        },
+        "source": null
+      }
+    }
+  ]
+}

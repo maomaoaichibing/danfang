@@ -1,0 +1,134 @@
+{
+  "records": [
+    {
+      "status": "editorial_review",
+      "author": "蛋房内容组（候选）",
+      "methodRationale": "用缘起把单因归罪改写为条件分析，让用户找到可改变的环节而不是宿命解释。",
+      "riskNotes": ["不把现实伤害缩减为主观念头", "不把缘起解释成宿命或取消责任", "若存在真实危险，优先采取现实行动"],
+      "cognitiveLoad": "medium",
+      "reviewEvidence": {"editorialDecision": null, "safetyDecision": null, "reviewerRole": null, "reviewDate": null, "sourceDecision": null},
+      "runtime": {
+        "id": "hc3-dependent-conditions-001", "revision": 1, "template": "wisdom", "method": "eastern_thought",
+        "states": ["rumination", "loss_of_control"], "intensity": "gentle", "durationSeconds": 42,
+        "randomSafe": true, "enabled": true, "validFrom": "2026-10-05T00:00:00+09:00", "validUntil": null,
+        "presentation": {"paletteId": "warm-paper-ink", "visualAnchorId": "split-lines"},
+        "content": {
+          "mainText": "一个困境通常不是由一个原因制造，也不会只靠一个解释维持。",
+          "instructionText": "只辨认三个仍在起作用的条件：事件、解释、反应。哪一个最可能先改变？",
+          "supportText": "条件可以被理解和干预；缘起不是宿命。"
+        },
+        "source": {
+          "title": "《雜阿含經》卷十二",
+          "originalText": "此有故彼有，此生故彼生……此無故彼無，此滅故彼滅。",
+          "citation": "《大正新脩大藏經》T02 no.99，卷12，CBETA 行號 T02n0099_p0067a05–08。",
+          "rights": "public_domain",
+          "modernNote": "现象随条件成立或止息；这支持检查条件，不支持把结果说成注定。"
+        }
+      }
+    },
+    {
+      "status": "editorial_review",
+      "author": "蛋房内容组（候选）",
+      "methodRationale": "用二谛区分现实层面的责任与对处境的本质化，让行动保留而固化叙事松动。",
+      "riskNotes": ["不以空性取消事实、法律或关系边界", "不把胜义理解为现实后果不存在", "只松开本质化，不阻止必要行动"],
+      "cognitiveLoad": "medium",
+      "reviewEvidence": {"editorialDecision": null, "safetyDecision": null, "reviewerRole": null, "reviewDate": null, "sourceDecision": null},
+      "runtime": {
+        "id": "hc3-two-truths-action-001", "revision": 1, "template": "wisdom", "method": "eastern_thought",
+        "states": ["uncertainty", "loss_of_control"], "intensity": "gentle", "durationSeconds": 45,
+        "randomSafe": true, "enabled": true, "validFrom": "2026-10-05T00:00:00+09:00", "validUntil": null,
+        "presentation": {"paletteId": "warm-paper-stone", "visualAnchorId": "small-clear-space"},
+        "content": {
+          "mainText": "处境需要被认真处理，不等于它已经成为你或世界的固定本质。",
+          "instructionText": "先写下眼前要处理的事实；再删去其中把一次处境写成永久属性的词。",
+          "supportText": "现实责任仍成立；被松开的只是本质化。"
+        },
+        "source": {
+          "title": "《中論》卷四〈觀四諦品第二十四〉",
+          "originalText": "諸佛依二諦，為眾生說法：一以世俗諦，二第一義諦。",
+          "citation": "《大正新脩大藏經》T30 no.1564，卷4，CBETA 行號 T30n1564_p0032c16–19。",
+          "rights": "public_domain",
+          "modernNote": "二谛不能被用来跳过世俗层面的因果与行动；它同时拒绝把暂时处境当作固定自性。"
+        }
+      }
+    },
+    {
+      "status": "editorial_review",
+      "author": "蛋房内容组（候选）",
+      "methodRationale": "把焦虑中的自我判断拆成身体、记忆、预测与行动连续性，降低单一状态对主体的垄断。",
+      "riskNotes": ["不诱导自我消失或解离", "不否认人格连续性、尊严和责任", "若拆分造成不真实感应停止"],
+      "cognitiveLoad": "medium",
+      "reviewEvidence": {"editorialDecision": null, "safetyDecision": null, "reviewerRole": null, "reviewDate": null, "sourceDecision": null},
+      "runtime": {
+        "id": "hc3-nonself-process-001", "revision": 1, "template": "wisdom", "method": "eastern_thought",
+        "states": ["self_criticism", "rumination"], "intensity": "gentle", "durationSeconds": 44,
+        "randomSafe": true, "enabled": true, "validFrom": "2026-10-05T00:00:00+09:00", "validUntil": null,
+        "presentation": {"paletteId": "warm-paper-mist", "visualAnchorId": "quiet-line"},
+        "content": {
+          "mainText": "“我就是这样”常把许多过程压成一个结论。",
+          "instructionText": "把此刻的“我”暂分为身体反应、旧记忆、未来预测和下一步行动。只看它们是否相同。",
+          "supportText": "分析构成，不是否认你的连续性与责任。"
+        },
+        "source": {
+          "title": "《雜阿含經》卷十三",
+          "originalText": "眼非我……眼觸因緣生受，內覺若苦、若樂、不苦不樂，彼亦觀察非我。",
+          "citation": "《大正新脩大藏經》T02 no.99，卷13，CBETA 行號 T02n0099_p0087a18–24。",
+          "rights": "public_domain",
+          "modernNote": "经验的各个成分会生灭，不能把任何一个暂时成分直接等同为完整而固定的自我。"
+        }
+      }
+    },
+    {
+      "status": "editorial_review",
+      "author": "蛋房内容组（候选）",
+      "methodRationale": "把不住理解为不让念头取得永久居所，而不是消灭或压制念头。",
+      "riskNotes": ["不要求清空思想或强迫平静", "不把不住解释为回避判断", "现实风险仍需辨认和处理"],
+      "cognitiveLoad": "low",
+      "reviewEvidence": {"editorialDecision": null, "safetyDecision": null, "reviewerRole": null, "reviewDate": null, "sourceDecision": null},
+      "runtime": {
+        "id": "hc3-nonabiding-thought-001", "revision": 1, "template": "wisdom", "method": "eastern_thought",
+        "states": ["rumination", "tension"], "intensity": "gentle", "durationSeconds": 38,
+        "randomSafe": true, "enabled": true, "validFrom": "2026-10-05T00:00:00+09:00", "validUntil": null,
+        "presentation": {"paletteId": "warm-paper-sage", "visualAnchorId": "soft-ripple"},
+        "content": {
+          "mainText": "念头可以被听见，而不必被授予永久居所。",
+          "instructionText": "让当前念头完整出现一次；不要反驳，只留意它下一刻是否仍以完全相同的形式存在。",
+          "supportText": "不住不是压抑，也不是停止判断。"
+        },
+        "source": {
+          "title": "《金剛般若波羅蜜經》",
+          "originalText": "應無所住而生其心。",
+          "citation": "《大正新脩大藏經》T08 no.235，CBETA 行號 T08n0235_p0749c20–22。",
+          "rights": "public_domain",
+          "modernNote": "心仍然生起并回应，只是不把所缘对象固定为必须停驻的唯一立场。"
+        }
+      }
+    },
+    {
+      "status": "editorial_review",
+      "author": "蛋房内容组（候选）",
+      "methodRationale": "借双箭结构区分现实痛苦与其上的自我惩罚，减少第二层增苦而不否认第一层损失。",
+      "riskNotes": ["不暗示第一层痛苦不重要", "不责怪用户产生第二层反应", "身体异常、暴力或现实危险仍需外部处理"],
+      "cognitiveLoad": "low",
+      "reviewEvidence": {"editorialDecision": null, "safetyDecision": null, "reviewerRole": null, "reviewDate": null, "sourceDecision": null},
+      "runtime": {
+        "id": "hc3-compassion-second-arrow-001", "revision": 1, "template": "wisdom", "method": "self_compassion",
+        "states": ["self_criticism", "tension"], "intensity": "gentle", "durationSeconds": 40,
+        "randomSafe": true, "enabled": true, "validFrom": "2026-10-05T00:00:00+09:00", "validUntil": null,
+        "presentation": {"paletteId": "warm-paper-stone", "visualAnchorId": "warm-glow"},
+        "content": {
+          "mainText": "第一层是已经发生的痛；第二层常是“我不该痛成这样”的惩罚。",
+          "instructionText": "只辨认哪一句在增加第二层痛苦。暂不解决第一层，也不再用这句话处罚自己。",
+          "supportText": "减少第二箭，不是否认损失、症状或责任。"
+        },
+        "source": {
+          "title": "《雜阿含經》第四七〇經",
+          "originalText": "當於爾時，增長二受：若身受、若心受。譬如士夫身被雙毒箭，極生苦痛。",
+          "citation": "《大正新脩大藏經》T02 no.99，卷17，CBETA 行號 T02n0099_p0119c28–p0120a04。",
+          "rights": "public_domain",
+          "modernNote": "现实痛苦可能仍在；练习针对的是随之增加的心受，不是要求身体或处境立即无痛。"
+        }
+      }
+    }
+  ]
+}

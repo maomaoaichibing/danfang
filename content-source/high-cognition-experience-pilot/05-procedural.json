@@ -1,0 +1,46 @@
+{
+  "records": [
+    {
+      "status": "editorial_review", "author": "蛋房内容组（候选）",
+      "methodRationale": "用用户主动启动的固定轻触觉把注意带回身体支点，不传输任意振动脚本。",
+      "riskNotes": ["触觉必须点击后开始且可停止", "设备不支持或关闭触觉时使用静态视觉替代", "应用进入后台立即停止"],
+      "cognitiveLoad": "low",
+      "reviewEvidence": {"editorialDecision": null, "safetyDecision": null, "reviewerRole": null, "reviewDate": null, "sourceDecision": null},
+      "runtime": {
+        "id": "xp3-haptic-ground-001", "revision": 1, "template": "guided_experience", "method": "sensory_grounding", "format": "experience",
+        "states": ["tension", "loss_of_control"], "intensity": "gentle", "durationSeconds": 30,
+        "randomSafe": true, "enabled": true, "validFrom": "2026-10-05T00:00:00+09:00", "validUntil": null,
+        "presentation": {"paletteId": "warm-paper-sage", "visualAnchorId": "three-soft-dots"},
+        "experience": {"kind": "haptic_ground", "durationSeconds": 30, "patternId": "ground-pulse-01", "fallbackVisualId": "soft-ground-dot"}
+      }
+    },
+    {
+      "status": "editorial_review", "author": "蛋房内容组（候选）",
+      "methodRationale": "用一次有限的波纹生成与衰减呈现变化本身，不把视觉隐喻宣称为症状消失。",
+      "riskNotes": ["不暗示焦虑会随动画结束", "关闭动画时显示静态波纹", "应用进入后台立即停止且不补播"],
+      "cognitiveLoad": "low",
+      "reviewEvidence": {"editorialDecision": null, "safetyDecision": null, "reviewerRole": null, "reviewDate": null, "sourceDecision": null},
+      "runtime": {
+        "id": "xp3-ripple-decay-001", "revision": 1, "template": "guided_experience", "method": "sensory_grounding", "format": "experience",
+        "states": ["rumination", "tension"], "intensity": "gentle", "durationSeconds": 36,
+        "randomSafe": true, "enabled": true, "validFrom": "2026-10-05T00:00:00+09:00", "validUntil": null,
+        "presentation": {"paletteId": "warm-paper-mist", "visualAnchorId": "soft-ripple"},
+        "experience": {"kind": "quiet_field", "durationSeconds": 36, "visualPresetId": "single-ripple"}
+      }
+    },
+    {
+      "status": "editorial_review", "author": "蛋房内容组（候选）",
+      "methodRationale": "提供没有任务、成绩或结论的短暂低信息视觉场，让注意不必继续生产解释。",
+      "riskNotes": ["无完成提示或疗效承诺", "关闭动画时显示静态低对比光域", "应用进入后台立即停止且不补播"],
+      "cognitiveLoad": "low",
+      "reviewEvidence": {"editorialDecision": null, "safetyDecision": null, "reviewerRole": null, "reviewDate": null, "sourceDecision": null},
+      "runtime": {
+        "id": "xp3-quiet-field-001", "revision": 1, "template": "guided_experience", "method": "sensory_grounding", "format": "experience",
+        "states": ["fatigue", "uncertainty"], "intensity": "gentle", "durationSeconds": 45,
+        "randomSafe": true, "enabled": true, "validFrom": "2026-10-05T00:00:00+09:00", "validUntil": null,
+        "presentation": {"paletteId": "warm-paper-stone", "visualAnchorId": "warm-glow"},
+        "experience": {"kind": "quiet_field", "durationSeconds": 45, "visualPresetId": "slow-light-field"}
+      }
+    }
+  ]
+}

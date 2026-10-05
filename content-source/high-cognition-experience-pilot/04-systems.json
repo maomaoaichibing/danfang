@@ -1,0 +1,71 @@
+{
+  "records": [
+    {
+      "status": "editorial_review", "author": "蛋房内容组（候选）",
+      "methodRationale": "把焦虑呈现为可中断的正反馈回路，避免把强度误认为外部威胁持续增加的直接证明。",
+      "riskNotes": ["回路模型不排除外部风险", "不要求用户靠意志停止身体反应", "只选择一个可逆环节观察"],
+      "cognitiveLoad": "medium",
+      "reviewEvidence": {"editorialDecision": null, "safetyDecision": null, "reviewerRole": null, "reviewDate": null, "sourceDecision": null},
+      "runtime": {
+        "id": "hc3-feedback-loop-001", "revision": 1, "template": "guided_experience", "method": "cognitive_calibration", "format": "experience",
+        "states": ["rumination", "tension"], "intensity": "gentle", "durationSeconds": 50,
+        "randomSafe": true, "enabled": true, "validFrom": "2026-10-05T00:00:00+09:00", "validUntil": null,
+        "presentation": {"paletteId": "warm-paper-stone", "visualAnchorId": "split-lines"},
+        "experience": {
+          "kind": "causal_loop", "durationSeconds": 50,
+          "nodes": [
+            {"id": "event", "label": "事件"},
+            {"id": "forecast", "label": "预测"},
+            {"id": "tension", "label": "身体紧张"},
+            {"id": "more", "label": "更多预测"}
+          ],
+          "edges": [
+            {"from": "event", "to": "forecast"},
+            {"from": "forecast", "to": "tension"},
+            {"from": "tension", "to": "more"},
+            {"from": "more", "to": "forecast"}
+          ],
+          "fadeEdgeIndex": 3
+        }
+      }
+    },
+    {
+      "status": "editorial_review", "author": "蛋房内容组（候选）",
+      "methodRationale": "区分可逆试探与不可逆决定，用小规模反馈替代一次性全局确定。",
+      "riskNotes": ["不把真正不可逆的决定伪装成试探", "高风险事项仍需专业判断", "不鼓励冲动行动"],
+      "cognitiveLoad": "medium",
+      "reviewEvidence": {"editorialDecision": null, "safetyDecision": null, "reviewerRole": null, "reviewDate": null, "sourceDecision": null},
+      "runtime": {
+        "id": "hc3-reversible-decision-001", "revision": 1, "template": "reflection", "method": "micro_action_connection",
+        "states": ["uncertainty", "loss_of_control"], "intensity": "gentle", "durationSeconds": 38,
+        "randomSafe": true, "enabled": true, "validFrom": "2026-10-05T00:00:00+09:00", "validUntil": null,
+        "presentation": {"paletteId": "warm-paper-sage", "visualAnchorId": "quiet-line"},
+        "content": {
+          "mainText": "许多决定被焦虑包装成一次性定局，其实可以先做一个保留撤回权的试探。",
+          "instructionText": "确认这件事是否可逆；若可逆，只设计下一次能带回信息的小动作。",
+          "supportText": "不可逆或高风险决定，不用这个练习简化。"
+        },
+        "source": null
+      }
+    },
+    {
+      "status": "editorial_review", "author": "蛋房内容组（候选）",
+      "methodRationale": "把系统边界分成控制、影响和观察，使行动资源回到可施力处而不把不可控误写成失败。",
+      "riskNotes": ["不可控不等于不重要", "观察不等于放弃边界或行动", "不承担他人应负的责任"],
+      "cognitiveLoad": "medium",
+      "reviewEvidence": {"editorialDecision": null, "safetyDecision": null, "reviewerRole": null, "reviewDate": null, "sourceDecision": null},
+      "runtime": {
+        "id": "hc3-control-influence-observe-001", "revision": 1, "template": "reflection", "method": "cognitive_calibration",
+        "states": ["loss_of_control", "uncertainty"], "intensity": "gentle", "durationSeconds": 42,
+        "randomSafe": true, "enabled": true, "validFrom": "2026-10-05T00:00:00+09:00", "validUntil": null,
+        "presentation": {"paletteId": "warm-paper-mist", "visualAnchorId": "three-soft-dots"},
+        "content": {
+          "mainText": "控制、影响和观察，是三种不同的关系；混在一起时，每一项都像失败。",
+          "instructionText": "把当前问题各放一项：我能控制什么、能影响什么、目前只能观察什么？",
+          "supportText": "承认边界，是为了把行动放回有效位置。"
+        },
+        "source": null
+      }
+    }
+  ]
+}

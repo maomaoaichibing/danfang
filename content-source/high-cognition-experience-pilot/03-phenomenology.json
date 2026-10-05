@@ -1,0 +1,88 @@
+{
+  "records": [
+    {
+      "status": "editorial_review", "author": "蛋房内容组（候选）",
+      "methodRationale": "把笼统的不适转成可观察的空间现象，检查感觉边界是否真的固定。",
+      "riskNotes": ["不要求闭眼或强化身体扫描", "身体异常需按现实情况处理", "若观察使不适增强即可停止"],
+      "cognitiveLoad": "low",
+      "reviewEvidence": {"editorialDecision": null, "safetyDecision": null, "reviewerRole": null, "reviewDate": null, "sourceDecision": null},
+      "runtime": {
+        "id": "hc3-sensation-boundary-001", "revision": 1, "template": "guided_experience", "method": "sensory_grounding", "format": "experience",
+        "states": ["tension"], "intensity": "gentle", "durationSeconds": 54,
+        "randomSafe": true, "enabled": true, "validFrom": "2026-10-05T00:00:00+09:00", "validUntil": null,
+        "presentation": {"paletteId": "warm-paper-sage", "visualAnchorId": "soft-ripple"},
+        "experience": {
+          "kind": "phenomenology_probe", "durationSeconds": 54,
+          "beats": [
+            {"atSeconds": 0, "text": "不解释，只找这一感觉最明显的位置。"},
+            {"atSeconds": 18, "text": "它的边界是清楚的、模糊的，还是断续的？"},
+            {"atSeconds": 38, "text": "十秒后，边界仍完全相同吗？"}
+          ]
+        }
+      }
+    },
+    {
+      "status": "editorial_review", "author": "蛋房内容组（候选）",
+      "methodRationale": "暂缓情绪命名，先观察压力、温度、节律与位置，避免标签过早替代经验。",
+      "riskNotes": ["不否认情绪命名的价值", "不要求长时间内观", "若身体信号异常应停止并现实处理"],
+      "cognitiveLoad": "low",
+      "reviewEvidence": {"editorialDecision": null, "safetyDecision": null, "reviewerRole": null, "reviewDate": null, "sourceDecision": null},
+      "runtime": {
+        "id": "hc3-before-naming-001", "revision": 1, "template": "guided_experience", "method": "emotion_labeling", "format": "experience",
+        "states": ["tension", "uncertainty"], "intensity": "gentle", "durationSeconds": 48,
+        "randomSafe": true, "enabled": true, "validFrom": "2026-10-05T00:00:00+09:00", "validUntil": null,
+        "presentation": {"paletteId": "warm-paper-mist", "visualAnchorId": "three-soft-dots"},
+        "experience": {
+          "kind": "phenomenology_probe", "durationSeconds": 48,
+          "beats": [
+            {"atSeconds": 0, "text": "暂不用“焦虑”或“难受”。"},
+            {"atSeconds": 16, "text": "只观察：压力、温度、节律、位置。"},
+            {"atSeconds": 34, "text": "标签拿走后，经验还剩下哪些可辨认部分？"}
+          ]
+        }
+      }
+    },
+    {
+      "status": "editorial_review", "author": "蛋房内容组（候选）",
+      "methodRationale": "比较威胁占据的前景与未消失的背景事实，恢复注意场的宽度而不否认威胁。",
+      "riskNotes": ["不以背景事实抵消真实危险", "不要求转移注意来压抑感受", "先完成必要安全行动"],
+      "cognitiveLoad": "medium",
+      "reviewEvidence": {"editorialDecision": null, "safetyDecision": null, "reviewerRole": null, "reviewDate": null, "sourceDecision": null},
+      "runtime": {
+        "id": "hc3-foreground-background-001", "revision": 1, "template": "guided_experience", "method": "cognitive_calibration", "format": "experience",
+        "states": ["loss_of_control", "rumination"], "intensity": "gentle", "durationSeconds": 58,
+        "randomSafe": true, "enabled": true, "validFrom": "2026-10-05T00:00:00+09:00", "validUntil": null,
+        "presentation": {"paletteId": "warm-paper-stone", "visualAnchorId": "small-clear-space"},
+        "experience": {
+          "kind": "phenomenology_probe", "durationSeconds": 58,
+          "beats": [
+            {"atSeconds": 0, "text": "现在被威胁照亮的前景是什么？"},
+            {"atSeconds": 20, "text": "哪些背景事实仍在，却暂时没有被注意？"},
+            {"atSeconds": 42, "text": "前景没有消失；注意场是否比它更大？"}
+          ]
+        }
+      }
+    },
+    {
+      "status": "editorial_review", "author": "蛋房内容组（候选）",
+      "methodRationale": "在短时间内采样同一感觉的微变化，让“它会永远保持这样”的隐含判断接受观察。",
+      "riskNotes": ["不要求不适消失", "变化微小或没有察觉也不代表失败", "身体异常需现实判断"],
+      "cognitiveLoad": "low",
+      "reviewEvidence": {"editorialDecision": null, "safetyDecision": null, "reviewerRole": null, "reviewDate": null, "sourceDecision": null},
+      "runtime": {
+        "id": "hc3-moment-change-001", "revision": 1, "template": "guided_experience", "method": "sensory_grounding", "format": "experience",
+        "states": ["tension", "fatigue"], "intensity": "gentle", "durationSeconds": 60,
+        "randomSafe": true, "enabled": true, "validFrom": "2026-10-05T00:00:00+09:00", "validUntil": null,
+        "presentation": {"paletteId": "warm-paper-ink", "visualAnchorId": "quiet-line"},
+        "experience": {
+          "kind": "phenomenology_probe", "durationSeconds": 60,
+          "beats": [
+            {"atSeconds": 0, "text": "选一个不太强烈的感觉，记住它此刻的样子。"},
+            {"atSeconds": 24, "text": "只比较强度、位置或节律，有没有一项略微不同？"},
+            {"atSeconds": 46, "text": "无需它消失；只确认经验是不是完全静止。"}
+          ]
+        }
+      }
+    }
+  ]
+}

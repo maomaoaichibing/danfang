@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "libraryRevision": "danfang-high-cognition-experience-pilot-2026-10-05",
+  "gateStatus": "awaiting_human_review",
+  "warning": "自动检查通过不等于编辑、安全、来源、真机或正式发布批准。",
+  "requiredHumanEvidence": ["editorialDecision", "safetyDecision", "reviewerRole", "reviewDate", "note"],
+  "sourceItemsAlsoRequire": ["sourceDecision"],
+  "items": [
+    {"itemId": "hc3-dependent-conditions-001", "sourceFile": "01-buddhist-observation.json", "sourceReviewRequired": true},
+    {"itemId": "hc3-two-truths-action-001", "sourceFile": "01-buddhist-observation.json", "sourceReviewRequired": true},
+    {"itemId": "hc3-nonself-process-001", "sourceFile": "01-buddhist-observation.json", "sourceReviewRequired": true},
+    {"itemId": "hc3-nonabiding-thought-001", "sourceFile": "01-buddhist-observation.json", "sourceReviewRequired": true},
+    {"itemId": "hc3-compassion-second-arrow-001", "sourceFile": "01-buddhist-observation.json", "sourceReviewRequired": true},
+    {"itemId": "hc3-fact-inference-forecast-001", "sourceFile": "02-cognitive-unhooking.json", "sourceReviewRequired": false},
+    {"itemId": "hc3-falsifiable-model-001", "sourceFile": "02-cognitive-unhooking.json", "sourceReviewRequired": false},
+    {"itemId": "hc3-safety-evidence-update-001", "sourceFile": "02-cognitive-unhooking.json", "sourceReviewRequired": false},
+    {"itemId": "hc3-temporal-distance-001", "sourceFile": "02-cognitive-unhooking.json", "sourceReviewRequired": false},
+    {"itemId": "hc3-observer-language-001", "sourceFile": "02-cognitive-unhooking.json", "sourceReviewRequired": false},
+    {"itemId": "hc3-sensation-boundary-001", "sourceFile": "03-phenomenology.json", "sourceReviewRequired": false},
+    {"itemId": "hc3-before-naming-001", "sourceFile": "03-phenomenology.json", "sourceReviewRequired": false},
+    {"itemId": "hc3-foreground-background-001", "sourceFile": "03-phenomenology.json", "sourceReviewRequired": false},
+    {"itemId": "hc3-moment-change-001", "sourceFile": "03-phenomenology.json", "sourceReviewRequired": false},
+    {"itemId": "hc3-feedback-loop-001", "sourceFile": "04-systems.json", "sourceReviewRequired": false},
+    {"itemId": "hc3-reversible-decision-001", "sourceFile": "04-systems.json", "sourceReviewRequired": false},
+    {"itemId": "hc3-control-influence-observe-001", "sourceFile": "04-systems.json", "sourceReviewRequired": false},
+    {"itemId": "xp3-haptic-ground-001", "sourceFile": "05-procedural.json", "sourceReviewRequired": false},
+    {"itemId": "xp3-ripple-decay-001", "sourceFile": "05-procedural.json", "sourceReviewRequired": false},
+    {"itemId": "xp3-quiet-field-001", "sourceFile": "05-procedural.json", "sourceReviewRequired": false}
+  ],
+  "humanReview": {
+    "editorialDecision": null,
+    "safetyDecision": null,
+    "sourceDecision": null,
+    "reviewerRole": null,
+    "reviewDate": null,
+    "note": null
+  }
+}
