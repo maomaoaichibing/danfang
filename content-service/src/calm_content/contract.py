@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from datetime import datetime
 from enum import Enum
 import json
-from typing import Any, Mapping
+from typing import Any, Mapping, TypeAlias
 
 
 @dataclass
@@ -52,6 +52,7 @@ class MomentTemplate(str, Enum):
     WISDOM = "wisdom"
     VIDEO_PLAYER = "video_player"
     AUDIO_PLAYER = "audio_player"
+    GUIDED_EXPERIENCE = "guided_experience"
 
 
 class ContentFormat(str, Enum):
@@ -59,6 +60,24 @@ class ContentFormat(str, Enum):
     TEXT = "text"
     VIDEO = "video"
     AUDIO = "audio"
+    EXPERIENCE = "experience"
+
+
+class ExperienceKind(str, Enum):
+    PROGRESSIVE_TEXT = "progressive_text"
+    CAUSAL_LOOP = "causal_loop"
+    HAPTIC_GROUND = "haptic_ground"
+    QUIET_FIELD = "quiet_field"
+    PHENOMENOLOGY_PROBE = "phenomenology_probe"
+
+
+V3_FORMATS = (
+    ContentFormat.BREATHING,
+    ContentFormat.TEXT,
+    ContentFormat.VIDEO,
+    ContentFormat.AUDIO,
+)
+V4_FORMATS = (*V3_FORMATS, ContentFormat.EXPERIENCE)
 
 
 MethodWeights = Mapping[ContentMethod, float]
@@ -102,6 +121,71 @@ class MediaAsset:
 
 
 @dataclass(frozen=True)
+class ExperienceBeat:
+    at_seconds: int
+    text: str
+
+
+@dataclass(frozen=True)
+class CausalNode:
+    id: str
+    label: str
+
+
+@dataclass(frozen=True)
+class CausalEdge:
+    source_id: str
+    target_id: str
+
+
+@dataclass(frozen=True)
+class ProgressiveTextExperience:
+    kind: ExperienceKind
+    duration_seconds: int
+    beats: tuple[ExperienceBeat, ...]
+
+
+@dataclass(frozen=True)
+class CausalLoopExperience:
+    kind: ExperienceKind
+    duration_seconds: int
+    nodes: tuple[CausalNode, ...]
+    edges: tuple[CausalEdge, ...]
+    fade_edge_index: int
+
+
+@dataclass(frozen=True)
+class HapticGroundExperience:
+    kind: ExperienceKind
+    duration_seconds: int
+    pattern_id: str
+    fallback_visual_id: str
+
+
+@dataclass(frozen=True)
+class QuietFieldExperience:
+    kind: ExperienceKind
+    duration_seconds: int
+    visual_preset_id: str
+
+
+@dataclass(frozen=True)
+class PhenomenologyProbeExperience:
+    kind: ExperienceKind
+    duration_seconds: int
+    beats: tuple[ExperienceBeat, ...]
+
+
+ExperiencePayload: TypeAlias = (
+    ProgressiveTextExperience
+    | CausalLoopExperience
+    | HapticGroundExperience
+    | QuietFieldExperience
+    | PhenomenologyProbeExperience
+)
+
+
+@dataclass(frozen=True)
 class RuntimeContentItem:
     id: str
     revision: int
@@ -131,6 +215,8 @@ class RuntimeContentItem:
             return ContentFormat.BREATHING
         if isinstance(self, RuntimeMediaItem):
             return self.media_format
+        if isinstance(self, RuntimeExperienceItem):
+            return ContentFormat.EXPERIENCE
         return ContentFormat.TEXT
 
     @property
@@ -173,6 +259,11 @@ class RuntimeMediaItem(RuntimeContentItem):
     source: Source | None
     rights: str
     modern_note: str | None
+
+
+@dataclass(frozen=True)
+class RuntimeExperienceItem(RuntimeContentItem):
+    experience: ExperiencePayload
 
 
 @dataclass(frozen=True)
@@ -225,7 +316,9 @@ def decode_pack(raw: bytes) -> ContentPack:
         return _decode_v2_pack(root)
     if schema_version == 3:
         return _decode_v3_pack(root)
-    raise ContractError("unsupported_schema", "$pack.schemaVersion", "must be 1, 2, or 3")
+    if schema_version == 4:
+        return _decode_v4_pack(root)
+    raise ContractError("unsupported_schema", "$pack.schemaVersion", "must be 1, 2, 3, or 4")
 
 
 def _decode_v1_pack(root: Mapping[str, Any]) -> ContentPack:
@@ -420,6 +513,20 @@ def _decode_v2_item(value: Any, index: int) -> RuntimeContentItem:
 
 
 def _decode_v3_pack(root: Mapping[str, Any]) -> ContentPack:
+    return _decode_daily_pool_pack(root, schema_version=3, formats=V3_FORMATS, item_decoder=_decode_v3_item)
+
+
+def _decode_v4_pack(root: Mapping[str, Any]) -> ContentPack:
+    return _decode_daily_pool_pack(root, schema_version=4, formats=V4_FORMATS, item_decoder=_decode_v4_item)
+
+
+def _decode_daily_pool_pack(
+    root: Mapping[str, Any],
+    *,
+    schema_version: int,
+    formats: tuple[ContentFormat, ...],
+    item_decoder,
+) -> ContentPack:
     raw_policy = _require_object(root, "dailyPool", "$pack")
     raw_weights = _require_object(raw_policy, "formatWeights", "$pack.dailyPool")
     raw_caps_value = raw_policy.get("maxPerFormat", {})
@@ -450,10 +557,10 @@ def _decode_v3_pack(root: Mapping[str, Any]) -> ContentPack:
     if not isinstance(raw_items, list):
         raise ContractError("invalid_type", "$pack.items", "must be an array")
     return ContentPack(
-        schema_version=3,
+        schema_version=schema_version,
         content_version=_require_string(root, "contentVersion", "$pack"),
         method_weights={},
-        items=tuple(_decode_v3_item(value, index) for index, value in enumerate(raw_items)),
+        items=tuple(item_decoder(value, index) for index, value in enumerate(raw_items)),
         pack_id=_require_string(root, "packId", "$pack"),
         generated_at=_require_datetime(root, "generatedAt", "$pack"),
         daily_pool=DailyPoolPolicy(
@@ -465,7 +572,7 @@ def _decode_v3_pack(root: Mapping[str, Any]) -> ContentPack:
                     content_format.value,
                     "$pack.dailyPool.formatWeights",
                 )
-                for content_format in ContentFormat
+                for content_format in formats
             },
             max_per_format=max_per_format,
             avoid_single_format=_require_bool(
@@ -487,6 +594,8 @@ def _decode_v3_item(value: Any, index: int) -> RuntimeContentItem:
         content_format = ContentFormat(format_text)
     except ValueError as error:
         raise ContractError("unsupported_format", f"{path}.format", format_text) from error
+    if content_format is ContentFormat.EXPERIENCE:
+        raise ContractError("unsupported_format", f"{path}.format", format_text)
 
     if content_format in {ContentFormat.BREATHING, ContentFormat.TEXT}:
         item = _decode_v2_item(value, index)
@@ -560,6 +669,150 @@ def _decode_v3_item(value: Any, index: int) -> RuntimeContentItem:
         rights=rights,
         modern_note=_optional_string(content, "modernNote", f"{path}.content"),
     )
+
+
+def _decode_v4_item(value: Any, index: int) -> RuntimeContentItem:
+    path = f"$pack.items[{index}]"
+    if not isinstance(value, Mapping):
+        raise ContractError("invalid_type", path, "must be an object")
+    format_text = _require_string(value, "format", path)
+    if format_text != ContentFormat.EXPERIENCE.value:
+        return _decode_v3_item(value, index)
+
+    template_text = _require_string(value, "template", path)
+    if template_text != MomentTemplate.GUIDED_EXPERIENCE.value:
+        raise ContractError(
+            "template_format_mismatch",
+            f"{path}.template",
+            f"{template_text} does not match {format_text}",
+        )
+    method_text = _require_string(value, "method", path)
+    try:
+        method = ContentMethod(method_text)
+    except ValueError as error:
+        raise ContractError("unsupported_method", f"{path}.method", method_text) from error
+    presentation = _require_object(value, "presentation", path)
+    return RuntimeExperienceItem(
+        id=_require_string(value, "id", path),
+        revision=_require_int(value, "revision", path),
+        template=MomentTemplate.GUIDED_EXPERIENCE,
+        method=method,
+        states=_require_string_array(value, "states", path),
+        intensity=_require_string(value, "intensity", path),
+        duration_seconds=_require_int(value, "durationSeconds", path),
+        random_safe=_require_bool(value, "randomSafe", path),
+        enabled=_require_bool(value, "enabled", path),
+        valid_from=_require_datetime(value, "validFrom", path),
+        valid_until=_optional_datetime(value, "validUntil", path),
+        palette_id=_require_string(presentation, "paletteId", f"{path}.presentation"),
+        visual_anchor_id=_require_string(
+            presentation,
+            "visualAnchorId",
+            f"{path}.presentation",
+        ),
+        experience=_decode_experience(_require_object(value, "experience", path), f"{path}.experience"),
+    )
+
+
+def _decode_experience(value: Mapping[str, Any], path: str) -> ExperiencePayload:
+    kind_text = _require_string(value, "kind", path)
+    try:
+        kind = ExperienceKind(kind_text)
+    except ValueError as error:
+        raise ContractError("unsupported_experience_kind", f"{path}.kind", kind_text) from error
+    duration_seconds = _require_int(value, "durationSeconds", path)
+
+    if kind is ExperienceKind.PROGRESSIVE_TEXT:
+        _require_exact_keys(value, {"kind", "durationSeconds", "beats"}, path)
+        return ProgressiveTextExperience(kind, duration_seconds, _decode_beats(value.get("beats"), path))
+    if kind is ExperienceKind.CAUSAL_LOOP:
+        _require_exact_keys(
+            value,
+            {"kind", "durationSeconds", "nodes", "edges", "fadeEdgeIndex"},
+            path,
+        )
+        return CausalLoopExperience(
+            kind,
+            duration_seconds,
+            _decode_causal_nodes(value.get("nodes"), path),
+            _decode_causal_edges(value.get("edges"), path),
+            _require_int(value, "fadeEdgeIndex", path),
+        )
+    if kind is ExperienceKind.HAPTIC_GROUND:
+        _require_exact_keys(
+            value,
+            {"kind", "durationSeconds", "patternId", "fallbackVisualId"},
+            path,
+        )
+        return HapticGroundExperience(
+            kind,
+            duration_seconds,
+            _require_string(value, "patternId", path),
+            _require_string(value, "fallbackVisualId", path),
+        )
+    if kind is ExperienceKind.QUIET_FIELD:
+        _require_exact_keys(value, {"kind", "durationSeconds", "visualPresetId"}, path)
+        return QuietFieldExperience(
+            kind,
+            duration_seconds,
+            _require_string(value, "visualPresetId", path),
+        )
+    _require_exact_keys(value, {"kind", "durationSeconds", "beats"}, path)
+    return PhenomenologyProbeExperience(kind, duration_seconds, _decode_beats(value.get("beats"), path))
+
+
+def _require_exact_keys(value: Mapping[str, Any], allowed: set[str], path: str) -> None:
+    extras = set(value) - allowed
+    if extras:
+        raise ContractError(
+            "forbidden_experience_field",
+            path,
+            f"unsupported fields: {', '.join(sorted(extras))}",
+        )
+
+
+def _decode_beats(value: Any, path: str) -> tuple[ExperienceBeat, ...]:
+    if not isinstance(value, list):
+        raise ContractError("invalid_type", f"{path}.beats", "must be an array")
+    beats: list[ExperienceBeat] = []
+    for index, raw in enumerate(value):
+        beat_path = f"{path}.beats[{index}]"
+        if not isinstance(raw, Mapping):
+            raise ContractError("invalid_type", beat_path, "must be an object")
+        _require_exact_keys(raw, {"atSeconds", "text"}, beat_path)
+        beats.append(
+            ExperienceBeat(
+                at_seconds=_require_int(raw, "atSeconds", beat_path),
+                text=_require_string(raw, "text", beat_path),
+            )
+        )
+    return tuple(beats)
+
+
+def _decode_causal_nodes(value: Any, path: str) -> tuple[CausalNode, ...]:
+    if not isinstance(value, list):
+        raise ContractError("invalid_type", f"{path}.nodes", "must be an array")
+    nodes: list[CausalNode] = []
+    for index, raw in enumerate(value):
+        node_path = f"{path}.nodes[{index}]"
+        if not isinstance(raw, Mapping):
+            raise ContractError("invalid_type", node_path, "must be an object")
+        _require_exact_keys(raw, {"id", "label"}, node_path)
+        nodes.append(CausalNode(_require_string(raw, "id", node_path), _require_string(raw, "label", node_path)))
+    return tuple(nodes)
+
+
+def _decode_causal_edges(value: Any, path: str) -> tuple[CausalEdge, ...]:
+    if not isinstance(value, list):
+        raise ContractError("invalid_type", f"{path}.edges", "must be an array")
+    edges: list[CausalEdge] = []
+    for index, raw in enumerate(value):
+        edge_path = f"{path}.edges[{index}]"
+        if not isinstance(raw, Mapping):
+            raise ContractError("invalid_type", edge_path, "must be an object")
+        _require_exact_keys(raw, {"from", "to"}, edge_path)
+        edges.append(CausalEdge(_require_string(raw, "from", edge_path), _require_string(raw, "to", edge_path)))
+    return tuple(edges)
 
 
 def _decode_media_source(value: Any, path: str, rights: str) -> Source | None:

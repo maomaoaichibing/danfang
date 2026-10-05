@@ -103,7 +103,12 @@ def test_pre_video_candidate_preserves_the_reviewed_sixty_item_library(tmp_path:
     pack = decode_pack(output.read_bytes())
     counts = {
         content_format: sum(item.format is content_format for item in pack.items)
-        for content_format in ContentFormat
+        for content_format in (
+            ContentFormat.BREATHING,
+            ContentFormat.TEXT,
+            ContentFormat.VIDEO,
+            ContentFormat.AUDIO,
+        )
     }
     audio = next(item for item in pack.items if item.format is ContentFormat.AUDIO)
 
@@ -151,7 +156,12 @@ def test_formal_candidate_with_video_has_four_positive_formats(tmp_path: Path) -
     validate_publishable_v3(pack, now)
     assert pack.daily_pool is not None
     assert all(weight > 0 for weight in pack.daily_pool.format_weights.values())
-    assert {item.format for item in pack.items} == set(ContentFormat)
+    assert {item.format for item in pack.items} == {
+        ContentFormat.BREATHING,
+        ContentFormat.TEXT,
+        ContentFormat.VIDEO,
+        ContentFormat.AUDIO,
+    }
 
 
 def test_formal_candidate_rejects_video_outside_the_danfang_media_base(tmp_path: Path) -> None:

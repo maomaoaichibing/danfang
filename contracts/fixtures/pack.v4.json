@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 4,
+  "contentVersion": "2026.10.05.1",
+  "packId": "danfang-v4-contract-fixture",
+  "generatedAt": "2026-10-05T09:00:00+09:00",
+  "dailyPool": {
+    "minItems": 3,
+    "maxItems": 7,
+    "formatWeights": {
+      "breathing": 10,
+      "text": 60,
+      "video": 5,
+      "audio": 10,
+      "experience": 15
+    },
+    "maxPerFormat": {
+      "breathing": 1,
+      "experience": 1
+    },
+    "avoidSingleFormat": true,
+    "policyVersion": 3
+  },
+  "items": [
+    {
+      "id": "experience-progressive-001",
+      "revision": 1,
+      "template": "guided_experience",
+      "method": "cognitive_calibration",
+      "format": "experience",
+      "states": ["rumination"],
+      "intensity": "gentle",
+      "durationSeconds": 40,
+      "randomSafe": true,
+      "enabled": true,
+      "validFrom": "2026-10-05T00:00:00+09:00",
+      "validUntil": null,
+      "presentation": {
+        "paletteId": "warm-paper-ink",
+        "visualAnchorId": "quiet-line"
+      },
+      "experience": {
+        "kind": "progressive_text",
+        "durationSeconds": 40,
+        "beats": [
+          {"atSeconds": 0, "text": "先看见念头出现。"},
+          {"atSeconds": 18, "text": "再看见它自行变化。"}
+        ]
+      }
+    },
+    {
+      "id": "experience-causal-001",
+      "revision": 1,
+      "template": "guided_experience",
+      "method": "cognitive_calibration",
+      "format": "experience",
+      "states": ["loss_of_control"],
+      "intensity": "gentle",
+      "durationSeconds": 45,
+      "randomSafe": true,
+      "enabled": true,
+      "validFrom": "2026-10-05T00:00:00+09:00",
+      "validUntil": null,
+      "presentation": {
+        "paletteId": "warm-paper-stone",
+        "visualAnchorId": "split-lines"
+      },
+      "experience": {
+        "kind": "causal_loop",
+        "durationSeconds": 45,
+        "nodes": [
+          {"id": "signal", "label": "信号"},
+          {"id": "story", "label": "解释"},
+          {"id": "action", "label": "反应"},
+          {"id": "echo", "label": "回声"}
+        ],
+        "edges": [
+          {"from": "signal", "to": "story"},
+          {"from": "story", "to": "action"},
+          {"from": "action", "to": "echo"},
+          {"from": "echo", "to": "story"}
+        ],
+        "fadeEdgeIndex": 3
+      }
+    },
+    {
+      "id": "experience-haptic-001",
+      "revision": 1,
+      "template": "guided_experience",
+      "method": "sensory_grounding",
+      "format": "experience",
+      "states": ["tension"],
+      "intensity": "gentle",
+      "durationSeconds": 30,
+      "randomSafe": true,
+      "enabled": true,
+      "validFrom": "2026-10-05T00:00:00+09:00",
+      "validUntil": null,
+      "presentation": {
+        "paletteId": "warm-paper-sage",
+        "visualAnchorId": "three-soft-dots"
+      },
+      "experience": {
+        "kind": "haptic_ground",
+        "durationSeconds": 30,
+        "patternId": "ground-pulse-01",
+        "fallbackVisualId": "soft-ground-dot"
+      }
+    },
+    {
+      "id": "experience-quiet-001",
+      "revision": 1,
+      "template": "guided_experience",
+      "method": "eastern_thought",
+      "format": "experience",
+      "states": ["uncertainty"],
+      "intensity": "gentle",
+      "durationSeconds": 50,
+      "randomSafe": true,
+      "enabled": true,
+      "validFrom": "2026-10-05T00:00:00+09:00",
+      "validUntil": null,
+      "presentation": {
+        "paletteId": "warm-paper-mist",
+        "visualAnchorId": "soft-ripple"
+      },
+      "experience": {
+        "kind": "quiet_field",
+        "durationSeconds": 50,
+        "visualPresetId": "single-ripple"
+      }
+    },
+    {
+      "id": "experience-phenomenology-001",
+      "revision": 1,
+      "template": "guided_experience",
+      "method": "emotion_labeling",
+      "format": "experience",
+      "states": ["self_criticism"],
+      "intensity": "gentle",
+      "durationSeconds": 60,
+      "randomSafe": true,
+      "enabled": true,
+      "validFrom": "2026-10-05T00:00:00+09:00",
+      "validUntil": null,
+      "presentation": {
+        "paletteId": "warm-paper-ink",
+        "visualAnchorId": "small-clear-space"
+      },
+      "experience": {
+        "kind": "phenomenology_probe",
+        "durationSeconds": 60,
+        "beats": [
+          {"atSeconds": 0, "text": "这一刻，经验在哪里发生？"},
+          {"atSeconds": 25, "text": "不回答，只辨认边界。"},
+          {"atSeconds": 45, "text": "边界也正在变化吗？"}
+        ]
+      }
+    }
+  ]
+}

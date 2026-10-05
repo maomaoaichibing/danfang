@@ -72,7 +72,12 @@ def test_v3_decodes_daily_policy_and_video_audio_items() -> None:
         contract.ContentFormat.BREATHING: 1,
     }
     assert pack.daily_pool.policy_version == 2
-    assert {item.format for item in pack.items} == set(contract.ContentFormat)
+    assert {item.format for item in pack.items} == {
+        contract.ContentFormat.BREATHING,
+        contract.ContentFormat.TEXT,
+        contract.ContentFormat.VIDEO,
+        contract.ContentFormat.AUDIO,
+    }
     video = next(item for item in pack.items if item.format is contract.ContentFormat.VIDEO)
     audio = next(item for item in pack.items if item.format is contract.ContentFormat.AUDIO)
     assert isinstance(video, contract.RuntimeMediaItem)

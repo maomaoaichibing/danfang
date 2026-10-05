@@ -11,6 +11,7 @@ from .contract import (
     ContentFormat,
     ContentMethod,
     ContentPack,
+    CausalLoopExperience,
     ContractError,
     DailyPoolPolicy,
     Manifest,
@@ -19,11 +20,18 @@ from .contract import (
     ReflectionItem,
     RuntimeBreathingItem,
     RuntimeContentItem,
+    RuntimeExperienceItem,
     RuntimeGuidedItem,
     RuntimeMediaItem,
     Source,
     TypeWeights,
     UnsupportedItem,
+    HapticGroundExperience,
+    PhenomenologyProbeExperience,
+    ProgressiveTextExperience,
+    QuietFieldExperience,
+    V3_FORMATS,
+    V4_FORMATS,
 )
 
 
@@ -58,6 +66,9 @@ ALLOWED_VISUAL_ANCHORS = {
 }
 VERSION_RE = re.compile(r"^[0-9]{4}\.[0-9]{2}\.[0-9]{2}\.[0-9]+$")
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
+ALLOWED_HAPTIC_PATTERNS = {"ground-pulse-01"}
+ALLOWED_FALLBACK_VISUALS = {"soft-ground-dot"}
+ALLOWED_QUIET_FIELD_PRESETS = {"single-ripple"}
 
 
 def validate_manifest(manifest: Manifest) -> None:
@@ -80,8 +91,8 @@ def validate_pack(
     app_version: int,
     now: datetime,
 ) -> None:
-    if pack.schema_version not in {1, 2, 3}:
-        raise ContractError("unsupported_schema", "$pack.schemaVersion", "must be 1, 2, or 3")
+    if pack.schema_version not in {1, 2, 3, 4}:
+        raise ContractError("unsupported_schema", "$pack.schemaVersion", "must be 1, 2, 3, or 4")
     if not VERSION_RE.fullmatch(pack.content_version):
         raise ContractError("invalid_content_version", "$pack.contentVersion", "invalid version")
     if expected_version is not None and pack.content_version != expected_version:
@@ -94,6 +105,11 @@ def validate_pack(
         raise ContractError("incompatible_app_version", "$appVersion", "schema 2 requires app version 2")
     if pack.schema_version == 3 and app_version < 3:
         raise ContractError("incompatible_app_version", "$appVersion", "schema 3 requires app version 3")
+    if pack.schema_version == 4 and app_version < 4:
+        raise ContractError("incompatible_app_version", "$appVersion", "schema 4 requires app version 4")
+    if pack.schema_version == 4:
+        _validate_v4_pack(pack, now)
+        return
     if pack.schema_version == 3:
         _validate_v3_pack(pack, now)
         return
@@ -177,7 +193,7 @@ def _validate_v3_pack(pack: ContentPack, now: datetime) -> None:
         raise ContractError("invalid_generated_at", "$pack.generatedAt", "timezone is required")
     if pack.daily_pool is None:
         raise ContractError("missing_daily_pool", "$pack.dailyPool", "is required")
-    validate_daily_pool_policy(pack.daily_pool)
+    validate_daily_pool_policy(pack.daily_pool, expected_formats=V3_FORMATS)
     if not pack.items:
         raise ContractError("empty_pack", "$pack.items", "must contain items")
 
@@ -193,6 +209,46 @@ def _validate_v3_pack(pack: ContentPack, now: datetime) -> None:
         if isinstance(item, UnsupportedItem):
             raise ContractError("unsupported_template", f"{path}.template", item.remote_type)
         if isinstance(item, RuntimeMediaItem):
+            _validate_v3_media_item(item, path, now)
+        else:
+            _validate_v2_item(item, path, now)
+        if (
+            item.enabled
+            and item.random_safe
+            and not item.valid_from > now
+            and (item.valid_until is None or item.valid_until > now)
+        ):
+            eligible_count += 1
+
+    if eligible_count == 0:
+        raise ContractError("no_random_safe_items", "$pack.items", "no eligible random-safe items")
+
+
+def _validate_v4_pack(pack: ContentPack, now: datetime) -> None:
+    if not pack.pack_id or not pack.pack_id.strip():
+        raise ContractError("invalid_pack_id", "$pack.packId", "must not be empty")
+    if pack.generated_at is None or pack.generated_at.tzinfo is None:
+        raise ContractError("invalid_generated_at", "$pack.generatedAt", "timezone is required")
+    if pack.daily_pool is None:
+        raise ContractError("missing_daily_pool", "$pack.dailyPool", "is required")
+    validate_daily_pool_policy(pack.daily_pool, expected_formats=V4_FORMATS)
+    if not pack.items:
+        raise ContractError("empty_pack", "$pack.items", "must contain items")
+
+    seen_ids: set[str] = set()
+    eligible_count = 0
+    for index, item in enumerate(pack.items):
+        path = f"$pack.items[{index}]"
+        if item.id in seen_ids:
+            raise ContractError("duplicate_item_id", f"{path}.id", item.id)
+        seen_ids.add(item.id)
+        if not item.id.strip():
+            raise ContractError("invalid_item_id", f"{path}.id", "must not be empty")
+        if isinstance(item, UnsupportedItem):
+            raise ContractError("unsupported_template", f"{path}.template", item.remote_type)
+        if isinstance(item, RuntimeExperienceItem):
+            _validate_v4_experience_item(item, path, now)
+        elif isinstance(item, RuntimeMediaItem):
             _validate_v3_media_item(item, path, now)
         else:
             _validate_v2_item(item, path, now)
@@ -231,7 +287,48 @@ def validate_publishable_v3(pack: ContentPack, now: datetime) -> None:
         )
 
 
-def validate_daily_pool_policy(policy: DailyPoolPolicy) -> None:
+def validate_publishable_v4(pack: ContentPack, now: datetime) -> None:
+    """Enforce production supply and experience exposure for schema v4."""
+    if pack.schema_version != 4 or pack.daily_pool is None:
+        raise ContractError("unsupported_schema", "$pack.schemaVersion", "must be 4")
+    policy = pack.daily_pool
+    eligible_count = sum(
+        1
+        for item in pack.items
+        if not isinstance(item, UnsupportedItem)
+        and item.enabled
+        and item.random_safe
+        and item.valid_from <= now
+        and (item.valid_until is None or item.valid_until > now)
+        and policy.format_weights.get(item.format, 0.0) > 0
+    )
+    if eligible_count < 7:
+        raise ContractError(
+            "insufficient_publishable_items",
+            "$pack.items",
+            "production publication requires at least 7 eligible positive-weight items",
+        )
+    positive_total = sum(weight for weight in policy.format_weights.values() if weight > 0)
+    experience_weight = policy.format_weights.get(ContentFormat.EXPERIENCE, 0.0)
+    if positive_total <= 0 or experience_weight / positive_total > 0.15 + 1e-12:
+        raise ContractError(
+            "experience_weight_too_high",
+            "$pack.dailyPool.formatWeights.experience",
+            "must be at most 15% of positive format weight",
+        )
+    if policy.max_per_format.get(ContentFormat.EXPERIENCE) != 1:
+        raise ContractError(
+            "invalid_experience_cap",
+            "$pack.dailyPool.maxPerFormat.experience",
+            "must equal 1",
+        )
+
+
+def validate_daily_pool_policy(
+    policy: DailyPoolPolicy,
+    *,
+    expected_formats: tuple[ContentFormat, ...] = V3_FORMATS,
+) -> None:
     if not 3 <= policy.min_items <= policy.max_items <= 7:
         raise ContractError(
             "invalid_daily_pool_range",
@@ -244,11 +341,11 @@ def validate_daily_pool_policy(policy: DailyPoolPolicy) -> None:
             "$pack.dailyPool.policyVersion",
             "must be positive",
         )
-    if set(policy.format_weights) != set(ContentFormat):
+    if set(policy.format_weights) != set(expected_formats):
         raise ContractError(
             "invalid_format_weights",
             "$pack.dailyPool.formatWeights",
-            "must contain exactly breathing, text, video, and audio",
+            "must contain exactly the formats supported by this schema",
         )
     values = tuple(policy.format_weights.values())
     if any(not math.isfinite(value) or value < 0 for value in values):
@@ -268,6 +365,97 @@ def validate_daily_pool_policy(policy: DailyPoolPolicy) -> None:
             "invalid_format_cap",
             "$pack.dailyPool.maxPerFormat",
             "caps must satisfy 1 <= cap <= maxItems",
+        )
+
+
+def _validate_v4_experience_item(
+    item: RuntimeExperienceItem,
+    path: str,
+    now: datetime,
+) -> None:
+    if item.revision < 1:
+        raise ContractError("invalid_revision", f"{path}.revision", "must be positive")
+    if not 1 <= len(item.states) <= 3 or any(state not in ALLOWED_STATES for state in item.states):
+        raise ContractError("invalid_states", f"{path}.states", "must contain one to three states")
+    if item.intensity != "gentle":
+        raise ContractError("invalid_intensity", f"{path}.intensity", "must be gentle")
+    if not 20 <= item.duration_seconds <= 120:
+        raise ContractError(
+            "invalid_experience_duration",
+            f"{path}.durationSeconds",
+            "must be 20..120",
+        )
+    _validate_validity(item.valid_from, item.valid_until, now, path)
+    validate_palette_id(item.palette_id, f"{path}.presentation.paletteId")
+    if item.visual_anchor_id not in ALLOWED_VISUAL_ANCHORS:
+        raise ContractError(
+            "unknown_visual_anchor",
+            f"{path}.presentation.visualAnchorId",
+            item.visual_anchor_id,
+        )
+    experience = item.experience
+    if experience.duration_seconds != item.duration_seconds:
+        raise ContractError(
+            "invalid_experience_duration",
+            f"{path}.experience.durationSeconds",
+            "must match item durationSeconds",
+        )
+    if isinstance(experience, (ProgressiveTextExperience, PhenomenologyProbeExperience)):
+        _validate_experience_beats(experience.beats, experience.duration_seconds, path)
+    elif isinstance(experience, CausalLoopExperience):
+        _validate_causal_loop(experience, path)
+    elif isinstance(experience, HapticGroundExperience):
+        if (
+            experience.pattern_id not in ALLOWED_HAPTIC_PATTERNS
+            or experience.fallback_visual_id not in ALLOWED_FALLBACK_VISUALS
+        ):
+            raise ContractError(
+                "unsupported_experience_asset",
+                f"{path}.experience",
+                "haptic pattern and fallback visual must be built in",
+            )
+    elif isinstance(experience, QuietFieldExperience):
+        if experience.visual_preset_id not in ALLOWED_QUIET_FIELD_PRESETS:
+            raise ContractError(
+                "unsupported_experience_asset",
+                f"{path}.experience.visualPresetId",
+                experience.visual_preset_id,
+            )
+
+
+def _validate_experience_beats(beats, duration_seconds: int, path: str) -> None:
+    times = [beat.at_seconds for beat in beats]
+    if (
+        not 2 <= len(beats) <= 3
+        or times != sorted(times)
+        or len(set(times)) != len(times)
+        or any(second < 0 or second >= duration_seconds for second in times)
+        or any(not beat.text.strip() for beat in beats)
+    ):
+        raise ContractError(
+            "invalid_experience_timeline",
+            f"{path}.experience.beats",
+            "requires two or three ordered beats inside the duration",
+        )
+
+
+def _validate_causal_loop(experience: CausalLoopExperience, path: str) -> None:
+    node_ids = [node.id for node in experience.nodes]
+    valid_nodes = (
+        3 <= len(experience.nodes) <= 5
+        and len(set(node_ids)) == len(node_ids)
+        and all(node.id.strip() and node.label.strip() for node in experience.nodes)
+    )
+    valid_edges = (
+        bool(experience.edges)
+        and all(edge.source_id in node_ids and edge.target_id in node_ids for edge in experience.edges)
+        and 0 <= experience.fade_edge_index < len(experience.edges)
+    )
+    if not valid_nodes or not valid_edges:
+        raise ContractError(
+            "invalid_experience_timeline",
+            f"{path}.experience",
+            "causal loops require three to five nodes and valid local edges",
         )
 
 

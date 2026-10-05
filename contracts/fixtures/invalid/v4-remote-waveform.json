@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 4,
+  "contentVersion": "2026.10.05.1",
+  "packId": "invalid-v4-waveform",
+  "generatedAt": "2026-10-05T09:00:00+09:00",
+  "dailyPool": {
+    "minItems": 3,
+    "maxItems": 7,
+    "formatWeights": {"breathing": 0, "text": 0, "video": 0, "audio": 0, "experience": 1},
+    "maxPerFormat": {"experience": 1},
+    "avoidSingleFormat": true,
+    "policyVersion": 3
+  },
+  "items": [{
+    "id": "invalid-waveform",
+    "revision": 1,
+    "template": "guided_experience",
+    "method": "sensory_grounding",
+    "format": "experience",
+    "states": ["tension"],
+    "intensity": "gentle",
+    "durationSeconds": 30,
+    "randomSafe": true,
+    "enabled": true,
+    "validFrom": "2026-10-05T00:00:00+09:00",
+    "validUntil": null,
+    "presentation": {"paletteId": "warm-paper-sage", "visualAnchorId": "three-soft-dots"},
+    "experience": {
+      "kind": "haptic_ground",
+      "durationSeconds": 30,
+      "patternId": "ground-pulse-01",
+      "fallbackVisualId": "soft-ground-dot",
+      "waveform": [1, 100, 1, 100]
+    }
+  }]
+}
