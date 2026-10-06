@@ -40,8 +40,9 @@ fun ExperienceMoment(
     }
 
     val experienceActive = isActive && lifecycleStarted
-    LaunchedEffect(item.id, experienceActive) {
-        if (!experienceActive) return@LaunchedEffect
+    val timelineActive = experienceActive && !reduceMotion
+    LaunchedEffect(item.id, timelineActive) {
+        if (!timelineActive) return@LaunchedEffect
         var previousFrame = withFrameMillis { it }
         while (true) {
             val frame = withFrameMillis { it }

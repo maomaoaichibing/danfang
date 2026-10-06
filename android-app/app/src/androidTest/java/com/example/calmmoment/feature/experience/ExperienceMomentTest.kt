@@ -86,13 +86,14 @@ class ExperienceMomentTest {
         val stoppedAt = feedback.count
         compose.mainClock.advanceTimeBy(4_000)
         compose.runOnIdle { assertEquals(stoppedAt, feedback.count) }
-        compose.onNodeWithTag("haptic-visual-fallback").assertIsDisplayed()
+        compose.onNodeWithTag("haptic-visual-fallback", useUnmergedTree = true).assertIsDisplayed()
     }
 
     @Test
     fun inactivePageAndCreatedLifecycleCancelHapticPlayback() {
         val feedback = RecordingHaptics()
-        val owner = ExperienceTestLifecycleOwner(Lifecycle.State.STARTED)
+        lateinit var owner: ExperienceTestLifecycleOwner
+        compose.runOnUiThread { owner = ExperienceTestLifecycleOwner(Lifecycle.State.STARTED) }
         val active = mutableStateOf(true)
         compose.mainClock.autoAdvance = false
         compose.setContent {
@@ -114,13 +115,13 @@ class ExperienceMomentTest {
         compose.mainClock.advanceTimeBy(3_000)
         compose.runOnIdle { assertEquals(inactiveCount, feedback.count) }
 
-        compose.runOnIdle {
+        compose.runOnUiThread {
             active.value = true
             owner.moveTo(Lifecycle.State.STARTED)
         }
         compose.onNodeWithText("播放").performClick()
         compose.mainClock.advanceTimeBy(100)
-        compose.runOnIdle { owner.moveTo(Lifecycle.State.CREATED) }
+        compose.runOnUiThread { owner.moveTo(Lifecycle.State.CREATED) }
         val backgroundCount = feedback.count
         compose.mainClock.advanceTimeBy(3_000)
         compose.runOnIdle { assertEquals(backgroundCount, feedback.count) }

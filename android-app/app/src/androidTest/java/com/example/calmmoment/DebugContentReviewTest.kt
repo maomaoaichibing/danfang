@@ -23,6 +23,8 @@ class DebugContentReviewTest {
         previousAnimatorScale = shell("settings get global animator_duration_scale")
         setAnimatorScale("0")
         composeRule.activityRule.scenario.recreate()
+        composeRule.mainClock.autoAdvance = false
+        composeRule.mainClock.advanceTimeBy(1_000)
     }
 
     @After
@@ -32,10 +34,17 @@ class DebugContentReviewTest {
 
     @Test
     fun defaultDebugLaunchUsesTheFormalDailyPool() {
-        composeRule.waitUntil(timeoutMillis = 5_000) {
-            composeRule.onAllNodesWithTag("daily-deck-progress", useUnmergedTree = true)
-                .fetchSemanticsNodes().isNotEmpty()
+        val deadline = System.nanoTime() + 5_000_000_000L
+        var progressVisible = false
+        while (!progressVisible && System.nanoTime() < deadline) {
+            composeRule.mainClock.advanceTimeByFrame()
+            progressVisible = composeRule
+                .onAllNodesWithTag("daily-deck-progress", useUnmergedTree = true)
+                .fetchSemanticsNodes(atLeastOneRootRequired = false)
+                .isNotEmpty()
+            if (!progressVisible) Thread.sleep(10)
         }
+        assertTrue(progressVisible)
 
         val progress = composeRule.onNodeWithTag("daily-deck-progress")
             .fetchSemanticsNode()

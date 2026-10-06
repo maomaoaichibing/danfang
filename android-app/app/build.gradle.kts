@@ -65,25 +65,13 @@ android {
             )
             resValue("string", "app_name", "蛋房 高认知体验审阅")
         }
-        create("breathingReview") {
-            initWith(getByName("debug"))
-            applicationIdSuffix = ".breathing"
-            versionNameSuffix = "-breathing-review"
-            matchingFallbacks += listOf("debug")
-            buildConfigField(
-                "String",
-                "DANFANG_DEFAULT_REVIEW_ASSET",
-                "breathing-review.v3.json".asBuildConfigString(),
-            )
-            resValue("string", "app_name", "蛋房 呼吸审阅")
-        }
     }
 
     sourceSets {
         getByName("main").assets.srcDir("../../contracts/bundled")
+        getByName("androidTest").assets.srcDir("../../contracts/fixtures")
         getByName("pilotReview").assets.srcDir("src/debug/assets")
         getByName("experienceReview").assets.srcDir("src/experienceReview/assets")
-        getByName("breathingReview").assets.srcDir("src/breathingReview/assets")
     }
 
     compileOptions {

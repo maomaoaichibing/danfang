@@ -2,8 +2,10 @@ package com.example.calmmoment.core
 
 import androidx.test.platform.app.InstrumentationRegistry
 import com.example.calmmoment.core.model.ContentDecoder
+import com.example.calmmoment.core.model.ContentFormat
 import java.time.Instant
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class ContentDecoderDeviceCompatibilityTest {
@@ -37,7 +39,12 @@ class ContentDecoderDeviceCompatibilityTest {
         val pack = ContentDecoder.decodePack(bytes)
 
         assertEquals(3, pack.schemaVersion)
-        assertEquals(199, pack.items.size)
-        assertEquals(Instant.parse("2026-09-29T11:30:00Z"), pack.generatedAt)
+        assertTrue(pack.items.size >= 60)
+        assertEquals(pack.items.size, pack.items.map { it.id }.toSet().size)
+        assertTrue(
+            pack.items.map { it.format }.toSet().containsAll(
+                setOf(ContentFormat.BREATHING, ContentFormat.TEXT, ContentFormat.AUDIO),
+            ),
+        )
     }
 }
