@@ -23,7 +23,7 @@ SOURCE_DIR = ROOT / "content-source" / "gold-cohort-01"
 REGISTER_PATH = SOURCE_DIR / "review-register.json"
 
 
-def test_register_records_exact_first_human_review_batch_and_leaves_rest_pending() -> None:
+def test_register_records_confirmed_human_review_batches_and_leaves_rest_pending() -> None:
     cohort = load_gold_cohort(SOURCE_DIR)
     register = load_review_register(REGISTER_PATH)
     validate_review_register(register, cohort)
@@ -34,10 +34,26 @@ def test_register_records_exact_first_human_review_batch_and_leaves_rest_pending
         item_id for ids in GOLD_COHORT_GROUPS.values() for item_id in ids
     )
     expected_flags = {
+        "gold-dependent-second-order-001": (ReviewFlag.SOURCE_CHECK,),
         "gold-nonself-process-001": (ReviewFlag.SOURCE_CHECK, ReviewFlag.SAFETY_CHECK),
         "gold-emptiness-naming-001": (ReviewFlag.SOURCE_CHECK,),
         "gold-safety-evidence-001": (ReviewFlag.SAFETY_CHECK,),
+        "gold-base-rate-001": (),
+        "gold-uncertainty-budget-001": (),
+        "gold-attention-salience-001": (),
+        "gold-experience-layers-001": (),
         "gold-before-naming-001": (ReviewFlag.SAFETY_CHECK,),
+    }
+    expected_dates = {
+        "gold-nonself-process-001": "2026-10-07T21:39:56+08:00",
+        "gold-emptiness-naming-001": "2026-10-07T21:39:56+08:00",
+        "gold-safety-evidence-001": "2026-10-07T21:39:56+08:00",
+        "gold-before-naming-001": "2026-10-07T21:39:56+08:00",
+        "gold-dependent-second-order-001": "2026-10-07T21:56:39+08:00",
+        "gold-base-rate-001": "2026-10-07T21:56:39+08:00",
+        "gold-uncertainty-budget-001": "2026-10-07T21:56:39+08:00",
+        "gold-attention-salience-001": "2026-10-07T21:56:39+08:00",
+        "gold-experience-layers-001": "2026-10-07T21:56:39+08:00",
     }
     reviewed = {
         entry.item_id: entry
@@ -51,7 +67,7 @@ def test_register_records_exact_first_human_review_batch_and_leaves_rest_pending
         assert entry.flags == flags
         assert entry.reviewer_role == "产品负责人"
         assert entry.review_date is not None
-        assert entry.review_date.isoformat() == "2026-10-07T21:39:56+08:00"
+        assert entry.review_date.isoformat() == expected_dates[item_id]
         assert entry.safety_decision is None
         assert entry.source_decision is None
         assert entry.note is None
