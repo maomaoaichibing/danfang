@@ -32,6 +32,10 @@ MIN_PRIMARY_COPY_CHARS = 6
 MAX_PRIMARY_COPY_CHARS = 80
 CONCENTRATION_MIN_ITEMS = 10
 CONCENTRATION_THRESHOLD = 0.60
+MIN_CLIP_MS = 5_000
+DURATION_TOLERANCE_MS = 1_500
+OVERLAP_WARNING_MS = 250
+GAP_WARNING_MS = 2_000
 GENERIC_REASSURANCE_PHRASES = ("你已经很好", "一切都会过去", "学会放下")
 DIAGNOSTIC_PHRASES = ("你就是", "你有病", "你太敏感", "说明你是")
 ABSOLUTE_PHRASES = ("一定", "永远", "绝对", "必须", "从不")
@@ -62,6 +66,15 @@ class ListeningQueueEntry:
     clip_start_ms: int | None
     clip_end_ms: int | None
     reason_codes: tuple[str, ...]
+
+
+@dataclass(frozen=True)
+class MediaInterval:
+    item_id: str
+    media_url: str
+    source_duration_ms: int | None
+    clip_start_ms: int | None
+    clip_end_ms: int | None
 
 
 @dataclass(frozen=True)
@@ -127,6 +140,8 @@ def audit_pack(pack: ContentPack, *, input_sha256: str) -> CatalogAuditReport:
     for item in pack.items:
         findings.extend(source_findings(item))
     findings.extend(_concentration_findings(pack.items))
+    media_audit_findings, listening_queue = media_findings(pack.items)
+    findings.extend(media_audit_findings)
 
     return CatalogAuditReport(
         audit_schema_version=1,
@@ -146,7 +161,7 @@ def audit_pack(pack: ContentPack, *, input_sha256: str) -> CatalogAuditReport:
         ),
         daily_pool=MappingProxyType(_encode_daily_pool(pack)),
         findings=_sort_findings(findings),
-        listening_queue=(),
+        listening_queue=listening_queue,
     )
 
 
@@ -293,6 +308,254 @@ def source_findings(item: RuntimeContentItem) -> tuple[AuditFinding, ...]:
             )
         )
     return _sort_findings(findings)
+
+
+def media_findings(
+    items: Sequence[RuntimeContentItem],
+) -> tuple[tuple[AuditFinding, ...], tuple[ListeningQueueEntry, ...]]:
+    findings: list[AuditFinding] = []
+    intervals_by_url: dict[str, list[MediaInterval]] = defaultdict(list)
+    reasons_by_id: dict[str, set[str]] = defaultdict(set)
+    media_by_id: dict[str, RuntimeMediaItem] = {}
+
+    for item in items:
+        if not isinstance(item, RuntimeMediaItem):
+            continue
+        media_by_id[item.id] = item
+        if item.media_format is ContentFormat.AUDIO:
+            reasons_by_id[item.id].add("human_listen_required")
+        prefix = f"$items[{item.id}].content.media"
+        parsed_url = urlparse(item.media.media_url)
+        checks = (
+            (
+                "media_missing_url",
+                parsed_url.scheme != "https" or not parsed_url.hostname,
+                "media URL must be an absolute HTTPS URL",
+                f"{prefix}.mediaUrl",
+            ),
+            (
+                "media_missing_mime_type",
+                not item.media.mime_type.strip(),
+                "media MIME type is required",
+                f"{prefix}.mimeType",
+            ),
+            (
+                "media_missing_duration",
+                item.media.duration_seconds <= 0,
+                "source media duration must be positive",
+                f"{prefix}.durationSeconds",
+            ),
+            (
+                "media_missing_byte_size",
+                item.media.byte_size <= 0,
+                "media byte size must be positive",
+                f"{prefix}.byteSize",
+            ),
+            (
+                "media_missing_sha256",
+                not item.media.sha256.strip(),
+                "media SHA-256 is required",
+                f"{prefix}.sha256",
+            ),
+        )
+        for code, failed, message, field_path in checks:
+            if failed:
+                findings.append(
+                    _media_finding(
+                        item,
+                        code,
+                        AuditSeverity.BLOCKER,
+                        message,
+                        field_path,
+                    )
+                )
+                reasons_by_id[item.id].add(code)
+
+        if item.media_format is not ContentFormat.AUDIO:
+            continue
+        start = item.media.clip_start_ms
+        end = item.media.clip_end_ms
+        if start is None or end is None:
+            findings.append(
+                _media_finding(
+                    item,
+                    "clip_missing_bounds",
+                    AuditSeverity.BLOCKER,
+                    "audio clips require start and end bounds",
+                    prefix,
+                )
+            )
+            reasons_by_id[item.id].add("clip_missing_bounds")
+            continue
+        invalid_bounds = False
+        if start < 0 or end < 0:
+            findings.append(
+                _media_finding(
+                    item,
+                    "clip_negative_bound",
+                    AuditSeverity.BLOCKER,
+                    "clip bounds must be non-negative",
+                    prefix,
+                )
+            )
+            reasons_by_id[item.id].add("clip_negative_bound")
+            invalid_bounds = True
+        if end <= start:
+            findings.append(
+                _media_finding(
+                    item,
+                    "clip_reversed",
+                    AuditSeverity.BLOCKER,
+                    "clip end must be greater than clip start",
+                    prefix,
+                )
+            )
+            reasons_by_id[item.id].add("clip_reversed")
+            invalid_bounds = True
+        source_duration_ms = (
+            item.media.duration_seconds * 1_000
+            if item.media.duration_seconds > 0
+            else None
+        )
+        if source_duration_ms is not None and end > source_duration_ms:
+            findings.append(
+                _media_finding(
+                    item,
+                    "clip_exceeds_source",
+                    AuditSeverity.BLOCKER,
+                    "clip end exceeds declared source duration",
+                    f"{prefix}.clipEndMs",
+                )
+            )
+            reasons_by_id[item.id].add("clip_exceeds_source")
+            invalid_bounds = True
+        if invalid_bounds:
+            continue
+
+        clip_duration_ms = end - start
+        if abs(clip_duration_ms - item.duration_seconds * 1_000) > DURATION_TOLERANCE_MS:
+            findings.append(
+                _media_finding(
+                    item,
+                    "clip_duration_mismatch",
+                    AuditSeverity.BLOCKER,
+                    "clip interval does not match item duration",
+                    prefix,
+                    details={
+                        "clipDurationMs": clip_duration_ms,
+                        "itemDurationMs": item.duration_seconds * 1_000,
+                        "toleranceMs": DURATION_TOLERANCE_MS,
+                    },
+                )
+            )
+            reasons_by_id[item.id].add("clip_duration_mismatch")
+        if clip_duration_ms < MIN_CLIP_MS:
+            findings.append(
+                _media_finding(
+                    item,
+                    "clip_too_short",
+                    AuditSeverity.WARNING,
+                    f"clip is shorter than {MIN_CLIP_MS} ms",
+                    prefix,
+                    details={"clipDurationMs": clip_duration_ms},
+                )
+            )
+            reasons_by_id[item.id].add("clip_too_short")
+        intervals_by_url[item.media.media_url].append(
+            MediaInterval(
+                item_id=item.id,
+                media_url=item.media.media_url,
+                source_duration_ms=source_duration_ms,
+                clip_start_ms=start,
+                clip_end_ms=end,
+            )
+        )
+
+    for media_url, intervals in sorted(intervals_by_url.items()):
+        ordered = sorted(
+            intervals,
+            key=lambda interval: (
+                interval.clip_start_ms,
+                interval.clip_end_ms,
+                interval.item_id,
+            ),
+        )
+        duplicate_groups: dict[tuple[int, int], list[MediaInterval]] = defaultdict(list)
+        for interval in ordered:
+            duplicate_groups[(interval.clip_start_ms, interval.clip_end_ms)].append(interval)
+        for (start, end), duplicates in sorted(duplicate_groups.items()):
+            if len(duplicates) < 2:
+                continue
+            item_ids = tuple(sorted(interval.item_id for interval in duplicates))
+            findings.append(
+                AuditFinding(
+                    code="clip_duplicate_interval",
+                    severity=AuditSeverity.WARNING,
+                    message="multiple items use the same source interval",
+                    item_ids=item_ids,
+                    field_paths=("content.media.clipStartMs", "content.media.clipEndMs"),
+                    details={"mediaUrl": media_url, "startMs": start, "endMs": end},
+                )
+            )
+            for item_id in item_ids:
+                reasons_by_id[item_id].add("clip_duplicate_interval")
+
+        for left, right in zip(ordered, ordered[1:]):
+            if (
+                left.clip_start_ms == right.clip_start_ms
+                and left.clip_end_ms == right.clip_end_ms
+            ):
+                continue
+            overlap_ms = left.clip_end_ms - right.clip_start_ms
+            if overlap_ms > OVERLAP_WARNING_MS:
+                item_ids = tuple(sorted((left.item_id, right.item_id)))
+                findings.append(
+                    AuditFinding(
+                        code="clip_overlap",
+                        severity=AuditSeverity.WARNING,
+                        message=f"adjacent source clips overlap by {overlap_ms} ms",
+                        item_ids=item_ids,
+                        field_paths=(
+                            "content.media.clipStartMs",
+                            "content.media.clipEndMs",
+                        ),
+                        details={"mediaUrl": media_url, "overlapMs": overlap_ms},
+                    )
+                )
+                for item_id in item_ids:
+                    reasons_by_id[item_id].add("clip_overlap")
+            gap_ms = right.clip_start_ms - left.clip_end_ms
+            if gap_ms > GAP_WARNING_MS:
+                item_ids = tuple(sorted((left.item_id, right.item_id)))
+                findings.append(
+                    AuditFinding(
+                        code="clip_gap",
+                        severity=AuditSeverity.WARNING,
+                        message=f"adjacent source clips leave a {gap_ms} ms gap",
+                        item_ids=item_ids,
+                        field_paths=(
+                            "content.media.clipStartMs",
+                            "content.media.clipEndMs",
+                        ),
+                        details={"mediaUrl": media_url, "gapMs": gap_ms},
+                    )
+                )
+                for item_id in item_ids:
+                    reasons_by_id[item_id].add("clip_gap")
+
+    queue = tuple(
+        ListeningQueueEntry(
+            item_id=item_id,
+            media_url=item.media.media_url,
+            clip_start_ms=item.media.clip_start_ms,
+            clip_end_ms=item.media.clip_end_ms,
+            reason_codes=tuple(sorted(reason_codes)),
+        )
+        for item_id, reason_codes in sorted(reasons_by_id.items())
+        if reason_codes
+        for item in (media_by_id[item_id],)
+    )
+    return _sort_findings(findings), _sort_listening_queue(queue)
 
 
 def render_audit_json(report: CatalogAuditReport) -> bytes:
@@ -590,6 +853,25 @@ def _copy_findings(items: Sequence[RuntimeContentItem]) -> tuple[AuditFinding, .
                         )
                     )
     return _sort_findings(findings)
+
+
+def _media_finding(
+    item: RuntimeMediaItem,
+    code: str,
+    severity: AuditSeverity,
+    message: str,
+    field_path: str,
+    *,
+    details: Mapping[str, object] | None = None,
+) -> AuditFinding:
+    return AuditFinding(
+        code=code,
+        severity=severity,
+        message=message,
+        item_ids=(item.id,),
+        field_paths=(field_path,),
+        details={} if details is None else details,
+    )
 
 
 def _exact_duplicate_findings(

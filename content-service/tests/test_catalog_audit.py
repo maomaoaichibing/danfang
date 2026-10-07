@@ -10,6 +10,7 @@ from calm_content.catalog_audit import (
     CatalogAuditReport,
     ListeningQueueEntry,
     audit_pack,
+    media_findings,
     normalize_copy,
     render_audit_json,
     render_audit_markdown,
@@ -346,3 +347,144 @@ def test_format_theme_state_and_method_concentration_are_reported() -> None:
         "state_concentration",
         "method_concentration",
     } <= _codes(report)
+
+
+def test_media_metadata_and_invalid_clip_bounds_are_blockers() -> None:
+    pack = decode_pack(PACK_V3.read_bytes())
+    audio = next(item for item in pack.items if item.format is ContentFormat.AUDIO)
+    cases = (
+        replace(audio, id="bad-url", media=replace(audio.media, media_url="http://media.test/a")),
+        replace(audio, id="bad-mime", media=replace(audio.media, mime_type="")),
+        replace(audio, id="bad-duration", media=replace(audio.media, duration_seconds=0)),
+        replace(audio, id="bad-size", media=replace(audio.media, byte_size=0)),
+        replace(audio, id="bad-sha", media=replace(audio.media, sha256="")),
+        replace(
+            audio,
+            id="missing-bounds",
+            media=replace(audio.media, clip_start_ms=None, clip_end_ms=None),
+        ),
+        replace(
+            audio,
+            id="negative-bound",
+            media=replace(audio.media, clip_start_ms=-1, clip_end_ms=10_000),
+        ),
+        replace(
+            audio,
+            id="reversed-bound",
+            media=replace(audio.media, clip_start_ms=10_000, clip_end_ms=5_000),
+        ),
+        replace(
+            audio,
+            id="past-source",
+            media=replace(audio.media, clip_start_ms=330_000, clip_end_ms=337_000),
+            duration_seconds=7,
+        ),
+        replace(
+            audio,
+            id="duration-mismatch",
+            media=replace(audio.media, clip_start_ms=0, clip_end_ms=10_000),
+            duration_seconds=28,
+        ),
+    )
+
+    findings, queue = media_findings(cases)
+
+    assert {
+        "media_missing_url",
+        "media_missing_mime_type",
+        "media_missing_duration",
+        "media_missing_byte_size",
+        "media_missing_sha256",
+        "clip_missing_bounds",
+        "clip_negative_bound",
+        "clip_reversed",
+        "clip_exceeds_source",
+        "clip_duration_mismatch",
+    } <= {finding.code for finding in findings}
+    invalid_codes = {
+        "media_missing_url",
+        "media_missing_mime_type",
+        "media_missing_duration",
+        "media_missing_byte_size",
+        "media_missing_sha256",
+        "clip_missing_bounds",
+        "clip_negative_bound",
+        "clip_reversed",
+        "clip_exceeds_source",
+        "clip_duration_mismatch",
+    }
+    assert all(
+        finding.severity is AuditSeverity.BLOCKER
+        for finding in findings
+        if finding.code in invalid_codes
+    )
+    assert {entry.item_id for entry in queue} == {item.id for item in cases}
+
+
+def test_same_source_clip_intervals_report_duplicate_overlap_gap_and_short_clip() -> None:
+    pack = decode_pack(PACK_V3.read_bytes())
+    audio = next(item for item in pack.items if item.format is ContentFormat.AUDIO)
+
+    def clipped(item_id: str, start: int, end: int, seconds: int):
+        return replace(
+            audio,
+            id=item_id,
+            duration_seconds=seconds,
+            media=replace(audio.media, clip_start_ms=start, clip_end_ms=end),
+        )
+
+    items = (
+        clipped("clip-a", 0, 10_000, 10),
+        clipped("clip-b", 0, 10_000, 10),
+        clipped("clip-c", 9_500, 20_000, 10),
+        clipped("clip-d", 20_000, 30_000, 10),
+        clipped("clip-e", 33_001, 37_000, 4),
+    )
+
+    findings, queue = media_findings(items)
+
+    assert {
+        "clip_duplicate_interval",
+        "clip_overlap",
+        "clip_gap",
+        "clip_too_short",
+    } <= {finding.code for finding in findings}
+    assert all(
+        finding.severity is AuditSeverity.WARNING
+        for finding in findings
+        if finding.code
+        in {"clip_duplicate_interval", "clip_overlap", "clip_gap", "clip_too_short"}
+    )
+    assert [entry.item_id for entry in queue] == [
+        "clip-a",
+        "clip-b",
+        "clip-c",
+        "clip-d",
+        "clip-e",
+    ]
+    assert all("human_listen_required" in entry.reason_codes for entry in queue)
+    assert "clip_duplicate_interval" in queue[0].reason_codes
+    assert "clip_overlap" in queue[2].reason_codes
+    assert "clip_gap" in queue[4].reason_codes
+    assert "clip_too_short" in queue[4].reason_codes
+
+
+def test_adjacent_audio_clips_do_not_create_gap_or_overlap_warnings() -> None:
+    pack = decode_pack(PACK_V3.read_bytes())
+    audio = next(item for item in pack.items if item.format is ContentFormat.AUDIO)
+    first = replace(
+        audio,
+        id="adjacent-a",
+        duration_seconds=10,
+        media=replace(audio.media, clip_start_ms=0, clip_end_ms=10_000),
+    )
+    second = replace(
+        audio,
+        id="adjacent-b",
+        duration_seconds=10,
+        media=replace(audio.media, clip_start_ms=10_000, clip_end_ms=20_000),
+    )
+
+    findings, _ = media_findings((first, second))
+
+    assert not {"clip_gap", "clip_overlap"} & {finding.code for finding in findings}
