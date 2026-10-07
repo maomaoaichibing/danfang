@@ -1,0 +1,109 @@
+{
+  "records": [
+    {
+      "status": "editorial_review",
+      "author": "蛋房内容组",
+      "provenance": "original_synthesis",
+      "methodRationale": "把灾难叙事改写成带时间窗、结果条件和可反证标准的预测，使模型能够被现实更新。",
+      "riskNotes": ["不以可证伪要求否认真风险", "不把预测错误等同于人格缺陷", "高风险判断仍需专业证据"],
+      "cognitiveLoad": "medium",
+      "reviewEvidence": {"editorialDecision": null, "safetyDecision": null, "reviewerRole": null, "reviewDate": null, "sourceDecision": null},
+      "runtime": {
+        "id": "gold-falsifiable-forecast-001", "revision": 1, "template": "reflection", "method": "cognitive_calibration",
+        "states": ["rumination", "uncertainty"], "intensity": "gentle", "durationSeconds": 38,
+        "randomSafe": true, "enabled": true, "validFrom": "2026-10-07T00:00:00+08:00", "validUntil": null,
+        "presentation": {"paletteId": "warm-paper-ink", "visualAnchorId": "quiet-line"},
+        "content": {
+          "mainText": "不能被任何结果改写的预测，更像封闭叙事而不是模型。",
+          "instructionText": "写下预测、时间窗，以及哪一种结果会迫使你下调它的可信度。",
+          "supportText": "设置反证条件，不是否认已经存在的风险。"
+        },
+        "source": null
+      }
+    },
+    {
+      "status": "editorial_review",
+      "author": "蛋房内容组",
+      "provenance": "original_synthesis",
+      "methodRationale": "区分要求确定感与估计安全性的证据，使没有出事的反馈能进入模型而不被一律归为侥幸。",
+      "riskNotes": ["过去安全不保证未来安全", "新的风险证据仍需纳入", "不以练习替代安全检查"],
+      "cognitiveLoad": "medium",
+      "reviewEvidence": {"editorialDecision": null, "safetyDecision": null, "reviewerRole": null, "reviewDate": null, "sourceDecision": null},
+      "runtime": {
+        "id": "gold-safety-evidence-001", "revision": 1, "template": "reflection", "method": "cognitive_calibration",
+        "states": ["tension", "uncertainty"], "intensity": "gentle", "durationSeconds": 40,
+        "randomSafe": true, "enabled": true, "validFrom": "2026-10-07T00:00:00+08:00", "validUntil": null,
+        "presentation": {"paletteId": "warm-paper-stone", "visualAnchorId": "small-clear-space"},
+        "content": {
+          "mainText": "想获得确定感，与判断当前是否安全，是两个不同任务。",
+          "instructionText": "列出一项支持风险的证据和一项支持安全的证据，再标出仍未知的部分。",
+          "supportText": "纳入安全证据，不把未知改写成确定结论。"
+        },
+        "source": null
+      }
+    },
+    {
+      "status": "editorial_review",
+      "author": "蛋房内容组",
+      "provenance": "original_synthesis",
+      "methodRationale": "用参考类对抗单个鲜明案例对概率判断的垄断，使个案信息回到相应总体中被解释。",
+      "riskNotes": ["总体比例不能抹除个案差异", "低基准率不等于不可能", "严重后果仍应考虑损失大小"],
+      "cognitiveLoad": "medium",
+      "reviewEvidence": {"editorialDecision": null, "safetyDecision": null, "reviewerRole": null, "reviewDate": null, "sourceDecision": null},
+      "runtime": {
+        "id": "gold-base-rate-001", "revision": 1, "template": "reflection", "method": "cognitive_calibration",
+        "states": ["rumination", "uncertainty"], "intensity": "gentle", "durationSeconds": 42,
+        "randomSafe": true, "enabled": true, "validFrom": "2026-10-07T00:00:00+08:00", "validUntil": null,
+        "presentation": {"paletteId": "warm-paper-mist", "visualAnchorId": "split-lines"},
+        "content": {
+          "mainText": "一个鲜明案例能改变注意力，却未必改变事情在总体中的比例。",
+          "instructionText": "写下当前案例所属的参考类，并列出这个总体中常见的两种结果。",
+          "supportText": "回到基准率，不抹除个案差异与高损失后果。"
+        },
+        "source": null
+      }
+    },
+    {
+      "status": "editorial_review",
+      "author": "蛋房内容组",
+      "provenance": "original_synthesis",
+      "methodRationale": "把笼统不确定性分配到概率、时点、损失和可逆性等具体变量，避免一个未知污染全部决策。",
+      "riskNotes": ["分类不能制造虚假精度", "未知变量仍可保持未知", "不可逆损害应提高谨慎阈值"],
+      "cognitiveLoad": "medium",
+      "reviewEvidence": {"editorialDecision": null, "safetyDecision": null, "reviewerRole": null, "reviewDate": null, "sourceDecision": null},
+      "runtime": {
+        "id": "gold-uncertainty-budget-001", "revision": 1, "template": "reflection", "method": "cognitive_calibration",
+        "states": ["loss_of_control", "uncertainty"], "intensity": "gentle", "durationSeconds": 44,
+        "randomSafe": true, "enabled": true, "validFrom": "2026-10-07T00:00:00+08:00", "validUntil": null,
+        "presentation": {"paletteId": "warm-paper-sage", "visualAnchorId": "soft-ripple"},
+        "content": {
+          "mainText": "“不确定”不是一种物质；它分布在决策的不同变量上。",
+          "instructionText": "列出概率、时点、损失和可逆性，圈出真正未知且会改变选择的一项。",
+          "supportText": "定位未知，不等于假装其余部分已经精确。"
+        },
+        "source": null
+      }
+    },
+    {
+      "status": "editorial_review",
+      "author": "蛋房内容组",
+      "provenance": "original_synthesis",
+      "methodRationale": "显式写出更新条件，检验当前信念是否允许新证据改变，而不是只吸收支持原判断的信息。",
+      "riskNotes": ["更新不等于反复摇摆", "证据质量比数量重要", "价值选择不能被事实判断完全替代"],
+      "cognitiveLoad": "low",
+      "reviewEvidence": {"editorialDecision": null, "safetyDecision": null, "reviewerRole": null, "reviewDate": null, "sourceDecision": null},
+      "runtime": {
+        "id": "gold-model-update-001", "revision": 1, "template": "reflection", "method": "cognitive_calibration",
+        "states": ["rumination", "loss_of_control"], "intensity": "gentle", "durationSeconds": 36,
+        "randomSafe": true, "enabled": true, "validFrom": "2026-10-07T00:00:00+08:00", "validUntil": null,
+        "presentation": {"paletteId": "warm-paper-ink", "visualAnchorId": "small-clear-space"},
+        "content": {
+          "mainText": "能学习的判断，不只列证据；它还预先说明何时更新。",
+          "instructionText": "写下一条会提高判断可信度的证据，再写一条会降低它的证据。",
+          "supportText": "允许更新，不要求在证据不足时仓促改判。"
+        },
+        "source": null
+      }
+    }
+  ]
+}

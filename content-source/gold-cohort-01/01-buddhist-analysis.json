@@ -1,0 +1,184 @@
+{
+  "records": [
+    {
+      "status": "editorial_review",
+      "author": "蛋房内容组",
+      "provenance": "primary_source_interpretation",
+      "methodRationale": "把解释本身视为下一轮反应的条件，使用户能观察二阶因果，而不是寻找单一元凶。",
+      "riskNotes": ["不把现实事件缩减为主观解释", "不以缘起取消责任与边界", "真实危险仍需现实行动"],
+      "cognitiveLoad": "medium",
+      "reviewEvidence": {"editorialDecision": null, "safetyDecision": null, "reviewerRole": null, "reviewDate": null, "sourceDecision": null},
+      "runtime": {
+        "id": "gold-dependent-second-order-001",
+        "revision": 1,
+        "template": "wisdom",
+        "method": "eastern_thought",
+        "states": ["rumination", "loss_of_control"],
+        "intensity": "gentle",
+        "durationSeconds": 42,
+        "randomSafe": true,
+        "enabled": true,
+        "validFrom": "2026-10-07T00:00:00+08:00",
+        "validUntil": null,
+        "presentation": {"paletteId": "warm-paper-ink", "visualAnchorId": "split-lines"},
+        "content": {
+          "mainText": "解释不只描述因果；它也会进入下一轮因果。",
+          "instructionText": "写下事件、你的解释、解释引发的反应，圈出仍可改动的一环。",
+          "supportText": "分析条件不取消事实、责任与现实边界。"
+        },
+        "source": {
+          "title": "《緣起經》",
+          "originalText": "謂依此有故彼有，此生故彼生。",
+          "citation": "CBETA, T02, no. 124, p. 547b17–18",
+          "rights": "public_domain",
+          "modernNote": "现象随条件成立；当解释进入反应链，它也成为后来结果的条件。",
+          "url": "https://cbetaonline.dila.edu.tw/T02n0124"
+        }
+      }
+    },
+    {
+      "status": "editorial_review",
+      "author": "蛋房内容组",
+      "provenance": "primary_source_interpretation",
+      "methodRationale": "把固定自我判断拆成身体、感受、表象、倾向与辨识等变化过程，削弱单一状态的本体化。",
+      "riskNotes": ["不诱导自我消失或解离", "不否认人格连续性与责任", "若出现不真实感应立即停止"],
+      "cognitiveLoad": "medium",
+      "reviewEvidence": {"editorialDecision": null, "safetyDecision": null, "reviewerRole": null, "reviewDate": null, "sourceDecision": null},
+      "runtime": {
+        "id": "gold-nonself-process-001",
+        "revision": 1,
+        "template": "wisdom",
+        "method": "eastern_thought",
+        "states": ["self_criticism", "rumination"],
+        "intensity": "gentle",
+        "durationSeconds": 44,
+        "randomSafe": true,
+        "enabled": true,
+        "validFrom": "2026-10-07T00:00:00+08:00",
+        "validUntil": null,
+        "presentation": {"paletteId": "warm-paper-mist", "visualAnchorId": "quiet-line"},
+        "content": {
+          "mainText": "一个自我判词，常把数个变化中的过程压成一物。",
+          "instructionText": "把此刻分成身体反应、感受、记忆、预测与行动倾向，逐项命名。",
+          "supportText": "拆分过程，不否认你的连续性、尊严与责任。"
+        },
+        "source": {
+          "title": "《雜阿含經》卷十三",
+          "originalText": "眼非我……眼觸因緣生受，內覺若苦、若樂、不苦不樂，彼亦觀察非我。",
+          "citation": "CBETA, T02, no. 99, p. 87a18–24",
+          "rights": "public_domain",
+          "modernNote": "经验由多个条件性成分构成；任何一项暂时过程都不足以独占完整自我的定义。",
+          "url": "https://cbetaonline.dila.edu.tw/zh/T02n0099_013"
+        }
+      }
+    },
+    {
+      "status": "editorial_review",
+      "author": "蛋房内容组",
+      "provenance": "primary_source_interpretation",
+      "methodRationale": "用假名与自性的区分保留名称的工具价值，同时阻止名称变成对人和处境的永久判决。",
+      "riskNotes": ["不以空性否认事实与后果", "不取消法律、医学或关系判断", "名称仍可承担沟通与行动功能"],
+      "cognitiveLoad": "medium",
+      "reviewEvidence": {"editorialDecision": null, "safetyDecision": null, "reviewerRole": null, "reviewDate": null, "sourceDecision": null},
+      "runtime": {
+        "id": "gold-emptiness-naming-001",
+        "revision": 1,
+        "template": "wisdom",
+        "method": "eastern_thought",
+        "states": ["self_criticism", "uncertainty"],
+        "intensity": "gentle",
+        "durationSeconds": 43,
+        "randomSafe": true,
+        "enabled": true,
+        "validFrom": "2026-10-07T00:00:00+08:00",
+        "validUntil": null,
+        "presentation": {"paletteId": "warm-paper-stone", "visualAnchorId": "small-clear-space"},
+        "content": {
+          "mainText": "名称可以有效，却不必拥有它所命名之物的固定本质。",
+          "instructionText": "写下当前最重的标签，再补一句：它在什么条件下成立、何时不成立。",
+          "supportText": "松开本质化，不删除事实、诊断或必要判断。"
+        },
+        "source": {
+          "title": "《中論》卷四〈觀四諦品第二十四〉",
+          "originalText": "眾因緣生法，我說即是空；亦為是假名，亦是中道義。",
+          "citation": "CBETA, T30, no. 1564, p. 33b11–18",
+          "rights": "public_domain",
+          "modernNote": "依条件成立的事物仍可被命名和使用，但名称不证明它具有独立不变的自性。",
+          "url": "https://cbetaonline.dila.edu.tw/zh/T30n1564_004"
+        }
+      }
+    },
+    {
+      "status": "editorial_review",
+      "author": "蛋房内容组",
+      "provenance": "primary_source_interpretation",
+      "methodRationale": "用灯光依油、炷、火、器持续成立的结构，把稳定理解为被维护的过程，而非冻结不变。",
+      "riskNotes": ["不把变化浪漫化", "不要求接受可避免的损害", "对重要稳定仍应维护其现实条件"],
+      "cognitiveLoad": "medium",
+      "reviewEvidence": {"editorialDecision": null, "safetyDecision": null, "reviewerRole": null, "reviewDate": null, "sourceDecision": null},
+      "runtime": {
+        "id": "gold-impermanence-maintenance-001",
+        "revision": 1,
+        "template": "wisdom",
+        "method": "eastern_thought",
+        "states": ["uncertainty", "loss_of_control"],
+        "intensity": "gentle",
+        "durationSeconds": 40,
+        "randomSafe": true,
+        "enabled": true,
+        "validFrom": "2026-10-07T00:00:00+08:00",
+        "validUntil": null,
+        "presentation": {"paletteId": "warm-paper-sage", "visualAnchorId": "soft-ripple"},
+        "content": {
+          "mainText": "稳定未必是不变；它也可能是关键条件被持续补充。",
+          "instructionText": "选一件想守住的事，列出今天仍在维持它的两个条件。",
+          "supportText": "承认变化，不等于放弃维护或容忍损害。"
+        },
+        "source": {
+          "title": "《雜阿含經》卷十一",
+          "originalText": "譬因膏油、因炷，燈明得然。彼油無常，炷亦無常，火亦無常，器亦無常。",
+          "citation": "CBETA, T02, no. 99, p. 75a17–21",
+          "rights": "public_domain",
+          "modernNote": "灯光看似连续，却依赖多项变化中的条件；可持续性来自维护，而非绝对不变。",
+          "url": "https://cbetaonline.dila.edu.tw/zh/T02n0099_011"
+        }
+      }
+    },
+    {
+      "status": "editorial_review",
+      "author": "蛋房内容组",
+      "provenance": "primary_source_interpretation",
+      "methodRationale": "以双箭结构区分既有痛苦与其上的抵抗、评判和自罚，让干预落在新增痛苦而非否认原痛。",
+      "riskNotes": ["不淡化身体或现实痛苦", "不责怪用户出现第二层反应", "症状、暴力与现实危险仍需外部处理"],
+      "cognitiveLoad": "low",
+      "reviewEvidence": {"editorialDecision": null, "safetyDecision": null, "reviewerRole": null, "reviewDate": null, "sourceDecision": null},
+      "runtime": {
+        "id": "gold-second-arrow-001",
+        "revision": 1,
+        "template": "wisdom",
+        "method": "self_compassion",
+        "states": ["self_criticism", "tension"],
+        "intensity": "gentle",
+        "durationSeconds": 38,
+        "randomSafe": true,
+        "enabled": true,
+        "validFrom": "2026-10-07T00:00:00+08:00",
+        "validUntil": null,
+        "presentation": {"paletteId": "warm-paper-stone", "visualAnchorId": "warm-glow"},
+        "content": {
+          "mainText": "痛是一层；对痛的羞耻、抵抗或自罚，可能再加一层。",
+          "instructionText": "分别写下已经发生的痛，以及此刻正在追加的那一句评判。",
+          "supportText": "停止追加不等于否认损失、症状或责任。"
+        },
+        "source": {
+          "title": "《雜阿含經》第四七〇經",
+          "originalText": "譬如士夫被一毒箭，不被第二毒箭。當於爾時，唯生一受，所謂身受，不生心受。",
+          "citation": "CBETA, T02, no. 99, p. 120a9–11",
+          "rights": "public_domain",
+          "modernNote": "第一层受可能仍然强烈；练习只辨认并减少随后增加的心受，不要求原痛立刻消失。",
+          "url": "https://cbetaonline.dila.edu.tw/zh/T02n0099_017"
+        }
+      }
+    }
+  ]
+}

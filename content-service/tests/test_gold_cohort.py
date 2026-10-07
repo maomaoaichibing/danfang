@@ -25,6 +25,7 @@ from calm_content.gold_cohort import (
 
 ROOT = Path(__file__).resolve().parents[2]
 FIXTURE = ROOT / "contracts" / "fixtures" / "editorial.v2.json"
+REAL_SOURCE = ROOT / "content-source" / "gold-cohort-01"
 
 
 def _raw_record(item_id: str) -> dict[str, object]:
@@ -261,3 +262,58 @@ def test_gold_ids_do_not_overlap_existing_source_or_formal_pack() -> None:
             if isinstance(item, dict) and isinstance(item.get("id"), str):
                 existing_ids.add(item["id"])
     assert gold_ids.isdisjoint(existing_ids)
+
+
+def test_first_two_gold_groups_are_authored_with_exact_ids(tmp_path: Path) -> None:
+    paths = [
+        REAL_SOURCE / "01-buddhist-analysis.json",
+        REAL_SOURCE / "02-epistemic-calibration.json",
+    ]
+    assert all(path.is_file() for path in paths)
+    records = load_editorial_files(paths)
+    assert tuple(record.item.id for record in records) == (
+        *GOLD_COHORT_GROUPS[paths[0].name],
+        *GOLD_COHORT_GROUPS[paths[1].name],
+    )
+    assert len(records) == 10
+    assert all(record.status is EditorialStatus.EDITORIAL_REVIEW for record in records)
+    assert all(
+        all(value is None for value in (
+            record.review_evidence.editorial_decision,
+            record.review_evidence.safety_decision,
+            record.review_evidence.reviewer_role,
+            record.review_evidence.review_date,
+            record.review_evidence.source_decision,
+        ))
+        for record in records
+    )
+    cohort = _valid_cohort(tmp_path)
+    records_by_file = dict(cohort.records_by_file)
+    records_by_file[paths[0].name] = tuple(records[:5])
+    records_by_file[paths[1].name] = tuple(records[5:])
+    validate_gold_cohort(replace(cohort, records_by_file=records_by_file))
+
+
+def test_buddhist_sources_keep_all_layers_distinct_and_unapproved() -> None:
+    records = load_editorial_files([REAL_SOURCE / "01-buddhist-analysis.json"])
+    assert len(records) == 5
+    for record in records:
+        source = record.item.source
+        assert source is not None
+        assert record.provenance is EditorialProvenance.PRIMARY_SOURCE_INTERPRETATION
+        assert source.original_text != record.item.main_text
+        assert source.modern_note not in {source.original_text, record.item.main_text}
+        assert source.citation.startswith("CBETA, T")
+        assert source.url.startswith("https://cbetaonline.dila.edu.tw/")
+        assert source.rights == "public_domain"
+        assert record.review_evidence.source_decision is None
+
+
+def test_epistemic_items_are_original_observable_operations() -> None:
+    records = load_editorial_files([REAL_SOURCE / "02-epistemic-calibration.json"])
+    assert len(records) == 5
+    operation_terms = ("写下", "列出", "标出", "圈出")
+    for record in records:
+        assert record.provenance is EditorialProvenance.ORIGINAL_SYNTHESIS
+        assert record.item.source is None
+        assert any(term in record.item.instruction_text for term in operation_terms)
