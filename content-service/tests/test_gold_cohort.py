@@ -317,3 +317,45 @@ def test_epistemic_items_are_original_observable_operations() -> None:
         assert record.provenance is EditorialProvenance.ORIGINAL_SYNTHESIS
         assert record.item.source is None
         assert any(term in record.item.instruction_text for term in operation_terms)
+
+
+def test_middle_two_gold_groups_have_exact_ids_and_diverse_presentation(tmp_path: Path) -> None:
+    paths = [
+        REAL_SOURCE / "03-phenomenology-attention.json",
+        REAL_SOURCE / "04-systems-decisions.json",
+    ]
+    assert all(path.is_file() for path in paths)
+    records = load_editorial_files(paths)
+    assert tuple(record.item.id for record in records) == (
+        *GOLD_COHORT_GROUPS[paths[0].name],
+        *GOLD_COHORT_GROUPS[paths[1].name],
+    )
+    assert len(records) == 10
+    assert all(record.provenance is EditorialProvenance.ORIGINAL_SYNTHESIS for record in records)
+    assert all(record.item.source is None for record in records)
+    assert len({record.item.method for record in records}) >= 2
+    assert len({record.item.palette_id for record in records}) >= 4
+    assert len({record.item.visual_anchor_id for record in records}) >= 4
+    assert len({state for record in records for state in record.item.states}) >= 4
+
+    cohort = _valid_cohort(tmp_path)
+    records_by_file = dict(cohort.records_by_file)
+    records_by_file[paths[0].name] = tuple(records[:5])
+    records_by_file[paths[1].name] = tuple(records[5:])
+    validate_gold_cohort(replace(cohort, records_by_file=records_by_file))
+
+
+def test_phenomenology_instructions_keep_multiple_experience_layers() -> None:
+    records = load_editorial_files([REAL_SOURCE / "03-phenomenology-attention.json"])
+    layer_terms = ("感觉", "解释", "事件", "冲动", "标签", "位置", "强度", "念头", "我")
+    for record in records:
+        assert sum(term in record.item.instruction_text for term in layer_terms) >= 2
+        assert any(term in record.item.support_text for term in ("判断", "意义", "行动", "诊断", "事实"))
+
+
+def test_systems_instructions_name_a_modeling_operation() -> None:
+    records = load_editorial_files([REAL_SOURCE / "04-systems-decisions.json"])
+    model_terms = ("变量", "连线", "三栏", "可控", "影响", "观察", "可逆", "损失", "时段", "时间")
+    for record in records:
+        assert any(term in record.item.instruction_text for term in model_terms)
+        assert "冷静" not in record.item.instruction_text

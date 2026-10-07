@@ -1,0 +1,89 @@
+{
+  "records": [
+    {
+      "status": "editorial_review", "author": "蛋房内容组", "provenance": "original_synthesis",
+      "methodRationale": "用最小反馈环识别一个结果如何反过来增强其原因，把无边焦虑缩为可干预的连接。",
+      "riskNotes": ["简图不会穷尽真实系统", "不把责任推给抽象结构", "高风险环节仍需专业分析"], "cognitiveLoad": "medium",
+      "reviewEvidence": {"editorialDecision": null, "safetyDecision": null, "reviewerRole": null, "reviewDate": null, "sourceDecision": null},
+      "runtime": {
+        "id": "gold-feedback-loop-001", "revision": 1, "template": "reflection", "method": "cognitive_calibration",
+        "states": ["rumination", "loss_of_control"], "intensity": "gentle", "durationSeconds": 44,
+        "randomSafe": true, "enabled": true, "validFrom": "2026-10-07T00:00:00+08:00", "validUntil": null,
+        "presentation": {"paletteId": "warm-paper-ink", "visualAnchorId": "split-lines"},
+        "content": {
+          "mainText": "有些困境不是一条因果链，而是结果回头加强了起点。",
+          "instructionText": "写下两个变量并画双向连线，标出哪条连线正在放大循环。",
+          "supportText": "找到反馈边不等于解释完系统，也不转移责任。"
+        }, "source": null
+      }
+    },
+    {
+      "status": "editorial_review", "author": "蛋房内容组", "provenance": "original_synthesis",
+      "methodRationale": "将变量按控制、影响与只能观察分类，减少把不可控对象误当作待办事项造成的认知拥塞。",
+      "riskNotes": ["分类会随情境改变", "不可控不等于不重要", "影响他人不意味着操控他人"], "cognitiveLoad": "low",
+      "reviewEvidence": {"editorialDecision": null, "safetyDecision": null, "reviewerRole": null, "reviewDate": null, "sourceDecision": null},
+      "runtime": {
+        "id": "gold-control-influence-observe-001", "revision": 1, "template": "reflection", "method": "micro_action_connection",
+        "states": ["overwhelm", "loss_of_control"], "intensity": "gentle", "durationSeconds": 40,
+        "randomSafe": true, "enabled": true, "validFrom": "2026-10-07T00:00:00+08:00", "validUntil": null,
+        "presentation": {"paletteId": "warm-paper-stone", "visualAnchorId": "small-clear-space"},
+        "content": {
+          "mainText": "可控、可影响、只能观察，要求三种不同的行动姿态。",
+          "instructionText": "把眼前变量放进可控、可影响、只能观察三栏，每栏只写一项。",
+          "supportText": "只能观察不等于不重要；分类也可以随证据改变。"
+        }, "source": null
+      }
+    },
+    {
+      "status": "editorial_review", "author": "蛋房内容组", "provenance": "original_synthesis",
+      "methodRationale": "让思考成本与决策可逆性匹配，防止把所有选择都当成不可撤回的终局判断。",
+      "riskNotes": ["可逆不等于没有成本", "涉及他人权益需额外同意", "不可逆事项仍需充分审慎"], "cognitiveLoad": "medium",
+      "reviewEvidence": {"editorialDecision": null, "safetyDecision": null, "reviewerRole": null, "reviewDate": null, "sourceDecision": null},
+      "runtime": {
+        "id": "gold-reversible-decision-001", "revision": 1, "template": "reflection", "method": "cognitive_calibration",
+        "states": ["decision_paralysis", "uncertainty"], "intensity": "gentle", "durationSeconds": 38,
+        "randomSafe": true, "enabled": true, "validFrom": "2026-10-07T00:00:00+08:00", "validUntil": null,
+        "presentation": {"paletteId": "warm-paper-mist", "visualAnchorId": "quiet-line"},
+        "content": {
+          "mainText": "决策需要多少思考，部分取决于它多容易被撤回。",
+          "instructionText": "标出选择的可逆程度、撤回成本，以及最小可试的一步。",
+          "supportText": "可逆不等于无成本；他人权益仍需单独考虑。"
+        }, "source": null
+      }
+    },
+    {
+      "status": "editorial_review", "author": "蛋房内容组", "provenance": "original_synthesis",
+      "methodRationale": "显化追求零风险本身带来的时间、机会与注意力成本，使安全目标能与其他价值共同进入决策。",
+      "riskNotes": ["不鼓励忽视严重风险", "不把安全需求病理化", "风险容忍度受现实条件约束"], "cognitiveLoad": "medium",
+      "reviewEvidence": {"editorialDecision": null, "safetyDecision": null, "reviewerRole": null, "reviewDate": null, "sourceDecision": null},
+      "runtime": {
+        "id": "gold-zero-risk-001", "revision": 1, "template": "reflection", "method": "cognitive_calibration",
+        "states": ["hypervigilance", "uncertainty"], "intensity": "gentle", "durationSeconds": 42,
+        "randomSafe": true, "enabled": true, "validFrom": "2026-10-07T00:00:00+08:00", "validUntil": null,
+        "presentation": {"paletteId": "warm-paper-sage", "visualAnchorId": "soft-ripple"},
+        "content": {
+          "mainText": "把风险降到零也是一个选择；它同样消耗时间、机会与注意力。",
+          "instructionText": "列出继续降低风险的边际收益，以及它新增的一项损失。",
+          "supportText": "计算安全成本，不意味着轻视高后果风险。"
+        }, "source": null
+      }
+    },
+    {
+      "status": "editorial_review", "author": "蛋房内容组", "provenance": "original_synthesis",
+      "methodRationale": "把即时调节和长时选择拆到不同时间尺度，避免用当下情绪完成本应延后处理的结构性决策。",
+      "riskNotes": ["延后不等于回避", "紧急事项不能等待", "调节状态不替代价值判断"], "cognitiveLoad": "low",
+      "reviewEvidence": {"editorialDecision": null, "safetyDecision": null, "reviewerRole": null, "reviewDate": null, "sourceDecision": null},
+      "runtime": {
+        "id": "gold-time-horizon-001", "revision": 1, "template": "reflection", "method": "micro_action_connection",
+        "states": ["overwhelm", "decision_paralysis"], "intensity": "gentle", "durationSeconds": 36,
+        "randomSafe": true, "enabled": true, "validFrom": "2026-10-07T00:00:00+08:00", "validUntil": null,
+        "presentation": {"paletteId": "warm-paper-ink", "visualAnchorId": "warm-glow"},
+        "content": {
+          "mainText": "此刻要稳定状态，与长期要改变什么，不必由同一秒回答。",
+          "instructionText": "划分十分钟与三个月两个时段，各写一个真正属于该时间尺度的问题。",
+          "supportText": "分开时间尺度不是拖延；紧急事实仍应立即处理。"
+        }, "source": null
+      }
+    }
+  ]
+}
