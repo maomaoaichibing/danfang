@@ -89,11 +89,29 @@ def test_gold_review_v4_is_deterministic_text_only_and_runtime_only() -> None:
     validate_pack(pack, pack.content_version, app_version=4, now=GENERATED_AT)
 
 
-def test_compile_rejects_any_register_decision_as_false_approval() -> None:
+def test_compile_rejects_decision_while_register_claims_review_has_not_started() -> None:
     cohort, register = _inputs()
-    changed = replace(register.entries[0], primary_decision=PrimaryDecision.KEEP)
+    empty_entries = tuple(
+        replace(
+            entry,
+            primary_decision=None,
+            flags=(),
+            safety_decision=None,
+            source_decision=None,
+            reviewer_role=None,
+            review_date=None,
+            note=None,
+        )
+        for entry in register.entries
+    )
+    awaiting = replace(
+        register,
+        gate_status="awaiting_human_review",
+        entries=empty_entries,
+    )
+    changed = replace(awaiting.entries[0], primary_decision=PrimaryDecision.KEEP)
     with pytest.raises(ContractError) as caught:
-        _compile(cohort, replace(register, entries=(changed, *register.entries[1:])))
+        _compile(cohort, replace(awaiting, entries=(changed, *awaiting.entries[1:])))
     assert caught.value.code == "gold_human_decision_present"
 
 

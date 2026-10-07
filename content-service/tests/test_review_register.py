@@ -23,17 +23,42 @@ SOURCE_DIR = ROOT / "content-source" / "gold-cohort-01"
 REGISTER_PATH = SOURCE_DIR / "review-register.json"
 
 
-def test_initial_register_has_exact_coverage_and_empty_human_decisions() -> None:
+def test_register_records_exact_first_human_review_batch_and_leaves_rest_pending() -> None:
     cohort = load_gold_cohort(SOURCE_DIR)
     register = load_review_register(REGISTER_PATH)
     validate_review_register(register, cohort)
     assert register.schema_version == 1
     assert register.library_revision == "gold-cohort-01"
-    assert register.gate_status == "awaiting_human_review"
+    assert register.gate_status == "in_review"
     assert tuple(entry.item_id for entry in register.entries) == tuple(
         item_id for ids in GOLD_COHORT_GROUPS.values() for item_id in ids
     )
+    expected_flags = {
+        "gold-nonself-process-001": (ReviewFlag.SOURCE_CHECK, ReviewFlag.SAFETY_CHECK),
+        "gold-emptiness-naming-001": (ReviewFlag.SOURCE_CHECK,),
+        "gold-safety-evidence-001": (ReviewFlag.SAFETY_CHECK,),
+        "gold-before-naming-001": (ReviewFlag.SAFETY_CHECK,),
+    }
+    reviewed = {
+        entry.item_id: entry
+        for entry in register.entries
+        if entry.primary_decision is not None
+    }
+    assert set(reviewed) == set(expected_flags)
+    for item_id, flags in expected_flags.items():
+        entry = reviewed[item_id]
+        assert entry.primary_decision is PrimaryDecision.KEEP
+        assert entry.flags == flags
+        assert entry.reviewer_role == "产品负责人"
+        assert entry.review_date is not None
+        assert entry.review_date.isoformat() == "2026-10-07T21:39:56+08:00"
+        assert entry.safety_decision is None
+        assert entry.source_decision is None
+        assert entry.note is None
+
     for entry in register.entries:
+        if entry.item_id in expected_flags:
+            continue
         assert entry.primary_decision is None
         assert entry.flags == ()
         assert entry.safety_decision is None

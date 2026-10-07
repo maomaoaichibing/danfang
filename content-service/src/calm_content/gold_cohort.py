@@ -171,23 +171,24 @@ def compile_gold_review_v4(
     if not isinstance(register, ReviewRegister):
         raise ContractError("invalid_review_register", "$review", "typed register is required")
     validate_review_register(register, cohort)
-    for index, entry in enumerate(register.entries):
-        if any(
-            (
-                entry.primary_decision is not None,
-                bool(entry.flags),
-                entry.safety_decision is not None,
-                entry.source_decision is not None,
-                entry.reviewer_role is not None,
-                entry.review_date is not None,
-                entry.note is not None,
-            )
-        ):
-            raise ContractError(
-                "gold_human_decision_present",
-                f"$review.entries[{index}]",
-                "initial review pack cannot encode human decisions",
-            )
+    if register.gate_status == "awaiting_human_review":
+        for index, entry in enumerate(register.entries):
+            if any(
+                (
+                    entry.primary_decision is not None,
+                    bool(entry.flags),
+                    entry.safety_decision is not None,
+                    entry.source_decision is not None,
+                    entry.reviewer_role is not None,
+                    entry.review_date is not None,
+                    entry.note is not None,
+                )
+            ):
+                raise ContractError(
+                    "gold_human_decision_present",
+                    f"$review.entries[{index}]",
+                    "awaiting register cannot contain human decisions",
+                )
     if not isinstance(generated_at, datetime) or generated_at.tzinfo is None:
         raise ContractError("invalid_generated_at", "$pack.generatedAt", "timezone is required")
     if re.fullmatch(r"[0-9]{4}\.[0-9]{2}\.[0-9]{2}\.[0-9]+", content_version) is None:
