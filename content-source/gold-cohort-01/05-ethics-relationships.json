@@ -7,7 +7,7 @@
       "reviewEvidence": {"editorialDecision": null, "safetyDecision": null, "reviewerRole": null, "reviewDate": null, "sourceDecision": null},
       "runtime": {
         "id": "gold-accountability-continuity-001", "revision": 1, "template": "reflection", "method": "self_compassion",
-        "states": ["guilt", "self_criticism"], "intensity": "gentle", "durationSeconds": 42,
+        "states": ["rumination", "self_criticism"], "intensity": "gentle", "durationSeconds": 42,
         "randomSafe": true, "enabled": true, "validFrom": "2026-10-07T00:00:00+08:00", "validUntil": null,
         "presentation": {"paletteId": "warm-paper-stone", "visualAnchorId": "quiet-line"},
         "content": {
@@ -24,7 +24,7 @@
       "reviewEvidence": {"editorialDecision": null, "safetyDecision": null, "reviewerRole": null, "reviewDate": null, "sourceDecision": null},
       "runtime": {
         "id": "gold-boundary-protocol-001", "revision": 1, "template": "reflection", "method": "micro_action_connection",
-        "states": ["relationship_strain", "loss_of_control"], "intensity": "gentle", "durationSeconds": 38,
+        "states": ["uncertainty", "loss_of_control"], "intensity": "gentle", "durationSeconds": 38,
         "randomSafe": true, "enabled": true, "validFrom": "2026-10-07T00:00:00+08:00", "validUntil": null,
         "presentation": {"paletteId": "warm-paper-ink", "visualAnchorId": "split-lines"},
         "content": {
@@ -41,7 +41,7 @@
       "reviewEvidence": {"editorialDecision": null, "safetyDecision": null, "reviewerRole": null, "reviewDate": null, "sourceDecision": null},
       "runtime": {
         "id": "gold-repair-specificity-001", "revision": 1, "template": "reflection", "method": "micro_action_connection",
-        "states": ["guilt", "relationship_strain"], "intensity": "gentle", "durationSeconds": 40,
+        "states": ["self_criticism", "uncertainty"], "intensity": "gentle", "durationSeconds": 40,
         "randomSafe": true, "enabled": true, "validFrom": "2026-10-07T00:00:00+08:00", "validUntil": null,
         "presentation": {"paletteId": "warm-paper-sage", "visualAnchorId": "small-clear-space"},
         "content": {
@@ -58,7 +58,7 @@
       "reviewEvidence": {"editorialDecision": null, "safetyDecision": null, "reviewerRole": null, "reviewDate": null, "sourceDecision": null},
       "runtime": {
         "id": "gold-understanding-not-excusing-001", "revision": 1, "template": "reflection", "method": "cognitive_calibration",
-        "states": ["relationship_strain", "rumination"], "intensity": "gentle", "durationSeconds": 40,
+        "states": ["uncertainty", "rumination"], "intensity": "gentle", "durationSeconds": 40,
         "randomSafe": true, "enabled": true, "validFrom": "2026-10-07T00:00:00+08:00", "validUntil": null,
         "presentation": {"paletteId": "warm-paper-mist", "visualAnchorId": "soft-ripple"},
         "content": {
@@ -75,7 +75,7 @@
       "reviewEvidence": {"editorialDecision": null, "safetyDecision": null, "reviewerRole": null, "reviewDate": null, "sourceDecision": null},
       "runtime": {
         "id": "gold-relationship-conditions-001", "revision": 1, "template": "reflection", "method": "cognitive_calibration",
-        "states": ["relationship_strain", "uncertainty"], "intensity": "gentle", "durationSeconds": 42,
+        "states": ["loneliness", "uncertainty"], "intensity": "gentle", "durationSeconds": 42,
         "randomSafe": true, "enabled": true, "validFrom": "2026-10-07T00:00:00+08:00", "validUntil": null,
         "presentation": {"paletteId": "warm-paper-ink", "visualAnchorId": "warm-glow"},
         "content": {

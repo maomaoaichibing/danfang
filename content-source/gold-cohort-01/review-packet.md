@@ -9,7 +9,7 @@
 - 版本：1
 - 方法：self_compassion
 - 模板：reflection
-- 状态标签：guilt, self_criticism
+- 状态标签：rumination, self_criticism
 - 主句：责任可以持续，错误却不必成为一个人的永久身份。
 - 动作：写下需要承担的具体后果，以及今天可完成的一项回应。
 - 轻提示：拒绝永久定罪，不减少责任，也不替受影响者原谅。
@@ -24,7 +24,7 @@
 - 版本：1
 - 方法：cognitive_calibration
 - 模板：reflection
-- 状态标签：hypervigilance, uncertainty
+- 状态标签：tension, uncertainty
 - 主句：注意力会放大显著性；显著性增加，不等于频率增加。
 - 动作：标出今天被反复注意的一个事件，再区分事实次数与念头出现次数。
 - 轻提示：区分显著性与频率，不预先否定事实变化。
@@ -69,7 +69,7 @@
 - 版本：1
 - 方法：micro_action_connection
 - 模板：reflection
-- 状态标签：relationship_strain, loss_of_control
+- 状态标签：uncertainty, loss_of_control
 - 主句：边界不是情绪的音量，而是条件出现时你会采取的行动。
 - 动作：用“如果发生 X，我会做 Y”写出一个可观察、可执行的边界。
 - 轻提示：边界保护你的行动范围，不是对他人的惩罚或遥控。
@@ -84,7 +84,7 @@
 - 版本：1
 - 方法：micro_action_connection
 - 模板：reflection
-- 状态标签：overwhelm, loss_of_control
+- 状态标签：tension, loss_of_control
 - 主句：可控、可影响、只能观察，要求三种不同的行动姿态。
 - 动作：把眼前变量放进可控、可影响、只能观察三栏，每栏只写一项。
 - 轻提示：只能观察不等于不重要；分类也可以随证据改变。
@@ -141,7 +141,7 @@
 - 版本：1
 - 方法：emotion_labeling
 - 模板：reflection
-- 状态标签：overwhelm, loss_of_control
+- 状态标签：tension, loss_of_control
 - 主句：一段经验常由事件、感觉、解释与行动冲动连续组装。
 - 动作：按事件、身体感觉、解释、冲动四层，各写一个短语。
 - 轻提示：分层不是否认意义；它为判断与行动留出间隙。
@@ -156,7 +156,7 @@
 - 版本：1
 - 方法：self_compassion
 - 模板：reflection
-- 状态标签：guilt, self_criticism
+- 状态标签：rumination, self_criticism
 - 主句：失败是一个事件；“它证明了我的一生”是事件之后写成的故事。
 - 动作：先写只含可核实事实的一句，再写你从中延伸出的整个人生故事。
 - 轻提示：分开事件与故事，不改写结果，也不强迫乐观。
@@ -201,7 +201,7 @@
 - 版本：1
 - 方法：cognitive_calibration
 - 模板：reflection
-- 状态标签：overwhelm, decision_paralysis
+- 状态标签：loss_of_control, uncertainty
 - 主句：有限性要求排序，不要求把所有重要之事同时变成今天的任务。
 - 动作：从三件重要之事中圈出一件：若本周不做，会真正损失什么？
 - 轻提示：有限帮助排序，不制造紧迫戏剧，也不催促重大决定。
@@ -267,7 +267,7 @@
 - 版本：1
 - 方法：micro_action_connection
 - 模板：reflection
-- 状态标签：avoidance, uncertainty
+- 状态标签：loss_of_control, uncertainty
 - 主句：下一步的诚实，不是解决全部，而是不再让行动远离已知事实。
 - 动作：写下一个已知事实，再写一项今天能完成、与它一致的小行动。
 - 轻提示：诚实行动不等于冲动暴露、危险对质或忽略同意。
@@ -318,7 +318,7 @@
 - 版本：1
 - 方法：cognitive_calibration
 - 模板：reflection
-- 状态标签：relationship_strain, uncertainty
+- 状态标签：loneliness, uncertainty
 - 主句：关系质量不是两个人性格的平均值，而是条件与重复行动的结果。
 - 动作：列出一个滋养关系的重复动作，和一个持续削弱它的条件。
 - 轻提示：关系由双方参与；你不能替对方提供意愿或安全。
@@ -333,7 +333,7 @@
 - 版本：1
 - 方法：micro_action_connection
 - 模板：reflection
-- 状态标签：guilt, relationship_strain
+- 状态标签：self_criticism, uncertainty
 - 主句：道歉说明立场；修复还要具体改变后果、行为或条件。
 - 动作：写下一项由你完成、可被观察、带时间点的修复动作。
 - 轻提示：提出修复不要求对方接受，也不能购买和解。
@@ -348,7 +348,7 @@
 - 版本：1
 - 方法：cognitive_calibration
 - 模板：reflection
-- 状态标签：decision_paralysis, uncertainty
+- 状态标签：loss_of_control, uncertainty
 - 主句：决策需要多少思考，部分取决于它多容易被撤回。
 - 动作：标出选择的可逆程度、撤回成本，以及最小可试的一步。
 - 轻提示：可逆不等于无成本；他人权益仍需单独考虑。
@@ -399,7 +399,7 @@
 - 版本：1
 - 方法：cognitive_calibration
 - 模板：reflection
-- 状态标签：identity_uncertainty, rumination
+- 状态标签：uncertainty, rumination
 - 主句：跨时间保持连续，不要求每个时刻都完全相同。
 - 动作：写下一个已经改变的特征，以及一条把过去与现在连接起来的承诺。
 - 轻提示：允许变化不切断连续性，也不撤销旧行为的后果。
@@ -429,7 +429,7 @@
 - 版本：1
 - 方法：micro_action_connection
 - 模板：reflection
-- 状态标签：overwhelm, decision_paralysis
+- 状态标签：loss_of_control, uncertainty
 - 主句：此刻要稳定状态，与长期要改变什么，不必由同一秒回答。
 - 动作：划分十分钟与三个月两个时段，各写一个真正属于该时间尺度的问题。
 - 轻提示：分开时间尺度不是拖延；紧急事实仍应立即处理。
@@ -459,7 +459,7 @@
 - 版本：1
 - 方法：cognitive_calibration
 - 模板：reflection
-- 状态标签：relationship_strain, rumination
+- 状态标签：uncertainty, rumination
 - 主句：理解行为如何形成，是因果解释；允许它继续，是另一项判断。免责也不是理解的必然结果。
 - 动作：分别写下一个形成原因，以及一个仍然成立的责任或限制。
 - 轻提示：因果理解不撤销伤害、边界与追责。
@@ -474,7 +474,7 @@
 - 版本：1
 - 方法：cognitive_calibration
 - 模板：reflection
-- 状态标签：hypervigilance, uncertainty
+- 状态标签：tension, uncertainty
 - 主句：把风险降到零也是一个选择；它同样消耗时间、机会与注意力。
 - 动作：列出继续降低风险的边际收益，以及它新增的一项损失。
 - 轻提示：计算安全成本，不意味着轻视高后果风险。

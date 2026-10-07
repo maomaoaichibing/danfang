@@ -24,7 +24,7 @@
       "reviewEvidence": {"editorialDecision": null, "safetyDecision": null, "reviewerRole": null, "reviewDate": null, "sourceDecision": null},
       "runtime": {
         "id": "gold-control-influence-observe-001", "revision": 1, "template": "reflection", "method": "micro_action_connection",
-        "states": ["overwhelm", "loss_of_control"], "intensity": "gentle", "durationSeconds": 40,
+        "states": ["tension", "loss_of_control"], "intensity": "gentle", "durationSeconds": 40,
         "randomSafe": true, "enabled": true, "validFrom": "2026-10-07T00:00:00+08:00", "validUntil": null,
         "presentation": {"paletteId": "warm-paper-stone", "visualAnchorId": "small-clear-space"},
         "content": {
@@ -41,7 +41,7 @@
       "reviewEvidence": {"editorialDecision": null, "safetyDecision": null, "reviewerRole": null, "reviewDate": null, "sourceDecision": null},
       "runtime": {
         "id": "gold-reversible-decision-001", "revision": 1, "template": "reflection", "method": "cognitive_calibration",
-        "states": ["decision_paralysis", "uncertainty"], "intensity": "gentle", "durationSeconds": 38,
+        "states": ["loss_of_control", "uncertainty"], "intensity": "gentle", "durationSeconds": 38,
         "randomSafe": true, "enabled": true, "validFrom": "2026-10-07T00:00:00+08:00", "validUntil": null,
         "presentation": {"paletteId": "warm-paper-mist", "visualAnchorId": "quiet-line"},
         "content": {
@@ -58,7 +58,7 @@
       "reviewEvidence": {"editorialDecision": null, "safetyDecision": null, "reviewerRole": null, "reviewDate": null, "sourceDecision": null},
       "runtime": {
         "id": "gold-zero-risk-001", "revision": 1, "template": "reflection", "method": "cognitive_calibration",
-        "states": ["hypervigilance", "uncertainty"], "intensity": "gentle", "durationSeconds": 42,
+        "states": ["tension", "uncertainty"], "intensity": "gentle", "durationSeconds": 42,
         "randomSafe": true, "enabled": true, "validFrom": "2026-10-07T00:00:00+08:00", "validUntil": null,
         "presentation": {"paletteId": "warm-paper-sage", "visualAnchorId": "soft-ripple"},
         "content": {
@@ -75,7 +75,7 @@
       "reviewEvidence": {"editorialDecision": null, "safetyDecision": null, "reviewerRole": null, "reviewDate": null, "sourceDecision": null},
       "runtime": {
         "id": "gold-time-horizon-001", "revision": 1, "template": "reflection", "method": "micro_action_connection",
-        "states": ["overwhelm", "decision_paralysis"], "intensity": "gentle", "durationSeconds": 36,
+        "states": ["loss_of_control", "uncertainty"], "intensity": "gentle", "durationSeconds": 36,
         "randomSafe": true, "enabled": true, "validFrom": "2026-10-07T00:00:00+08:00", "validUntil": null,
         "presentation": {"paletteId": "warm-paper-ink", "visualAnchorId": "warm-glow"},
         "content": {

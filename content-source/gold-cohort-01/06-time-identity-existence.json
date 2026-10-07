@@ -24,7 +24,7 @@
       "reviewEvidence": {"editorialDecision": null, "safetyDecision": null, "reviewerRole": null, "reviewDate": null, "sourceDecision": null},
       "runtime": {
         "id": "gold-failure-event-story-001", "revision": 1, "template": "reflection", "method": "self_compassion",
-        "states": ["guilt", "self_criticism"], "intensity": "gentle", "durationSeconds": 38,
+        "states": ["rumination", "self_criticism"], "intensity": "gentle", "durationSeconds": 38,
         "randomSafe": true, "enabled": true, "validFrom": "2026-10-07T00:00:00+08:00", "validUntil": null,
         "presentation": {"paletteId": "warm-paper-stone", "visualAnchorId": "split-lines"},
         "content": {
@@ -41,7 +41,7 @@
       "reviewEvidence": {"editorialDecision": null, "safetyDecision": null, "reviewerRole": null, "reviewDate": null, "sourceDecision": null},
       "runtime": {
         "id": "gold-finitude-priority-001", "revision": 1, "template": "reflection", "method": "cognitive_calibration",
-        "states": ["overwhelm", "decision_paralysis"], "intensity": "gentle", "durationSeconds": 40,
+        "states": ["loss_of_control", "uncertainty"], "intensity": "gentle", "durationSeconds": 40,
         "randomSafe": true, "enabled": true, "validFrom": "2026-10-07T00:00:00+08:00", "validUntil": null,
         "presentation": {"paletteId": "warm-paper-ink", "visualAnchorId": "small-clear-space"},
         "content": {
@@ -58,7 +58,7 @@
       "reviewEvidence": {"editorialDecision": null, "safetyDecision": null, "reviewerRole": null, "reviewDate": null, "sourceDecision": null},
       "runtime": {
         "id": "gold-self-over-time-001", "revision": 1, "template": "reflection", "method": "cognitive_calibration",
-        "states": ["identity_uncertainty", "rumination"], "intensity": "gentle", "durationSeconds": 44,
+        "states": ["uncertainty", "rumination"], "intensity": "gentle", "durationSeconds": 44,
         "randomSafe": true, "enabled": true, "validFrom": "2026-10-07T00:00:00+08:00", "validUntil": null,
         "presentation": {"paletteId": "warm-paper-sage", "visualAnchorId": "soft-ripple"},
         "content": {
@@ -75,7 +75,7 @@
       "reviewEvidence": {"editorialDecision": null, "safetyDecision": null, "reviewerRole": null, "reviewDate": null, "sourceDecision": null},
       "runtime": {
         "id": "gold-next-honest-action-001", "revision": 1, "template": "reflection", "method": "micro_action_connection",
-        "states": ["avoidance", "uncertainty"], "intensity": "gentle", "durationSeconds": 36,
+        "states": ["loss_of_control", "uncertainty"], "intensity": "gentle", "durationSeconds": 36,
         "randomSafe": true, "enabled": true, "validFrom": "2026-10-07T00:00:00+08:00", "validUntil": null,
         "presentation": {"paletteId": "warm-paper-stone", "visualAnchorId": "warm-glow"},
         "content": {

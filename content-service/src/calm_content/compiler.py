@@ -182,7 +182,6 @@ def _compile_review_v4_payload(
     pack_id: str,
     generated_at: datetime,
     daily_pool: Mapping[str, Any],
-    validate_runtime: bool = True,
 ) -> bytes:
     root = {
         "schemaVersion": 4,
@@ -197,13 +196,12 @@ def _compile_review_v4_payload(
     }
     result = (json.dumps(root, ensure_ascii=False, sort_keys=True, indent=2) + "\n").encode("utf-8")
     compiled = decode_pack(result)
-    if validate_runtime:
-        validate_pack(
-            compiled,
-            expected_version=content_version,
-            app_version=4,
-            now=generated_at,
-        )
+    validate_pack(
+        compiled,
+        expected_version=content_version,
+        app_version=4,
+        now=generated_at,
+    )
     return result
 
 

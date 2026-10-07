@@ -19,6 +19,7 @@ from calm_content.review_register import (
     PrimaryDecision,
     load_review_register,
 )
+from calm_content.validation import validate_pack
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -36,7 +37,7 @@ def _compile(cohort=None, register=None) -> bytes:
     return compile_gold_review_v4(
         cohort or default_cohort,
         register or default_register,
-        content_version="2026.10.07.gold01",
+        content_version="2026.10.07.9001",
         pack_id="danfang-gold-cohort-01",
         generated_at=GENERATED_AT,
     )
@@ -48,7 +49,7 @@ def test_gold_review_v4_is_deterministic_text_only_and_runtime_only() -> None:
     assert first == second
     root = json.loads(first)
     assert root["schemaVersion"] == 4
-    assert root["contentVersion"] == "2026.10.07.gold01"
+    assert root["contentVersion"] == "2026.10.07.9001"
     assert root["packId"] == "danfang-gold-cohort-01"
     assert root["dailyPool"] == {
         "minItems": 3,
@@ -85,6 +86,7 @@ def test_gold_review_v4_is_deterministic_text_only_and_runtime_only() -> None:
     pack = decode_pack(first)
     assert pack.schema_version == 4
     assert {item.format for item in pack.items} == {ContentFormat.TEXT}
+    validate_pack(pack, pack.content_version, app_version=4, now=GENERATED_AT)
 
 
 def test_compile_rejects_any_register_decision_as_false_approval() -> None:
@@ -158,7 +160,7 @@ def test_cli_rejects_output_outside_build_content_review(tmp_path: Path) -> None
         "--output",
         str(output),
         "--content-version",
-        "2026.10.07.gold01",
+        "2026.10.07.9001",
         "--pack-id",
         "danfang-gold-cohort-01",
         "--generated-at",
@@ -179,7 +181,7 @@ def test_cli_writes_only_inside_guarded_review_directory() -> None:
             "--output",
             str(output),
             "--content-version",
-            "2026.10.07.gold01",
+            "2026.10.07.9001",
             "--pack-id",
             "danfang-gold-cohort-01",
             "--generated-at",

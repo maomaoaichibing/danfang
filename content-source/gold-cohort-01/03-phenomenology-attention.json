@@ -24,7 +24,7 @@
       "reviewEvidence": {"editorialDecision": null, "safetyDecision": null, "reviewerRole": null, "reviewDate": null, "sourceDecision": null},
       "runtime": {
         "id": "gold-attention-salience-001", "revision": 1, "template": "reflection", "method": "cognitive_calibration",
-        "states": ["hypervigilance", "uncertainty"], "intensity": "gentle", "durationSeconds": 40,
+        "states": ["tension", "uncertainty"], "intensity": "gentle", "durationSeconds": 40,
         "randomSafe": true, "enabled": true, "validFrom": "2026-10-07T00:00:00+08:00", "validUntil": null,
         "presentation": {"paletteId": "warm-paper-ink", "visualAnchorId": "small-clear-space"},
         "content": {
@@ -41,7 +41,7 @@
       "reviewEvidence": {"editorialDecision": null, "safetyDecision": null, "reviewerRole": null, "reviewDate": null, "sourceDecision": null},
       "runtime": {
         "id": "gold-experience-layers-001", "revision": 1, "template": "reflection", "method": "emotion_labeling",
-        "states": ["overwhelm", "loss_of_control"], "intensity": "gentle", "durationSeconds": 45,
+        "states": ["tension", "loss_of_control"], "intensity": "gentle", "durationSeconds": 45,
         "randomSafe": true, "enabled": true, "validFrom": "2026-10-07T00:00:00+08:00", "validUntil": null,
         "presentation": {"paletteId": "warm-paper-stone", "visualAnchorId": "split-lines"},
         "content": {

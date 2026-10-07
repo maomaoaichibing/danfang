@@ -288,7 +288,7 @@ def compile_gold_review_v4(
 python3 -m calm_content.cli compile-gold-review SOURCE_DIR \
   --register SOURCE_DIR/review-register.json \
   --output build/content-review/gold-cohort-01.v4.json \
-  --content-version 2026.10.07.gold01 \
+  --content-version 2026.10.07.9001 \
   --pack-id danfang-gold-cohort-01 \
   --generated-at 2026-10-07T12:00:00+08:00
 ```
@@ -340,7 +340,7 @@ PYTHONPATH=content-service/src python3 -m calm_content.cli compile-gold-review \
   content-source/gold-cohort-01 \
   --register content-source/gold-cohort-01/review-register.json \
   --output build/content-review/gold-cohort-01.v4.json \
-  --content-version 2026.10.07.gold01 \
+  --content-version 2026.10.07.9001 \
   --pack-id danfang-gold-cohort-01 \
   --generated-at 2026-10-07T12:00:00+08:00
 

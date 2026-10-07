@@ -190,11 +190,11 @@ def compile_gold_review_v4(
             )
     if not isinstance(generated_at, datetime) or generated_at.tzinfo is None:
         raise ContractError("invalid_generated_at", "$pack.generatedAt", "timezone is required")
-    if re.fullmatch(r"[0-9]{4}\.[0-9]{2}\.[0-9]{2}\.gold[0-9]{2}", content_version) is None:
+    if re.fullmatch(r"[0-9]{4}\.[0-9]{2}\.[0-9]{2}\.[0-9]+", content_version) is None:
         raise ContractError(
             "invalid_gold_content_version",
             "$pack.contentVersion",
-            "must use YYYY.MM.DD.goldNN",
+            "must use the runtime-compatible YYYY.MM.DD.N format",
         )
     return _compile_review_v4_payload(
         cohort.records,
@@ -215,7 +215,6 @@ def compile_gold_review_v4(
             "avoidSingleFormat": False,
             "policyVersion": 3,
         },
-        validate_runtime=False,
     )
 
 
