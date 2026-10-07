@@ -1,14 +1,41 @@
 from __future__ import annotations
 
-from collections import Counter
+from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 from enum import Enum
+from itertools import combinations
 import json
 from types import MappingProxyType
-from typing import Mapping
+from typing import Mapping, Sequence
+import unicodedata
+from urllib.parse import urlparse
 
-from .contract import ContentFormat, ContentPack, ContractError
+from .contract import (
+    CausalLoopExperience,
+    ContentFormat,
+    ContentPack,
+    ContractError,
+    PhenomenologyProbeExperience,
+    ProgressiveTextExperience,
+    RuntimeBreathingItem,
+    RuntimeContentItem,
+    RuntimeExperienceItem,
+    RuntimeGuidedItem,
+    RuntimeMediaItem,
+)
 from .validation import validate_pack
+
+
+NEAR_DUPLICATE_THRESHOLD = 0.82
+MIN_NEAR_DUPLICATE_LENGTH = 12
+MIN_PRIMARY_COPY_CHARS = 6
+MAX_PRIMARY_COPY_CHARS = 80
+CONCENTRATION_MIN_ITEMS = 10
+CONCENTRATION_THRESHOLD = 0.60
+GENERIC_REASSURANCE_PHRASES = ("你已经很好", "一切都会过去", "学会放下")
+DIAGNOSTIC_PHRASES = ("你就是", "你有病", "你太敏感", "说明你是")
+ABSOLUTE_PHRASES = ("一定", "永远", "绝对", "必须", "从不")
+INTERNAL_TERMS = ("北小河", "yijuan", "同版本内容目录", "推荐")
 
 
 class AuditSeverity(str, Enum):
@@ -96,6 +123,11 @@ def audit_pack(pack: ContentPack, *, input_sha256: str) -> CatalogAuditReport:
                 )
             )
 
+    findings.extend(_copy_findings(pack.items))
+    for item in pack.items:
+        findings.extend(source_findings(item))
+    findings.extend(_concentration_findings(pack.items))
+
     return CatalogAuditReport(
         audit_schema_version=1,
         tool_version="catalog-audit/1",
@@ -116,6 +148,151 @@ def audit_pack(pack: ContentPack, *, input_sha256: str) -> CatalogAuditReport:
         findings=_sort_findings(findings),
         listening_queue=(),
     )
+
+
+def normalize_copy(value: str) -> str:
+    normalized = unicodedata.normalize("NFKC", value).lower()
+    return "".join(
+        character
+        for character in normalized
+        if not character.isspace()
+        and not unicodedata.category(character).startswith("P")
+    )
+
+
+def trigram_jaccard(left: str, right: str) -> float:
+    left_normalized = normalize_copy(left)
+    right_normalized = normalize_copy(right)
+    left_trigrams = {
+        left_normalized[index : index + 3]
+        for index in range(max(0, len(left_normalized) - 2))
+    }
+    right_trigrams = {
+        right_normalized[index : index + 3]
+        for index in range(max(0, len(right_normalized) - 2))
+    }
+    if not left_trigrams and not right_trigrams:
+        return 1.0 if left_normalized == right_normalized else 0.0
+    union = left_trigrams | right_trigrams
+    return len(left_trigrams & right_trigrams) / len(union) if union else 0.0
+
+
+def visible_text_fields(item: RuntimeContentItem) -> tuple[tuple[str, str], ...]:
+    fields: list[tuple[str, str | None]] = []
+    if isinstance(item, (RuntimeBreathingItem, RuntimeGuidedItem)):
+        fields.extend(
+            [
+                ("content.mainText", item.main_text),
+                ("content.instructionText", item.instruction_text),
+                ("content.supportText", item.support_text),
+            ]
+        )
+        if isinstance(item, RuntimeBreathingItem):
+            fields.extend(
+                [
+                    ("content.inhaleText", item.inhale_text),
+                    ("content.exhaleText", item.exhale_text),
+                ]
+            )
+        elif item.source is not None:
+            fields.extend(
+                [
+                    ("source.title", item.source.title),
+                    ("source.originalText", item.source.original_text),
+                    ("source.modernNote", item.source.modern_note),
+                ]
+            )
+    elif isinstance(item, RuntimeMediaItem):
+        fields.extend(
+            [
+                ("content.title", item.title),
+                ("content.lead", item.lead),
+                ("content.media.transcript", item.media.transcript),
+                ("content.modernNote", item.modern_note),
+            ]
+        )
+        if item.source is not None:
+            fields.extend(
+                [
+                    ("content.source.title", item.source.title),
+                    ("content.source.originalText", item.source.original_text),
+                    ("content.source.modernNote", item.source.modern_note),
+                ]
+            )
+    elif isinstance(item, RuntimeExperienceItem):
+        experience = item.experience
+        if isinstance(
+            experience,
+            (ProgressiveTextExperience, PhenomenologyProbeExperience),
+        ):
+            fields.extend(
+                (
+                    f"experience.beats[{index}].text",
+                    beat.text,
+                )
+                for index, beat in enumerate(experience.beats)
+            )
+        elif isinstance(experience, CausalLoopExperience):
+            fields.extend(
+                (
+                    f"experience.nodes[{index}].label",
+                    node.label,
+                )
+                for index, node in enumerate(experience.nodes)
+            )
+    return tuple((path, value) for path, value in fields if value is not None)
+
+
+def source_findings(item: RuntimeContentItem) -> tuple[AuditFinding, ...]:
+    source = item.source if isinstance(item, (RuntimeGuidedItem, RuntimeMediaItem)) else None
+    if source is None:
+        return ()
+    prefix = f"$items[{item.id}].source"
+    findings: list[AuditFinding] = []
+    required = (
+        ("source_missing_title", "title", source.title),
+        ("source_missing_original_text", "originalText", source.original_text),
+        ("source_missing_citation", "citation", source.citation),
+        ("source_missing_rights", "rights", source.rights),
+    )
+    for code, field_name, value in required:
+        if not value.strip():
+            findings.append(
+                AuditFinding(
+                    code=code,
+                    severity=AuditSeverity.BLOCKER,
+                    message=f"source {field_name} is required",
+                    item_ids=(item.id,),
+                    field_paths=(f"{prefix}.{field_name}",),
+                )
+            )
+    parsed_url = urlparse(source.url or "")
+    if parsed_url.scheme != "https" or not parsed_url.hostname:
+        findings.append(
+            AuditFinding(
+                code="source_missing_https_url",
+                severity=AuditSeverity.BLOCKER,
+                message="source URL must be an absolute HTTPS URL",
+                item_ids=(item.id,),
+                field_paths=(f"{prefix}.url",),
+            )
+        )
+    product_copy = _primary_copy(item)
+    if (
+        product_copy
+        and source.original_text
+        and normalize_copy(product_copy) == normalize_copy(source.original_text)
+    ):
+        findings.append(
+            AuditFinding(
+                code="source_layering_ambiguous",
+                severity=AuditSeverity.WARNING,
+                message="product copy and original source text are identical",
+                item_ids=(item.id,),
+                field_paths=("content.primary", f"{prefix}.originalText"),
+            )
+        )
+    return _sort_findings(findings)
 
 
 def render_audit_json(report: CatalogAuditReport) -> bytes:
@@ -253,6 +430,265 @@ def _encode_daily_pool(pack: ContentPack) -> dict[str, object]:
         "avoidSingleFormat": policy.avoid_single_format,
         "policyVersion": policy.policy_version,
     }
+
+
+def _copy_findings(items: Sequence[RuntimeContentItem]) -> tuple[AuditFinding, ...]:
+    findings: list[AuditFinding] = []
+    findings.extend(
+        _exact_duplicate_findings(
+            items,
+            code="duplicate_id",
+            label="item ID",
+            field_path="id",
+            value_for=lambda item: item.id,
+            severity=AuditSeverity.BLOCKER,
+            normalize=False,
+        )
+    )
+    findings.extend(
+        _exact_duplicate_findings(
+            items,
+            code="duplicate_title",
+            label="media title",
+            field_path="content.title",
+            value_for=lambda item: item.title if isinstance(item, RuntimeMediaItem) else None,
+        )
+    )
+    findings.extend(
+        _exact_duplicate_findings(
+            items,
+            code="duplicate_primary_copy",
+            label="primary copy",
+            field_path="content.primary",
+            value_for=_primary_copy,
+        )
+    )
+    findings.extend(
+        _exact_duplicate_findings(
+            items,
+            code="duplicate_action_copy",
+            label="action copy",
+            field_path="content.action",
+            value_for=_action_copy,
+        )
+    )
+
+    candidates = sorted(
+        (
+            (item.id, primary, normalize_copy(primary))
+            for item in items
+            if (primary := _primary_copy(item))
+            and len(normalize_copy(primary)) >= MIN_NEAR_DUPLICATE_LENGTH
+        ),
+        key=lambda value: value[0],
+    )
+    for left, right in combinations(candidates, 2):
+        if left[2] == right[2]:
+            continue
+        similarity = trigram_jaccard(left[1], right[1])
+        if similarity >= NEAR_DUPLICATE_THRESHOLD:
+            item_ids = tuple(sorted((left[0], right[0])))
+            findings.append(
+                AuditFinding(
+                    code="near_duplicate_copy",
+                    severity=AuditSeverity.WARNING,
+                    message="primary copy is near-duplicate after normalization",
+                    item_ids=item_ids,
+                    field_paths=("content.primary",),
+                    details={"similarity": round(similarity, 4)},
+                )
+            )
+
+    for item in items:
+        primary = _primary_copy(item)
+        primary_length = len(normalize_copy(primary)) if primary else 0
+        if primary and primary_length < MIN_PRIMARY_COPY_CHARS:
+            findings.append(
+                AuditFinding(
+                    code="copy_too_short",
+                    severity=AuditSeverity.WARNING,
+                    message=f"primary copy is shorter than {MIN_PRIMARY_COPY_CHARS} characters",
+                    item_ids=(item.id,),
+                    field_paths=("content.primary",),
+                    details={"normalizedLength": primary_length},
+                )
+            )
+        if primary_length > MAX_PRIMARY_COPY_CHARS:
+            findings.append(
+                AuditFinding(
+                    code="copy_too_long",
+                    severity=AuditSeverity.WARNING,
+                    message=f"primary copy is longer than {MAX_PRIMARY_COPY_CHARS} characters",
+                    item_ids=(item.id,),
+                    field_paths=("content.primary",),
+                    details={"normalizedLength": primary_length},
+                )
+            )
+        if isinstance(item, (RuntimeBreathingItem, RuntimeGuidedItem)):
+            if not item.instruction_text.strip():
+                findings.append(
+                    AuditFinding(
+                        code="missing_action",
+                        severity=AuditSeverity.WARNING,
+                        message="guided content requires an executable action",
+                        item_ids=(item.id,),
+                        field_paths=("content.instructionText",),
+                    )
+                )
+            if not (item.support_text and item.support_text.strip()):
+                findings.append(
+                    AuditFinding(
+                        code="missing_risk_boundary",
+                        severity=AuditSeverity.WARNING,
+                        message="guided content has no support/risk-boundary copy",
+                        item_ids=(item.id,),
+                        field_paths=("content.supportText",),
+                    )
+                )
+        elif isinstance(item, RuntimeMediaItem) and not (
+            item.modern_note and item.modern_note.strip()
+        ):
+            findings.append(
+                AuditFinding(
+                    code="missing_risk_boundary",
+                    severity=AuditSeverity.WARNING,
+                    message="media content has no modern-note/risk boundary",
+                    item_ids=(item.id,),
+                    field_paths=("content.modernNote",),
+                )
+            )
+
+        for field_path, value in visible_text_fields(item):
+            lowered = value.lower()
+            for code, phrases in (
+                ("generic_reassurance", GENERIC_REASSURANCE_PHRASES),
+                ("diagnostic_language", DIAGNOSTIC_PHRASES),
+                ("absolute_language", ABSOLUTE_PHRASES),
+            ):
+                for phrase in phrases:
+                    if phrase in lowered:
+                        findings.append(
+                            AuditFinding(
+                                code=code,
+                                severity=AuditSeverity.WARNING,
+                                message=f"matched phrase: {phrase}",
+                                item_ids=(item.id,),
+                                field_paths=(field_path,),
+                                details={"matchedPhrase": phrase},
+                            )
+                        )
+            for term in INTERNAL_TERMS:
+                if term.lower() in lowered:
+                    findings.append(
+                        AuditFinding(
+                            code="internal_term_visible",
+                            severity=AuditSeverity.BLOCKER,
+                            message=f"user-visible copy contains internal term: {term}",
+                            item_ids=(item.id,),
+                            field_paths=(field_path,),
+                            details={"matchedTerm": term},
+                        )
+                    )
+    return _sort_findings(findings)
+
+
+def _exact_duplicate_findings(
+    items: Sequence[RuntimeContentItem],
+    *,
+    code: str,
+    label: str,
+    field_path: str,
+    value_for,
+    severity: AuditSeverity = AuditSeverity.WARNING,
+    normalize: bool = True,
+) -> tuple[AuditFinding, ...]:
+    grouped: dict[str, list[str]] = defaultdict(list)
+    for item in items:
+        value = value_for(item)
+        if value is None:
+            continue
+        key = normalize_copy(value) if normalize else value
+        if key:
+            grouped[key].append(item.id)
+    return _sort_findings(
+        AuditFinding(
+            code=code,
+            severity=severity,
+            message=f"duplicate {label}",
+            item_ids=tuple(sorted(item_ids)),
+            field_paths=(field_path,),
+        )
+        for item_ids in grouped.values()
+        if len(item_ids) > 1
+    )
+
+
+def _primary_copy(item: RuntimeContentItem) -> str | None:
+    if isinstance(item, (RuntimeBreathingItem, RuntimeGuidedItem)):
+        return item.main_text
+    if isinstance(item, RuntimeMediaItem):
+        return item.title
+    if isinstance(item, RuntimeExperienceItem):
+        fields = visible_text_fields(item)
+        return " ".join(value for _, value in fields) or None
+    return None
+
+
+def _action_copy(item: RuntimeContentItem) -> str | None:
+    if isinstance(item, (RuntimeBreathingItem, RuntimeGuidedItem)):
+        return item.instruction_text
+    if isinstance(item, RuntimeMediaItem):
+        return item.lead
+    if isinstance(item, RuntimeExperienceItem):
+        fields = visible_text_fields(item)
+        return " ".join(value for _, value in fields[1:]) or None
+    return None
+
+
+def _concentration_findings(
+    items: Sequence[RuntimeContentItem],
+) -> tuple[AuditFinding, ...]:
+    if len(items) < CONCENTRATION_MIN_ITEMS:
+        return ()
+    dimensions = (
+        ("format_concentration", "format", [item.format.value for item in items]),
+        (
+            "theme_concentration",
+            "template",
+            [
+                item.template.value
+                if hasattr(item.template, "value")
+                else str(item.template)
+                for item in items
+            ],
+        ),
+        ("state_concentration", "state", [state for item in items for state in item.states]),
+        ("method_concentration", "method", [item.method.value for item in items]),
+    )
+    findings: list[AuditFinding] = []
+    for code, dimension, values in dimensions:
+        counts = Counter(values)
+        value, count = sorted(counts.items(), key=lambda pair: (-pair[1], pair[0]))[0]
+        denominator = len(items)
+        if dimension == "state":
+            count = sum(value in item.states for item in items)
+        ratio = count / denominator
+        if ratio >= CONCENTRATION_THRESHOLD:
+            findings.append(
+                AuditFinding(
+                    code=code,
+                    severity=AuditSeverity.WARNING,
+                    message=f"{dimension} '{value}' appears in {count}/{denominator} items",
+                    details={
+                        "dimension": dimension,
+                        "value": value,
+                        "count": count,
+                        "totalItems": denominator,
+                        "ratio": round(ratio, 4),
+                    },
+                )
+            )
+    return _sort_findings(findings)
 
 
 def _sort_findings(findings) -> tuple[AuditFinding, ...]:
