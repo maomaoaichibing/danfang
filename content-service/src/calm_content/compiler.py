@@ -150,12 +150,12 @@ def compile_review_v4(
                 finding = findings[0]
                 raise ContractError(finding.code, finding.path, finding.message)
 
-    root = {
-        "schemaVersion": 4,
-        "contentVersion": content_version,
-        "packId": pack_id,
-        "generatedAt": _format_datetime(generated_at),
-        "dailyPool": {
+    return _compile_review_v4_payload(
+        records,
+        content_version=content_version,
+        pack_id=pack_id,
+        generated_at=generated_at,
+        daily_pool={
             "minItems": 3,
             "maxItems": 7,
             "formatWeights": {
@@ -172,6 +172,24 @@ def compile_review_v4(
             "avoidSingleFormat": True,
             "policyVersion": 3,
         },
+    )
+
+
+def _compile_review_v4_payload(
+    records: Sequence[EditorialRecord],
+    *,
+    content_version: str,
+    pack_id: str,
+    generated_at: datetime,
+    daily_pool: Mapping[str, Any],
+    validate_runtime: bool = True,
+) -> bytes:
+    root = {
+        "schemaVersion": 4,
+        "contentVersion": content_version,
+        "packId": pack_id,
+        "generatedAt": _format_datetime(generated_at),
+        "dailyPool": dict(daily_pool),
         "items": [
             _encode_runtime_item(record.item, include_format=True)
             for record in sorted(records, key=lambda value: value.item.id)
@@ -179,12 +197,13 @@ def compile_review_v4(
     }
     result = (json.dumps(root, ensure_ascii=False, sort_keys=True, indent=2) + "\n").encode("utf-8")
     compiled = decode_pack(result)
-    validate_pack(
-        compiled,
-        expected_version=content_version,
-        app_version=4,
-        now=generated_at,
-    )
+    if validate_runtime:
+        validate_pack(
+            compiled,
+            expected_version=content_version,
+            app_version=4,
+            now=generated_at,
+        )
     return result
 
 

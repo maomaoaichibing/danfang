@@ -1,11 +1,13 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from datetime import datetime
 from pathlib import Path
+import re
 from typing import Mapping
 from urllib.parse import urlparse
 
-from .compiler import load_editorial_files
+from .compiler import _compile_review_v4_payload, load_editorial_files
 from .contract import ContentFormat, ContractError, RuntimeGuidedItem
 from .editorial import (
     EditorialProvenance,
@@ -152,6 +154,69 @@ def validate_gold_cohort(cohort: GoldCohort) -> None:
 
     for record in records:
         _validate_record(record)
+
+
+def compile_gold_review_v4(
+    cohort: GoldCohort,
+    register: object,
+    *,
+    content_version: str,
+    pack_id: str,
+    generated_at: datetime,
+) -> bytes:
+    from .contract import ContentFormat
+    from .review_register import ReviewRegister, validate_review_register
+
+    validate_gold_cohort(cohort)
+    if not isinstance(register, ReviewRegister):
+        raise ContractError("invalid_review_register", "$review", "typed register is required")
+    validate_review_register(register, cohort)
+    for index, entry in enumerate(register.entries):
+        if any(
+            (
+                entry.primary_decision is not None,
+                bool(entry.flags),
+                entry.safety_decision is not None,
+                entry.source_decision is not None,
+                entry.reviewer_role is not None,
+                entry.review_date is not None,
+                entry.note is not None,
+            )
+        ):
+            raise ContractError(
+                "gold_human_decision_present",
+                f"$review.entries[{index}]",
+                "initial review pack cannot encode human decisions",
+            )
+    if not isinstance(generated_at, datetime) or generated_at.tzinfo is None:
+        raise ContractError("invalid_generated_at", "$pack.generatedAt", "timezone is required")
+    if re.fullmatch(r"[0-9]{4}\.[0-9]{2}\.[0-9]{2}\.gold[0-9]{2}", content_version) is None:
+        raise ContractError(
+            "invalid_gold_content_version",
+            "$pack.contentVersion",
+            "must use YYYY.MM.DD.goldNN",
+        )
+    return _compile_review_v4_payload(
+        cohort.records,
+        content_version=content_version,
+        pack_id=pack_id,
+        generated_at=generated_at,
+        daily_pool={
+            "minItems": 3,
+            "maxItems": 7,
+            "formatWeights": {
+                ContentFormat.BREATHING.value: 0,
+                ContentFormat.TEXT.value: 100,
+                ContentFormat.VIDEO.value: 0,
+                ContentFormat.AUDIO.value: 0,
+                ContentFormat.EXPERIENCE.value: 0,
+            },
+            "maxPerFormat": {},
+            "avoidSingleFormat": False,
+            "policyVersion": 3,
+        },
+        validate_runtime=False,
+    )
 
 
 def _validate_record(record: EditorialRecord) -> None:

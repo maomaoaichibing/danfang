@@ -32,7 +32,7 @@ from .cos_media import (
     upload_immutable_media,
 )
 from .editorial import EditorialRecord
-from .gold_cohort import load_gold_cohort
+from .gold_cohort import compile_gold_review_v4, load_gold_cohort
 from .publication import PublicationError, publish_pack
 from .release_bundle import ReleaseBundleError, build_release_bundle
 from .media_validation import HttpMediaProbe
@@ -91,6 +91,16 @@ def build_parser() -> argparse.ArgumentParser:
     reader_review_command.add_argument("source_dir", type=Path)
     reader_review_command.add_argument("--register", type=Path, required=True)
     reader_review_command.add_argument("--output", type=Path, required=True)
+
+    compile_gold_command = commands.add_parser(
+        "compile-gold-review", help="compile the isolated gold text review pack"
+    )
+    compile_gold_command.add_argument("source_dir", type=Path)
+    compile_gold_command.add_argument("--register", type=Path, required=True)
+    compile_gold_command.add_argument("--output", type=Path, required=True)
+    compile_gold_command.add_argument("--content-version", required=True)
+    compile_gold_command.add_argument("--pack-id", required=True)
+    compile_gold_command.add_argument("--generated-at", required=True)
 
     audit_command = commands.add_parser(
         "catalog-audit",
@@ -212,6 +222,37 @@ def main(argv: list[str] | None = None) -> int:
             payload = render_reader_review(cohort, register)
             _write_outputs_atomically(((arguments.output, payload),))
             print(f"reader-review itemCount={len(cohort.records)}")
+            return 0
+
+        if arguments.command == "compile-gold-review":
+            allowed_output_dir = Path(__file__).resolve().parents[3] / "build" / "content-review"
+            output = arguments.output.resolve()
+            if not output.is_relative_to(allowed_output_dir.resolve()):
+                raise ContractError(
+                    "gold_review_output_outside_isolation",
+                    str(arguments.output),
+                    f"must be inside {allowed_output_dir}",
+                )
+            try:
+                generated_at = datetime.fromisoformat(arguments.generated_at.replace("Z", "+00:00"))
+            except ValueError as error:
+                raise ContractError(
+                    "invalid_generated_at", "$pack.generatedAt", "must be an ISO timestamp"
+                ) from error
+            cohort = load_gold_cohort(arguments.source_dir)
+            register = load_review_register(arguments.register)
+            payload = compile_gold_review_v4(
+                cohort,
+                register,
+                content_version=arguments.content_version,
+                pack_id=arguments.pack_id,
+                generated_at=generated_at,
+            )
+            _write_outputs_atomically(((output, payload),))
+            print(
+                f"compiled-gold-review contentVersion={arguments.content_version} "
+                f"itemCount={len(cohort.records)}"
+            )
             return 0
 
         if arguments.command == "catalog-audit":
