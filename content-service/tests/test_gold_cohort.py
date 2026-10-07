@@ -359,3 +359,50 @@ def test_systems_instructions_name_a_modeling_operation() -> None:
     for record in records:
         assert any(term in record.item.instruction_text for term in model_terms)
         assert "冷静" not in record.item.instruction_text
+
+
+def test_final_two_groups_complete_the_real_thirty_item_cohort() -> None:
+    paths = [
+        REAL_SOURCE / "05-ethics-relationships.json",
+        REAL_SOURCE / "06-time-identity-existence.json",
+    ]
+    assert all(path.is_file() for path in paths)
+    records = load_editorial_files(paths)
+    assert tuple(record.item.id for record in records) == (
+        *GOLD_COHORT_GROUPS[paths[0].name],
+        *GOLD_COHORT_GROUPS[paths[1].name],
+    )
+    assert len(records) == 10
+    assert all(record.provenance is EditorialProvenance.ORIGINAL_SYNTHESIS for record in records)
+    assert all(record.item.source is None for record in records)
+
+    cohort = load_gold_cohort(REAL_SOURCE)
+    assert len(cohort.records) == 30
+    assert all(len(cohort.records_by_file[name]) == 5 for name in GOLD_COHORT_GROUPS)
+
+
+def test_ethics_copy_preserves_responsibility_boundaries_and_agency() -> None:
+    records = {
+        record.item.id: record
+        for record in load_editorial_files([REAL_SOURCE / "05-ethics-relationships.json"])
+    }
+    assert "责任" in records["gold-accountability-continuity-001"].item.support_text
+    assert "永久" in records["gold-accountability-continuity-001"].item.main_text
+    assert "惩罚" in records["gold-boundary-protocol-001"].item.support_text
+    assert "道歉" in records["gold-repair-specificity-001"].item.main_text
+    assert "免责" in records["gold-understanding-not-excusing-001"].item.main_text
+    assert "对方" in records["gold-relationship-conditions-001"].item.support_text
+
+
+def test_time_identity_copy_separates_the_approved_concepts() -> None:
+    records = {
+        record.item.id: record
+        for record in load_editorial_files([REAL_SOURCE / "06-time-identity-existence.json"])
+    }
+    assert "模型" in records["gold-identity-as-model-001"].item.main_text
+    assert "判决" in records["gold-identity-as-model-001"].item.main_text
+    assert "事件" in records["gold-failure-event-story-001"].item.main_text
+    assert "故事" in records["gold-failure-event-story-001"].item.main_text
+    assert "紧迫" in records["gold-finitude-priority-001"].item.support_text
+    assert "连续" in records["gold-self-over-time-001"].item.support_text
+    assert "冲动" in records["gold-next-honest-action-001"].item.support_text

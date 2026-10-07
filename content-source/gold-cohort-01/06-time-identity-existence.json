@@ -1,0 +1,89 @@
+{
+  "records": [
+    {
+      "status": "editorial_review", "author": "蛋房内容组", "provenance": "original_synthesis",
+      "methodRationale": "把身份视为压缩经验、预测行动的可修订模型，而非一次性宣判本质的终审结论。",
+      "riskNotes": ["身份模型仍包含历史连续性", "修订不删除承诺与责任", "不要求放弃重要群体身份"], "cognitiveLoad": "medium",
+      "reviewEvidence": {"editorialDecision": null, "safetyDecision": null, "reviewerRole": null, "reviewDate": null, "sourceDecision": null},
+      "runtime": {
+        "id": "gold-identity-as-model-001", "revision": 1, "template": "reflection", "method": "cognitive_calibration",
+        "states": ["self_criticism", "uncertainty"], "intensity": "gentle", "durationSeconds": 42,
+        "randomSafe": true, "enabled": true, "validFrom": "2026-10-07T00:00:00+08:00", "validUntil": null,
+        "presentation": {"paletteId": "warm-paper-mist", "visualAnchorId": "quiet-line"},
+        "content": {
+          "mainText": "身份更像压缩经验的模型，而不是对本质的终身判决。",
+          "instructionText": "写下一条身份判断，再补一项它解释不了的新证据。",
+          "supportText": "修订模型不删除历史、承诺、群体归属与责任。"
+        }, "source": null
+      }
+    },
+    {
+      "status": "editorial_review", "author": "蛋房内容组", "provenance": "original_synthesis",
+      "methodRationale": "把失败事件与围绕它形成的自传叙事分开，使事实保持完整而故事仍能接受后续证据。",
+      "riskNotes": ["不粉饰失败事实", "不强迫积极重构", "后果和复盘仍需保留"], "cognitiveLoad": "low",
+      "reviewEvidence": {"editorialDecision": null, "safetyDecision": null, "reviewerRole": null, "reviewDate": null, "sourceDecision": null},
+      "runtime": {
+        "id": "gold-failure-event-story-001", "revision": 1, "template": "reflection", "method": "self_compassion",
+        "states": ["guilt", "self_criticism"], "intensity": "gentle", "durationSeconds": 38,
+        "randomSafe": true, "enabled": true, "validFrom": "2026-10-07T00:00:00+08:00", "validUntil": null,
+        "presentation": {"paletteId": "warm-paper-stone", "visualAnchorId": "split-lines"},
+        "content": {
+          "mainText": "失败是一个事件；“它证明了我的一生”是事件之后写成的故事。",
+          "instructionText": "先写只含可核实事实的一句，再写你从中延伸出的整个人生故事。",
+          "supportText": "分开事件与故事，不改写结果，也不强迫乐观。"
+        }, "source": null
+      }
+    },
+    {
+      "status": "editorial_review", "author": "蛋房内容组", "provenance": "original_synthesis",
+      "methodRationale": "用生命与资源有限性澄清优先级，同时阻止有限被转译为立即完成一切的焦虑命令。",
+      "riskNotes": ["不制造死亡焦虑", "不催促重大决定", "有限性不能替代价值权衡"], "cognitiveLoad": "medium",
+      "reviewEvidence": {"editorialDecision": null, "safetyDecision": null, "reviewerRole": null, "reviewDate": null, "sourceDecision": null},
+      "runtime": {
+        "id": "gold-finitude-priority-001", "revision": 1, "template": "reflection", "method": "cognitive_calibration",
+        "states": ["overwhelm", "decision_paralysis"], "intensity": "gentle", "durationSeconds": 40,
+        "randomSafe": true, "enabled": true, "validFrom": "2026-10-07T00:00:00+08:00", "validUntil": null,
+        "presentation": {"paletteId": "warm-paper-ink", "visualAnchorId": "small-clear-space"},
+        "content": {
+          "mainText": "有限性要求排序，不要求把所有重要之事同时变成今天的任务。",
+          "instructionText": "从三件重要之事中圈出一件：若本周不做，会真正损失什么？",
+          "supportText": "有限帮助排序，不制造紧迫戏剧，也不催促重大决定。"
+        }, "source": null
+      }
+    },
+    {
+      "status": "editorial_review", "author": "蛋房内容组", "provenance": "original_synthesis",
+      "methodRationale": "区分跨时间的连续联系与每一时刻完全相同，允许改变存在而不把主体经验切成无关碎片。",
+      "riskNotes": ["不否认法律和关系责任的延续", "不诱导解离", "变化不自动证明进步"], "cognitiveLoad": "medium",
+      "reviewEvidence": {"editorialDecision": null, "safetyDecision": null, "reviewerRole": null, "reviewDate": null, "sourceDecision": null},
+      "runtime": {
+        "id": "gold-self-over-time-001", "revision": 1, "template": "reflection", "method": "cognitive_calibration",
+        "states": ["identity_uncertainty", "rumination"], "intensity": "gentle", "durationSeconds": 44,
+        "randomSafe": true, "enabled": true, "validFrom": "2026-10-07T00:00:00+08:00", "validUntil": null,
+        "presentation": {"paletteId": "warm-paper-sage", "visualAnchorId": "soft-ripple"},
+        "content": {
+          "mainText": "跨时间保持连续，不要求每个时刻都完全相同。",
+          "instructionText": "写下一个已经改变的特征，以及一条把过去与现在连接起来的承诺。",
+          "supportText": "允许变化不切断连续性，也不撤销旧行为的后果。"
+        }, "source": null
+      }
+    },
+    {
+      "status": "editorial_review", "author": "蛋房内容组", "provenance": "original_synthesis",
+      "methodRationale": "将诚实定义为与已知事实保持接触的下一步，而不是用宏大承诺或即时情绪替代可验证行动。",
+      "riskNotes": ["诚实不等于立即坦白全部隐私", "不鼓励危险对质", "行动仍需考虑安全与他人同意"], "cognitiveLoad": "low",
+      "reviewEvidence": {"editorialDecision": null, "safetyDecision": null, "reviewerRole": null, "reviewDate": null, "sourceDecision": null},
+      "runtime": {
+        "id": "gold-next-honest-action-001", "revision": 1, "template": "reflection", "method": "micro_action_connection",
+        "states": ["avoidance", "uncertainty"], "intensity": "gentle", "durationSeconds": 36,
+        "randomSafe": true, "enabled": true, "validFrom": "2026-10-07T00:00:00+08:00", "validUntil": null,
+        "presentation": {"paletteId": "warm-paper-stone", "visualAnchorId": "warm-glow"},
+        "content": {
+          "mainText": "下一步的诚实，不是解决全部，而是不再让行动远离已知事实。",
+          "instructionText": "写下一个已知事实，再写一项今天能完成、与它一致的小行动。",
+          "supportText": "诚实行动不等于冲动暴露、危险对质或忽略同意。"
+        }, "source": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "records": [
+    {
+      "status": "editorial_review", "author": "蛋房内容组", "provenance": "original_synthesis",
+      "methodRationale": "把责任定位为对具体行为与后果的持续回应，而不是把一次错误铸成永久身份。",
+      "riskNotes": ["不淡化行为后果", "不以自我宽恕跳过修复", "受影响者保有自己的判断"], "cognitiveLoad": "medium",
+      "reviewEvidence": {"editorialDecision": null, "safetyDecision": null, "reviewerRole": null, "reviewDate": null, "sourceDecision": null},
+      "runtime": {
+        "id": "gold-accountability-continuity-001", "revision": 1, "template": "reflection", "method": "self_compassion",
+        "states": ["guilt", "self_criticism"], "intensity": "gentle", "durationSeconds": 42,
+        "randomSafe": true, "enabled": true, "validFrom": "2026-10-07T00:00:00+08:00", "validUntil": null,
+        "presentation": {"paletteId": "warm-paper-stone", "visualAnchorId": "quiet-line"},
+        "content": {
+          "mainText": "责任可以持续，错误却不必成为一个人的永久身份。",
+          "instructionText": "写下需要承担的具体后果，以及今天可完成的一项回应。",
+          "supportText": "拒绝永久定罪，不减少责任，也不替受影响者原谅。"
+        }, "source": null
+      }
+    },
+    {
+      "status": "editorial_review", "author": "蛋房内容组", "provenance": "original_synthesis",
+      "methodRationale": "将边界从情绪强度改写为触发条件与可执行回应，使他人能知道规则如何发生。",
+      "riskNotes": ["边界不是控制他人的命令", "回应应合法且可执行", "存在暴力风险时优先求助"], "cognitiveLoad": "low",
+      "reviewEvidence": {"editorialDecision": null, "safetyDecision": null, "reviewerRole": null, "reviewDate": null, "sourceDecision": null},
+      "runtime": {
+        "id": "gold-boundary-protocol-001", "revision": 1, "template": "reflection", "method": "micro_action_connection",
+        "states": ["relationship_strain", "loss_of_control"], "intensity": "gentle", "durationSeconds": 38,
+        "randomSafe": true, "enabled": true, "validFrom": "2026-10-07T00:00:00+08:00", "validUntil": null,
+        "presentation": {"paletteId": "warm-paper-ink", "visualAnchorId": "split-lines"},
+        "content": {
+          "mainText": "边界不是情绪的音量，而是条件出现时你会采取的行动。",
+          "instructionText": "用“如果发生 X，我会做 Y”写出一个可观察、可执行的边界。",
+          "supportText": "边界保护你的行动范围，不是对他人的惩罚或遥控。"
+        }, "source": null
+      }
+    },
+    {
+      "status": "editorial_review", "author": "蛋房内容组", "provenance": "original_synthesis",
+      "methodRationale": "区分表达悔意与改变后果的修复动作，要求承诺落在可验证的行为和时间上。",
+      "riskNotes": ["修复不能强迫对方接受", "道歉不购买和解", "严重伤害可能需要第三方介入"], "cognitiveLoad": "medium",
+      "reviewEvidence": {"editorialDecision": null, "safetyDecision": null, "reviewerRole": null, "reviewDate": null, "sourceDecision": null},
+      "runtime": {
+        "id": "gold-repair-specificity-001", "revision": 1, "template": "reflection", "method": "micro_action_connection",
+        "states": ["guilt", "relationship_strain"], "intensity": "gentle", "durationSeconds": 40,
+        "randomSafe": true, "enabled": true, "validFrom": "2026-10-07T00:00:00+08:00", "validUntil": null,
+        "presentation": {"paletteId": "warm-paper-sage", "visualAnchorId": "small-clear-space"},
+        "content": {
+          "mainText": "道歉说明立场；修复还要具体改变后果、行为或条件。",
+          "instructionText": "写下一项由你完成、可被观察、带时间点的修复动作。",
+          "supportText": "提出修复不要求对方接受，也不能购买和解。"
+        }, "source": null
+      }
+    },
+    {
+      "status": "editorial_review", "author": "蛋房内容组", "provenance": "original_synthesis",
+      "methodRationale": "将因果理解与道德许可分开，使解释行为如何形成时仍保留评价、限制与追责空间。",
+      "riskNotes": ["理解不撤销受害者经验", "因果解释不免除责任", "安全边界优先于同理"], "cognitiveLoad": "medium",
+      "reviewEvidence": {"editorialDecision": null, "safetyDecision": null, "reviewerRole": null, "reviewDate": null, "sourceDecision": null},
+      "runtime": {
+        "id": "gold-understanding-not-excusing-001", "revision": 1, "template": "reflection", "method": "cognitive_calibration",
+        "states": ["relationship_strain", "rumination"], "intensity": "gentle", "durationSeconds": 40,
+        "randomSafe": true, "enabled": true, "validFrom": "2026-10-07T00:00:00+08:00", "validUntil": null,
+        "presentation": {"paletteId": "warm-paper-mist", "visualAnchorId": "soft-ripple"},
+        "content": {
+          "mainText": "理解行为如何形成，是因果解释；允许它继续，是另一项判断。免责也不是理解的必然结果。",
+          "instructionText": "分别写下一个形成原因，以及一个仍然成立的责任或限制。",
+          "supportText": "因果理解不撤销伤害、边界与追责。"
+        }, "source": null
+      }
+    },
+    {
+      "status": "editorial_review", "author": "蛋房内容组", "provenance": "original_synthesis",
+      "methodRationale": "把关系质量从人格归因转向可观察条件与重复行动，保留双方共同建构及退出的可能。",
+      "riskNotes": ["不把关系问题全归给自己", "不要求单方面维持", "不以条件分析容忍伤害"], "cognitiveLoad": "low",
+      "reviewEvidence": {"editorialDecision": null, "safetyDecision": null, "reviewerRole": null, "reviewDate": null, "sourceDecision": null},
+      "runtime": {
+        "id": "gold-relationship-conditions-001", "revision": 1, "template": "reflection", "method": "cognitive_calibration",
+        "states": ["relationship_strain", "uncertainty"], "intensity": "gentle", "durationSeconds": 42,
+        "randomSafe": true, "enabled": true, "validFrom": "2026-10-07T00:00:00+08:00", "validUntil": null,
+        "presentation": {"paletteId": "warm-paper-ink", "visualAnchorId": "warm-glow"},
+        "content": {
+          "mainText": "关系质量不是两个人性格的平均值，而是条件与重复行动的结果。",
+          "instructionText": "列出一个滋养关系的重复动作，和一个持续削弱它的条件。",
+          "supportText": "关系由双方参与；你不能替对方提供意愿或安全。"
+        }, "source": null
+      }
+    }
+  ]
+}
