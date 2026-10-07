@@ -43,6 +43,11 @@ def test_register_records_confirmed_human_review_batches_and_leaves_rest_pending
         "gold-attention-salience-001": (),
         "gold-experience-layers-001": (),
         "gold-before-naming-001": (ReviewFlag.SAFETY_CHECK,),
+        "gold-control-influence-observe-001": (),
+        "gold-reversible-decision-001": (),
+        "gold-understanding-not-excusing-001": (),
+        "gold-relationship-conditions-001": (),
+        "gold-failure-event-story-001": (),
     }
     expected_dates = {
         "gold-nonself-process-001": "2026-10-07T21:39:56+08:00",
@@ -54,6 +59,11 @@ def test_register_records_confirmed_human_review_batches_and_leaves_rest_pending
         "gold-uncertainty-budget-001": "2026-10-07T21:56:39+08:00",
         "gold-attention-salience-001": "2026-10-07T21:56:39+08:00",
         "gold-experience-layers-001": "2026-10-07T21:56:39+08:00",
+        "gold-control-influence-observe-001": "2026-10-08T07:14:51+08:00",
+        "gold-reversible-decision-001": "2026-10-08T07:14:51+08:00",
+        "gold-understanding-not-excusing-001": "2026-10-08T07:14:51+08:00",
+        "gold-relationship-conditions-001": "2026-10-08T07:14:51+08:00",
+        "gold-failure-event-story-001": "2026-10-08T07:14:51+08:00",
     }
     reviewed = {
         entry.item_id: entry
