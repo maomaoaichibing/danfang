@@ -20,7 +20,13 @@ from .contract import (
     RuntimeGuidedItem,
     decode_pack,
 )
-from .editorial import EditorialRecord, EditorialStatus, ReviewEvidence, validate_editorial
+from .editorial import (
+    EditorialProvenance,
+    EditorialRecord,
+    EditorialStatus,
+    ReviewEvidence,
+    validate_editorial,
+)
 from .language_lint import lint_record
 from .validation import validate_method_weights, validate_pack
 
@@ -320,6 +326,23 @@ def _decode_editorial_record(value: Any, path: str) -> EditorialRecord:
     risk_notes = value.get("riskNotes")
     if not isinstance(risk_notes, list) or any(not isinstance(note, str) for note in risk_notes):
         raise ContractError("invalid_risk_notes", f"{path}.riskNotes", "must be an array of strings")
+    provenance_text = value.get("provenance")
+    provenance: EditorialProvenance | None = None
+    if provenance_text is not None:
+        if not isinstance(provenance_text, str):
+            raise ContractError(
+                "invalid_gold_provenance",
+                f"{path}.provenance",
+                "must be a string",
+            )
+        try:
+            provenance = EditorialProvenance(provenance_text)
+        except ValueError as error:
+            raise ContractError(
+                "invalid_gold_provenance",
+                f"{path}.provenance",
+                provenance_text,
+            ) from error
     return EditorialRecord(
         item=item,
         status=status,
@@ -334,6 +357,7 @@ def _decode_editorial_record(value: Any, path: str) -> EditorialRecord:
             source_decision=_optional_string(raw_evidence, "sourceDecision", path),
         ),
         cognitive_load=_optional_string(value, "cognitiveLoad", path),
+        provenance=provenance,
     )
 
 

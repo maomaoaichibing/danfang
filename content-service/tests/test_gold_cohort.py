@@ -1,0 +1,263 @@
+from __future__ import annotations
+
+from dataclasses import replace
+import json
+from pathlib import Path
+
+import pytest
+
+from calm_content.compiler import load_editorial_files
+from calm_content.contract import ContractError, Source
+from calm_content.editorial import (
+    EditorialProvenance,
+    EditorialStatus,
+    ReviewEvidence,
+)
+from calm_content.gold_cohort import (
+    GOLD_COHORT_AUTHOR,
+    GOLD_COHORT_GROUPS,
+    GOLD_COHORT_TOTAL,
+    GoldCohort,
+    load_gold_cohort,
+    validate_gold_cohort,
+)
+
+
+ROOT = Path(__file__).resolve().parents[2]
+FIXTURE = ROOT / "contracts" / "fixtures" / "editorial.v2.json"
+
+
+def _raw_record(item_id: str) -> dict[str, object]:
+    raw = json.loads(FIXTURE.read_text(encoding="utf-8"))["records"][1]
+    raw["status"] = "editorial_review"
+    raw["author"] = GOLD_COHORT_AUTHOR
+    raw["methodRationale"] = "把解释与观察分开，保留可检验的认知操作。"
+    raw["riskNotes"] = ["不替代事实核查", "不把练习当作诊断"]
+    raw["cognitiveLoad"] = "low"
+    raw["provenance"] = "original_synthesis"
+    raw["reviewEvidence"] = {
+        "editorialDecision": None,
+        "safetyDecision": None,
+        "reviewerRole": None,
+        "reviewDate": None,
+        "sourceDecision": None,
+    }
+    raw["runtime"]["id"] = item_id
+    raw["runtime"]["revision"] = 1
+    raw["runtime"]["content"] = {
+        "mainText": "先区分观察到的事实与随后生成的解释。",
+        "instructionText": "写下一项可观察事实，再写下一种解释。",
+        "supportText": "区分不等于否认风险，也不替代后续判断。",
+    }
+    raw["runtime"]["source"] = None
+    return raw
+
+
+def _write_valid_source(source_dir: Path) -> None:
+    source_dir.mkdir(parents=True)
+    for filename, item_ids in GOLD_COHORT_GROUPS.items():
+        records = [_raw_record(item_id) for item_id in item_ids]
+        if filename == "01-buddhist-analysis.json":
+            for record in records:
+                record["provenance"] = "primary_source_interpretation"
+                record["runtime"]["source"] = {
+                    "title": "相应经名",
+                    "originalText": "此为经文原句。",
+                    "citation": "大正藏 T00, no. 0, p. 1a1",
+                    "rights": "public_domain",
+                    "modernNote": "这里只作有限的现代解释。",
+                    "url": "https://cbetaonline.dila.edu.tw/zh/T0000_001",
+                }
+        (source_dir / filename).write_text(
+            json.dumps({"records": records}, ensure_ascii=False),
+            encoding="utf-8",
+        )
+
+
+def _valid_cohort(tmp_path: Path) -> GoldCohort:
+    source_dir = tmp_path / "gold"
+    _write_valid_source(source_dir)
+    return load_gold_cohort(source_dir)
+
+
+def _replace_first(cohort: GoldCohort, **changes: object) -> GoldCohort:
+    filename = next(iter(GOLD_COHORT_GROUPS))
+    records = dict(cohort.records_by_file)
+    records[filename] = (replace(records[filename][0], **changes), *records[filename][1:])
+    return replace(cohort, records_by_file=records)
+
+
+def _assert_code(code: str, cohort: GoldCohort) -> None:
+    with pytest.raises(ContractError) as caught:
+        validate_gold_cohort(cohort)
+    assert caught.value.code == code
+
+
+def test_manifest_has_exact_six_groups_and_stable_flattened_ids() -> None:
+    assert tuple(GOLD_COHORT_GROUPS) == (
+        "01-buddhist-analysis.json",
+        "02-epistemic-calibration.json",
+        "03-phenomenology-attention.json",
+        "04-systems-decisions.json",
+        "05-ethics-relationships.json",
+        "06-time-identity-existence.json",
+    )
+    assert all(len(ids) == 5 for ids in GOLD_COHORT_GROUPS.values())
+    assert GOLD_COHORT_TOTAL == 30
+    assert len([item_id for ids in GOLD_COHORT_GROUPS.values() for item_id in ids]) == 30
+
+
+def test_loader_preserves_group_and_manifest_order(tmp_path: Path) -> None:
+    cohort = _valid_cohort(tmp_path)
+    assert tuple(cohort.records_by_file) == tuple(GOLD_COHORT_GROUPS)
+    assert tuple(record.item.id for record in cohort.records) == tuple(
+        item_id for ids in GOLD_COHORT_GROUPS.values() for item_id in ids
+    )
+    validate_gold_cohort(cohort)
+
+
+@pytest.mark.parametrize(
+    ("mutation", "code"),
+    (("missing_file", "invalid_gold_group"), ("extra_file", "invalid_gold_group")),
+)
+def test_loader_rejects_missing_or_extra_json_file(
+    tmp_path: Path, mutation: str, code: str
+) -> None:
+    source_dir = tmp_path / "gold"
+    _write_valid_source(source_dir)
+    if mutation == "missing_file":
+        (source_dir / next(iter(GOLD_COHORT_GROUPS))).unlink()
+    else:
+        (source_dir / "07-extra.json").write_text('{"records": []}', encoding="utf-8")
+    with pytest.raises(ContractError) as caught:
+        load_gold_cohort(source_dir)
+    assert caught.value.code == code
+
+
+def test_existing_editorial_fixture_is_backward_compatible() -> None:
+    records = load_editorial_files([FIXTURE])
+    assert records
+    assert all(record.provenance is None for record in records)
+
+
+def test_rejects_total_group_missing_unexpected_and_duplicate_ids(tmp_path: Path) -> None:
+    cohort = _valid_cohort(tmp_path)
+    first_file = next(iter(GOLD_COHORT_GROUPS))
+    records = dict(cohort.records_by_file)
+
+    records[first_file] = records[first_file][:-1]
+    _assert_code("invalid_gold_total", replace(cohort, records_by_file=records))
+
+    records = dict(cohort.records_by_file)
+    records[first_file] = (*records[first_file], records[first_file][-1])
+    _assert_code("invalid_gold_group", replace(cohort, records_by_file=records))
+
+    records = dict(cohort.records_by_file)
+    missing = records[first_file][0]
+    records[first_file] = (replace(missing, item=replace(missing.item, id="gold-extra-001")), *records[first_file][1:])
+    _assert_code("missing_gold_id", replace(cohort, records_by_file=records))
+
+    records = dict(cohort.records_by_file)
+    duplicate = records[first_file][0]
+    records[first_file] = (duplicate, replace(records[first_file][1], item=replace(records[first_file][1].item, id=duplicate.item.id)), *records[first_file][2:])
+    _assert_code("duplicate_gold_id", replace(cohort, records_by_file=records))
+
+    records = dict(cohort.records_by_file)
+    records[first_file] = (replace(missing, item=replace(missing.item, id="gold-extra-001")), *records[first_file][1:], missing)
+    _assert_code("unexpected_gold_id", replace(cohort, records_by_file=records))
+
+
+@pytest.mark.parametrize(
+    ("changes", "code"),
+    (
+        ({"status": EditorialStatus.DRAFT}, "invalid_gold_status"),
+        ({"author": "候选作者"}, "invalid_gold_author"),
+        ({"cognitive_load": "high"}, "invalid_gold_cognitive_load"),
+        ({"provenance": None}, "invalid_gold_provenance"),
+        ({"method_rationale": ""}, "missing_method_rationale"),
+        ({"risk_notes": ()}, "missing_risk_notes"),
+    ),
+)
+def test_rejects_invalid_editorial_fields(
+    tmp_path: Path, changes: dict[str, object], code: str
+) -> None:
+    _assert_code(code, _replace_first(_valid_cohort(tmp_path), **changes))
+
+
+def test_rejects_revision_random_safety_and_non_text_format(tmp_path: Path) -> None:
+    cohort = _valid_cohort(tmp_path)
+    first = cohort.records[0]
+    _assert_code(
+        "invalid_gold_revision",
+        _replace_first(cohort, item=replace(first.item, revision=2)),
+    )
+    _assert_code(
+        "invalid_gold_random_safety",
+        _replace_first(cohort, item=replace(first.item, random_safe=False)),
+    )
+    breathing = replace(load_editorial_files([FIXTURE])[0].item, id=first.item.id)
+    _assert_code("invalid_gold_format", _replace_first(cohort, item=breathing))
+
+
+def test_rejects_bad_copy_instruction_and_support(tmp_path: Path) -> None:
+    cohort = _valid_cohort(tmp_path)
+    first = cohort.records[0]
+    _assert_code(
+        "invalid_gold_main_copy",
+        _replace_first(cohort, item=replace(first.item, main_text="这是一段超过四十八个字符的主文案" * 5)),
+    )
+    _assert_code(
+        "invalid_gold_main_copy",
+        _replace_first(cohort, item=replace(first.item, main_text="一切都会过去")),
+    )
+    _assert_code(
+        "invalid_gold_instruction",
+        _replace_first(cohort, item=replace(first.item, instruction_text="")),
+    )
+    _assert_code(
+        "invalid_gold_support_copy",
+        _replace_first(cohort, item=replace(first.item, support_text=None)),
+    )
+
+
+def test_rejects_invalid_source_and_provenance_pairing(tmp_path: Path) -> None:
+    cohort = _valid_cohort(tmp_path)
+    first = cohort.records[0]
+    source = first.item.source
+    assert source is not None
+    _assert_code(
+        "gold_source_url_not_https",
+        _replace_first(cohort, item=replace(first.item, source=replace(source, url="http://example.test"))),
+    )
+    _assert_code(
+        "invalid_gold_source",
+        _replace_first(cohort, item=replace(first.item, source=replace(source, citation=""))),
+    )
+    _assert_code(
+        "invalid_gold_provenance",
+        _replace_first(cohort, provenance=EditorialProvenance.ORIGINAL_SYNTHESIS),
+    )
+
+
+def test_rejects_any_human_review_evidence(tmp_path: Path) -> None:
+    cohort = _valid_cohort(tmp_path)
+    evidence = replace(cohort.records[0].review_evidence, editorial_decision="approved")
+    _assert_code("gold_human_evidence_present", _replace_first(cohort, review_evidence=evidence))
+
+
+def test_gold_ids_do_not_overlap_existing_source_or_formal_pack() -> None:
+    gold_ids = {item_id for ids in GOLD_COHORT_GROUPS.values() for item_id in ids}
+    existing_ids: set[str] = set()
+    paths = [ROOT / "contracts" / "bundled" / "initial-pack.v3.json"]
+    paths.extend((ROOT / "content-source" / "content-v2-pilot").glob("*.json"))
+    paths.extend((ROOT / "content-source" / "high-cognition-experience-pilot").glob("*.json"))
+    for path in paths:
+        if not path.is_file():
+            continue
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        for record in payload.get("records", []):
+            existing_ids.add(record["runtime"]["id"])
+        for item in payload.get("items", []):
+            if isinstance(item, dict) and isinstance(item.get("id"), str):
+                existing_ids.add(item["id"])
+    assert gold_ids.isdisjoint(existing_ids)

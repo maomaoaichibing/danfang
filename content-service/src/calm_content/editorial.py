@@ -17,6 +17,11 @@ class EditorialStatus(str, Enum):
     WITHDRAWN = "withdrawn"
 
 
+class EditorialProvenance(str, Enum):
+    ORIGINAL_SYNTHESIS = "original_synthesis"
+    PRIMARY_SOURCE_INTERPRETATION = "primary_source_interpretation"
+
+
 @dataclass(frozen=True)
 class ReviewEvidence:
     editorial_decision: str | None
@@ -35,6 +40,7 @@ class EditorialRecord:
     risk_notes: tuple[str, ...]
     review_evidence: ReviewEvidence
     cognitive_load: str | None = None
+    provenance: EditorialProvenance | None = None
 
 
 def validate_editorial(record: EditorialRecord) -> ContractError | None:
