@@ -3,12 +3,20 @@ from __future__ import annotations
 import argparse
 from collections import Counter
 from datetime import datetime, timezone
+import hashlib
 import json
 import os
 from pathlib import Path
 import sys
+import tempfile
 from typing import Sequence
 
+from .catalog_audit import (
+    AuditSeverity,
+    audit_pack,
+    render_audit_json,
+    render_audit_markdown,
+)
 from .compiler import (
     DEFAULT_METHOD_WEIGHTS,
     compile_ready,
@@ -74,6 +82,19 @@ def build_parser() -> argparse.ArgumentParser:
     review_command = commands.add_parser("review-packet", help="render editorial review packet")
     review_command.add_argument("source_dir", type=Path)
     review_command.add_argument("--output", type=Path, required=True)
+
+    audit_command = commands.add_parser(
+        "catalog-audit",
+        help="audit a formal content pack without modifying it",
+    )
+    audit_command.add_argument("pack", type=Path)
+    audit_command.add_argument("--json-output", type=Path, required=True)
+    audit_command.add_argument("--markdown-output", type=Path, required=True)
+    audit_command.add_argument(
+        "--fail-on",
+        choices=("blocker", "never"),
+        default="blocker",
+    )
 
     upload_command = commands.add_parser("upload-media", help="upload immutable media to Tencent COS")
     upload_command.add_argument("file", type=Path)
@@ -174,6 +195,41 @@ def main(argv: list[str] | None = None) -> int:
             arguments.output.parent.mkdir(parents=True, exist_ok=True)
             arguments.output.write_bytes(render_review_packet(records))
             print(f"review-packet itemCount={len(records)}")
+            return 0
+
+        if arguments.command == "catalog-audit":
+            if arguments.json_output.resolve() == arguments.markdown_output.resolve():
+                raise ContractError(
+                    "duplicate_audit_output",
+                    "$arguments",
+                    "JSON and Markdown outputs must use different paths",
+                )
+            raw = arguments.pack.read_bytes()
+            pack = decode_pack(raw)
+            report = audit_pack(
+                pack,
+                input_sha256=hashlib.sha256(raw).hexdigest(),
+            )
+            _write_outputs_atomically(
+                (
+                    (arguments.json_output, render_audit_json(report)),
+                    (arguments.markdown_output, render_audit_markdown(report)),
+                )
+            )
+            blocker_count = sum(
+                finding.severity is AuditSeverity.BLOCKER
+                for finding in report.findings
+            )
+            warning_count = sum(
+                finding.severity is AuditSeverity.WARNING
+                for finding in report.findings
+            )
+            print(
+                f"catalog-audit contentVersion={report.content_version} "
+                f"blockers={blocker_count} warnings={warning_count}"
+            )
+            if arguments.fail_on == "blocker" and blocker_count:
+                return 2
             return 0
 
         if arguments.command == "upload-media":
@@ -281,6 +337,28 @@ def _required_cos_environment() -> dict[str, str]:
             f"missing environment variables: {', '.join(missing)}",
         )
     return {name: os.environ[name] for name in names}
+
+
+def _write_outputs_atomically(outputs: Sequence[tuple[Path, bytes]]) -> None:
+    temporary_paths: list[Path] = []
+    try:
+        for output, payload in outputs:
+            output.parent.mkdir(parents=True, exist_ok=True)
+            with tempfile.NamedTemporaryFile(
+                mode="wb",
+                dir=output.parent,
+                prefix=f".{output.name}.",
+                delete=False,
+            ) as handle:
+                handle.write(payload)
+                handle.flush()
+                os.fsync(handle.fileno())
+                temporary_paths.append(Path(handle.name))
+        for temporary, (output, _) in zip(temporary_paths, outputs):
+            os.replace(temporary, output)
+    finally:
+        for temporary in temporary_paths:
+            temporary.unlink(missing_ok=True)
 
 
 def _weights_for_present_methods(
