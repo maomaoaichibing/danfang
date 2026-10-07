@@ -32,12 +32,14 @@ from .cos_media import (
     upload_immutable_media,
 )
 from .editorial import EditorialRecord
+from .gold_cohort import load_gold_cohort
 from .publication import PublicationError, publish_pack
 from .release_bundle import ReleaseBundleError, build_release_bundle
 from .media_validation import HttpMediaProbe
 from .self_check import check_service
 from .server import ServerConfig, create_server
 from .validation import validate_pack
+from .review_register import load_review_register, render_reader_review
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -82,6 +84,13 @@ def build_parser() -> argparse.ArgumentParser:
     review_command = commands.add_parser("review-packet", help="render editorial review packet")
     review_command.add_argument("source_dir", type=Path)
     review_command.add_argument("--output", type=Path, required=True)
+
+    reader_review_command = commands.add_parser(
+        "reader-review", help="render the gold cohort reader review"
+    )
+    reader_review_command.add_argument("source_dir", type=Path)
+    reader_review_command.add_argument("--register", type=Path, required=True)
+    reader_review_command.add_argument("--output", type=Path, required=True)
 
     audit_command = commands.add_parser(
         "catalog-audit",
@@ -195,6 +204,14 @@ def main(argv: list[str] | None = None) -> int:
             arguments.output.parent.mkdir(parents=True, exist_ok=True)
             arguments.output.write_bytes(render_review_packet(records))
             print(f"review-packet itemCount={len(records)}")
+            return 0
+
+        if arguments.command == "reader-review":
+            cohort = load_gold_cohort(arguments.source_dir)
+            register = load_review_register(arguments.register)
+            payload = render_reader_review(cohort, register)
+            _write_outputs_atomically(((arguments.output, payload),))
+            print(f"reader-review itemCount={len(cohort.records)}")
             return 0
 
         if arguments.command == "catalog-audit":

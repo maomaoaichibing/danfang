@@ -1,0 +1,159 @@
+from __future__ import annotations
+
+from dataclasses import replace
+import json
+from pathlib import Path
+
+import pytest
+
+from calm_content.cli import main
+from calm_content.contract import ContractError
+from calm_content.gold_cohort import GOLD_COHORT_GROUPS, load_gold_cohort
+from calm_content.review_register import (
+    PrimaryDecision,
+    ReviewFlag,
+    load_review_register,
+    render_reader_review,
+    validate_review_register,
+)
+
+
+ROOT = Path(__file__).resolve().parents[2]
+SOURCE_DIR = ROOT / "content-source" / "gold-cohort-01"
+REGISTER_PATH = SOURCE_DIR / "review-register.json"
+
+
+def test_initial_register_has_exact_coverage_and_empty_human_decisions() -> None:
+    cohort = load_gold_cohort(SOURCE_DIR)
+    register = load_review_register(REGISTER_PATH)
+    validate_review_register(register, cohort)
+    assert register.schema_version == 1
+    assert register.library_revision == "gold-cohort-01"
+    assert register.gate_status == "awaiting_human_review"
+    assert tuple(entry.item_id for entry in register.entries) == tuple(
+        item_id for ids in GOLD_COHORT_GROUPS.values() for item_id in ids
+    )
+    for entry in register.entries:
+        assert entry.primary_decision is None
+        assert entry.flags == ()
+        assert entry.safety_decision is None
+        assert entry.source_decision is None
+        assert entry.reviewer_role is None
+        assert entry.review_date is None
+        assert entry.note is None
+
+
+def test_register_rejects_duplicate_extra_missing_and_cross_file_mismatch() -> None:
+    cohort = load_gold_cohort(SOURCE_DIR)
+    register = load_review_register(REGISTER_PATH)
+    first, second, *rest = register.entries
+
+    with pytest.raises(ContractError, match="duplicate_review_id"):
+        validate_review_register(replace(register, entries=(first, first, *rest)), cohort)
+    with pytest.raises(ContractError, match="missing_review_id"):
+        validate_review_register(replace(register, entries=(first, *rest)), cohort)
+    extra = replace(first, item_id="gold-extra-001")
+    with pytest.raises(ContractError, match="unexpected_review_id"):
+        validate_review_register(replace(register, entries=(extra, second, *rest)), cohort)
+    wrong_file = replace(first, source_file="06-time-identity-existence.json")
+    with pytest.raises(ContractError, match="review_source_file_mismatch"):
+        validate_review_register(replace(register, entries=(wrong_file, second, *rest)), cohort)
+    wrong_requirement = replace(first, source_review_required=False)
+    with pytest.raises(ContractError, match="review_source_requirement_mismatch"):
+        validate_review_register(replace(register, entries=(wrong_requirement, second, *rest)), cohort)
+
+
+def test_primary_decision_and_multi_flags_are_independent() -> None:
+    cohort = load_gold_cohort(SOURCE_DIR)
+    register = load_review_register(REGISTER_PATH)
+    changed = replace(
+        register.entries[0],
+        primary_decision=PrimaryDecision.REVISE,
+        flags=(ReviewFlag.SOURCE_CHECK, ReviewFlag.SAFETY_CHECK),
+    )
+    validate_review_register(
+        replace(register, entries=(changed, *register.entries[1:])),
+        cohort,
+    )
+
+
+@pytest.mark.parametrize(
+    ("field", "value", "code"),
+    (
+        ("primaryDecision", "approve", "invalid_primary_decision"),
+        ("flags", ["unknown"], "invalid_review_flag"),
+        ("reviewDate", "2026-10-07T12:00:00", "invalid_review_date"),
+        ("safetyDecision", "", "invalid_review_string"),
+    ),
+)
+def test_decoder_rejects_invalid_values(
+    tmp_path: Path, field: str, value: object, code: str
+) -> None:
+    payload = json.loads(REGISTER_PATH.read_text(encoding="utf-8"))
+    payload["entries"][0][field] = value
+    path = tmp_path / "register.json"
+    path.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+    with pytest.raises(ContractError) as caught:
+        load_review_register(path)
+    assert caught.value.code == code
+
+
+def test_decoder_rejects_unknown_root_and_entry_keys(tmp_path: Path) -> None:
+    payload = json.loads(REGISTER_PATH.read_text(encoding="utf-8"))
+    payload["unknown"] = True
+    path = tmp_path / "register.json"
+    path.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+    with pytest.raises(ContractError, match="unknown_review_key"):
+        load_review_register(path)
+
+    del payload["unknown"]
+    payload["entries"][0]["unknown"] = True
+    path.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+    with pytest.raises(ContractError, match="unknown_review_key"):
+        load_review_register(path)
+
+
+def test_reader_review_is_deterministic_and_exposes_every_review_layer() -> None:
+    cohort = load_gold_cohort(SOURCE_DIR)
+    register = load_review_register(REGISTER_PATH)
+    first = render_reader_review(cohort, register)
+    second = render_reader_review(cohort, register)
+    assert first == second
+    text = first.decode("utf-8")
+    positions = [text.index(f"# {filename}") for filename in GOLD_COHORT_GROUPS]
+    assert positions == sorted(positions)
+    for record in cohort.records:
+        assert f"## {record.item.id}" in text
+        assert record.item.main_text in text
+        assert record.item.instruction_text in text
+        assert record.item.support_text in text
+        assert record.method_rationale in text
+        assert "；".join(record.risk_notes) in text
+    sourced = cohort.records[0]
+    assert sourced.item.source.original_text in text
+    assert sourced.item.source.modern_note in text
+    for label in (
+        "主决定：",
+        "复核标记：",
+        "安全决定：",
+        "来源决定：",
+        "审核角色：",
+        "审核日期：",
+        "审核备注：",
+    ):
+        assert label in text
+
+
+def test_reader_review_cli_writes_the_same_payload(tmp_path: Path) -> None:
+    output = tmp_path / "reader-review.md"
+    assert main([
+        "reader-review",
+        str(SOURCE_DIR),
+        "--register",
+        str(REGISTER_PATH),
+        "--output",
+        str(output),
+    ]) == 0
+    cohort = load_gold_cohort(SOURCE_DIR)
+    register = load_review_register(REGISTER_PATH)
+    assert output.read_bytes() == render_reader_review(cohort, register)
