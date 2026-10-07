@@ -312,7 +312,7 @@ def test_buddhist_sources_keep_all_layers_distinct_and_unapproved() -> None:
 def test_epistemic_items_are_original_observable_operations() -> None:
     records = load_editorial_files([REAL_SOURCE / "02-epistemic-calibration.json"])
     assert len(records) == 5
-    operation_terms = ("写下", "列出", "标出", "圈出")
+    operation_terms = ("写下", "列出", "标出", "圈出", "找到")
     for record in records:
         assert record.provenance is EditorialProvenance.ORIGINAL_SYNTHESIS
         assert record.item.source is None
@@ -355,7 +355,7 @@ def test_phenomenology_instructions_keep_multiple_experience_layers() -> None:
 
 def test_systems_instructions_name_a_modeling_operation() -> None:
     records = load_editorial_files([REAL_SOURCE / "04-systems-decisions.json"])
-    model_terms = ("变量", "连线", "三栏", "可控", "影响", "观察", "可逆", "损失", "时段", "时间")
+    model_terms = ("变量", "连线", "三栏", "可控", "影响", "观察", "可逆", "损失", "时段", "时间", "撤回", "代价")
     for record in records:
         assert any(term in record.item.instruction_text for term in model_terms)
         assert "冷静" not in record.item.instruction_text
@@ -381,6 +381,77 @@ def test_final_two_groups_complete_the_real_thirty_item_cohort() -> None:
     assert all(len(cohort.records_by_file[name]) == 5 for name in GOLD_COHORT_GROUPS)
 
 
+def test_ai_second_review_rewrites_are_applied_to_the_exact_fifteen_candidates() -> None:
+    records = {record.item.id: record for record in load_gold_cohort(REAL_SOURCE).records}
+    expected_copy = {
+        "gold-dependent-second-order-001": (
+            "解释不只回顾因果，它也会成为下一轮因果的条件。",
+            "依次说出事件、解释、反应；停在仍可改变的一环。",
+        ),
+        "gold-nonself-process-001": (
+            "一个自我判词，常把数个变化中的过程压成一物。",
+            "把“我就是这样”拆成此刻的身体、感受、记忆和冲动；看哪一项正在变化。",
+        ),
+        "gold-safety-evidence-001": (
+            "想获得确定感，与判断当前是否安全，是两个不同任务。",
+            "先问是否存在需要立即处理的危险；若没有，再分别列出风险证据、安全证据与未知项。",
+        ),
+        "gold-base-rate-001": (
+            "一个鲜明案例能改变注意力，却未必改变事情在总体中的比例。",
+            "找到一个有数据的参考类；若找不到，就把基准率标为未知，不用印象补齐。",
+        ),
+        "gold-uncertainty-budget-001": (
+            "不确定性不是整块黑箱；它分布在概率、时点、损失与可逆性上。",
+            "只圈出那个未知且足以改变选择的变量。",
+        ),
+        "gold-attention-salience-001": (
+            "注意力会放大显著性；显著性增加，不等于频率增加。",
+            "下一次它出现时，分别记“事件发生”与“念头回放”，不要共用一次计数。",
+        ),
+        "gold-experience-layers-001": (
+            "一段经验常由事件、感觉、解释与行动冲动连续组装。",
+            "把刚才十秒钟倒放一次：事件在哪里结束，解释从哪里开始，冲动在哪一刻出现。",
+        ),
+        "gold-before-naming-001": (
+            "标签会组织经验；在命名之前，经验先以质感和变化出现。",
+            "观察十秒：感觉的位置、边界和变化；若不适上升，就把注意转向眼前物体。",
+        ),
+        "gold-control-influence-observe-001": (
+            "把结果本身写成待办，会制造一个无法完成的任务。",
+            "把结果改写成一个可直接操作的变量、一个只能提高概率的动作、一个触发复查的信号。",
+        ),
+        "gold-reversible-decision-001": (
+            "审慎的成本，应与不可逆性和撤回成本匹配。",
+            "先问：最小可试的一步是什么，撤回它要付什么代价？",
+        ),
+        "gold-understanding-not-excusing-001": (
+            "因果解释回答它如何发生；责任判断回答之后允许什么。",
+            "分别写下一个形成原因，以及一个仍然成立的责任或限制。",
+        ),
+        "gold-relationship-conditions-001": (
+            "关系质量不是人格相加，而是互动被反复执行后的结果。",
+            "列出一个滋养关系的重复动作，和一个持续削弱它的条件。",
+        ),
+        "gold-failure-event-story-001": (
+            "失败是一个事件；“它证明了我的一生”是事件之后写成的故事。",
+            "把可核实事实和身份推论分成两行；只检查第二行新增了什么。",
+        ),
+        "gold-self-over-time-001": (
+            "跨时间保持连续，不要求每个时刻都完全相同。",
+            "找出一个已改变的特征，再找一条仍在延续的关系、承诺或责任。",
+        ),
+    }
+    assert len(expected_copy) == 14
+    for item_id, (main_text, instruction_text) in expected_copy.items():
+        assert records[item_id].item.main_text == main_text
+        assert records[item_id].item.instruction_text == instruction_text
+
+    emptiness = records["gold-emptiness-naming-001"].item.source
+    assert emptiness is not None
+    assert emptiness.original_text == "眾因緣生法，我說即是無，亦為是假名，亦是中道義。"
+    assert emptiness.citation == "CBETA, T30, no. 1564, p. 33b11–12"
+
+
 def test_ethics_copy_preserves_responsibility_boundaries_and_agency() -> None:
     records = {
         record.item.id: record
@@ -390,7 +461,9 @@ def test_ethics_copy_preserves_responsibility_boundaries_and_agency() -> None:
     assert "永久" in records["gold-accountability-continuity-001"].item.main_text
     assert "惩罚" in records["gold-boundary-protocol-001"].item.support_text
     assert "道歉" in records["gold-repair-specificity-001"].item.main_text
-    assert "免责" in records["gold-understanding-not-excusing-001"].item.main_text
+    understanding = records["gold-understanding-not-excusing-001"].item.main_text
+    assert "因果解释" in understanding
+    assert "责任判断" in understanding
     assert "对方" in records["gold-relationship-conditions-001"].item.support_text
 
 

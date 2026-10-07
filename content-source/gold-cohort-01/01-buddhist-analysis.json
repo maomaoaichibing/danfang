@@ -22,8 +22,8 @@
         "validUntil": null,
         "presentation": {"paletteId": "warm-paper-ink", "visualAnchorId": "split-lines"},
         "content": {
-          "mainText": "解释不只描述因果；它也会进入下一轮因果。",
-          "instructionText": "写下事件、你的解释、解释引发的反应，圈出仍可改动的一环。",
+          "mainText": "解释不只回顾因果，它也会成为下一轮因果的条件。",
+          "instructionText": "依次说出事件、解释、反应；停在仍可改变的一环。",
           "supportText": "分析条件不取消事实、责任与现实边界。"
         },
         "source": {
@@ -40,8 +40,8 @@
       "status": "editorial_review",
       "author": "蛋房内容组",
       "provenance": "primary_source_interpretation",
-      "methodRationale": "把固定自我判断拆成身体、感受、表象、倾向与辨识等变化过程，削弱单一状态的本体化。",
-      "riskNotes": ["不诱导自我消失或解离", "不否认人格连续性与责任", "若出现不真实感应立即停止"],
+      "methodRationale": "以经文的非我观察为边界，把固定自我判断拆成此刻的身体、感受、记忆与冲动，检验哪些过程正在变化。",
+      "riskNotes": ["不诱导自我消失或解离", "不否认人格连续性与责任", "若出现不真实感，立即停止并转向眼前的人和物"],
       "cognitiveLoad": "medium",
       "reviewEvidence": {"editorialDecision": null, "safetyDecision": null, "reviewerRole": null, "reviewDate": null, "sourceDecision": null},
       "runtime": {
@@ -59,8 +59,8 @@
         "presentation": {"paletteId": "warm-paper-mist", "visualAnchorId": "quiet-line"},
         "content": {
           "mainText": "一个自我判词，常把数个变化中的过程压成一物。",
-          "instructionText": "把此刻分成身体反应、感受、记忆、预测与行动倾向，逐项命名。",
-          "supportText": "拆分过程，不否认你的连续性、尊严与责任。"
+          "instructionText": "把“我就是这样”拆成此刻的身体、感受、记忆和冲动；看哪一项正在变化。",
+          "supportText": "若不真实感上升，停止拆分，把注意转向眼前的人和物。"
         },
         "source": {
           "title": "《雜阿含經》卷十三",
@@ -100,10 +100,10 @@
         },
         "source": {
           "title": "《中論》卷四〈觀四諦品第二十四〉",
-          "originalText": "眾因緣生法，我說即是空；亦為是假名，亦是中道義。",
-          "citation": "CBETA, T30, no. 1564, p. 33b11–18",
+          "originalText": "眾因緣生法，我說即是無，亦為是假名，亦是中道義。",
+          "citation": "CBETA, T30, no. 1564, p. 33b11–12",
           "rights": "public_domain",
-          "modernNote": "依条件成立的事物仍可被命名和使用，但名称不证明它具有独立不变的自性。",
+          "modernNote": "本版偈颂作“无”，后续释文以“空”说明缘起法无自性；名称仍可使用，却不证明固定本质。",
           "url": "https://cbetaonline.dila.edu.tw/zh/T30n1564_004"
         }
       }

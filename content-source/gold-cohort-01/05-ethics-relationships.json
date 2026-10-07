@@ -62,7 +62,7 @@
         "randomSafe": true, "enabled": true, "validFrom": "2026-10-07T00:00:00+08:00", "validUntil": null,
         "presentation": {"paletteId": "warm-paper-mist", "visualAnchorId": "soft-ripple"},
         "content": {
-          "mainText": "理解行为如何形成，是因果解释；允许它继续，是另一项判断。免责也不是理解的必然结果。",
+          "mainText": "因果解释回答它如何发生；责任判断回答之后允许什么。",
           "instructionText": "分别写下一个形成原因，以及一个仍然成立的责任或限制。",
           "supportText": "因果理解不撤销伤害、边界与追责。"
         }, "source": null
@@ -79,7 +79,7 @@
         "randomSafe": true, "enabled": true, "validFrom": "2026-10-07T00:00:00+08:00", "validUntil": null,
         "presentation": {"paletteId": "warm-paper-ink", "visualAnchorId": "warm-glow"},
         "content": {
-          "mainText": "关系质量不是两个人性格的平均值，而是条件与重复行动的结果。",
+          "mainText": "关系质量不是人格相加，而是互动被反复执行后的结果。",
           "instructionText": "列出一个滋养关系的重复动作，和一个持续削弱它的条件。",
           "supportText": "关系由双方参与；你不能替对方提供意愿或安全。"
         }, "source": null

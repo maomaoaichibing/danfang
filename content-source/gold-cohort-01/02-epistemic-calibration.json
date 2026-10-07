@@ -25,7 +25,7 @@
       "status": "editorial_review",
       "author": "蛋房内容组",
       "provenance": "original_synthesis",
-      "methodRationale": "区分要求确定感与估计安全性的证据，使没有出事的反馈能进入模型而不被一律归为侥幸。",
+      "methodRationale": "先将现实危险从确定感需求中分流，再比较风险、安全与未知证据，避免用练习推迟必要行动。",
       "riskNotes": ["过去安全不保证未来安全", "新的风险证据仍需纳入", "不以练习替代安全检查"],
       "cognitiveLoad": "medium",
       "reviewEvidence": {"editorialDecision": null, "safetyDecision": null, "reviewerRole": null, "reviewDate": null, "sourceDecision": null},
@@ -36,8 +36,8 @@
         "presentation": {"paletteId": "warm-paper-stone", "visualAnchorId": "small-clear-space"},
         "content": {
           "mainText": "想获得确定感，与判断当前是否安全，是两个不同任务。",
-          "instructionText": "列出一项支持风险的证据和一项支持安全的证据，再标出仍未知的部分。",
-          "supportText": "纳入安全证据，不把未知改写成确定结论。"
+          "instructionText": "先问是否存在需要立即处理的危险；若没有，再分别列出风险证据、安全证据与未知项。",
+          "supportText": "若有现实危险，先停止练习并采取行动。"
         },
         "source": null
       }
@@ -46,7 +46,7 @@
       "status": "editorial_review",
       "author": "蛋房内容组",
       "provenance": "original_synthesis",
-      "methodRationale": "用参考类对抗单个鲜明案例对概率判断的垄断，使个案信息回到相应总体中被解释。",
+      "methodRationale": "要求参考类有数据依据，找不到时保留未知，避免用另一组印象替代鲜明个案。",
       "riskNotes": ["总体比例不能抹除个案差异", "低基准率不等于不可能", "严重后果仍应考虑损失大小"],
       "cognitiveLoad": "medium",
       "reviewEvidence": {"editorialDecision": null, "safetyDecision": null, "reviewerRole": null, "reviewDate": null, "sourceDecision": null},
@@ -57,7 +57,7 @@
         "presentation": {"paletteId": "warm-paper-mist", "visualAnchorId": "split-lines"},
         "content": {
           "mainText": "一个鲜明案例能改变注意力，却未必改变事情在总体中的比例。",
-          "instructionText": "写下当前案例所属的参考类，并列出这个总体中常见的两种结果。",
+          "instructionText": "找到一个有数据的参考类；若找不到，就把基准率标为未知，不用印象补齐。",
           "supportText": "回到基准率，不抹除个案差异与高损失后果。"
         },
         "source": null
@@ -77,8 +77,8 @@
         "randomSafe": true, "enabled": true, "validFrom": "2026-10-07T00:00:00+08:00", "validUntil": null,
         "presentation": {"paletteId": "warm-paper-sage", "visualAnchorId": "soft-ripple"},
         "content": {
-          "mainText": "“不确定”不是一种物质；它分布在决策的不同变量上。",
-          "instructionText": "列出概率、时点、损失和可逆性，圈出真正未知且会改变选择的一项。",
+          "mainText": "不确定性不是整块黑箱；它分布在概率、时点、损失与可逆性上。",
+          "instructionText": "只圈出那个未知且足以改变选择的变量。",
           "supportText": "定位未知，不等于假装其余部分已经精确。"
         },
         "source": null

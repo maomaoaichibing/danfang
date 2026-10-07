@@ -19,7 +19,7 @@
     },
     {
       "status": "editorial_review", "author": "蛋房内容组", "provenance": "original_synthesis",
-      "methodRationale": "将变量按控制、影响与只能观察分类，减少把不可控对象误当作待办事项造成的认知拥塞。",
+      "methodRationale": "把不可直接完成的结果改写成可操作变量、概率性动作与复查信号，减少伪待办造成的认知拥塞。",
       "riskNotes": ["分类会随情境改变", "不可控不等于不重要", "影响他人不意味着操控他人"], "cognitiveLoad": "low",
       "reviewEvidence": {"editorialDecision": null, "safetyDecision": null, "reviewerRole": null, "reviewDate": null, "sourceDecision": null},
       "runtime": {
@@ -28,8 +28,8 @@
         "randomSafe": true, "enabled": true, "validFrom": "2026-10-07T00:00:00+08:00", "validUntil": null,
         "presentation": {"paletteId": "warm-paper-stone", "visualAnchorId": "small-clear-space"},
         "content": {
-          "mainText": "可控、可影响、只能观察，要求三种不同的行动姿态。",
-          "instructionText": "把眼前变量放进可控、可影响、只能观察三栏，每栏只写一项。",
+          "mainText": "把结果本身写成待办，会制造一个无法完成的任务。",
+          "instructionText": "把结果改写成一个可直接操作的变量、一个只能提高概率的动作、一个触发复查的信号。",
           "supportText": "只能观察不等于不重要；分类也可以随证据改变。"
         }, "source": null
       }
@@ -45,8 +45,8 @@
         "randomSafe": true, "enabled": true, "validFrom": "2026-10-07T00:00:00+08:00", "validUntil": null,
         "presentation": {"paletteId": "warm-paper-mist", "visualAnchorId": "quiet-line"},
         "content": {
-          "mainText": "决策需要多少思考，部分取决于它多容易被撤回。",
-          "instructionText": "标出选择的可逆程度、撤回成本，以及最小可试的一步。",
+          "mainText": "审慎的成本，应与不可逆性和撤回成本匹配。",
+          "instructionText": "先问：最小可试的一步是什么，撤回它要付什么代价？",
           "supportText": "可逆不等于无成本；他人权益仍需单独考虑。"
         }, "source": null
       }

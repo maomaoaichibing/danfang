@@ -29,7 +29,7 @@
         "presentation": {"paletteId": "warm-paper-stone", "visualAnchorId": "split-lines"},
         "content": {
           "mainText": "失败是一个事件；“它证明了我的一生”是事件之后写成的故事。",
-          "instructionText": "先写只含可核实事实的一句，再写你从中延伸出的整个人生故事。",
+          "instructionText": "把可核实事实和身份推论分成两行；只检查第二行新增了什么。",
           "supportText": "分开事件与故事，不改写结果，也不强迫乐观。"
         }, "source": null
       }
@@ -63,7 +63,7 @@
         "presentation": {"paletteId": "warm-paper-sage", "visualAnchorId": "soft-ripple"},
         "content": {
           "mainText": "跨时间保持连续，不要求每个时刻都完全相同。",
-          "instructionText": "写下一个已经改变的特征，以及一条把过去与现在连接起来的承诺。",
+          "instructionText": "找出一个已改变的特征，再找一条仍在延续的关系、承诺或责任。",
           "supportText": "允许变化不切断连续性，也不撤销旧行为的后果。"
         }, "source": null
       }

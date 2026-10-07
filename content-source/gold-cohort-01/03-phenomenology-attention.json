@@ -19,7 +19,7 @@
     },
     {
       "status": "editorial_review", "author": "蛋房内容组", "provenance": "original_synthesis",
-      "methodRationale": "区分注意力提高显著性与事件频率真的上升，校准反复监测造成的主观密度。",
+      "methodRationale": "用前瞻记录分开事件发生与念头回放，避免依赖回顾次数制造精确错觉。",
       "riskNotes": ["不假定频率一定没变", "不否认新出现的事实", "异常变化仍需核实"], "cognitiveLoad": "medium",
       "reviewEvidence": {"editorialDecision": null, "safetyDecision": null, "reviewerRole": null, "reviewDate": null, "sourceDecision": null},
       "runtime": {
@@ -29,7 +29,7 @@
         "presentation": {"paletteId": "warm-paper-ink", "visualAnchorId": "small-clear-space"},
         "content": {
           "mainText": "注意力会放大显著性；显著性增加，不等于频率增加。",
-          "instructionText": "标出今天被反复注意的一个事件，再区分事实次数与念头出现次数。",
+          "instructionText": "下一次它出现时，分别记“事件发生”与“念头回放”，不要共用一次计数。",
           "supportText": "区分显著性与频率，不预先否定事实变化。"
         }, "source": null
       }
@@ -46,15 +46,15 @@
         "presentation": {"paletteId": "warm-paper-stone", "visualAnchorId": "split-lines"},
         "content": {
           "mainText": "一段经验常由事件、感觉、解释与行动冲动连续组装。",
-          "instructionText": "按事件、身体感觉、解释、冲动四层，各写一个短语。",
+          "instructionText": "把刚才十秒钟倒放一次：事件在哪里结束，解释从哪里开始，冲动在哪一刻出现。",
           "supportText": "分层不是否认意义；它为判断与行动留出间隙。"
         }, "source": null
       }
     },
     {
       "status": "editorial_review", "author": "蛋房内容组", "provenance": "original_synthesis",
-      "methodRationale": "短暂观察命名前的质感，检验概念如何组织经验，同时限定练习时长以避免把前概念状态神秘化。",
-      "riskNotes": ["不贬低语言和概念", "不否认诊断及社会意义", "练习后恢复正常判断"], "cognitiveLoad": "low",
+      "methodRationale": "短暂观察命名前的质感，检验概念如何组织经验；一旦不适上升，立即转向外部物体。",
+      "riskNotes": ["不贬低语言和概念", "不否认诊断及社会意义", "若惊恐或不真实感上升，立即转向外部环境"], "cognitiveLoad": "low",
       "reviewEvidence": {"editorialDecision": null, "safetyDecision": null, "reviewerRole": null, "reviewDate": null, "sourceDecision": null},
       "runtime": {
         "id": "gold-before-naming-001", "revision": 1, "template": "sensory_focus", "method": "sensory_grounding",
@@ -62,8 +62,8 @@
         "randomSafe": true, "enabled": true, "validFrom": "2026-10-07T00:00:00+08:00", "validUntil": null,
         "presentation": {"paletteId": "warm-paper-mist", "visualAnchorId": "quiet-line"},
         "content": {
-          "mainText": "命名组织经验；在标签之前，经验先以质感和变化出现。",
-          "instructionText": "观察一种感觉的位置、边界与变化，十秒后再给它标签。",
+          "mainText": "标签会组织经验；在命名之前，经验先以质感和变化出现。",
+          "instructionText": "观察十秒：感觉的位置、边界和变化；若不适上升，就把注意转向眼前物体。",
           "supportText": "暂缓命名不取消语言、诊断和后续意义判断。"
         }, "source": null
       }
