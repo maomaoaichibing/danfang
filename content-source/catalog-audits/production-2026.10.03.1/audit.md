@@ -1,0 +1,1288 @@
+# 蛋房正式内容池审计
+
+- contentVersion：`2026.10.03.1`
+- packId：`danfang-cn-2026-10-03-01`
+- schemaVersion：3
+- 输入 SHA-256：`6750ddfb2df0d68c718b2a17d47ab796bce49b3b4c2135229fddb869671d5cfe`
+- 总条目：256
+- 启用条目：256
+- 随机安全条目：256
+- 阻断项：1018
+- 警告项：43
+- 待听条目：196
+
+## 格式供给
+
+| 格式 | 数量 |
+| --- | ---: |
+| audio | 196 |
+| breathing | 10 |
+| text | 50 |
+| video | 0 |
+
+视频供给：0；这是当前内容供给事实，不表示客户端不支持视频。
+
+## 发现
+
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-amitabha-01）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-amitabha-01）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-amitabha-01）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-amitabha-02）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-amitabha-02）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-amitabha-02）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-amitabha-03）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-amitabha-03）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-amitabha-03）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-amitabha-04）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-amitabha-04）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-amitabha-04）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-amitabha-05）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-amitabha-05）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-amitabha-05）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-amitabha-06）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-amitabha-06）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-amitabha-06）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-amitabha-07）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-amitabha-07）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-amitabha-07）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-amitabha-08）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-amitabha-08）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-amitabha-08）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-amitabha-09）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-amitabha-09）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-amitabha-09）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-amitabha-10）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-amitabha-10）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-amitabha-10）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-amitabha-11）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-amitabha-11）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-amitabha-11）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-amitabha-12）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-amitabha-12）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-amitabha-12）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-avatamsaka-01）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-avatamsaka-01）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-avatamsaka-01）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-avatamsaka-02）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-avatamsaka-02）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-avatamsaka-02）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-avatamsaka-03）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-avatamsaka-03）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-avatamsaka-03）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-avatamsaka-04）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-avatamsaka-04）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-avatamsaka-04）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-avatamsaka-05）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-avatamsaka-05）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-avatamsaka-05）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-avatamsaka-06）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-avatamsaka-06）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-avatamsaka-06）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-diamond-01）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-diamond-01）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-diamond-01）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-diamond-02）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-diamond-02）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-diamond-02）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-diamond-03）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-diamond-03）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-diamond-03）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-diamond-04）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-diamond-04）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-diamond-04）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-diamond-05）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-diamond-05）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-diamond-05）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-diamond-06）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-diamond-06）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-diamond-06）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-diamond-07）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-diamond-07）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-diamond-07）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-diamond-08）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-diamond-08）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-diamond-08）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-diamond-09）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-diamond-09）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-diamond-09）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-diamond-10）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-diamond-10）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-diamond-10）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-diamond-11）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-diamond-11）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-diamond-11）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-diamond-12）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-diamond-12）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-diamond-12）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-diamond-13）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-diamond-13）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-diamond-13）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-diamond-14）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-diamond-14）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-diamond-14）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-diamond-15）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-diamond-15）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-diamond-15）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-diamond-16）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-diamond-16）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-diamond-16）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-diamond-17）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-diamond-17）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-diamond-17）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-diamond-18）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-diamond-18）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-diamond-18）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-diamond-19）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-diamond-19）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-diamond-19）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-diamond-20）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-diamond-20）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-diamond-20）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-diamond-21）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-diamond-21）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-diamond-21）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-diamond-22）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-diamond-22）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-diamond-22）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-diamond-23）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-diamond-23）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-diamond-23）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-diamond-24）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-diamond-24）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-diamond-24）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-diamond-25）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-diamond-25）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-diamond-25）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-diamond-26）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-diamond-26）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-diamond-26）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-diamond-27）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-diamond-27）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-diamond-27）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-diamond-28）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-diamond-28）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-diamond-28）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-diamond-29）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-diamond-29）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-diamond-29）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-diamond-30）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-diamond-30）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-diamond-30）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-diamond-31）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-diamond-31）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-diamond-31）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-diamond-32）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-diamond-32）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-diamond-32）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-eight-01）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-eight-01）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-eight-01）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-eight-02）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-eight-02）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-eight-02）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-eight-03）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-eight-03）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-eight-03）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-eight-04）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-eight-04）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-eight-04）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-eight-05）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-eight-05）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-eight-05）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-eight-06）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-eight-06）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-eight-06）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-eight-07）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-eight-07）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-eight-07）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-eight-08）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-eight-08）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-eight-08）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-eight-09）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-eight-09）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-eight-09）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-eight-10）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-eight-10）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-eight-10）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-eight-11）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-eight-11）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-eight-11）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-good-evil-origin-01）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-good-evil-origin-01）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-good-evil-origin-01）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-good-evil-origin-02）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-good-evil-origin-02）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-good-evil-origin-02）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-good-evil-origin-03）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-good-evil-origin-03）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-good-evil-origin-03）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-good-evil-origin-04）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-good-evil-origin-04）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-good-evil-origin-04）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-good-evil-origin-05）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-good-evil-origin-05）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-good-evil-origin-05）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-good-evil-origin-06）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-good-evil-origin-06）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-good-evil-origin-06）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-good-evil-origin-07）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-good-evil-origin-07）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-good-evil-origin-07）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-heart-01）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-heart-01）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-heart-01）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-heart-02）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-heart-02）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-heart-02）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-heart-03）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-heart-03）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-heart-03）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-heart-04）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-heart-04）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-heart-04）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-heart-05）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-heart-05）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-heart-05）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-heart-06）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-heart-06）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-heart-06）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-heart-07）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-heart-07）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-heart-07）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-heart-08）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-heart-08）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-heart-08）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-heart-09）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-heart-09）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-heart-09）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-heart-10）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-heart-10）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-heart-10）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-karma-difference-01）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-karma-difference-01）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-karma-difference-01）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-karma-difference-02）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-karma-difference-02）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-karma-difference-02）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-karma-difference-03）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-karma-difference-03）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-karma-difference-03）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-karma-difference-04）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-karma-difference-04）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-karma-difference-04）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-karma-difference-05）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-karma-difference-05）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-karma-difference-05）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-karma-difference-06）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-karma-difference-06）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-karma-difference-06）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-karma-difference-07）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-karma-difference-07）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-karma-difference-07）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-karma-difference-08）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-karma-difference-08）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-karma-difference-08）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-karma-difference-09）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-karma-difference-09）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-karma-difference-09）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-karma-difference-10）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-karma-difference-10）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-karma-difference-10）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-karma-difference-11）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-karma-difference-11）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-karma-difference-11）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-karma-difference-12）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-karma-difference-12）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-karma-difference-12）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-karma-difference-13）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-karma-difference-13）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-karma-difference-13）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-karma-difference-14）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-karma-difference-14）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-karma-difference-14）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-karma-difference-15）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-karma-difference-15）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-karma-difference-15）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-karma-difference-16）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-karma-difference-16）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-karma-difference-16）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-karma-difference-17）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-karma-difference-17）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-karma-difference-17）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ksitigarbha-01）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ksitigarbha-01）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-ksitigarbha-01）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ksitigarbha-02）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ksitigarbha-02）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-ksitigarbha-02）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ksitigarbha-03）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ksitigarbha-03）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-ksitigarbha-03）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ksitigarbha-04）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ksitigarbha-04）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-ksitigarbha-04）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ksitigarbha-05）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ksitigarbha-05）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-ksitigarbha-05）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ksitigarbha-06）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ksitigarbha-06）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-ksitigarbha-06）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ksitigarbha-07）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ksitigarbha-07）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-ksitigarbha-07）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ksitigarbha-08）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ksitigarbha-08）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-ksitigarbha-08）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ksitigarbha-09）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ksitigarbha-09）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-ksitigarbha-09）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ksitigarbha-10）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ksitigarbha-10）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-ksitigarbha-10）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ksitigarbha-11）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ksitigarbha-11）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-ksitigarbha-11）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ksitigarbha-12）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ksitigarbha-12）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-ksitigarbha-12）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ksitigarbha-13）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ksitigarbha-13）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-ksitigarbha-13）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ksitigarbha-14）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ksitigarbha-14）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-ksitigarbha-14）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ksitigarbha-15）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ksitigarbha-15）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-ksitigarbha-15）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ksitigarbha-16）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ksitigarbha-16）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-ksitigarbha-16）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ksitigarbha-17）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ksitigarbha-17）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-ksitigarbha-17）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ksitigarbha-18）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ksitigarbha-18）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-ksitigarbha-18）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ksitigarbha-19）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ksitigarbha-19）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-ksitigarbha-19）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ksitigarbha-20）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ksitigarbha-20）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-ksitigarbha-20）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ksitigarbha-21）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ksitigarbha-21）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-ksitigarbha-21）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ksitigarbha-22）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ksitigarbha-22）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-ksitigarbha-22）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ksitigarbha-23）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ksitigarbha-23）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-ksitigarbha-23）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ksitigarbha-24）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ksitigarbha-24）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-ksitigarbha-24）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ksitigarbha-25）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ksitigarbha-25）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-ksitigarbha-25）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ksitigarbha-26）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ksitigarbha-26）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-ksitigarbha-26）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ksitigarbha-27）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ksitigarbha-27）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-ksitigarbha-27）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ksitigarbha-28）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ksitigarbha-28）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-ksitigarbha-28）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ksitigarbha-29）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ksitigarbha-29）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-ksitigarbha-29）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ksitigarbha-30）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ksitigarbha-30）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-ksitigarbha-30）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-lotus-01）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-lotus-01）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-lotus-01）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-lotus-02）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-lotus-02）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-lotus-02）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-lotus-03）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-lotus-03）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-lotus-03）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-lotus-04）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-lotus-04）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-lotus-04）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-lotus-05）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-lotus-05）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-lotus-05）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-lotus-06）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-lotus-06）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-lotus-06）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-medicine-buddha-01）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-medicine-buddha-01）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-medicine-buddha-01）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-medicine-buddha-02）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-medicine-buddha-02）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-medicine-buddha-02）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-medicine-buddha-03）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-medicine-buddha-03）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-medicine-buddha-03）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-medicine-buddha-04）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-medicine-buddha-04）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-medicine-buddha-04）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-medicine-buddha-05）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-medicine-buddha-05）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-medicine-buddha-05）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-medicine-buddha-06）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-medicine-buddha-06）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-medicine-buddha-06）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-medicine-buddha-07）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-medicine-buddha-07）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-medicine-buddha-07）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-medicine-buddha-08）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-medicine-buddha-08）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-medicine-buddha-08）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-platform-sutra-01）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-platform-sutra-01）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-platform-sutra-01）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-platform-sutra-02）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-platform-sutra-02）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-platform-sutra-02）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-platform-sutra-03）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-platform-sutra-03）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-platform-sutra-03）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-platform-sutra-04）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-platform-sutra-04）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-platform-sutra-04）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-platform-sutra-05）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-platform-sutra-05）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-platform-sutra-05）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-platform-sutra-06）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-platform-sutra-06）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-platform-sutra-06）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-platform-sutra-07）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-platform-sutra-07）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-platform-sutra-07）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-platform-sutra-08）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-platform-sutra-08）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-platform-sutra-08）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-platform-sutra-09）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-platform-sutra-09）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-platform-sutra-09）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-platform-sutra-10）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-platform-sutra-10）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-platform-sutra-10）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-platform-sutra-11）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-platform-sutra-11）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-platform-sutra-11）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-platform-sutra-12）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-platform-sutra-12）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-platform-sutra-12）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-platform-sutra-13）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-platform-sutra-13）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-platform-sutra-13）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-platform-sutra-14）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-platform-sutra-14）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-platform-sutra-14）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-platform-sutra-15）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-platform-sutra-15）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-platform-sutra-15）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-platform-sutra-16）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-platform-sutra-16）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-platform-sutra-16）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-platform-sutra-17）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-platform-sutra-17）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-platform-sutra-17）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-platform-sutra-18）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-platform-sutra-18）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-platform-sutra-18）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-platform-sutra-19）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-platform-sutra-19）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-platform-sutra-19）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-platform-sutra-20）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-platform-sutra-20）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-platform-sutra-20）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-platform-sutra-21）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-platform-sutra-21）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-platform-sutra-21）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-platform-sutra-22）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-platform-sutra-22）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-platform-sutra-22）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-platform-sutra-23）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-platform-sutra-23）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-platform-sutra-23）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-platform-sutra-24）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-platform-sutra-24）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-platform-sutra-24）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-platform-sutra-25）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-platform-sutra-25）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-platform-sutra-25）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-platform-sutra-26）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-platform-sutra-26）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-platform-sutra-26）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-platform-sutra-27）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-platform-sutra-27）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-platform-sutra-27）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-platform-sutra-28）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-platform-sutra-28）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-platform-sutra-28）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-platform-sutra-29）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-platform-sutra-29）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-platform-sutra-29）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-platform-sutra-30）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-platform-sutra-30）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-platform-sutra-30）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-platform-sutra-31）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-platform-sutra-31）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-platform-sutra-31）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-platform-sutra-32）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-platform-sutra-32）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-platform-sutra-32）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-platform-sutra-33）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-platform-sutra-33）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-platform-sutra-33）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-platform-sutra-34）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-platform-sutra-34）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-platform-sutra-34）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-platform-sutra-35）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-platform-sutra-35）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-platform-sutra-35）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ten-good-01）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ten-good-01）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-ten-good-01）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ten-good-02）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ten-good-02）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-ten-good-02）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ten-good-03）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ten-good-03）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-ten-good-03）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ten-good-04）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ten-good-04）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-ten-good-04）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ten-good-05）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ten-good-05）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-ten-good-05）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ten-good-06）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ten-good-06）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-ten-good-06）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ten-good-07）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ten-good-07）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-ten-good-07）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ten-good-08）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ten-good-08）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-ten-good-08）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ten-good-09）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ten-good-09）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-ten-good-09）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ten-good-10）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ten-good-10）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-ten-good-10）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ten-good-11）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ten-good-11）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-ten-good-11）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ten-good-12）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ten-good-12）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-ten-good-12）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ten-good-13）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ten-good-13）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-ten-good-13）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ten-good-14）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ten-good-14）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-ten-good-14）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ten-good-15）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ten-good-15）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-ten-good-15）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ten-good-16）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ten-good-16）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-ten-good-16）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ten-good-17）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ten-good-17）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-ten-good-17）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ten-good-18）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ten-good-18）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-ten-good-18）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ten-good-19）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-ten-good-19）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-ten-good-19）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-universal-gate-01）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-universal-gate-01）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-universal-gate-01）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-universal-gate-02）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-universal-gate-02）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-universal-gate-02）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-universal-gate-03）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 北小河（条目：audio-yijuan-universal-gate-03）
+- [blocker] `internal_term_visible`：user-visible copy contains internal term: 同版本内容目录（条目：audio-yijuan-universal-gate-03）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-amitabha-01）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-amitabha-02）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-amitabha-03）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-amitabha-04）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-amitabha-05）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-amitabha-06）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-amitabha-07）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-amitabha-08）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-amitabha-09）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-amitabha-10）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-amitabha-11）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-amitabha-12）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-avatamsaka-01）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-avatamsaka-02）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-avatamsaka-03）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-avatamsaka-04）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-avatamsaka-05）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-avatamsaka-06）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-diamond-01）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-diamond-02）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-diamond-03）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-diamond-04）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-diamond-05）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-diamond-06）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-diamond-07）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-diamond-08）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-diamond-09）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-diamond-10）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-diamond-11）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-diamond-12）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-diamond-13）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-diamond-14）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-diamond-15）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-diamond-16）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-diamond-17）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-diamond-18）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-diamond-19）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-diamond-20）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-diamond-21）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-diamond-22）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-diamond-23）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-diamond-24）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-diamond-25）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-diamond-26）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-diamond-27）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-diamond-28）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-diamond-29）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-diamond-30）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-diamond-31）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-diamond-32）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-eight-01）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-eight-02）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-eight-03）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-eight-04）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-eight-05）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-eight-06）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-eight-07）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-eight-08）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-eight-09）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-eight-10）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-eight-11）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-good-evil-origin-01）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-good-evil-origin-02）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-good-evil-origin-03）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-good-evil-origin-04）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-good-evil-origin-05）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-good-evil-origin-06）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-good-evil-origin-07）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-heart-01）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-heart-02）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-heart-03）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-heart-04）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-heart-05）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-heart-06）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-heart-07）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-heart-08）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-heart-09）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-heart-10）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-karma-difference-01）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-karma-difference-02）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-karma-difference-03）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-karma-difference-04）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-karma-difference-05）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-karma-difference-06）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-karma-difference-07）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-karma-difference-08）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-karma-difference-09）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-karma-difference-10）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-karma-difference-11）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-karma-difference-12）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-karma-difference-13）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-karma-difference-14）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-karma-difference-15）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-karma-difference-16）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-karma-difference-17）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-ksitigarbha-01）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-ksitigarbha-02）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-ksitigarbha-03）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-ksitigarbha-04）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-ksitigarbha-05）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-ksitigarbha-06）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-ksitigarbha-07）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-ksitigarbha-08）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-ksitigarbha-09）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-ksitigarbha-10）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-ksitigarbha-11）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-ksitigarbha-12）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-ksitigarbha-13）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-ksitigarbha-14）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-ksitigarbha-15）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-ksitigarbha-16）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-ksitigarbha-17）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-ksitigarbha-18）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-ksitigarbha-19）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-ksitigarbha-20）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-ksitigarbha-21）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-ksitigarbha-22）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-ksitigarbha-23）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-ksitigarbha-24）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-ksitigarbha-25）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-ksitigarbha-26）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-ksitigarbha-27）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-ksitigarbha-28）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-ksitigarbha-29）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-ksitigarbha-30）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-lotus-01）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-lotus-02）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-lotus-03）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-lotus-04）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-lotus-05）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-lotus-06）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-medicine-buddha-01）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-medicine-buddha-02）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-medicine-buddha-03）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-medicine-buddha-04）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-medicine-buddha-05）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-medicine-buddha-06）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-medicine-buddha-07）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-medicine-buddha-08）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-platform-sutra-01）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-platform-sutra-02）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-platform-sutra-03）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-platform-sutra-04）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-platform-sutra-05）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-platform-sutra-06）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-platform-sutra-07）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-platform-sutra-08）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-platform-sutra-09）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-platform-sutra-10）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-platform-sutra-11）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-platform-sutra-12）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-platform-sutra-13）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-platform-sutra-14）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-platform-sutra-15）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-platform-sutra-16）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-platform-sutra-17）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-platform-sutra-18）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-platform-sutra-19）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-platform-sutra-20）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-platform-sutra-21）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-platform-sutra-22）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-platform-sutra-23）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-platform-sutra-24）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-platform-sutra-25）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-platform-sutra-26）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-platform-sutra-27）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-platform-sutra-28）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-platform-sutra-29）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-platform-sutra-30）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-platform-sutra-31）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-platform-sutra-32）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-platform-sutra-33）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-platform-sutra-34）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-platform-sutra-35）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-ten-good-01）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-ten-good-02）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-ten-good-03）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-ten-good-04）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-ten-good-05）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-ten-good-06）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-ten-good-07）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-ten-good-08）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-ten-good-09）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-ten-good-10）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-ten-good-11）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-ten-good-12）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-ten-good-13）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-ten-good-14）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-ten-good-15）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-ten-good-16）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-ten-good-17）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-ten-good-18）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-ten-good-19）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-universal-gate-01）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-universal-gate-02）
+- [blocker] `source_missing_citation`：source citation is required（条目：audio-yijuan-universal-gate-03）
+- [blocker] `source_missing_https_url`：source URL must be an absolute HTTPS URL（条目：conditions-001）
+- [blocker] `source_missing_https_url`：source URL must be an absolute HTTPS URL（条目：conditions-002）
+- [blocker] `source_missing_https_url`：source URL must be an absolute HTTPS URL（条目：conditions-003）
+- [blocker] `source_missing_https_url`：source URL must be an absolute HTTPS URL（条目：conditions-004）
+- [blocker] `source_missing_https_url`：source URL must be an absolute HTTPS URL（条目：conditions-005）
+- [blocker] `source_missing_https_url`：source URL must be an absolute HTTPS URL（条目：conditions-006）
+- [blocker] `source_missing_https_url`：source URL must be an absolute HTTPS URL（条目：conditions-007）
+- [blocker] `source_missing_https_url`：source URL must be an absolute HTTPS URL（条目：conditions-008）
+- [blocker] `source_missing_https_url`：source URL must be an absolute HTTPS URL（条目：emptiness-001）
+- [blocker] `source_missing_https_url`：source URL must be an absolute HTTPS URL（条目：emptiness-002）
+- [blocker] `source_missing_https_url`：source URL must be an absolute HTTPS URL（条目：emptiness-003）
+- [blocker] `source_missing_https_url`：source URL must be an absolute HTTPS URL（条目：emptiness-004）
+- [blocker] `source_missing_https_url`：source URL must be an absolute HTTPS URL（条目：emptiness-005）
+- [blocker] `source_missing_https_url`：source URL must be an absolute HTTPS URL（条目：emptiness-006）
+- [blocker] `source_missing_https_url`：source URL must be an absolute HTTPS URL（条目：grasping-001）
+- [blocker] `source_missing_https_url`：source URL must be an absolute HTTPS URL（条目：grasping-002）
+- [blocker] `source_missing_https_url`：source URL must be an absolute HTTPS URL（条目：grasping-003）
+- [blocker] `source_missing_https_url`：source URL must be an absolute HTTPS URL（条目：grasping-004）
+- [blocker] `source_missing_https_url`：source URL must be an absolute HTTPS URL（条目：grasping-005）
+- [blocker] `source_missing_https_url`：source URL must be an absolute HTTPS URL（条目：grasping-006）
+- [blocker] `source_missing_https_url`：source URL must be an absolute HTTPS URL（条目：grasping-007）
+- [blocker] `source_missing_https_url`：source URL must be an absolute HTTPS URL（条目：grasping-008）
+- [blocker] `source_missing_https_url`：source URL must be an absolute HTTPS URL（条目：impermanence-001）
+- [blocker] `source_missing_https_url`：source URL must be an absolute HTTPS URL（条目：impermanence-002）
+- [blocker] `source_missing_https_url`：source URL must be an absolute HTTPS URL（条目：impermanence-003）
+- [blocker] `source_missing_https_url`：source URL must be an absolute HTTPS URL（条目：impermanence-004）
+- [blocker] `source_missing_https_url`：source URL must be an absolute HTTPS URL（条目：impermanence-005）
+- [blocker] `source_missing_https_url`：source URL must be an absolute HTTPS URL（条目：impermanence-006）
+- [blocker] `source_missing_https_url`：source URL must be an absolute HTTPS URL（条目：impermanence-007）
+- [blocker] `source_missing_https_url`：source URL must be an absolute HTTPS URL（条目：impermanence-008）
+- [blocker] `source_missing_https_url`：source URL must be an absolute HTTPS URL（条目：nonself-001）
+- [blocker] `source_missing_https_url`：source URL must be an absolute HTTPS URL（条目：nonself-002）
+- [blocker] `source_missing_https_url`：source URL must be an absolute HTTPS URL（条目：nonself-003）
+- [blocker] `source_missing_https_url`：source URL must be an absolute HTTPS URL（条目：nonself-004）
+- [blocker] `source_missing_https_url`：source URL must be an absolute HTTPS URL（条目：nonself-005）
+- [blocker] `source_missing_https_url`：source URL must be an absolute HTTPS URL（条目：nonself-006）
+- [blocker] `source_missing_https_url`：source URL must be an absolute HTTPS URL（条目：nonself-007）
+- [blocker] `source_missing_https_url`：source URL must be an absolute HTTPS URL（条目：nonself-008）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-amitabha-01）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-amitabha-02）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-amitabha-03）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-amitabha-04）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-amitabha-05）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-amitabha-06）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-amitabha-07）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-amitabha-08）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-amitabha-09）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-amitabha-10）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-amitabha-11）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-amitabha-12）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-avatamsaka-01）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-avatamsaka-02）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-avatamsaka-03）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-avatamsaka-04）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-avatamsaka-05）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-avatamsaka-06）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-diamond-01）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-diamond-02）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-diamond-03）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-diamond-04）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-diamond-05）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-diamond-06）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-diamond-07）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-diamond-08）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-diamond-09）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-diamond-10）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-diamond-11）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-diamond-12）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-diamond-13）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-diamond-14）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-diamond-15）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-diamond-16）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-diamond-17）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-diamond-18）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-diamond-19）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-diamond-20）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-diamond-21）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-diamond-22）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-diamond-23）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-diamond-24）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-diamond-25）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-diamond-26）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-diamond-27）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-diamond-28）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-diamond-29）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-diamond-30）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-diamond-31）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-diamond-32）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-eight-01）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-eight-02）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-eight-03）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-eight-04）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-eight-05）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-eight-06）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-eight-07）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-eight-08）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-eight-09）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-eight-10）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-eight-11）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-good-evil-origin-01）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-good-evil-origin-02）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-good-evil-origin-03）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-good-evil-origin-04）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-good-evil-origin-05）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-good-evil-origin-06）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-good-evil-origin-07）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-heart-01）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-heart-02）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-heart-03）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-heart-04）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-heart-05）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-heart-06）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-heart-07）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-heart-08）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-heart-09）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-heart-10）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-karma-difference-01）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-karma-difference-02）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-karma-difference-03）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-karma-difference-04）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-karma-difference-05）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-karma-difference-06）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-karma-difference-07）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-karma-difference-08）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-karma-difference-09）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-karma-difference-10）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-karma-difference-11）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-karma-difference-12）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-karma-difference-13）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-karma-difference-14）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-karma-difference-15）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-karma-difference-16）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-karma-difference-17）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-ksitigarbha-01）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-ksitigarbha-02）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-ksitigarbha-03）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-ksitigarbha-04）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-ksitigarbha-05）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-ksitigarbha-06）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-ksitigarbha-07）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-ksitigarbha-08）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-ksitigarbha-09）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-ksitigarbha-10）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-ksitigarbha-11）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-ksitigarbha-12）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-ksitigarbha-13）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-ksitigarbha-14）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-ksitigarbha-15）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-ksitigarbha-16）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-ksitigarbha-17）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-ksitigarbha-18）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-ksitigarbha-19）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-ksitigarbha-20）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-ksitigarbha-21）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-ksitigarbha-22）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-ksitigarbha-23）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-ksitigarbha-24）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-ksitigarbha-25）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-ksitigarbha-26）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-ksitigarbha-27）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-ksitigarbha-28）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-ksitigarbha-29）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-ksitigarbha-30）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-lotus-01）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-lotus-02）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-lotus-03）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-lotus-04）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-lotus-05）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-lotus-06）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-medicine-buddha-01）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-medicine-buddha-02）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-medicine-buddha-03）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-medicine-buddha-04）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-medicine-buddha-05）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-medicine-buddha-06）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-medicine-buddha-07）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-medicine-buddha-08）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-platform-sutra-01）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-platform-sutra-02）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-platform-sutra-03）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-platform-sutra-04）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-platform-sutra-05）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-platform-sutra-06）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-platform-sutra-07）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-platform-sutra-08）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-platform-sutra-09）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-platform-sutra-10）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-platform-sutra-11）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-platform-sutra-12）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-platform-sutra-13）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-platform-sutra-14）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-platform-sutra-15）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-platform-sutra-16）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-platform-sutra-17）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-platform-sutra-18）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-platform-sutra-19）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-platform-sutra-20）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-platform-sutra-21）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-platform-sutra-22）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-platform-sutra-23）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-platform-sutra-24）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-platform-sutra-25）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-platform-sutra-26）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-platform-sutra-27）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-platform-sutra-28）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-platform-sutra-29）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-platform-sutra-30）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-platform-sutra-31）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-platform-sutra-32）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-platform-sutra-33）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-platform-sutra-34）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-platform-sutra-35）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-ten-good-01）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-ten-good-02）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-ten-good-03）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-ten-good-04）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-ten-good-05）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-ten-good-06）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-ten-good-07）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-ten-good-08）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-ten-good-09）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-ten-good-10）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-ten-good-11）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-ten-good-12）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-ten-good-13）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-ten-good-14）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-ten-good-15）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-ten-good-16）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-ten-good-17）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-ten-good-18）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-ten-good-19）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-universal-gate-01）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-universal-gate-02）
+- [blocker] `source_missing_original_text`：source originalText is required（条目：audio-yijuan-universal-gate-03）
+- [warning] `absolute_language`：matched phrase: 必须（条目：audio-yijuan-diamond-06）
+- [warning] `absolute_language`：matched phrase: 绝对（条目：audio-yijuan-diamond-07）
+- [warning] `absolute_language`：matched phrase: 绝对（条目：audio-yijuan-heart-03）
+- [warning] `absolute_language`：matched phrase: 必须（条目：audio-yijuan-platform-sutra-31）
+- [warning] `absolute_language`：matched phrase: 绝对（条目：emptiness-003）
+- [warning] `absolute_language`：matched phrase: 绝对（条目：emptiness-003）
+- [warning] `absolute_language`：matched phrase: 绝对（条目：emptiness-004）
+- [warning] `absolute_language`：matched phrase: 永远（条目：impermanence-002）
+- [warning] `absolute_language`：matched phrase: 一定（条目：impermanence-007）
+- [warning] `copy_too_short`：primary copy is shorter than 6 characters（条目：audio-yijuan-heart-02）
+- [warning] `duplicate_action_copy`：duplicate action copy（条目：audio-yijuan-amitabha-01, audio-yijuan-amitabha-02, audio-yijuan-amitabha-03, audio-yijuan-amitabha-04, audio-yijuan-amitabha-05, audio-yijuan-amitabha-06, audio-yijuan-amitabha-07, audio-yijuan-amitabha-08, audio-yijuan-amitabha-09, audio-yijuan-amitabha-10, audio-yijuan-amitabha-11, audio-yijuan-amitabha-12, audio-yijuan-avatamsaka-01, audio-yijuan-avatamsaka-02, audio-yijuan-avatamsaka-03, audio-yijuan-avatamsaka-04, audio-yijuan-avatamsaka-05, audio-yijuan-avatamsaka-06, audio-yijuan-diamond-01, audio-yijuan-diamond-02, audio-yijuan-diamond-03, audio-yijuan-diamond-04, audio-yijuan-diamond-05, audio-yijuan-diamond-06, audio-yijuan-diamond-07, audio-yijuan-diamond-08, audio-yijuan-diamond-09, audio-yijuan-diamond-10, audio-yijuan-diamond-11, audio-yijuan-diamond-12, audio-yijuan-diamond-13, audio-yijuan-diamond-14, audio-yijuan-diamond-15, audio-yijuan-diamond-16, audio-yijuan-diamond-17, audio-yijuan-diamond-18, audio-yijuan-diamond-19, audio-yijuan-diamond-20, audio-yijuan-diamond-21, audio-yijuan-diamond-22, audio-yijuan-diamond-23, audio-yijuan-diamond-24, audio-yijuan-diamond-25, audio-yijuan-diamond-26, audio-yijuan-diamond-27, audio-yijuan-diamond-28, audio-yijuan-diamond-29, audio-yijuan-diamond-30, audio-yijuan-diamond-31, audio-yijuan-diamond-32, audio-yijuan-eight-01, audio-yijuan-eight-02, audio-yijuan-eight-03, audio-yijuan-eight-04, audio-yijuan-eight-05, audio-yijuan-eight-06, audio-yijuan-eight-07, audio-yijuan-eight-08, audio-yijuan-eight-09, audio-yijuan-eight-10, audio-yijuan-eight-11, audio-yijuan-good-evil-origin-01, audio-yijuan-good-evil-origin-02, audio-yijuan-good-evil-origin-03, audio-yijuan-good-evil-origin-04, audio-yijuan-good-evil-origin-05, audio-yijuan-good-evil-origin-06, audio-yijuan-good-evil-origin-07, audio-yijuan-heart-01, audio-yijuan-heart-02, audio-yijuan-heart-03, audio-yijuan-heart-04, audio-yijuan-heart-05, audio-yijuan-heart-06, audio-yijuan-heart-07, audio-yijuan-heart-08, audio-yijuan-heart-09, audio-yijuan-heart-10, audio-yijuan-karma-difference-01, audio-yijuan-karma-difference-02, audio-yijuan-karma-difference-03, audio-yijuan-karma-difference-04, audio-yijuan-karma-difference-05, audio-yijuan-karma-difference-06, audio-yijuan-karma-difference-07, audio-yijuan-karma-difference-08, audio-yijuan-karma-difference-09, audio-yijuan-karma-difference-10, audio-yijuan-karma-difference-11, audio-yijuan-karma-difference-12, audio-yijuan-karma-difference-13, audio-yijuan-karma-difference-14, audio-yijuan-karma-difference-15, audio-yijuan-karma-difference-16, audio-yijuan-karma-difference-17, audio-yijuan-ksitigarbha-01, audio-yijuan-ksitigarbha-02, audio-yijuan-ksitigarbha-03, audio-yijuan-ksitigarbha-04, audio-yijuan-ksitigarbha-05, audio-yijuan-ksitigarbha-06, audio-yijuan-ksitigarbha-07, audio-yijuan-ksitigarbha-08, audio-yijuan-ksitigarbha-09, audio-yijuan-ksitigarbha-10, audio-yijuan-ksitigarbha-11, audio-yijuan-ksitigarbha-12, audio-yijuan-ksitigarbha-13, audio-yijuan-ksitigarbha-14, audio-yijuan-ksitigarbha-15, audio-yijuan-ksitigarbha-16, audio-yijuan-ksitigarbha-17, audio-yijuan-ksitigarbha-18, audio-yijuan-ksitigarbha-19, audio-yijuan-ksitigarbha-20, audio-yijuan-ksitigarbha-21, audio-yijuan-ksitigarbha-22, audio-yijuan-ksitigarbha-23, audio-yijuan-ksitigarbha-24, audio-yijuan-ksitigarbha-25, audio-yijuan-ksitigarbha-26, audio-yijuan-ksitigarbha-27, audio-yijuan-ksitigarbha-28, audio-yijuan-ksitigarbha-29, audio-yijuan-ksitigarbha-30, audio-yijuan-lotus-01, audio-yijuan-lotus-02, audio-yijuan-lotus-03, audio-yijuan-lotus-04, audio-yijuan-lotus-05, audio-yijuan-lotus-06, audio-yijuan-medicine-buddha-01, audio-yijuan-medicine-buddha-02, audio-yijuan-medicine-buddha-03, audio-yijuan-medicine-buddha-04, audio-yijuan-medicine-buddha-05, audio-yijuan-medicine-buddha-06, audio-yijuan-medicine-buddha-07, audio-yijuan-medicine-buddha-08, audio-yijuan-platform-sutra-01, audio-yijuan-platform-sutra-02, audio-yijuan-platform-sutra-03, audio-yijuan-platform-sutra-04, audio-yijuan-platform-sutra-05, audio-yijuan-platform-sutra-06, audio-yijuan-platform-sutra-07, audio-yijuan-platform-sutra-08, audio-yijuan-platform-sutra-09, audio-yijuan-platform-sutra-10, audio-yijuan-platform-sutra-11, audio-yijuan-platform-sutra-12, audio-yijuan-platform-sutra-13, audio-yijuan-platform-sutra-14, audio-yijuan-platform-sutra-15, audio-yijuan-platform-sutra-16, audio-yijuan-platform-sutra-17, audio-yijuan-platform-sutra-18, audio-yijuan-platform-sutra-19, audio-yijuan-platform-sutra-20, audio-yijuan-platform-sutra-21, audio-yijuan-platform-sutra-22, audio-yijuan-platform-sutra-23, audio-yijuan-platform-sutra-24, audio-yijuan-platform-sutra-25, audio-yijuan-platform-sutra-26, audio-yijuan-platform-sutra-27, audio-yijuan-platform-sutra-28, audio-yijuan-platform-sutra-29, audio-yijuan-platform-sutra-30, audio-yijuan-platform-sutra-31, audio-yijuan-platform-sutra-32, audio-yijuan-platform-sutra-33, audio-yijuan-platform-sutra-34, audio-yijuan-platform-sutra-35, audio-yijuan-ten-good-01, audio-yijuan-ten-good-02, audio-yijuan-ten-good-03, audio-yijuan-ten-good-04, audio-yijuan-ten-good-05, audio-yijuan-ten-good-06, audio-yijuan-ten-good-07, audio-yijuan-ten-good-08, audio-yijuan-ten-good-09, audio-yijuan-ten-good-10, audio-yijuan-ten-good-11, audio-yijuan-ten-good-12, audio-yijuan-ten-good-13, audio-yijuan-ten-good-14, audio-yijuan-ten-good-15, audio-yijuan-ten-good-16, audio-yijuan-ten-good-17, audio-yijuan-ten-good-18, audio-yijuan-ten-good-19, audio-yijuan-universal-gate-01, audio-yijuan-universal-gate-02, audio-yijuan-universal-gate-03）
+- [warning] `duplicate_action_copy`：duplicate action copy（条目：breathing-001, breathing-002, breathing-003, breathing-004, breathing-005, breathing-006, breathing-007, breathing-008, breathing-009, breathing-010）
+- [warning] `format_concentration`：format 'audio' appears in 196/256 items
+- [warning] `method_concentration`：method 'eastern_thought' appears in 234/256 items
+- [warning] `near_duplicate_copy`：primary copy is near-duplicate after normalization（条目：audio-yijuan-ksitigarbha-01, audio-yijuan-ksitigarbha-02）
+- [warning] `near_duplicate_copy`：primary copy is near-duplicate after normalization（条目：audio-yijuan-ksitigarbha-01, audio-yijuan-ksitigarbha-03）
+- [warning] `near_duplicate_copy`：primary copy is near-duplicate after normalization（条目：audio-yijuan-ksitigarbha-01, audio-yijuan-ksitigarbha-04）
+- [warning] `near_duplicate_copy`：primary copy is near-duplicate after normalization（条目：audio-yijuan-ksitigarbha-02, audio-yijuan-ksitigarbha-03）
+- [warning] `near_duplicate_copy`：primary copy is near-duplicate after normalization（条目：audio-yijuan-ksitigarbha-02, audio-yijuan-ksitigarbha-04）
+- [warning] `near_duplicate_copy`：primary copy is near-duplicate after normalization（条目：audio-yijuan-ksitigarbha-03, audio-yijuan-ksitigarbha-04）
+- [warning] `near_duplicate_copy`：primary copy is near-duplicate after normalization（条目：audio-yijuan-ksitigarbha-06, audio-yijuan-ksitigarbha-07）
+- [warning] `near_duplicate_copy`：primary copy is near-duplicate after normalization（条目：audio-yijuan-ksitigarbha-08, audio-yijuan-ksitigarbha-09）
+- [warning] `near_duplicate_copy`：primary copy is near-duplicate after normalization（条目：audio-yijuan-ksitigarbha-08, audio-yijuan-ksitigarbha-10）
+- [warning] `near_duplicate_copy`：primary copy is near-duplicate after normalization（条目：audio-yijuan-ksitigarbha-09, audio-yijuan-ksitigarbha-10）
+- [warning] `near_duplicate_copy`：primary copy is near-duplicate after normalization（条目：audio-yijuan-ksitigarbha-11, audio-yijuan-ksitigarbha-12）
+- [warning] `near_duplicate_copy`：primary copy is near-duplicate after normalization（条目：audio-yijuan-ksitigarbha-13, audio-yijuan-ksitigarbha-14）
+- [warning] `near_duplicate_copy`：primary copy is near-duplicate after normalization（条目：audio-yijuan-ksitigarbha-13, audio-yijuan-ksitigarbha-15）
+- [warning] `near_duplicate_copy`：primary copy is near-duplicate after normalization（条目：audio-yijuan-ksitigarbha-14, audio-yijuan-ksitigarbha-15）
+- [warning] `near_duplicate_copy`：primary copy is near-duplicate after normalization（条目：audio-yijuan-ksitigarbha-16, audio-yijuan-ksitigarbha-17）
+- [warning] `near_duplicate_copy`：primary copy is near-duplicate after normalization（条目：audio-yijuan-ksitigarbha-18, audio-yijuan-ksitigarbha-19）
+- [warning] `near_duplicate_copy`：primary copy is near-duplicate after normalization（条目：audio-yijuan-ksitigarbha-18, audio-yijuan-ksitigarbha-20）
+- [warning] `near_duplicate_copy`：primary copy is near-duplicate after normalization（条目：audio-yijuan-ksitigarbha-19, audio-yijuan-ksitigarbha-20）
+- [warning] `near_duplicate_copy`：primary copy is near-duplicate after normalization（条目：audio-yijuan-ksitigarbha-21, audio-yijuan-ksitigarbha-22）
+- [warning] `near_duplicate_copy`：primary copy is near-duplicate after normalization（条目：audio-yijuan-ksitigarbha-23, audio-yijuan-ksitigarbha-24）
+- [warning] `near_duplicate_copy`：primary copy is near-duplicate after normalization（条目：audio-yijuan-ksitigarbha-26, audio-yijuan-ksitigarbha-27）
+- [warning] `near_duplicate_copy`：primary copy is near-duplicate after normalization（条目：audio-yijuan-ksitigarbha-26, audio-yijuan-ksitigarbha-28）
+- [warning] `near_duplicate_copy`：primary copy is near-duplicate after normalization（条目：audio-yijuan-ksitigarbha-27, audio-yijuan-ksitigarbha-28）
+- [warning] `near_duplicate_copy`：primary copy is near-duplicate after normalization（条目：audio-yijuan-ksitigarbha-29, audio-yijuan-ksitigarbha-30）
+- [warning] `near_duplicate_copy`：primary copy is near-duplicate after normalization（条目：audio-yijuan-universal-gate-01, audio-yijuan-universal-gate-02）
+- [warning] `near_duplicate_copy`：primary copy is near-duplicate after normalization（条目：audio-yijuan-universal-gate-01, audio-yijuan-universal-gate-03）
+- [warning] `near_duplicate_copy`：primary copy is near-duplicate after normalization（条目：audio-yijuan-universal-gate-02, audio-yijuan-universal-gate-03）
+- [warning] `state_concentration`：state 'rumination' appears in 221/256 items
+- [warning] `theme_concentration`：template 'audio_player' appears in 196/256 items
+
+## 待听列表
+
+自动检查不能替代人工听审；语义匹配和剪辑质量仍需逐条确认。
+
+- `audio-yijuan-amitabha-01` · 19390–55771 ms · human_listen_required
+- `audio-yijuan-amitabha-02` · 55771–94752 ms · human_listen_required
+- `audio-yijuan-amitabha-03` · 94752–130273 ms · human_listen_required
+- `audio-yijuan-amitabha-04` · 130273–164974 ms · human_listen_required
+- `audio-yijuan-amitabha-05` · 164974–201355 ms · human_listen_required
+- `audio-yijuan-amitabha-06` · 201355–236175 ms · human_listen_required
+- `audio-yijuan-amitabha-07` · 236175–266056 ms · human_listen_required
+- `audio-yijuan-amitabha-08` · 266056–299827 ms · human_listen_required
+- `audio-yijuan-amitabha-09` · 299827–327718 ms · human_listen_required
+- `audio-yijuan-amitabha-10` · 327718–357409 ms · human_listen_required
+- `audio-yijuan-amitabha-11` · 357409–386879 ms · human_listen_required
+- `audio-yijuan-amitabha-12` · 386879–416760 ms · human_listen_required
+- `audio-yijuan-avatamsaka-01` · 0–15070 ms · human_listen_required
+- `audio-yijuan-avatamsaka-02` · 15070–30330 ms · human_listen_required
+- `audio-yijuan-avatamsaka-03` · 30330–45830 ms · human_listen_required
+- `audio-yijuan-avatamsaka-04` · 45830–59130 ms · human_listen_required
+- `audio-yijuan-avatamsaka-05` · 59130–72620 ms · human_listen_required
+- `audio-yijuan-avatamsaka-06` · 72620–87260 ms · human_listen_required
+- `audio-yijuan-diamond-01` · 29640–67320 ms · human_listen_required
+- `audio-yijuan-diamond-02` · 67320–96740 ms · human_listen_required
+- `audio-yijuan-diamond-03` · 96740–132240 ms · human_listen_required
+- `audio-yijuan-diamond-04` · 132240–165170 ms · human_listen_required
+- `audio-yijuan-diamond-05` · 165170–195890 ms · human_listen_required
+- `audio-yijuan-diamond-06` · 195890–234890 ms · human_listen_required
+- `audio-yijuan-diamond-07` · 234890–266070 ms · human_listen_required
+- `audio-yijuan-diamond-08` · 266070–299810 ms · human_listen_required
+- `audio-yijuan-diamond-09` · 299810–332710 ms · human_listen_required
+- `audio-yijuan-diamond-10` · 332710–364890 ms · human_listen_required
+- `audio-yijuan-diamond-11` · 364890–396210 ms · human_listen_required
+- `audio-yijuan-diamond-12` · 396210–431750 ms · human_listen_required
+- `audio-yijuan-diamond-13` · 431750–469910 ms · human_listen_required
+- `audio-yijuan-diamond-14` · 469910–506750 ms · human_listen_required
+- `audio-yijuan-diamond-15` · 506750–539220 ms · human_listen_required
+- `audio-yijuan-diamond-16` · 539220–571480 ms · human_listen_required
+- `audio-yijuan-diamond-17` · 571480–606060 ms · human_listen_required
+- `audio-yijuan-diamond-18` · 606060–639160 ms · human_listen_required
+- `audio-yijuan-diamond-19` · 639160–673360 ms · human_listen_required
+- `audio-yijuan-diamond-20` · 673360–702110 ms · human_listen_required
+- `audio-yijuan-diamond-21` · 702110–735040 ms · human_listen_required
+- `audio-yijuan-diamond-22` · 735040–762710 ms · human_listen_required
+- `audio-yijuan-diamond-23` · 762710–793480 ms · human_listen_required
+- `audio-yijuan-diamond-24` · 793480–828160 ms · human_listen_required
+- `audio-yijuan-diamond-25` · 828160–857990 ms · human_listen_required
+- `audio-yijuan-diamond-26` · 857990–888250 ms · human_listen_required
+- `audio-yijuan-diamond-27` · 888250–918730 ms · human_listen_required
+- `audio-yijuan-diamond-28` · 918730–944240 ms · human_listen_required
+- `audio-yijuan-diamond-29` · 944240–975420 ms · human_listen_required
+- `audio-yijuan-diamond-30` · 975420–1008520 ms · human_listen_required
+- `audio-yijuan-diamond-31` · 1008520–1037970 ms · human_listen_required
+- `audio-yijuan-diamond-32` · 1037970–1077790 ms · human_listen_required
+- `audio-yijuan-eight-01` · 21140–50131 ms · human_listen_required
+- `audio-yijuan-eight-02` · 50131–82772 ms · human_listen_required
+- `audio-yijuan-eight-03` · 82772–110013 ms · human_listen_required
+- `audio-yijuan-eight-04` · 110013–143974 ms · human_listen_required
+- `audio-yijuan-eight-05` · 143974–171404 ms · human_listen_required
+- `audio-yijuan-eight-06` · 171404–200825 ms · human_listen_required
+- `audio-yijuan-eight-07` · 200825–232626 ms · human_listen_required
+- `audio-yijuan-eight-08` · 232626–262047 ms · human_listen_required
+- `audio-yijuan-eight-09` · 262047–296918 ms · human_listen_required
+- `audio-yijuan-eight-10` · 296918–328699 ms · human_listen_required
+- `audio-yijuan-eight-11` · 328699–356850 ms · human_listen_required
+- `audio-yijuan-good-evil-origin-01` · 0–15670 ms · human_listen_required
+- `audio-yijuan-good-evil-origin-02` · 15670–30960 ms · human_listen_required
+- `audio-yijuan-good-evil-origin-03` · 30960–44450 ms · human_listen_required
+- `audio-yijuan-good-evil-origin-04` · 44450–56040 ms · human_listen_required
+- `audio-yijuan-good-evil-origin-05` · 56040–69790 ms · human_listen_required
+- `audio-yijuan-good-evil-origin-06` · 69790–83760 ms · human_listen_required
+- `audio-yijuan-good-evil-origin-07` · 83760–98140 ms · human_listen_required
+- `audio-yijuan-heart-01` · 22010–49269 ms · human_listen_required
+- `audio-yijuan-heart-02` · 49269–85438 ms · human_listen_required
+- `audio-yijuan-heart-03` · 85438–118537 ms · human_listen_required
+- `audio-yijuan-heart-04` · 118537–152116 ms · human_listen_required
+- `audio-yijuan-heart-05` · 152116–180435 ms · human_listen_required
+- `audio-yijuan-heart-06` · 180435–212884 ms · human_listen_required
+- `audio-yijuan-heart-07` · 212884–245113 ms · human_listen_required
+- `audio-yijuan-heart-08` · 245113–276002 ms · human_listen_required
+- `audio-yijuan-heart-09` · 276002–308501 ms · human_listen_required
+- `audio-yijuan-heart-10` · 308501–336000 ms · human_listen_required
+- `audio-yijuan-karma-difference-01` · 0–14181 ms · human_listen_required
+- `audio-yijuan-karma-difference-02` · 14181–27671 ms · human_listen_required
+- `audio-yijuan-karma-difference-03` · 27671–40292 ms · human_listen_required
+- `audio-yijuan-karma-difference-04` · 40292–52942 ms · human_listen_required
+- `audio-yijuan-karma-difference-05` · 52942–66723 ms · human_listen_required
+- `audio-yijuan-karma-difference-06` · 66723–78484 ms · human_listen_required
+- `audio-yijuan-karma-difference-07` · 78484–90504 ms · human_listen_required
+- `audio-yijuan-karma-difference-08` · 90504–103825 ms · human_listen_required
+- `audio-yijuan-karma-difference-09` · 103825–116045 ms · human_listen_required
+- `audio-yijuan-karma-difference-10` · 116045–128046 ms · human_listen_required
+- `audio-yijuan-karma-difference-11` · 128046–142016 ms · human_listen_required
+- `audio-yijuan-karma-difference-12` · 142016–155507 ms · human_listen_required
+- `audio-yijuan-karma-difference-13` · 155507–169498 ms · human_listen_required
+- `audio-yijuan-karma-difference-14` · 169498–182838 ms · human_listen_required
+- `audio-yijuan-karma-difference-15` · 182838–195699 ms · human_listen_required
+- `audio-yijuan-karma-difference-16` · 195699–207289 ms · human_listen_required
+- `audio-yijuan-karma-difference-17` · 207289–219070 ms · human_listen_required
+- `audio-yijuan-ksitigarbha-01` · 0–36361 ms · human_listen_required
+- `audio-yijuan-ksitigarbha-02` · 36361–74421 ms · human_listen_required
+- `audio-yijuan-ksitigarbha-03` · 74421–124942 ms · human_listen_required
+- `audio-yijuan-ksitigarbha-04` · 124942–169343 ms · human_listen_required
+- `audio-yijuan-ksitigarbha-05` · 169343–216983 ms · human_listen_required
+- `audio-yijuan-ksitigarbha-06` · 216983–269444 ms · human_listen_required
+- `audio-yijuan-ksitigarbha-07` · 269444–313195 ms · human_listen_required
+- `audio-yijuan-ksitigarbha-08` · 313195–361096 ms · human_listen_required
+- `audio-yijuan-ksitigarbha-09` · 361096–398776 ms · human_listen_required
+- `audio-yijuan-ksitigarbha-10` · 398776–445837 ms · human_listen_required
+- `audio-yijuan-ksitigarbha-11` · 445837–479628 ms · human_listen_required
+- `audio-yijuan-ksitigarbha-12` · 479628–524888 ms · human_listen_required
+- `audio-yijuan-ksitigarbha-13` · 524888–565189 ms · human_listen_required
+- `audio-yijuan-ksitigarbha-14` · 565189–609570 ms · human_listen_required
+- `audio-yijuan-ksitigarbha-15` · 609570–655270 ms · human_listen_required
+- `audio-yijuan-ksitigarbha-16` · 655270–694731 ms · human_listen_required
+- `audio-yijuan-ksitigarbha-17` · 694731–733732 ms · human_listen_required
+- `audio-yijuan-ksitigarbha-18` · 733732–765552 ms · human_listen_required
+- `audio-yijuan-ksitigarbha-19` · 765552–808013 ms · human_listen_required
+- `audio-yijuan-ksitigarbha-20` · 808013–847634 ms · human_listen_required
+- `audio-yijuan-ksitigarbha-21` · 847634–878594 ms · human_listen_required
+- `audio-yijuan-ksitigarbha-22` · 878594–913415 ms · human_listen_required
+- `audio-yijuan-ksitigarbha-23` · 913415–949755 ms · human_listen_required
+- `audio-yijuan-ksitigarbha-24` · 949755–992456 ms · human_listen_required
+- `audio-yijuan-ksitigarbha-25` · 992456–1036687 ms · human_listen_required
+- `audio-yijuan-ksitigarbha-26` · 1036687–1080627 ms · human_listen_required
+- `audio-yijuan-ksitigarbha-27` · 1080627–1125288 ms · human_listen_required
+- `audio-yijuan-ksitigarbha-28` · 1125288–1173409 ms · human_listen_required
+- `audio-yijuan-ksitigarbha-29` · 1173409–1215599 ms · human_listen_required
+- `audio-yijuan-ksitigarbha-30` · 1215599–1248290 ms · human_listen_required
+- `audio-yijuan-lotus-01` · 0–19608 ms · human_listen_required
+- `audio-yijuan-lotus-02` · 19608–32067 ms · human_listen_required
+- `audio-yijuan-lotus-03` · 32067–47115 ms · human_listen_required
+- `audio-yijuan-lotus-04` · 47115–60863 ms · human_listen_required
+- `audio-yijuan-lotus-05` · 60863–77682 ms · human_listen_required
+- `audio-yijuan-lotus-06` · 77682–92300 ms · human_listen_required
+- `audio-yijuan-medicine-buddha-01` · 0–45529 ms · human_listen_required
+- `audio-yijuan-medicine-buddha-02` · 45529–92518 ms · human_listen_required
+- `audio-yijuan-medicine-buddha-03` · 92518–133797 ms · human_listen_required
+- `audio-yijuan-medicine-buddha-04` · 133797–194975 ms · human_listen_required
+- `audio-yijuan-medicine-buddha-05` · 194975–238754 ms · human_listen_required
+- `audio-yijuan-medicine-buddha-06` · 238754–300192 ms · human_listen_required
+- `audio-yijuan-medicine-buddha-07` · 300192–347161 ms · human_listen_required
+- `audio-yijuan-medicine-buddha-08` · 347161–394580 ms · human_listen_required
+- `audio-yijuan-platform-sutra-01` · 0–37440 ms · human_listen_required
+- `audio-yijuan-platform-sutra-02` · 37440–82701 ms · human_listen_required
+- `audio-yijuan-platform-sutra-03` · 82701–129981 ms · human_listen_required
+- `audio-yijuan-platform-sutra-04` · 129981–180961 ms · human_listen_required
+- `audio-yijuan-platform-sutra-05` · 180961–222772 ms · human_listen_required
+- `audio-yijuan-platform-sutra-06` · 222772–269792 ms · human_listen_required
+- `audio-yijuan-platform-sutra-07` · 269792–311452 ms · human_listen_required
+- `audio-yijuan-platform-sutra-08` · 311452–351482 ms · human_listen_required
+- `audio-yijuan-platform-sutra-09` · 351482–388903 ms · human_listen_required
+- `audio-yijuan-platform-sutra-10` · 388903–429003 ms · human_listen_required
+- `audio-yijuan-platform-sutra-11` · 429003–471863 ms · human_listen_required
+- `audio-yijuan-platform-sutra-12` · 471863–518684 ms · human_listen_required
+- `audio-yijuan-platform-sutra-13` · 518684–550724 ms · human_listen_required
+- `audio-yijuan-platform-sutra-14` · 550724–597934 ms · human_listen_required
+- `audio-yijuan-platform-sutra-15` · 597934–632594 ms · human_listen_required
+- `audio-yijuan-platform-sutra-16` · 632594–663075 ms · human_listen_required
+- `audio-yijuan-platform-sutra-17` · 663075–702095 ms · human_listen_required
+- `audio-yijuan-platform-sutra-18` · 702095–743685 ms · human_listen_required
+- `audio-yijuan-platform-sutra-19` · 743685–775055 ms · human_listen_required
+- `audio-yijuan-platform-sutra-20` · 775055–819046 ms · human_listen_required
+- `audio-yijuan-platform-sutra-21` · 819046–856076 ms · human_listen_required
+- `audio-yijuan-platform-sutra-22` · 856076–899636 ms · human_listen_required
+- `audio-yijuan-platform-sutra-23` · 899636–943006 ms · human_listen_required
+- `audio-yijuan-platform-sutra-24` · 943006–982197 ms · human_listen_required
+- `audio-yijuan-platform-sutra-25` · 982197–1022037 ms · human_listen_required
+- `audio-yijuan-platform-sutra-26` · 1022037–1064037 ms · human_listen_required
+- `audio-yijuan-platform-sutra-27` · 1064037–1114388 ms · human_listen_required
+- `audio-yijuan-platform-sutra-28` · 1114388–1154448 ms · human_listen_required
+- `audio-yijuan-platform-sutra-29` · 1154448–1193638 ms · human_listen_required
+- `audio-yijuan-platform-sutra-30` · 1193638–1233738 ms · human_listen_required
+- `audio-yijuan-platform-sutra-31` · 1233738–1280759 ms · human_listen_required
+- `audio-yijuan-platform-sutra-32` · 1280759–1321199 ms · human_listen_required
+- `audio-yijuan-platform-sutra-33` · 1321199–1358019 ms · human_listen_required
+- `audio-yijuan-platform-sutra-34` · 1358019–1400040 ms · human_listen_required
+- `audio-yijuan-platform-sutra-35` · 1400040–1452050 ms · human_listen_required
+- `audio-yijuan-ten-good-01` · 0–17260 ms · human_listen_required
+- `audio-yijuan-ten-good-02` · 17260–32330 ms · human_listen_required
+- `audio-yijuan-ten-good-03` · 32330–47380 ms · human_listen_required
+- `audio-yijuan-ten-good-04` · 47380–63080 ms · human_listen_required
+- `audio-yijuan-ten-good-05` · 63080–75970 ms · human_listen_required
+- `audio-yijuan-ten-good-06` · 75970–89310 ms · human_listen_required
+- `audio-yijuan-ten-good-07` · 89310–103490 ms · human_listen_required
+- `audio-yijuan-ten-good-08` · 103490–116380 ms · human_listen_required
+- `audio-yijuan-ten-good-09` · 116380–130350 ms · human_listen_required
+- `audio-yijuan-ten-good-10` · 130350–143840 ms · human_listen_required
+- `audio-yijuan-ten-good-11` · 143840–156750 ms · human_listen_required
+- `audio-yijuan-ten-good-12` · 156750–170260 ms · human_listen_required
+- `audio-yijuan-ten-good-13` · 170260–182020 ms · human_listen_required
+- `audio-yijuan-ten-good-14` · 182020–193800 ms · human_listen_required
+- `audio-yijuan-ten-good-15` · 193800–205420 ms · human_listen_required
+- `audio-yijuan-ten-good-16` · 205420–218500 ms · human_listen_required
+- `audio-yijuan-ten-good-17` · 218500–230550 ms · human_listen_required
+- `audio-yijuan-ten-good-18` · 230550–243030 ms · human_listen_required
+- `audio-yijuan-ten-good-19` · 243030–255220 ms · human_listen_required
+- `audio-yijuan-universal-gate-01` · 0–57290 ms · human_listen_required
+- `audio-yijuan-universal-gate-02` · 57290–119350 ms · human_listen_required
+- `audio-yijuan-universal-gate-03` · 119350–161570 ms · human_listen_required
