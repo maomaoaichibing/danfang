@@ -44,11 +44,16 @@ def test_register_records_confirmed_human_review_batches_and_leaves_rest_pending
         "gold-base-rate-001": (),
         "gold-uncertainty-budget-001": (),
         "gold-model-update-001": (),
+        "gold-sensation-interpretation-001": (),
         "gold-attention-salience-001": (),
         "gold-experience-layers-001": (),
         "gold-before-naming-001": (ReviewFlag.SAFETY_CHECK,),
+        "gold-observer-language-001": (),
+        "gold-feedback-loop-001": (),
         "gold-control-influence-observe-001": (),
         "gold-reversible-decision-001": (),
+        "gold-zero-risk-001": (),
+        "gold-time-horizon-001": (),
         "gold-understanding-not-excusing-001": (),
         "gold-relationship-conditions-001": (),
         "gold-failure-event-story-001": (),
@@ -74,6 +79,11 @@ def test_register_records_confirmed_human_review_batches_and_leaves_rest_pending
         "gold-falsifiable-forecast-001": "2026-10-08T08:13:44+08:00",
         "gold-model-update-001": "2026-10-08T08:13:44+08:00",
         "gold-self-over-time-001": "2026-10-08T08:13:44+08:00",
+        "gold-sensation-interpretation-001": "2026-10-08T08:30:01+08:00",
+        "gold-observer-language-001": "2026-10-08T08:30:01+08:00",
+        "gold-feedback-loop-001": "2026-10-08T08:30:01+08:00",
+        "gold-zero-risk-001": "2026-10-08T08:30:01+08:00",
+        "gold-time-horizon-001": "2026-10-08T08:30:01+08:00",
     }
     reviewed = {
         entry.item_id: entry
