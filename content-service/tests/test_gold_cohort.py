@@ -303,10 +303,42 @@ def test_buddhist_sources_keep_all_layers_distinct_and_unapproved() -> None:
         assert record.provenance is EditorialProvenance.PRIMARY_SOURCE_INTERPRETATION
         assert source.original_text != record.item.main_text
         assert source.modern_note not in {source.original_text, record.item.main_text}
-        assert source.citation.startswith("CBETA, T")
+        assert source.citation.startswith("CBETA 2026.R2, T")
         assert source.url.startswith("https://cbetaonline.dila.edu.tw/")
         assert source.rights == "public_domain"
+        assert source.modern_note.startswith("现代应用：")
         assert record.review_evidence.source_decision is None
+
+
+def test_buddhist_sources_use_verified_titles_and_line_ranges() -> None:
+    records = load_editorial_files([REAL_SOURCE / "01-buddhist-analysis.json"])
+    sources = {record.item.id: record.item.source for record in records}
+    assert {
+        item_id: (source.title, source.citation)
+        for item_id, source in sources.items()
+        if source is not None
+    } == {
+        "gold-dependent-second-order-001": (
+            "《緣起經》",
+            "CBETA 2026.R2, T02, no. 124, p. 547b17–18",
+        ),
+        "gold-nonself-process-001": (
+            "《雜阿含經》第三〇四經（卷十三）",
+            "CBETA 2026.R2, T02, no. 99, p. 87a21–23",
+        ),
+        "gold-emptiness-naming-001": (
+            "《中論》卷四〈觀四諦品第二十四〉",
+            "CBETA 2026.R2, T30, no. 1564, p. 33b11–18",
+        ),
+        "gold-impermanence-maintenance-001": (
+            "《雜阿含經》第二七六經（卷十一）",
+            "CBETA 2026.R2, T02, no. 99, p. 74c28–75a1",
+        ),
+        "gold-second-arrow-001": (
+            "《雜阿含經》第四七〇經（卷十七）",
+            "CBETA 2026.R2, T02, no. 99, p. 120a25–27",
+        ),
+    }
 
 
 def test_epistemic_items_are_original_observable_operations() -> None:
@@ -449,7 +481,7 @@ def test_ai_second_review_rewrites_are_applied_to_the_exact_fifteen_candidates()
     emptiness = records["gold-emptiness-naming-001"].item.source
     assert emptiness is not None
     assert emptiness.original_text == "眾因緣生法，我說即是無，亦為是假名，亦是中道義。"
-    assert emptiness.citation == "CBETA, T30, no. 1564, p. 33b11–12"
+    assert emptiness.citation == "CBETA 2026.R2, T30, no. 1564, p. 33b11–18"
 
 
 def test_ethics_copy_preserves_responsibility_boundaries_and_agency() -> None:
