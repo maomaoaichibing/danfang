@@ -37,9 +37,13 @@ def test_register_records_confirmed_human_review_batches_and_leaves_rest_pending
         "gold-dependent-second-order-001": (ReviewFlag.SOURCE_CHECK,),
         "gold-nonself-process-001": (ReviewFlag.SOURCE_CHECK, ReviewFlag.SAFETY_CHECK),
         "gold-emptiness-naming-001": (ReviewFlag.SOURCE_CHECK,),
+        "gold-impermanence-maintenance-001": (ReviewFlag.SOURCE_CHECK,),
+        "gold-second-arrow-001": (ReviewFlag.SOURCE_CHECK,),
+        "gold-falsifiable-forecast-001": (),
         "gold-safety-evidence-001": (ReviewFlag.SAFETY_CHECK,),
         "gold-base-rate-001": (),
         "gold-uncertainty-budget-001": (),
+        "gold-model-update-001": (),
         "gold-attention-salience-001": (),
         "gold-experience-layers-001": (),
         "gold-before-naming-001": (ReviewFlag.SAFETY_CHECK,),
@@ -48,6 +52,7 @@ def test_register_records_confirmed_human_review_batches_and_leaves_rest_pending
         "gold-understanding-not-excusing-001": (),
         "gold-relationship-conditions-001": (),
         "gold-failure-event-story-001": (),
+        "gold-self-over-time-001": (),
     }
     expected_dates = {
         "gold-nonself-process-001": "2026-10-07T21:39:56+08:00",
@@ -64,6 +69,11 @@ def test_register_records_confirmed_human_review_batches_and_leaves_rest_pending
         "gold-understanding-not-excusing-001": "2026-10-08T07:14:51+08:00",
         "gold-relationship-conditions-001": "2026-10-08T07:14:51+08:00",
         "gold-failure-event-story-001": "2026-10-08T07:14:51+08:00",
+        "gold-impermanence-maintenance-001": "2026-10-08T08:13:44+08:00",
+        "gold-second-arrow-001": "2026-10-08T08:13:44+08:00",
+        "gold-falsifiable-forecast-001": "2026-10-08T08:13:44+08:00",
+        "gold-model-update-001": "2026-10-08T08:13:44+08:00",
+        "gold-self-over-time-001": "2026-10-08T08:13:44+08:00",
     }
     reviewed = {
         entry.item_id: entry
