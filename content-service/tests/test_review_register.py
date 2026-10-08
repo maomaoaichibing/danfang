@@ -58,6 +58,12 @@ def test_register_records_confirmed_human_review_batches_and_leaves_rest_pending
         "gold-relationship-conditions-001": (),
         "gold-failure-event-story-001": (),
         "gold-self-over-time-001": (),
+        "gold-accountability-continuity-001": (),
+        "gold-boundary-protocol-001": (),
+        "gold-repair-specificity-001": (),
+        "gold-identity-as-model-001": (),
+        "gold-finitude-priority-001": (),
+        "gold-next-honest-action-001": (),
     }
     expected_dates = {
         "gold-nonself-process-001": "2026-10-07T21:39:56+08:00",
@@ -84,6 +90,12 @@ def test_register_records_confirmed_human_review_batches_and_leaves_rest_pending
         "gold-feedback-loop-001": "2026-10-08T08:30:01+08:00",
         "gold-zero-risk-001": "2026-10-08T08:30:01+08:00",
         "gold-time-horizon-001": "2026-10-08T08:30:01+08:00",
+        "gold-accountability-continuity-001": "2026-10-08T08:36:59+08:00",
+        "gold-boundary-protocol-001": "2026-10-08T08:36:59+08:00",
+        "gold-repair-specificity-001": "2026-10-08T08:36:59+08:00",
+        "gold-identity-as-model-001": "2026-10-08T08:36:59+08:00",
+        "gold-finitude-priority-001": "2026-10-08T08:36:59+08:00",
+        "gold-next-honest-action-001": "2026-10-08T08:36:59+08:00",
     }
     reviewed = {
         entry.item_id: entry
