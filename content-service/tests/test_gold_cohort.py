@@ -29,6 +29,7 @@ FIXTURE = ROOT / "contracts" / "fixtures" / "editorial.v2.json"
 REAL_SOURCE = ROOT / "content-source" / "gold-cohort-01"
 ATTRIBUTION_PATH = REAL_SOURCE / "source-attribution.json"
 MIGRATION_DIFF_PATH = REAL_SOURCE / "source-migration-diff.md"
+SOURCE_REVIEW_EVIDENCE_PATH = REAL_SOURCE / "source-review-evidence.md"
 
 
 def _raw_record(item_id: str) -> dict[str, object]:
@@ -420,6 +421,21 @@ def test_wikisource_migration_report_and_review_artifacts_match_sources() -> Non
         assert source.url in reader_text
     assert review_text.count("- 权利状态：licensed") == 5
     assert reader_text.count("- 权利状态：licensed") == 5
+
+
+def test_source_review_evidence_uses_current_fixed_wikisource_revisions() -> None:
+    evidence_text = SOURCE_REVIEW_EVIDENCE_PATH.read_text(encoding="utf-8")
+    attribution = json.loads(ATTRIBUTION_PATH.read_text(encoding="utf-8"))
+
+    assert "当前复核底本：Wikisource 固定版本" in evidence_text
+    assert "CBETA XML P5 官方仓库 `master`" not in evidence_text
+    assert "sourceDecision=null" in evidence_text
+    assert "不构成人工来源审核批准" in evidence_text
+    for entry in attribution["entries"]:
+        assert f"## `{entry['itemId']}`" in evidence_text
+        assert entry["fixedRevisionUrl"] in evidence_text
+        assert entry["historyUrl"] in evidence_text
+        assert entry["digitalTextLicenseUrl"] in evidence_text
 
 
 def test_epistemic_items_are_original_observable_operations() -> None:
