@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "collectionId": "danfang-gold-cohort-01",
+  "accessedOn": "2026-10-11",
+  "termsUrl": "https://foundation.wikimedia.org/wiki/Terms_of_Use",
+  "entries": [
+    {
+      "itemId": "gold-dependent-second-order-001",
+      "workTitle": "《緣起經》",
+      "translator": "玄奘",
+      "revisionId": 2541193,
+      "fixedRevisionUrl": "https://zh.wikisource.org/w/index.php?title=%E7%B7%A3%E8%B5%B7%E7%B6%93&oldid=2541193",
+      "historyUrl": "https://zh.wikisource.org/w/index.php?title=%E7%B7%A3%E8%B5%B7%E7%B6%93&action=history",
+      "underlyingWorkRights": "public_domain",
+      "digitalTextLicense": "CC-BY-SA-4.0",
+      "digitalTextLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": "中文維基文庫貢獻者",
+      "sourceTextSha256": "590b43c75cd9653316317c78847016c69748dd718138740c575c49845da7db2b"
+    },
+    {
+      "itemId": "gold-nonself-process-001",
+      "workTitle": "《雜阿含經（五十卷）》卷第十三，第三〇四經",
+      "translator": "求那跋陀羅",
+      "revisionId": 1517347,
+      "fixedRevisionUrl": "https://zh.wikisource.org/w/index.php?title=%E9%9B%9C%E9%98%BF%E5%90%AB%E7%B6%93%EF%BC%88%E4%BA%94%E5%8D%81%E5%8D%B7%EF%BC%89/%E5%8D%B7%E7%AC%AC_13&oldid=1517347",
+      "historyUrl": "https://zh.wikisource.org/w/index.php?title=%E9%9B%9C%E9%98%BF%E5%90%AB%E7%B6%93%EF%BC%88%E4%BA%94%E5%8D%81%E5%8D%B7%EF%BC%89/%E5%8D%B7%E7%AC%AC_13&action=history",
+      "underlyingWorkRights": "public_domain",
+      "digitalTextLicense": "CC-BY-SA-4.0",
+      "digitalTextLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": "中文維基文庫貢獻者",
+      "sourceTextSha256": "848fd7ca93364a6890b003d94c40caf3386c23ca4d1e960b23fd4e6a45f6cb2f"
+    },
+    {
+      "itemId": "gold-emptiness-naming-001",
+      "workTitle": "《中論》卷四〈觀四諦品第二十四〉",
+      "translator": "鳩摩羅什",
+      "revisionId": 1486397,
+      "fixedRevisionUrl": "https://zh.wikisource.org/w/index.php?title=%E4%B8%AD%E8%AB%96_(%E4%BD%9B%E6%95%99)/24&oldid=1486397",
+      "historyUrl": "https://zh.wikisource.org/w/index.php?title=%E4%B8%AD%E8%AB%96_(%E4%BD%9B%E6%95%99)/24&action=history",
+      "underlyingWorkRights": "public_domain",
+      "digitalTextLicense": "CC-BY-SA-4.0",
+      "digitalTextLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": "中文維基文庫貢獻者",
+      "sourceTextSha256": "bb4bb248e5ac900f80469d2eb5535b7e2dfb1d0af62df27570a4d882f0d97ded"
+    },
+    {
+      "itemId": "gold-impermanence-maintenance-001",
+      "workTitle": "《雜阿含經》卷第十一，第二七六經",
+      "translator": "求那跋陀羅",
+      "revisionId": 38984,
+      "fixedRevisionUrl": "https://zh.wikisource.org/w/index.php?title=%E9%9B%9C%E9%98%BF%E5%90%AB%E7%B6%93/%E5%8D%B7%E7%AC%AC11&oldid=38984",
+      "historyUrl": "https://zh.wikisource.org/w/index.php?title=%E9%9B%9C%E9%98%BF%E5%90%AB%E7%B6%93/%E5%8D%B7%E7%AC%AC11&action=history",
+      "underlyingWorkRights": "public_domain",
+      "digitalTextLicense": "CC-BY-SA-4.0",
+      "digitalTextLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": "中文維基文庫貢獻者",
+      "sourceTextSha256": "498a547abbc1538637bbc6755bea42ae5f1e1f821b32d0efb6857bf32ad8970b"
+    },
+    {
+      "itemId": "gold-second-arrow-001",
+      "workTitle": "《雜阿含經》卷第十七，第四七〇經",
+      "translator": "求那跋陀羅",
+      "revisionId": 38972,
+      "fixedRevisionUrl": "https://zh.wikisource.org/w/index.php?title=%E9%9B%9C%E9%98%BF%E5%90%AB%E7%B6%93/%E5%8D%B7%E7%AC%AC17&oldid=38972",
+      "historyUrl": "https://zh.wikisource.org/w/index.php?title=%E9%9B%9C%E9%98%BF%E5%90%AB%E7%B6%93/%E5%8D%B7%E7%AC%AC17&action=history",
+      "underlyingWorkRights": "public_domain",
+      "digitalTextLicense": "CC-BY-SA-4.0",
+      "digitalTextLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": "中文維基文庫貢獻者",
+      "sourceTextSha256": "15bc9599b1a7e43476e081cb2e92062461f9cc8b3f59e2a448b913b7ea7a92d2"
+    }
+  ]
+}

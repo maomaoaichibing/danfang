@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import replace
+from hashlib import sha256
 import json
 from pathlib import Path
 
@@ -26,6 +27,7 @@ from calm_content.gold_cohort import (
 ROOT = Path(__file__).resolve().parents[2]
 FIXTURE = ROOT / "contracts" / "fixtures" / "editorial.v2.json"
 REAL_SOURCE = ROOT / "content-source" / "gold-cohort-01"
+ATTRIBUTION_PATH = REAL_SOURCE / "source-attribution.json"
 
 
 def _raw_record(item_id: str) -> dict[str, object]:
@@ -133,6 +135,16 @@ def test_loader_rejects_missing_or_extra_json_file(
     with pytest.raises(ContractError) as caught:
         load_gold_cohort(source_dir)
     assert caught.value.code == code
+
+
+def test_loader_accepts_source_attribution_metadata(tmp_path: Path) -> None:
+    source_dir = tmp_path / "gold"
+    _write_valid_source(source_dir)
+    (source_dir / "source-attribution.json").write_text(
+        '{"schemaVersion": 1, "entries": []}',
+        encoding="utf-8",
+    )
+    load_gold_cohort(source_dir)
 
 
 def test_existing_editorial_fixture_is_backward_compatible() -> None:
@@ -311,9 +323,10 @@ def test_buddhist_sources_keep_all_layers_distinct_and_unapproved() -> None:
         assert record.provenance is EditorialProvenance.PRIMARY_SOURCE_INTERPRETATION
         assert source.original_text != record.item.main_text
         assert source.modern_note not in {source.original_text, record.item.main_text}
-        assert source.citation.startswith("CBETA 2026.R2, T")
-        assert source.url.startswith("https://cbetaonline.dila.edu.tw/")
-        assert source.rights == "public_domain"
+        assert source.citation.startswith("中文維基文庫")
+        assert source.url.startswith("https://zh.wikisource.org/w/index.php?")
+        assert "oldid=" in source.url
+        assert source.rights == "licensed"
         assert source.modern_note.startswith("现代应用：")
         assert record.review_evidence.source_decision is None
 
@@ -328,25 +341,64 @@ def test_buddhist_sources_use_verified_titles_and_line_ranges() -> None:
     } == {
         "gold-dependent-second-order-001": (
             "《緣起經》",
-            "CBETA 2026.R2, T02, no. 124, p. 547b17–18",
+            "中文維基文庫《緣起經》，oldid=2541193",
         ),
         "gold-nonself-process-001": (
             "《雜阿含經》第三〇四經（卷十三）",
-            "CBETA 2026.R2, T02, no. 99, p. 87a21–23",
+            "中文維基文庫《雜阿含經（五十卷）》卷第十三，第三〇四經，oldid=1517347",
         ),
         "gold-emptiness-naming-001": (
             "《中論》卷四〈觀四諦品第二十四〉",
-            "CBETA 2026.R2, T30, no. 1564, p. 33b11–18",
+            "中文維基文庫《中論》卷四〈觀四諦品第二十四〉，oldid=1486397",
         ),
         "gold-impermanence-maintenance-001": (
             "《雜阿含經》第二七六經（卷十一）",
-            "CBETA 2026.R2, T02, no. 99, p. 74c28–75a1",
+            "中文維基文庫《雜阿含經》卷第十一，第二七六經，oldid=38984",
         ),
         "gold-second-arrow-001": (
             "《雜阿含經》第四七〇經（卷十七）",
-            "CBETA 2026.R2, T02, no. 99, p. 120a25–27",
+            "中文維基文庫《雜阿含經》卷第十七，第四七〇經，oldid=38972",
         ),
     }
+
+
+def test_buddhist_source_attribution_manifest_is_complete_and_integral() -> None:
+    payload = json.loads(ATTRIBUTION_PATH.read_text(encoding="utf-8"))
+    assert payload["schemaVersion"] == 1
+    assert payload["collectionId"] == "danfang-gold-cohort-01"
+    assert payload["accessedOn"] == "2026-10-11"
+    assert payload["termsUrl"] == "https://foundation.wikimedia.org/wiki/Terms_of_Use"
+
+    records = {
+        record.item.id: record.item.source
+        for record in load_editorial_files([REAL_SOURCE / "01-buddhist-analysis.json"])
+    }
+    entries = {entry["itemId"]: entry for entry in payload["entries"]}
+    assert tuple(entries) == tuple(GOLD_COHORT_GROUPS["01-buddhist-analysis.json"])
+    assert set(entries) == set(records)
+
+    expected_revisions = {
+        "gold-dependent-second-order-001": 2541193,
+        "gold-nonself-process-001": 1517347,
+        "gold-emptiness-naming-001": 1486397,
+        "gold-impermanence-maintenance-001": 38984,
+        "gold-second-arrow-001": 38972,
+    }
+    for item_id, revision_id in expected_revisions.items():
+        source = records[item_id]
+        entry = entries[item_id]
+        assert source is not None
+        assert entry["revisionId"] == revision_id
+        assert entry["fixedRevisionUrl"] == source.url
+        assert entry["fixedRevisionUrl"].endswith(f"oldid={revision_id}")
+        assert entry["historyUrl"].endswith("&action=history")
+        assert entry["underlyingWorkRights"] == "public_domain"
+        assert entry["digitalTextLicense"] == "CC-BY-SA-4.0"
+        assert entry["digitalTextLicenseUrl"] == "https://creativecommons.org/licenses/by-sa/4.0/"
+        assert entry["attribution"] == "中文維基文庫貢獻者"
+        assert entry["sourceTextSha256"] == sha256(
+            source.original_text.encode("utf-8")
+        ).hexdigest()
 
 
 def test_epistemic_items_are_original_observable_operations() -> None:
@@ -489,7 +541,7 @@ def test_ai_second_review_rewrites_are_applied_to_the_exact_fifteen_candidates()
     emptiness = records["gold-emptiness-naming-001"].item.source
     assert emptiness is not None
     assert emptiness.original_text == "眾因緣生法，我說即是無，亦為是假名，亦是中道義。"
-    assert emptiness.citation == "CBETA 2026.R2, T30, no. 1564, p. 33b11–18"
+    assert emptiness.citation == "中文維基文庫《中論》卷四〈觀四諦品第二十四〉，oldid=1486397"
 
 
 def test_revised_safety_candidates_have_explicit_exit_boundaries() -> None:

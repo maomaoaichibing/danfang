@@ -69,7 +69,7 @@ GOLD_MAIN_COPY_MAX_CHARS = 48
 _BANNED_GENERIC_PHRASES = ("你已经很好", "一切都会过去", "学会放下")
 _BANNED_DIAGNOSTIC_PHRASES = ("你就是", "你有病", "你太敏感")
 _BANNED_ABSOLUTE_PHRASES = ("一定会", "永远不会", "绝对安全")
-_NON_GROUP_JSON = {"review-register.json"}
+_NON_GROUP_JSON = {"review-register.json", "source-attribution.json"}
 
 
 @dataclass(frozen=True)
