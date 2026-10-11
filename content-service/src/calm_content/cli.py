@@ -42,6 +42,9 @@ from .validation import validate_pack
 from .review_register import load_review_register, render_reader_review
 
 
+_NON_EDITORIAL_JSON = {"review-register.json", "source-attribution.json"}
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="calm-content")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -374,7 +377,7 @@ def _editorial_paths(source_dir: Path) -> list[Path]:
     paths = sorted(
         path
         for path in source_dir.glob("*.json")
-        if path.name != "review-register.json"
+        if path.name not in _NON_EDITORIAL_JSON
     )
     if not paths:
         raise ContractError("empty_source_dir", str(source_dir), "no JSON source files found")

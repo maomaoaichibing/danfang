@@ -1,8 +1,10 @@
 # 蛋房金标准内容候选组 01
 
-这里保存 30 条待人工审阅的高认知文字候选。六个 JSON 源文件是内容事实来源；`review-register.json` 是唯一的人工决定登记表。
+这里保存 30 条待人工审阅的高认知文字候选。六个分组 JSON 文件是内容事实来源；`review-register.json` 是唯一的人工决定登记表。`source-attribution.json` 记录佛学来源的固定版本、页面历史、分层权利、许可、访问日期和原文哈希，不属于第七个内容组。
 
 当前边界：自动校验已经检查数量、ID、格式、基础安全文案和来源字段，但没有替代人工编辑、安全审核或佛典来源审核。登记表中的决定、审核角色和日期保持为空，直到真实审核发生。
+
+佛学来源从 CBETA 迁移到 Wikisource 固定版本的字段级证据见 `source-migration-diff.md`；授权路径、未决问题与门禁见 `source-authorization-decision-packet.md`。迁移完成不等于来源审核批准，5 条 `sourceDecision` 仍保持 `null`。
 
 在仓库根目录重新生成两份只读审阅稿：
 

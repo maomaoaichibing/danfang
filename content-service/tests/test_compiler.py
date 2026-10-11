@@ -85,12 +85,16 @@ def test_cli_compile_and_review_packet_write_outputs(tmp_path: Path) -> None:
     assert "## reflect-001 · ready" in review.read_text(encoding="utf-8")
 
 
-def test_cli_ignores_review_register_metadata(tmp_path: Path) -> None:
+def test_cli_ignores_known_editorial_metadata(tmp_path: Path) -> None:
     source_dir = tmp_path / "source"
     source_dir.mkdir()
     (source_dir / "01-editorial.json").write_bytes(FIXTURE.read_bytes())
     (source_dir / "review-register.json").write_text(
         '{"schemaVersion": 1, "items": []}\n',
+        encoding="utf-8",
+    )
+    (source_dir / "source-attribution.json").write_text(
+        '{"schemaVersion": 1, "entries": []}\n',
         encoding="utf-8",
     )
     review = tmp_path / "review.md"

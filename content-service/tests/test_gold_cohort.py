@@ -28,6 +28,7 @@ ROOT = Path(__file__).resolve().parents[2]
 FIXTURE = ROOT / "contracts" / "fixtures" / "editorial.v2.json"
 REAL_SOURCE = ROOT / "content-source" / "gold-cohort-01"
 ATTRIBUTION_PATH = REAL_SOURCE / "source-attribution.json"
+MIGRATION_DIFF_PATH = REAL_SOURCE / "source-migration-diff.md"
 
 
 def _raw_record(item_id: str) -> dict[str, object]:
@@ -399,6 +400,26 @@ def test_buddhist_source_attribution_manifest_is_complete_and_integral() -> None
         assert entry["sourceTextSha256"] == sha256(
             source.original_text.encode("utf-8")
         ).hexdigest()
+
+
+def test_wikisource_migration_report_and_review_artifacts_match_sources() -> None:
+    migration_text = MIGRATION_DIFF_PATH.read_text(encoding="utf-8")
+    review_text = (REAL_SOURCE / "review-packet.md").read_text(encoding="utf-8")
+    reader_text = (REAL_SOURCE / "reader-review.md").read_text(encoding="utf-8")
+    records = load_editorial_files([REAL_SOURCE / "01-buddhist-analysis.json"])
+
+    assert "CBETA" not in review_text
+    assert "CBETA" not in reader_text
+    for record in records:
+        source = record.item.source
+        assert source is not None
+        assert f"## `{record.item.id}`" in migration_text
+        assert source.original_text in migration_text
+        assert source.citation in review_text
+        assert source.citation in reader_text
+        assert source.url in reader_text
+    assert review_text.count("- 权利状态：licensed") == 5
+    assert reader_text.count("- 权利状态：licensed") == 5
 
 
 def test_epistemic_items_are_original_observable_operations() -> None:
