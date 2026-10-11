@@ -57,14 +57,14 @@
       "riskNotes": ["不贬低语言和概念", "不否认诊断及社会意义", "若惊恐或不真实感上升，立即转向外部环境"], "cognitiveLoad": "low",
       "reviewEvidence": {"editorialDecision": null, "safetyDecision": null, "reviewerRole": null, "reviewDate": null, "sourceDecision": null},
       "runtime": {
-        "id": "gold-before-naming-001", "revision": 1, "template": "sensory_focus", "method": "sensory_grounding",
+        "id": "gold-before-naming-001", "revision": 2, "template": "sensory_focus", "method": "sensory_grounding",
         "states": ["rumination", "tension"], "intensity": "gentle", "durationSeconds": 32,
         "randomSafe": true, "enabled": true, "validFrom": "2026-10-07T00:00:00+08:00", "validUntil": null,
         "presentation": {"paletteId": "warm-paper-mist", "visualAnchorId": "quiet-line"},
         "content": {
           "mainText": "标签会组织经验；在命名之前，经验先以质感和变化出现。",
-          "instructionText": "观察十秒：感觉的位置、边界和变化；若不适上升，就把注意转向眼前物体。",
-          "supportText": "暂缓命名不取消语言、诊断和后续意义判断。"
+          "instructionText": "若愿意，观察十秒：感觉的位置、边界和变化；不适上升就立即停止。",
+          "supportText": "转向眼前物体，说出它的颜色、形状和质地；这不取消诊断和后续判断。"
         }, "source": null
       }
     },

@@ -46,7 +46,7 @@
       "reviewEvidence": {"editorialDecision": null, "safetyDecision": null, "reviewerRole": null, "reviewDate": null, "sourceDecision": null},
       "runtime": {
         "id": "gold-nonself-process-001",
-        "revision": 1,
+        "revision": 2,
         "template": "wisdom",
         "method": "eastern_thought",
         "states": ["self_criticism", "rumination"],
@@ -60,7 +60,7 @@
         "content": {
           "mainText": "一个自我判词，常把数个变化中的过程压成一物。",
           "instructionText": "把“我就是这样”拆成此刻的身体、感受、记忆和冲动；看哪一项正在变化。",
-          "supportText": "若不真实感上升，停止拆分，把注意转向眼前的人和物。"
+          "supportText": "若感到恍惚、不真实或更难受，立即停止，说出眼前3样东西和自己所在的位置。"
         },
         "source": {
           "title": "《雜阿含經》第三〇四經（卷十三）",

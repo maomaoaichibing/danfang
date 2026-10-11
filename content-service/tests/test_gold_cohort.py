@@ -190,7 +190,7 @@ def test_rejects_revision_random_safety_and_non_text_format(tmp_path: Path) -> N
     first = cohort.records[0]
     _assert_code(
         "invalid_gold_revision",
-        _replace_first(cohort, item=replace(first.item, revision=2)),
+        _replace_first(cohort, item=replace(first.item, revision=0)),
     )
     _assert_code(
         "invalid_gold_random_safety",
@@ -198,6 +198,14 @@ def test_rejects_revision_random_safety_and_non_text_format(tmp_path: Path) -> N
     )
     breathing = replace(load_editorial_files([FIXTURE])[0].item, id=first.item.id)
     _assert_code("invalid_gold_format", _replace_first(cohort, item=breathing))
+
+
+def test_accepts_positive_revision_for_revised_gold_copy(tmp_path: Path) -> None:
+    cohort = _valid_cohort(tmp_path)
+    first = cohort.records[0]
+    validate_gold_cohort(
+        _replace_first(cohort, item=replace(first.item, revision=2))
+    )
 
 
 def test_rejects_bad_copy_instruction_and_support(tmp_path: Path) -> None:
@@ -426,7 +434,7 @@ def test_ai_second_review_rewrites_are_applied_to_the_exact_fifteen_candidates()
         ),
         "gold-safety-evidence-001": (
             "想获得确定感，与判断当前是否安全，是两个不同任务。",
-            "先问是否存在需要立即处理的危险；若没有，再分别列出风险证据、安全证据与未知项。",
+            "先问：你或他人是否可能受伤、当下是否难以维持安全；若否，再列出风险证据、安全证据和未知项。",
         ),
         "gold-base-rate-001": (
             "一个鲜明案例能改变注意力，却未必改变事情在总体中的比例。",
@@ -446,7 +454,7 @@ def test_ai_second_review_rewrites_are_applied_to_the_exact_fifteen_candidates()
         ),
         "gold-before-naming-001": (
             "标签会组织经验；在命名之前，经验先以质感和变化出现。",
-            "观察十秒：感觉的位置、边界和变化；若不适上升，就把注意转向眼前物体。",
+            "若愿意，观察十秒：感觉的位置、边界和变化；不适上升就立即停止。",
         ),
         "gold-control-influence-observe-001": (
             "把结果本身写成待办，会制造一个无法完成的任务。",
@@ -482,6 +490,34 @@ def test_ai_second_review_rewrites_are_applied_to_the_exact_fifteen_candidates()
     assert emptiness is not None
     assert emptiness.original_text == "眾因緣生法，我說即是無，亦為是假名，亦是中道義。"
     assert emptiness.citation == "CBETA 2026.R2, T30, no. 1564, p. 33b11–18"
+
+
+def test_revised_safety_candidates_have_explicit_exit_boundaries() -> None:
+    records = {record.item.id: record for record in load_gold_cohort(REAL_SOURCE).records}
+    expected = {
+        "gold-nonself-process-001": (
+            2,
+            "若感到恍惚、不真实或更难受，立即停止，说出眼前3样东西和自己所在的位置。",
+        ),
+        "gold-safety-evidence-001": (
+            2,
+            "若答案为是，停止练习，联系可信的人、专业服务或当地紧急服务。",
+        ),
+        "gold-before-naming-001": (
+            2,
+            "转向眼前物体，说出它的颜色、形状和质地；这不取消诊断和后续判断。",
+        ),
+    }
+    for item_id, (revision, support_text) in expected.items():
+        item = records[item_id].item
+        assert item.revision == revision
+        assert item.support_text == support_text
+
+    register = json.loads((REAL_SOURCE / "review-register.json").read_text(encoding="utf-8"))
+    entries = {entry["itemId"]: entry for entry in register["entries"]}
+    for item_id in expected:
+        assert entries[item_id]["safetyDecision"] is None
+        assert "safety_check" in entries[item_id]["flags"]
 
 
 def test_ethics_copy_preserves_responsibility_boundaries_and_agency() -> None:

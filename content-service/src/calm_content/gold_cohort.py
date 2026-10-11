@@ -224,8 +224,12 @@ def _validate_record(record: EditorialRecord) -> None:
     path = f"$gold[{item.id}]"
     if record.status is not EditorialStatus.EDITORIAL_REVIEW:
         raise ContractError("invalid_gold_status", f"{path}.status", record.status.value)
-    if item.revision != 1:
-        raise ContractError("invalid_gold_revision", f"{path}.runtime.revision", "must be 1")
+    if item.revision < 1:
+        raise ContractError(
+            "invalid_gold_revision",
+            f"{path}.runtime.revision",
+            "must be a positive integer",
+        )
     if record.author != GOLD_COHORT_AUTHOR:
         raise ContractError("invalid_gold_author", f"{path}.author", "must match cohort author")
     if record.cognitive_load not in {"low", "medium"}:

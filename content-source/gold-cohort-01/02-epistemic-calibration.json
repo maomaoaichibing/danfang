@@ -30,14 +30,14 @@
       "cognitiveLoad": "medium",
       "reviewEvidence": {"editorialDecision": null, "safetyDecision": null, "reviewerRole": null, "reviewDate": null, "sourceDecision": null},
       "runtime": {
-        "id": "gold-safety-evidence-001", "revision": 1, "template": "reflection", "method": "cognitive_calibration",
+        "id": "gold-safety-evidence-001", "revision": 2, "template": "reflection", "method": "cognitive_calibration",
         "states": ["tension", "uncertainty"], "intensity": "gentle", "durationSeconds": 40,
         "randomSafe": true, "enabled": true, "validFrom": "2026-10-07T00:00:00+08:00", "validUntil": null,
         "presentation": {"paletteId": "warm-paper-stone", "visualAnchorId": "small-clear-space"},
         "content": {
           "mainText": "想获得确定感，与判断当前是否安全，是两个不同任务。",
-          "instructionText": "先问是否存在需要立即处理的危险；若没有，再分别列出风险证据、安全证据与未知项。",
-          "supportText": "若有现实危险，先停止练习并采取行动。"
+          "instructionText": "先问：你或他人是否可能受伤、当下是否难以维持安全；若否，再列出风险证据、安全证据和未知项。",
+          "supportText": "若答案为是，停止练习，联系可信的人、专业服务或当地紧急服务。"
         },
         "source": null
       }
