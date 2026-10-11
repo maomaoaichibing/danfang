@@ -430,7 +430,7 @@ def test_ai_second_review_rewrites_are_applied_to_the_exact_fifteen_candidates()
         ),
         "gold-nonself-process-001": (
             "一个自我判词，常把数个变化中的过程压成一物。",
-            "把“我就是这样”拆成此刻的身体、感受、记忆和冲动；看哪一项正在变化。",
+            "若愿意，把“我就是这样”拆成此刻的身体、感受、记忆和冲动；只看哪一项正在变化。",
         ),
         "gold-safety-evidence-001": (
             "想获得确定感，与判断当前是否安全，是两个不同任务。",
@@ -496,7 +496,7 @@ def test_revised_safety_candidates_have_explicit_exit_boundaries() -> None:
     records = {record.item.id: record for record in load_gold_cohort(REAL_SOURCE).records}
     expected = {
         "gold-nonself-process-001": (
-            2,
+            3,
             "若感到恍惚、不真实或更难受，立即停止，说出眼前3样东西和自己所在的位置。",
         ),
         "gold-safety-evidence-001": (
