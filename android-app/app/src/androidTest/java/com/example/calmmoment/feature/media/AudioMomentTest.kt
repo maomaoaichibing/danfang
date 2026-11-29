@@ -1,6 +1,9 @@
 package com.example.calmmoment.feature.media
 
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -23,44 +26,54 @@ class AudioMomentTest {
     @get:Rule val compose = createComposeRule()
 
     @Test
-    fun ring_is_static_and_audio_never_autoplays_before_tap() {
+    fun minimalAudioShowsTitleAndPlayControlOnly() {
         val controller = FakeAudioController()
         compose.setContent { AudioMoment(item(), controller, isActive = true) }
-        compose.onNodeWithTag("audio_breath_ring").assertExists()
+        compose.onNodeWithTag("audio_breath_ring").assertDoesNotExist()
+        compose.onNodeWithContentDescription("播放音频").assertExists()
+        compose.onNodeWithText("看见念头，而不是成为念头").assertExists()
+        compose.onNodeWithTag("media-caption-title").assertExists()
+        compose.onNodeWithTag("media-caption-detail").assertDoesNotExist()
+        compose.onAllNodesWithText("北小河", substring = true).assertCountEquals(0)
+        compose.onAllNodesWithText("解释推荐", substring = true).assertCountEquals(0)
+        compose.onAllNodesWithText("文字稿与出处").assertCountEquals(0)
+        compose.onAllNodesWithText("剩余", substring = true).assertCountEquals(0)
         assertEquals(0, controller.prepareCalls)
         assertEquals(0, controller.playCalls)
 
-        compose.onNodeWithText("播放音频").performClick()
+        compose.onNodeWithContentDescription("播放音频").performClick()
         compose.waitForIdle()
         assertEquals(1, controller.prepareCalls)
         assertEquals(1, controller.playCalls)
-        compose.onNodeWithText("波形").assertDoesNotExist()
-        compose.onNodeWithText("播放列表").assertDoesNotExist()
+        compose.onNodeWithContentDescription("暂停音频").assertExists()
+        compose.onAllNodesWithText("北小河", substring = true).assertCountEquals(0)
         compose.onNodeWithText("收藏").assertDoesNotExist()
         compose.onNodeWithText("分享").assertDoesNotExist()
+        compose.onNodeWithText("换一个").assertDoesNotExist()
     }
 
     @Test
-    fun unavailable_keeps_content_and_retry_and_text_sheet() {
+    fun unavailableKeepsTitleAndTurnsTheSingleControlIntoRetryWithoutInternalTerms() {
         val controller = FakeAudioController(MediaPlaybackState(itemId = "audio", phase = PlaybackPhase.UNAVAILABLE))
         compose.setContent { AudioMoment(item(), controller, isActive = true) }
         compose.onNodeWithText("看见念头，而不是成为念头").assertExists()
-        compose.onNodeWithText("暂时无法播放").assertExists()
-        compose.onNodeWithText("重试").performClick()
+        compose.onNodeWithText("暂时无法播放，轻触重试").assertExists()
+        compose.onAllNodesWithText("北小河", substring = true).assertCountEquals(0)
+        compose.onAllNodesWithText("解释推荐", substring = true).assertCountEquals(0)
+        compose.onNodeWithText("文字稿与出处").assertDoesNotExist()
+        compose.onNodeWithContentDescription("重试音频").performClick()
         assertEquals(1, controller.retryCalls)
-        compose.onNodeWithText("文字稿与出处").performClick()
-        compose.onNodeWithText("念头来时，只看见它。", substring = true).assertExists()
     }
 
     private fun item() = MediaItem(
         "audio", true, Instant.EPOCH, null, listOf("rumination"), "warm-paper-mist", 1,
         MomentTemplate.AUDIO_PLAYER, ContentMethod.COGNITIVE_CALIBRATION, ContentFormat.AUDIO,
-        "gentle", 12, true, "brand-breath-ring", "看见念头，而不是成为念头", null,
+        "gentle", 12, true, "brand-breath-ring", "看见念头，而不是成为念头", "北小河 · 佛经解释",
         MediaAsset(
             "https://cdn.example.com/audio.m4a", "audio/mp4", 12, 4, "b".repeat(64),
             null, null, null, null, null, "念头来时，只看见它。",
         ),
-        null, "original", null,
+        null, "original", "解释音频来自北小河同版本内容目录。",
     )
 }
 
