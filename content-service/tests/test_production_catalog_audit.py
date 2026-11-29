@@ -62,3 +62,17 @@ def test_production_audit_is_bound_to_exact_formal_pack_and_regenerates() -> Non
 
     assert PACK_PATH.read_bytes() == before
     assert PACK_PATH.stat().st_mtime_ns == before_mtime
+
+def test_formal_bundled_audio_uses_range_capable_cos_host() -> None:
+    raw = PACK_PATH.read_bytes()
+    assert hashlib.sha256(raw).hexdigest() == EXPECTED_INPUT_SHA256
+    pack = decode_pack(raw)
+    audio = [item for item in pack.items if item.format.value == "audio"]
+    assert len(audio) == 196
+    prefix = "https://danfang-media-1392341443.cos.ap-beijing.myqcloud.com/production/audio/"
+    for item in audio:
+        url = item.media.media_url
+        assert url.startswith(prefix), url
+        assert "gongzhen-content" not in url
+        assert url.endswith(".m4a")
+
