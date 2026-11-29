@@ -16,7 +16,7 @@
 - 音频页只有播放按钮和标题。不自动播放，离开页面或进入后台会停下。来源材料可以复用，但界面不出现「北小河」或「解释推荐」。
 - 无障碍：动态字体、48pt 触控、语义顺序，以及「需要更多帮助」（心理援助热线 12356）。呼吸页和音频页不把帮助做成可见文字，仍可通过辅助功能操作打开。
 
-应用标识是 `com.danfang.app`，显示名是蛋房，版本 `0.4.0`（build 5），与 Android `versionCode` 对齐，以便读取 schema 3 / 4。Android 的 `com.example.calmmoment` 没有在这次改动里替换。
+应用标识是 `com.danfang.app`，显示名是蛋房，版本 `0.4.0`（build 6）。Build 从 5 升到 6 是为了和新的 App Store / TestFlight 归档区分，手机上已装的仍是 Development Build 5；营销版本号未改。Android 的 `com.example.calmmoment` 和 `versionCode` 没有在这次改动里替换。工程里 Release 使用团队 `C4NA4FS2D7` 和已有的 iPhone Distribution 证书做 App Store 签名；开发者后台的 App ID 名称因接口不接受「蛋房」写成了 `Danfang`，对外显示名仍是蛋房。
 
 ## 源码布局
 
@@ -51,10 +51,8 @@ swift test
 
 ## 还不能称为双端可上架
 
-这次只把第一版 iOS 源码和协议行为落地，不是 App Store 签名包。上架前仍然缺：
+这次把工程签到团队 `C4NA4FS2D7`，并加入了 `PrivacyInfo.xcprivacy`。仓库里仍然不会放证书、描述文件或签名密钥。上架前仍然缺：
 
-- Apple Developer 团队、描述文件，以及最终确认 `com.danfang.app` 未被占用。
-- 发布证书。仓库里不会放证书、描述文件或签名密钥。
-- App Store Connect 的名称、副标题、截图、隐私标签、年龄分级和审核备注。
+- App Store Connect 应用记录（若尚未创建）、副标题、截图、隐私政策 URL、隐私标签、年龄分级和审核备注。
 - 在真机上核对呼吸节奏、音频切片、后台暂停、动态字体和减少动态效果。
 - Android 仍使用占位 `applicationId`。两端一起提交商店前要分别完成包名和签名，不能互相替代。
