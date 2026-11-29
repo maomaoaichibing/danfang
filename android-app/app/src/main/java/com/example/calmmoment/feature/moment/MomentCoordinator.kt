@@ -100,7 +100,7 @@ class MomentCoordinator(
 
     suspend fun onRoundExhausted(): DailyDeck? = operationMutex.withLock {
         val deck = currentDeck ?: return@withLock null
-        val next = DailyPoolGenerator.advance(deck.snapshot)
+        val next = DailyPoolGenerator.advance(deck.snapshot.copy(cursor = deck.items.lastIndex.coerceAtLeast(0)))
         if (next == deck.snapshot) return@withLock deck
         val byId = deck.items.associateBy(ContentItem::id)
         val items = next.displayOrder.mapNotNull(byId::get)
@@ -228,4 +228,13 @@ data class DailyDeck(
     val items: List<ContentItem>,
     val currentIndex: Int,
     val snapshot: DailyPoolSnapshot,
-)
+) {
+    /** Next-round items in display order, without committing the advance. */
+    fun followingRoundItems(): List<ContentItem> {
+        if (items.size <= 1) return emptyList()
+        val next = DailyPoolGenerator.advance(snapshot.copy(cursor = items.lastIndex))
+        if (next.round != snapshot.round + 1) return emptyList()
+        val byId = items.associateBy(ContentItem::id)
+        return next.displayOrder.mapNotNull(byId::get)
+    }
+}
