@@ -6,6 +6,10 @@ struct DanfangApp: App {
     @StateObject private var model = MomentModel()
     @Environment(\.scenePhase) private var scenePhase
 
+    init() {
+        PlaybackAudioSession.activate()
+    }
+
     var body: some Scene {
         WindowGroup {
             MomentScreen(model: model)

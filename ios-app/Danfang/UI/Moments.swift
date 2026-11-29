@@ -132,7 +132,7 @@ struct AudioMoment: View {
                     Circle()
                         .stroke(Color(rgb: 0x65766A).opacity(0.72), lineWidth: 2)
                         .frame(width: 112, height: 112)
-                    PlayGlyph(playing: player.phase == .playing)
+                    PlayGlyph(playing: player.phase == .playing || player.phase == .preparing)
                         .frame(width: 28, height: 28)
                         .foregroundStyle(Color(rgb: 0x2F342F))
                 }
@@ -155,6 +155,9 @@ struct AudioMoment: View {
         .padding(.horizontal, 32)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .onAppear { player.configure(media) }
+        .onChange(of: media) { _, newMedia in
+            player.configure(newMedia)
+        }
         .onChange(of: isActive) { _, active in
             if !active { player.stop() }
         }
@@ -212,6 +215,9 @@ struct VideoMoment: View {
         .padding(.horizontal, 28)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .onAppear { player.configure(media) }
+        .onChange(of: media) { _, newMedia in
+            player.configure(newMedia)
+        }
         .onChange(of: isActive) { _, active in
             if !active { player.stop() }
         }
@@ -388,6 +394,7 @@ struct VisualAnchor: View {
 final class ClipPlayer: ObservableObject {
     enum Phase {
         case idle
+        case preparing
         case playing
         case paused
         case ended
@@ -408,7 +415,7 @@ final class ClipPlayer: ObservableObject {
 
     var accessibilityLabel: String {
         switch phase {
-        case .playing: return "暂停"
+        case .playing, .preparing: return "暂停"
         case .ended: return "重新播放"
         case .failed: return "重试"
         case .idle, .paused: return "播放"
@@ -417,13 +424,14 @@ final class ClipPlayer: ObservableObject {
 
     func configure(_ media: MediaAsset) {
         guard self.media?.mediaURL != media.mediaURL || self.media?.clipStartMs != media.clipStartMs else { return }
+        player.pause()
         self.media = media
         phase = .idle
     }
 
     func toggle() {
         switch phase {
-        case .playing:
+        case .playing, .preparing:
             pause()
         case .paused:
             play()
@@ -434,27 +442,34 @@ final class ClipPlayer: ObservableObject {
 
     func stop() {
         player.pause()
-        if phase == .playing { phase = .paused }
+        if phase == .playing || phase == .preparing { phase = .paused }
     }
 
     private func prepareAndPlay() {
-        guard let media, let url = URL(string: media.mediaURL) else {
+        guard let media, let url = URL(string: MediaURL.resolved(media.mediaURL)) else {
             phase = .failed
             return
         }
+        PlaybackAudioSession.activate()
         let item = AVPlayerItem(url: url)
         if let end = media.clipEndMs {
             item.forwardPlaybackEndTime = CMTime(value: end, timescale: 1000)
         }
         player.replaceCurrentItem(with: item)
-        if let start = media.clipStartMs {
-            player.seek(to: CMTime(value: start, timescale: 1000), toleranceBefore: .zero, toleranceAfter: .zero)
-        }
         observe(item, media)
-        try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .default)
-        try? AVAudioSession.sharedInstance().setActive(true)
-        player.play()
-        phase = .playing
+        phase = .preparing
+    }
+
+    private func seekAndPlay(_ media: MediaAsset) {
+        let start = media.clipStartMs.map { CMTime(value: $0, timescale: 1000) } ?? .zero
+        player.seek(to: start, toleranceBefore: .zero, toleranceAfter: .zero) { [weak self] finished in
+            guard let self, finished, self.phase == .preparing else { return }
+            DispatchQueue.main.async {
+                guard self.phase == .preparing else { return }
+                self.player.play()
+                self.phase = .playing
+            }
+        }
     }
 
     private func play() {
@@ -473,9 +488,20 @@ final class ClipPlayer: ObservableObject {
         endObserver = NotificationCenter.default.addObserver(forName: .AVPlayerItemFailedToPlayToEndTime, object: item, queue: .main) { [weak self] _ in
             self?.phase = .failed
         }
-        statusObservation = item.observe(\.status, options: [.new]) { [weak self] item, _ in
-            guard item.status == .failed else { return }
-            DispatchQueue.main.async { self?.phase = .failed }
+        statusObservation = item.observe(\.status, options: [.initial, .new]) { [weak self] item, _ in
+            DispatchQueue.main.async {
+                guard let self else { return }
+                switch item.status {
+                case .readyToPlay:
+                    if self.phase == .preparing {
+                        self.seekAndPlay(media)
+                    }
+                case .failed:
+                    self.phase = .failed
+                default:
+                    break
+                }
+            }
         }
         timeObserver = player.addPeriodicTimeObserver(forInterval: CMTime(seconds: 0.2, preferredTimescale: 600), queue: .main) { [weak self] time in
             guard let self, let end = media.clipEndMs else { return }
@@ -505,4 +531,17 @@ private struct PlayerLayer: UIViewRepresentable {
 private final class PlayerView: UIView {
     override class var layerClass: AnyClass { AVPlayerLayer.self }
     var playerLayer: AVPlayerLayer { layer as! AVPlayerLayer }
+}
+
+enum PlaybackAudioSession {
+    static func activate() {
+        let session = AVAudioSession.sharedInstance()
+        do {
+            try session.setCategory(.playback, mode: .spokenAudio, options: [])
+            try session.setActive(true)
+        } catch {
+            try? session.setCategory(.playback, mode: .default)
+            try? session.setActive(true)
+        }
+    }
 }

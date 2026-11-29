@@ -165,6 +165,29 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(loaded.origin, .previous)
         XCTAssertEqual(loaded.diagnostics.first, "active:invalid_json")
     }
+
+    func testMediaURLRewritesLegacyHostThatRejectsRangeRequests() {
+        let hash = "33340b4206ff4afd2eaa86f9cc5552b9e84715fb246b67f6e108524e3c96bf85.m4a"
+        let legacy = MediaURL.legacyAudioPrefix + hash
+        let production = MediaURL.productionAudioPrefix + hash
+        XCTAssertEqual(MediaURL.resolved(legacy), production)
+        XCTAssertEqual(MediaURL.resolved(production), production)
+        XCTAssertEqual(MediaURL.resolved("https://cdn.example.com/video/impermanence-001-v1.mp4"), "https://cdn.example.com/video/impermanence-001-v1.mp4")
+    }
+
+    func testBundledPackAudioIsOnRangeCapableHost() throws {
+        let pack = try ContentDecoder.decodePack(BundledContent.data())
+        XCTAssertFalse(pack.items.isEmpty)
+        var audio = 0
+        for item in pack.items {
+            guard case .media(let body) = item.payload, item.format == .audio else { continue }
+            audio += 1
+            XCTAssertFalse(body.media.mediaURL.hasPrefix(MediaURL.legacyAudioPrefix), item.id)
+            XCTAssertTrue(MediaURL.resolved(body.media.mediaURL).hasPrefix(MediaURL.productionAudioPrefix), item.id)
+        }
+        XCTAssertEqual(audio, 196)
+    }
+
 }
 
 private func contract(_ relative: String) throws -> Data {
