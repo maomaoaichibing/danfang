@@ -181,3 +181,18 @@ private func distinctPreservingOrder(_ values: [String]) -> [String] {
     var seen: Set<String> = []
     return values.filter { seen.insert($0).inserted }
 }
+
+
+extension DailyDeck {
+    /// Items of the next daily round, in display order, without committing the advance.
+    /// Used so the last item can be followed by the next round's first item instead of a status page.
+    public var followingRoundItems: [ContentItem] {
+        guard items.count > 1 else { return [] }
+        var peek = snapshot
+        peek.cursor = max(peek.displayOrder.count - 1, 0)
+        let next = DailyPoolGenerator.advance(peek)
+        guard next.round == snapshot.round + 1 else { return [] }
+        let byId = Dictionary(uniqueKeysWithValues: items.map { ($0.id, $0) })
+        return next.displayOrder.compactMap { byId[$0] }
+    }
+}

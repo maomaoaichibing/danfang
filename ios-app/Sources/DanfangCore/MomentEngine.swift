@@ -108,7 +108,9 @@ public final class MomentEngine: @unchecked Sendable {
     public func onRoundExhausted(now: Date) -> DailyDeck? {
         lock.locked {
             guard let deck = currentDeck, let version = currentPackVersion else { return nil }
-            let next = DailyPoolGenerator.advance(deck.snapshot)
+            var exhausted = deck.snapshot
+            exhausted.cursor = max(exhausted.displayOrder.count - 1, 0)
+            let next = DailyPoolGenerator.advance(exhausted)
             guard next != deck.snapshot else { return deck }
             let byId = Dictionary(uniqueKeysWithValues: deck.items.map { ($0.id, $0) })
             let items = next.displayOrder.compactMap { byId[$0] }

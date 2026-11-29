@@ -73,19 +73,15 @@ private struct DailyDeckView: View {
     var body: some View {
         ScrollView(.vertical) {
             LazyVStack(spacing: 0) {
-                ForEach(Array(deck.items.enumerated()), id: \.element.id) { index, item in
-                    MomentPage(item: item, isActive: index == deck.currentIndex, reduceMotion: reduceMotion, showHelp: $showHelp)
+                ForEach(Array(pages.enumerated()), id: \.offset) { index, item in
+                    MomentPage(item: item, isActive: index == (position ?? deck.currentIndex), reduceMotion: reduceMotion, showHelp: $showHelp)
                         .containerRelativeFrame(.vertical)
                         .id(index)
-                }
-                if deck.items.count > 1 {
-                    QuietMessage(text: "稍候，正在重新排列今天的内容。")
-                        .containerRelativeFrame(.vertical)
-                        .id(deck.items.count)
                 }
             }
             .scrollTargetLayout()
         }
+        .id("daily-deck-round-\(deck.snapshot.round)")
         .scrollTargetBehavior(.paging)
         .scrollIndicators(.hidden)
         .scrollPosition(id: $position)
@@ -98,12 +94,16 @@ private struct DailyDeckView: View {
         .onChange(of: deck.snapshot.round) { _, _ in position = deck.currentIndex }
         .onChange(of: position) { _, newValue in
             guard let newValue else { return }
-            if newValue == deck.items.count {
+            if newValue >= deck.items.count {
                 onExhausted()
             } else if newValue != deck.currentIndex {
                 onPage(newValue)
             }
         }
+    }
+
+    private var pages: [ContentItem] {
+        deck.items + deck.followingRoundItems
     }
 
     private var pageBackground: Color {

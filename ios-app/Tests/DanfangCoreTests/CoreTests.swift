@@ -197,6 +197,30 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(audio, 196)
     }
 
+
+    func testFollowingRoundItemsPreviewReshuffleWithoutStatusCopy() throws {
+        let pack = try ContentDecoder.decodePack(Data(contentsOf: bundledPackURL()))
+        let day = LocalDate(year: 2026, month: 10, day: 6)
+        let snapshot = DailyPoolGenerator.generate(pack: pack, installId: "silent-reshuffle", localDate: day)
+        XCTAssertGreaterThan(snapshot.displayOrder.count, 1)
+        let byId = Dictionary(uniqueKeysWithValues: pack.items.map { ($0.id, $0) })
+        let items = snapshot.displayOrder.compactMap { byId[$0] }
+        let mid = DailyDeck(items: items, currentIndex: 0, snapshot: snapshot)
+        let following = mid.followingRoundItems
+        XCTAssertEqual(following.map(\.id), {
+            var peek = snapshot
+            peek.cursor = snapshot.displayOrder.count - 1
+            return DailyPoolGenerator.advance(peek).displayOrder
+        }())
+        XCTAssertNotEqual(following.first?.id, items.last?.id)
+        XCTAssertEqual(Set(following.map(\.id)), Set(items.map(\.id)))
+
+        var lastSnapshot = snapshot
+        lastSnapshot.cursor = snapshot.displayOrder.count - 1
+        let last = DailyDeck(items: items, currentIndex: items.count - 1, snapshot: lastSnapshot)
+        XCTAssertEqual(last.followingRoundItems.map(\.id), following.map(\.id))
+    }
+
 }
 
 private func contract(_ relative: String) throws -> Data {
