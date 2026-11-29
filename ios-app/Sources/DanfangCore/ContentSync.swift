@@ -264,8 +264,8 @@ public enum ProductionContent {
     public static let contentHosts: Set<String> = ["content.danfang.bsl.xn--fiqs8s"]
     /// Production media is served from COS. Remote activation accepts only this host.
     public static let remoteMediaHosts: Set<String> = ["danfang-media-1392341443.cos.ap-beijing.myqcloud.com"]
-    /// The shipped offline pack still references the current audio host and one weight-zero placeholder video.
-    public static let bundledMediaHosts: Set<String> = remoteMediaHosts.union(["bsl.xn--fiqs8s", "cdn.example.com"])
+    /// Formal bundled pack 2026.10.03.1 serves all audio from COS and has no placeholder video.
+    public static let bundledMediaHosts: Set<String> = remoteMediaHosts
     public static let appVersion = 4
     public static let versionName = "0.4.0"
     public static let bundleIdentifier = "com.danfang.app"

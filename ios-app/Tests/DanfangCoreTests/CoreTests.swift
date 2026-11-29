@@ -51,11 +51,20 @@ final class CoreTests: XCTestCase {
     func testBundledPackHidesSourceCreditAndKeepsDailyRules() throws {
         let bytes = try Data(contentsOf: bundledPackURL())
         let pack = try ContentDecoder.decodePack(bytes)
+        XCTAssertEqual(pack.contentVersion, "2026.10.03.1")
+        XCTAssertEqual(pack.packId, "danfang-cn-2026-10-03-01")
+        XCTAssertEqual(SHA256.hex(bytes), "6750ddfb2df0d68c718b2a17d47ab796bce49b3b4c2135229fddb869671d5cfe")
+        XCTAssertEqual(pack.items.count, 256)
+        XCTAssertEqual(pack.items.filter { $0.format == .breathing }.count, 10)
+        XCTAssertEqual(pack.items.filter { $0.format == .text }.count, 50)
+        XCTAssertEqual(pack.items.filter { $0.format == .audio }.count, 196)
+        XCTAssertEqual(pack.items.filter { $0.format == .video }.count, 0)
         let now = try date("2026-10-06T04:00:00Z")
         XCTAssertEqual(
             ContentValidator.validatePack(pack, expectedVersion: pack.contentVersion, appVersion: 4, now: now, allowedMediaHosts: ProductionContent.bundledMediaHosts),
             .valid
         )
+        XCTAssertEqual(ProductionContent.bundledMediaHosts, ProductionContent.remoteMediaHosts)
         XCTAssertEqual(pack.dailyPool?.maxPerFormat[.breathing], 1)
         XCTAssertEqual(pack.dailyPool?.formatWeights[.video], 0)
         for item in pack.items {

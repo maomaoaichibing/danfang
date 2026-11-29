@@ -10,13 +10,13 @@
 - 离开不足 10 分钟，回到同一条。满 10 分钟后，在当天的池子里选下一条，而不是重新抽一整池。
 - 内容加载：先用本地有效包，再后台拉 manifest、校验版本和 SHA-256，原子切换。失败时按 `active → previous → bundled` 回退。
 - 正式 manifest：`https://content.danfang.bsl.xn--fiqs8s/v1/manifest.json`。远程媒体只接受 `danfang-media-1392341443.cos.ap-beijing.myqcloud.com`。
-- 当前内置包 `contracts/bundled/initial-pack.v3.json` 的音频仍在 `bsl.xn--fiqs8s`，占位视频在 `cdn.example.com` 且权重为 0。离线校验因此额外接受这两个主机，否则内置包无法作为回退。远程激活不接受占位视频主机。
+- 当前内置包是正式包 `2026.10.03.1`（packId `danfang-cn-2026-10-03-01`，256 条：呼吸 10 / 文字 50 / 音频 196 / 视频 0）。全部音频在 `danfang-media-1392341443.cos.ap-beijing.myqcloud.com`，没有占位视频。离线校验与远程激活都只接受这个 COS 媒体主机。若仍遇到旧的 `bsl.xn--fiqs8s/gongzhen-content/audio/` 地址，运行时会改写到同一 COS 前缀。
 - 模板：呼吸圆、感官聚焦、身体松弛、认知反思、东方智慧。只有智慧模板且来源字段完整、又不含不应出现的署名时，才显示轻量「查看原文」。
 - 呼吸页只有圆形动画，没有可见文字。减少动态效果时圆圈静止，VoiceOver 仍能读到吸气 / 屏息 / 呼气。
 - 音频页只有播放按钮和标题。不自动播放，离开页面或进入后台会停下。来源材料可以复用，但界面不出现「北小河」或「解释推荐」。
 - 无障碍：动态字体、48pt 触控、语义顺序，以及「需要更多帮助」（心理援助热线 12356）。呼吸页和音频页不把帮助做成可见文字，仍可通过辅助功能操作打开。
 
-应用标识是 `com.danfang.app`，显示名是蛋房，版本 `0.4.0`（build 4），与 Android `versionCode` 对齐，以便读取 schema 3 / 4。Android 的 `com.example.calmmoment` 没有在这次改动里替换。
+应用标识是 `com.danfang.app`，显示名是蛋房，版本 `0.4.0`（build 5），与 Android `versionCode` 对齐，以便读取 schema 3 / 4。Android 的 `com.example.calmmoment` 没有在这次改动里替换。
 
 ## 源码布局
 
@@ -57,5 +57,4 @@ swift test
 - 发布证书。仓库里不会放证书、描述文件或签名密钥。
 - App Store Connect 的名称、副标题、截图、隐私标签、年龄分级和审核备注。
 - 在真机上核对呼吸节奏、音频切片、后台暂停、动态字体和减少动态效果。
-- 正式内容包全部改到 COS 媒体主机后，再收紧内置包允许的额外主机。
 - Android 仍使用占位 `applicationId`。两端一起提交商店前要分别完成包名和签名，不能互相替代。
