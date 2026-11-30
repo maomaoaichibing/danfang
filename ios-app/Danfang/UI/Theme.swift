@@ -32,8 +32,6 @@ struct PaletteColors {
 struct MomentScreen: View {
     @ObservedObject var model: MomentModel
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var showHelp = false
-
     var body: some View {
         ZStack {
             Color(rgb: 0xF4EFE5).ignoresSafeArea()
@@ -48,7 +46,7 @@ struct MomentScreen: View {
                 if deck.items.isEmpty {
                     QuietMessage(text: "这一刻，先停一下。我们正在准备内容。")
                 } else {
-                    DailyDeckView(deck: deck, reduceMotion: reduceMotion, showHelp: $showHelp) { index in
+                    DailyDeckView(deck: deck, reduceMotion: reduceMotion) { index in
                         model.selectPage(index)
                     } onExhausted: {
                         model.exhaustRound()
@@ -56,16 +54,12 @@ struct MomentScreen: View {
                 }
             }
         }
-        .sheet(isPresented: $showHelp) {
-            HelpSheet()
-        }
     }
 }
 
 private struct DailyDeckView: View {
     let deck: DailyDeck
     let reduceMotion: Bool
-    @Binding var showHelp: Bool
     let onPage: (Int) -> Void
     let onExhausted: () -> Void
     @State private var position: Int?
@@ -74,7 +68,7 @@ private struct DailyDeckView: View {
         ScrollView(.vertical) {
             LazyVStack(spacing: 0) {
                 ForEach(Array(pages.enumerated()), id: \.offset) { index, item in
-                    MomentPage(item: item, isActive: index == (position ?? deck.currentIndex), reduceMotion: reduceMotion, showHelp: $showHelp)
+                    MomentPage(item: item, isActive: index == (position ?? deck.currentIndex), reduceMotion: reduceMotion)
                         .containerRelativeFrame(.vertical)
                         .id(index)
                 }
@@ -89,7 +83,6 @@ private struct DailyDeckView: View {
         .accessibilityElement(children: .contain)
         .accessibilityLabel("今天的内容")
         .accessibilityValue("第 \(min(deck.currentIndex, deck.items.count - 1) + 1) 则，共 \(deck.items.count) 则")
-        .accessibilityAction(named: "需要更多帮助") { showHelp = true }
         .onAppear { position = deck.currentIndex }
         .onChange(of: deck.snapshot.round) { _, _ in position = deck.currentIndex }
         .onChange(of: position) { _, newValue in
@@ -116,7 +109,6 @@ struct MomentPage: View {
     let item: ContentItem
     let isActive: Bool
     let reduceMotion: Bool
-    @Binding var showHelp: Bool
 
     var body: some View {
         let presentation = MomentPresentation.make(item)
@@ -127,7 +119,7 @@ struct MomentPage: View {
             case .breathing(let inhale, let hold, let exhale):
                 BreathingMoment(inhale: inhale, hold: hold, exhale: exhale, isActive: isActive, reduceMotion: reduceMotion, circle: colors.circle)
             case .guided(let template, let main, let instruction, let anchor, let source):
-                GuidedMoment(paletteId: presentation.paletteId, template: template, main: main, instruction: instruction, anchor: anchor, source: source, reduceMotion: reduceMotion, showHelp: $showHelp)
+                GuidedMoment(paletteId: presentation.paletteId, template: template, main: main, instruction: instruction, anchor: anchor, source: source, reduceMotion: reduceMotion)
             case .audio(let title):
                 if case .media(let body) = item.payload {
                     AudioMoment(title: title, media: body.media, isActive: isActive)

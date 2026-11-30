@@ -14,9 +14,9 @@
 - 模板：呼吸圆、感官聚焦、身体松弛、认知反思、东方智慧。只有智慧模板且来源字段完整、又不含不应出现的署名时，才显示轻量「查看原文」。
 - 呼吸页只有圆形动画，没有可见文字。减少动态效果时圆圈静止，VoiceOver 仍能读到吸气 / 屏息 / 呼气。
 - 音频页只有播放按钮和标题。不自动播放，离开页面或进入后台会停下。来源材料可以复用，但界面不出现「北小河」或「解释推荐」。
-- 无障碍：动态字体、48pt 触控、语义顺序，以及「需要更多帮助」（心理援助热线 12356）。呼吸页和音频页不把帮助做成可见文字，仍可通过辅助功能操作打开。
+- 无障碍：动态字体、48pt 触控、语义顺序。
 
-应用标识是 `com.danfang.app`，显示名是蛋房，版本 `0.4.0`（build 7）。Build 7 是带静默重排修复的 Development 构建；已上传的 App Store 归档仍是 Build 6。营销版本号未改。Android 的 `com.example.calmmoment` 和 `versionCode` 没有在这次改动里替换。工程里 Release 使用团队 `C4NA4FS2D7` 和已有的 iPhone Distribution 证书做 App Store 签名；开发者后台的 App ID 名称因接口不接受「蛋房」写成了 `Danfang`，对外显示名仍是蛋房。
+应用标识是 `com.danfang.app`，显示名是蛋房，版本 `0.4.0`（build 8）。Build 8 去掉了「需要更多帮助」入口及非医疗说明页；已上传的 App Store 归档仍是 Build 6。营销版本号未改。Android 的 `com.example.calmmoment` 和 `versionCode` 没有在这次改动里替换。工程里 Release 使用团队 `C4NA4FS2D7` 和已有的 iPhone Distribution 证书做 App Store 签名；开发者后台的 App ID 名称因接口不接受「蛋房」写成了 `Danfang`，对外显示名仍是蛋房。
 
 ## 源码布局
 

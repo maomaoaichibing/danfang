@@ -42,7 +42,6 @@ struct GuidedMoment: View {
     let anchor: String?
     let source: Source?
     let reduceMotion: Bool
-    @Binding var showHelp: Bool
     @Environment(\.colorSchemeContrast) private var contrast
     @State private var showSource = false
 
@@ -78,14 +77,6 @@ struct GuidedMoment: View {
             }
             .padding(.horizontal, compact ? 24 : 36)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .overlay(alignment: .bottom) {
-                Button("需要更多帮助") { showHelp = true }
-                    .font(DanfangFont.serif(13, relativeTo: .footnote))
-                    .foregroundStyle(colors.secondary)
-                    .frame(minWidth: 48, minHeight: 48)
-                    .padding(.bottom, 8)
-                    .accessibilityIdentifier("help-action")
-            }
         }
         .sheet(isPresented: $showSource) {
             if let source {
@@ -296,43 +287,6 @@ struct OriginalTextSheet: View {
         }
         .background(Color(rgb: 0xF4EFE5))
         .presentationDragIndicator(.visible)
-    }
-}
-
-struct HelpSheet: View {
-    @Environment(\.dismiss) private var dismiss
-
-    var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 18) {
-                HStack {
-                    Text("需要更多帮助")
-                        .font(DanfangFont.serif(22, relativeTo: .title2))
-                        .foregroundStyle(Color(rgb: 0x2F342F))
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                    Button("关闭") { dismiss() }
-                        .font(DanfangFont.serif(16, relativeTo: .body))
-                        .frame(minWidth: 48, minHeight: 48)
-                        .accessibilityLabel("关闭帮助")
-                }
-                help("蛋房不是医疗或紧急救援服务。")
-                help("如果情绪困扰持续影响生活，建议寻求心理咨询或医疗机构帮助。")
-                help("中国大陆可拨打全国统一心理援助热线 12356。")
-                help("如果本人或他人正处于现实危险中，请立即联系当地急救、公安或身边可信任的人。")
-            }
-            .padding(.horizontal, 28)
-            .padding(.top, 24)
-            .padding(.bottom, 40)
-        }
-        .background(Color(rgb: 0xF4EFE5))
-        .presentationDragIndicator(.visible)
-    }
-
-    private func help(_ text: String) -> some View {
-        Text(text)
-            .font(DanfangFont.serif(17, relativeTo: .body))
-            .foregroundStyle(Color(rgb: 0x2F342F))
-            .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
 
