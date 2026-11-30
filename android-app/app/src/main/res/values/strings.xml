@@ -1,11 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">蛋房</string>
-    <string name="help_action">需要更多帮助</string>
-    <string name="help_title">需要更多帮助</string>
-    <string name="help_close">关闭帮助</string>
-    <string name="help_non_medical">蛋房不是医疗或紧急救援服务。</string>
-    <string name="help_persistent">如果情绪困扰持续影响生活，建议寻求心理咨询或医疗机构帮助。</string>
-    <string name="help_hotline">中国大陆可拨打全国统一心理援助热线 12356。</string>
-    <string name="help_danger">如果本人或他人正处于现实危险中，请立即联系当地急救、公安或身边可信任的人。</string>
 </resources>

@@ -23,6 +23,7 @@ import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
 import kotlinx.coroutines.test.runTest
+import org.junit.Assume.assumeTrue
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNotNull
@@ -247,6 +248,34 @@ class MomentCoordinatorTest {
         assertEquals(first.snapshot.round + 1, next.snapshot.round)
         assertEquals(0, next.currentIndex)
         assertEquals(next.snapshot, daily.value)
+        if (next.items.size > 1) assertEquals(false, first.items.last().id == next.items.first().id)
+    }
+
+
+    @Test
+    fun `following round items preview the deterministic reshuffle without a status page`() = runTest {
+        val daily = MemoryDailyPoolStore("preview-install")
+        val coordinator = dailyCoordinator(v3Pack(), daily)
+        val first = coordinator.open(Instant.parse("2026-09-29T04:00:00Z"), ZoneId.of("Asia/Shanghai"))
+        assumeTrue(first.items.size > 1)
+        val following = first.followingRoundItems()
+        val expected = DailyPoolGenerator.advance(first.snapshot.copy(cursor = first.items.lastIndex))
+        assertEquals(first.snapshot.round + 1, expected.round)
+        assertEquals(expected.displayOrder, following.map { it.id })
+        assertEquals(false, following.first().id == first.items.last().id)
+        assertEquals(first.items.map { it.id }.toSet(), following.map { it.id }.toSet())
+    }
+
+    @Test
+    fun `exhausting mid-deck still commits the next round`() = runTest {
+        val daily = MemoryDailyPoolStore("mid-exhaust-install")
+        val coordinator = dailyCoordinator(v3Pack(), daily)
+        val first = coordinator.open(Instant.parse("2026-09-29T04:00:00Z"), ZoneId.of("Asia/Shanghai"))
+        assumeTrue(first.items.size > 1)
+        coordinator.onPageChanged(0)
+        val next = requireNotNull(coordinator.onRoundExhausted())
+        assertEquals(first.snapshot.round + 1, next.snapshot.round)
+        assertEquals(0, next.currentIndex)
         if (next.items.size > 1) assertEquals(false, first.items.last().id == next.items.first().id)
     }
 

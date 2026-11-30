@@ -11,6 +11,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.key
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -77,14 +78,16 @@ private fun DailyDeckPager(
         QuietFallback("这一刻，先停一下。我们正在准备内容。", modifier)
         return
     }
+    key(deck.snapshot.round) {
+    val following = deck.followingRoundItems()
     val pagerState = rememberPagerState(
         initialPage = deck.currentIndex.coerceIn(deck.items.indices),
-        pageCount = { deck.items.size + if (deck.items.size > 1) 1 else 0 },
+        pageCount = { deck.items.size + following.size },
     )
-    LaunchedEffect(deck.snapshot.round) {
+    LaunchedEffect(pagerState) {
         if (pagerState.currentPage != deck.currentIndex) pagerState.scrollToPage(deck.currentIndex)
     }
-    LaunchedEffect(pagerState, deck.snapshot.round) {
+    LaunchedEffect(pagerState) {
         var previousPage = deck.currentIndex
         snapshotFlow { pagerState.isScrollInProgress to pagerState.settledPage }
             .filter { (scrolling, _) -> !scrolling }
@@ -93,7 +96,7 @@ private fun DailyDeckPager(
             .collect { page ->
                 if (page != previousPage) {
                     mediaController?.detach()
-                    if (page == deck.items.size) onRoundExhausted() else onPageChanged(page)
+                    if (page >= deck.items.size) onRoundExhausted() else onPageChanged(page)
                     previousPage = page
                 }
             }
@@ -102,19 +105,19 @@ private fun DailyDeckPager(
     Box(modifier.fillMaxSize()) {
         VerticalPager(
             state = pagerState,
-            key = { if (it < deck.items.size) deck.items[it].id else "round-${deck.snapshot.round}-end" },
+            key = { page ->
+                if (page < deck.items.size) "round-${deck.snapshot.round}-${deck.items[page].id}"
+                else "round-${deck.snapshot.round + 1}-${following[page - deck.items.size].id}"
+            },
             modifier = Modifier.fillMaxSize().testTag("daily-deck-pager"),
         ) { page ->
-            if (page < deck.items.size) {
-                MomentPage(
-                    item = deck.items[page],
-                    reduceMotion = reduceMotion,
-                    mediaController = mediaController,
-                    isActive = page == pagerState.settledPage && !pagerState.isScrollInProgress,
-                )
-            } else {
-                QuietFallback("稍候，正在重新排列今天的内容。")
-            }
+            val item = if (page < deck.items.size) deck.items[page] else following[page - deck.items.size]
+            MomentPage(
+                item = item,
+                reduceMotion = reduceMotion,
+                mediaController = mediaController,
+                isActive = page == pagerState.settledPage && !pagerState.isScrollInProgress,
+            )
         }
         Text(
             text = "${pagerState.settledPage.coerceAtMost(deck.items.lastIndex) + 1} / ${deck.items.size}",
@@ -126,6 +129,7 @@ private fun DailyDeckPager(
             color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.34f),
             style = MaterialTheme.typography.labelSmall,
         )
+    }
     }
 }
 
