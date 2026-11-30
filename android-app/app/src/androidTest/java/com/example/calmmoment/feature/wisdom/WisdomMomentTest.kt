@@ -94,7 +94,7 @@ class WisdomMomentTest {
     }
 
     @Test
-    fun talkBackOrderIsMainInstructionSourceThenHelp() {
+    fun talkBackOrderIsMainInstructionThenSource() {
         composeRule.setContent {
             CalmMomentTheme { MomentScreen(MomentUiState.Ready(item(source()))) }
         }
@@ -102,11 +102,10 @@ class WisdomMomentTest {
         composeRule.onNodeWithTag("main-text").assert(traversalIndex(1f))
         composeRule.onNodeWithTag("grounding-text").assert(traversalIndex(2f))
         composeRule.onNodeWithTag("source-action").assert(traversalIndex(3f))
-        composeRule.onNodeWithTag("help-action").assert(traversalIndex(20f))
     }
 
     @Test
-    fun maximumCopyAndBothQuietActionsRemainReachable() {
+    fun maximumCopyAndSourceActionRemainReachable() {
         val main = "念".repeat(48)
         val instruction = "脚".repeat(28)
         val item = item(source()).copy(
@@ -128,7 +127,6 @@ class WisdomMomentTest {
         composeRule.onNodeWithText(main).assertIsDisplayed()
         composeRule.onNodeWithText(instruction).assertIsDisplayed()
         composeRule.onNodeWithText("查看原文").assertIsDisplayed()
-        composeRule.onNodeWithText("需要更多帮助").assertIsDisplayed()
     }
 
     private fun traversalIndex(index: Float) =

@@ -104,7 +104,6 @@ class MomentAppTest {
 
         composeRule.onNodeWithText("念头会经过。").assertIsDisplayed()
         composeRule.onNodeWithText("感受双脚。").assertIsDisplayed()
-        composeRule.onNodeWithText("需要更多帮助").assertIsDisplayed()
     }
 
     @Test
@@ -155,7 +154,7 @@ class MomentAppTest {
     }
 
     @Test
-    fun sameItemRefreshDoesNotDismissSourceOrHelpSheet() {
+    fun sameItemRefreshDoesNotDismissSourceSheet() {
         val item = wisdom()
         val state = mutableStateOf<MomentUiState>(MomentUiState.Ready(item))
         composeRule.setContent {
@@ -168,15 +167,6 @@ class MomentAppTest {
             state.value = MomentUiState.Ready(item.copy(mainText = "后台刷新没有替换这一条。"))
         }
         composeRule.onNodeWithTag("source-original").assertIsDisplayed()
-        composeRule.onNodeWithTag("moment-frame-wisdom").assertExists()
-
-        composeRule.onNodeWithContentDescription("关闭原文").performClick()
-        composeRule.onNodeWithText("需要更多帮助").performClick()
-        composeRule.onNodeWithText("蛋房不是医疗或紧急救援服务。").assertIsDisplayed()
-        composeRule.runOnIdle {
-            state.value = MomentUiState.Ready(item.copy(groundingText = "当前内容仍保持不变。"))
-        }
-        composeRule.onNodeWithText("蛋房不是医疗或紧急救援服务。").assertIsDisplayed()
         composeRule.onNodeWithTag("moment-frame-wisdom").assertExists()
     }
 
