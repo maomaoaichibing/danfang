@@ -6,3 +6,7 @@ local.properties
 **/build/
 __pycache__/
 *.py[cod]
+ios-app/.build/
+ios-app/DerivedData/
+**/xcuserdata/
+*.xcuserstate
